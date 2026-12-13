@@ -56,7 +56,7 @@ class _SettingsAppearanceSectionState
             await ref.read(themeModeProvider.notifier).saveMaterialTheme(value);
           },
         ),
-        _buildColorPaletteTile(context, settings),
+        if (!settings.materialColor) _buildColorPaletteTile(context, settings),
         SettingsSwitchTile(
           leading: const Icon(IconsaxPlusLinear.additem),
           title: 'largeElement',
@@ -77,28 +77,16 @@ class _SettingsAppearanceSectionState
     BuildContext context,
     AppSettings settings,
   ) {
-    final disabled = settings.materialColor;
-    final muted = Theme.of(context).colorScheme.onSurface
-        .withValues(alpha: 0.38);
-
+    final paletteId = AppColorPalette.resolve(settings.colorPalette);
     return SettingsTile(
-      leading: const Icon(IconsaxPlusLinear.color_swatch),
+      leading: AppColorPalette.previewLeading(paletteId),
       title: 'colorPalette',
-      subtitle: disabled ? 'colorPaletteSystemHint' : null,
-      value: disabled
-          ? null
-          : AppColorPalette.label(
-              AppColorPalette.resolve(settings.colorPalette),
-            ),
-      titleColor: disabled ? muted : null,
-      iconColor: disabled ? muted : null,
-      onTap: disabled
-          ? null
-          : () => _showCatalogDialog(
-              context,
-              settingAppearanceCatalogPickers.first,
-              settings,
-            ),
+      value: AppColorPalette.label(paletteId),
+      onTap: () => _showCatalogDialog(
+        context,
+        settingAppearanceCatalogPickers.first,
+        settings,
+      ),
     );
   }
 
