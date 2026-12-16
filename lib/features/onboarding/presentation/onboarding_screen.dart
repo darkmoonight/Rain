@@ -98,22 +98,27 @@ class _OnBoardingState extends ConsumerState<OnBoarding> {
   @override
   Widget build(BuildContext context) {
     final padding = ResponsiveUtils.getResponsivePadding(context);
+    final compact = ResponsiveUtils.preferCompactNow(context);
+    final gap = compact ? padding : padding * 2;
 
     return Scaffold(
       extendBodyBehindAppBar: true,
       appBar: _buildAppBar(padding),
       body: SafeArea(
-        child: Padding(
-          padding: EdgeInsets.symmetric(horizontal: padding),
-          child: Column(
-            children: [
-              _buildPageView(),
-              SizedBox(height: padding * 2),
-              _buildDotIndicators(),
-              SizedBox(height: padding * 3),
-              _buildActionButton(padding),
-              SizedBox(height: padding),
-            ],
+        child: ResponsiveCenter(
+          maxWidth: ResponsiveUtils.getOnboardingMaxWidth(context),
+          child: Padding(
+            padding: EdgeInsets.symmetric(horizontal: padding),
+            child: Column(
+              children: [
+                _buildPageView(),
+                SizedBox(height: gap),
+                _buildDotIndicators(),
+                SizedBox(height: gap),
+                _buildActionButton(),
+                SizedBox(height: padding),
+              ],
+            ),
           ),
         ),
       ),
@@ -181,26 +186,28 @@ class _OnBoardingState extends ConsumerState<OnBoarding> {
   }
 
   /// Builds the primary next or start [FilledButton] for the current slide.
-  Widget _buildActionButton(double padding) {
-    return SizedBox(
-      width: double.infinity,
-      child: Padding(
-        padding: EdgeInsets.symmetric(horizontal: padding),
-        child: FilledButton(
-          onPressed: _isLastPage ? _completeOnboarding : _goToNextPage,
-          style: FilledButton.styleFrom(
-            minimumSize: const Size.fromHeight(56),
-            shape: RoundedRectangleBorder(
-              borderRadius: BorderRadius.circular(
-                AppConstants.borderRadiusLarge,
+  Widget _buildActionButton() {
+    return Align(
+      child: ConstrainedBox(
+        constraints: const BoxConstraints(maxWidth: 420),
+        child: SizedBox(
+          width: double.infinity,
+          child: FilledButton(
+            onPressed: _isLastPage ? _completeOnboarding : _goToNextPage,
+            style: FilledButton.styleFrom(
+              minimumSize: const Size.fromHeight(56),
+              shape: RoundedRectangleBorder(
+                borderRadius: BorderRadius.circular(
+                  AppConstants.borderRadiusLarge,
+                ),
               ),
             ),
-          ),
-          child: Text(
-            _isLastPage ? 'start'.tr : 'next'.tr,
-            style: TextStyle(
-              fontSize: ResponsiveUtils.getResponsiveFontSize(context, 16),
-              fontWeight: FontWeight.w600,
+            child: Text(
+              _isLastPage ? 'start'.tr : 'next'.tr,
+              style: TextStyle(
+                fontSize: ResponsiveUtils.getResponsiveFontSize(context, 16),
+                fontWeight: FontWeight.w600,
+              ),
             ),
           ),
         ),
@@ -254,50 +261,104 @@ class OnboardingContent extends StatelessWidget {
   /// Builds the image, title, and description layout for one slide.
   @override
   Widget build(BuildContext context) {
-    final textTheme = Theme.of(context).textTheme;
-    final colorScheme = Theme.of(context).colorScheme;
-    final isMobile = ResponsiveUtils.isMobile(context);
     final padding = ResponsiveUtils.getResponsivePadding(context);
+    final split = ResponsiveUtils.preferLandscapeSplit(context);
+    final compact = ResponsiveUtils.preferCompactNow(context);
+
+    final copy = _OnboardingCopy(data: data, padding: padding);
+
+    if (split) {
+      return Padding(
+        padding: EdgeInsets.symmetric(horizontal: padding),
+        child: Row(
+          children: [
+            Expanded(child: _OnboardingImage(data: data, expand: true)),
+            SizedBox(width: padding * 2),
+            Expanded(child: copy),
+          ],
+        ),
+      );
+    }
 
     return Column(
       mainAxisAlignment: MainAxisAlignment.center,
       children: [
-        Flexible(
-          child: Image.asset(
-            data.image,
-            height: isMobile ? 240.0 : 320.0,
-            fit: BoxFit.contain,
+        Flexible(child: _OnboardingImage(data: data, expand: false)),
+        SizedBox(height: compact ? padding : padding * 2),
+        copy,
+      ],
+    );
+  }
+}
+
+class _OnboardingImage extends StatelessWidget {
+  const _OnboardingImage({required this.data, required this.expand});
+
+  final OnboardingData data;
+  final bool expand;
+
+  @override
+  Widget build(BuildContext context) {
+    final isMobile = ResponsiveUtils.isMobile(context);
+    final image = Image.asset(
+      data.image,
+      height: expand ? null : (isMobile ? 240.0 : 280.0),
+      fit: BoxFit.contain,
+    );
+
+    if (!expand) return image;
+
+    return Center(child: image);
+  }
+}
+
+class _OnboardingCopy extends StatelessWidget {
+  const _OnboardingCopy({required this.data, required this.padding});
+
+  final OnboardingData data;
+  final double padding;
+
+  @override
+  Widget build(BuildContext context) {
+    final textTheme = Theme.of(context).textTheme;
+    final colorScheme = Theme.of(context).colorScheme;
+    final isMobile = ResponsiveUtils.isMobile(context);
+    final split = ResponsiveUtils.preferLandscapeSplit(context);
+
+    final column = Column(
+      mainAxisAlignment: split
+          ? MainAxisAlignment.center
+          : MainAxisAlignment.start,
+      mainAxisSize: MainAxisSize.min,
+      children: [
+        Text(
+          data.title,
+          style: textTheme.headlineMedium?.copyWith(
+            fontWeight: FontWeight.bold,
+            color: colorScheme.onSurface,
           ),
+          textAlign: TextAlign.center,
         ),
-        SizedBox(height: padding * 3),
-        Padding(
-          padding: EdgeInsets.symmetric(horizontal: padding),
-          child: Column(
-            children: [
-              Text(
-                data.title,
-                style: textTheme.headlineMedium?.copyWith(
-                  fontWeight: FontWeight.bold,
-                  color: colorScheme.onSurface,
-                ),
-                textAlign: TextAlign.center,
-              ),
-              SizedBox(height: padding * 1.6),
-              ConstrainedBox(
-                constraints: BoxConstraints(maxWidth: isMobile ? 320.0 : 400.0),
-                child: Text(
-                  data.description,
-                  style: textTheme.bodyLarge?.copyWith(
-                    color: colorScheme.onSurfaceVariant,
-                    height: 1.5,
-                  ),
-                  textAlign: TextAlign.center,
-                ),
-              ),
-            ],
+        SizedBox(height: padding * 1.6),
+        ConstrainedBox(
+          constraints: BoxConstraints(maxWidth: isMobile ? 320.0 : 400.0),
+          child: Text(
+            data.description,
+            style: textTheme.bodyLarge?.copyWith(
+              color: colorScheme.onSurfaceVariant,
+              height: 1.5,
+            ),
+            textAlign: TextAlign.center,
           ),
         ),
       ],
+    );
+
+    if (split) return column;
+
+    return Padding(
+      padding: EdgeInsets.symmetric(horizontal: padding),
+      child: column,
     );
   }
 }

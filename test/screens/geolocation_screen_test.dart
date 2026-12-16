@@ -29,6 +29,29 @@ Future<void> _enterGeolocationField(
   await tester.pump();
 }
 
+Future<void> _expandEditDetails(WidgetTester tester) async {
+  if (find.text('Latitude').evaluate().isEmpty) {
+    await tester.tap(find.text('Edit details'));
+    await tester.pumpAndSettle();
+  }
+}
+
+Future<void> _fillGeolocationForm(WidgetTester tester) async {
+  await _expandEditDetails(tester);
+  await _enterGeolocationField(tester, 'Latitude', '55.75');
+  await _enterGeolocationField(tester, 'Longitude', '37.62');
+  await _enterGeolocationField(tester, 'City', 'Moscow');
+  await _enterGeolocationField(tester, 'District', 'Moscow Oblast');
+}
+
+Future<void> _tapDone(WidgetTester tester) async {
+  final done = find.text('Done');
+  await tester.ensureVisible(done);
+  await tester.pumpAndSettle();
+  await tester.tap(done);
+  await tester.pump();
+}
+
 List geolocationTestOverrides() => [
   locationServiceProvider.overrideWithValue(FakeLocationService()),
   weatherRemoteDatasourceProvider.overrideWithValue(
@@ -85,7 +108,12 @@ void main() {
       expect(find.byType(SelectGeolocation), findsOneWidget);
     });
 
-    testWidgets('shows map and coordinate form fields', (tester) async {
+    testWidgets('shows map and confirm card chrome', (tester) async {
+      tester.view.physicalSize = const Size(400, 800);
+      tester.view.devicePixelRatio = 1.0;
+      addTearDown(tester.view.resetPhysicalSize);
+      addTearDown(tester.view.resetDevicePixelRatio);
+
       await pumpRainWidget(
         tester,
         const SelectGeolocation(isStart: true),
@@ -100,7 +128,180 @@ void main() {
       await tester.pump();
 
       expect(find.byType(FlutterMap), findsOneWidget);
-      expect(find.byType(MyTextForm), findsNWidgets(5));
+      expect(find.text('Done'), findsOneWidget);
+      // Tall portrait: all fields shown immediately (no Edit accordion).
+      expect(find.text('Edit details'), findsNothing);
+      expect(find.text('Latitude'), findsOneWidget);
+      expect(find.text('City'), findsOneWidget);
+      expect(find.byType(IconButton), findsWidgets);
+      expect(find.byType(FloatingActionButton), findsNothing);
+    });
+
+    testWidgets('phone layout uses map with bottom confirm card', (
+      tester,
+    ) async {
+      tester.view.physicalSize = const Size(400, 800);
+      tester.view.devicePixelRatio = 1.0;
+      addTearDown(tester.view.resetPhysicalSize);
+      addTearDown(tester.view.resetDevicePixelRatio);
+
+      await pumpRainWidget(
+        tester,
+        const SelectGeolocation(isStart: true),
+        bootstrap: ctx.bootstrap,
+        overrides: [
+          locationServiceProvider.overrideWithValue(FakeLocationService()),
+          weatherRemoteDatasourceProvider.overrideWithValue(
+            createFakeWeatherRemoteDatasource(),
+          ),
+        ],
+      );
+      await tester.pump();
+
+      expect(find.byType(FlutterMap), findsOneWidget);
+      expect(find.byType(IconButton), findsWidgets);
+      expect(find.text('Done'), findsOneWidget);
+      expect(find.byType(MarkerLayer), findsNothing);
+
+      final mapTop = tester.getTopLeft(find.byType(FlutterMap)).dy;
+      final doneTop = tester.getTopLeft(find.text('Done')).dy;
+      expect(doneTop, greaterThan(mapTop));
+    });
+
+    testWidgets('tablet overlay shows all fields with capped chrome', (
+      tester,
+    ) async {
+      tester.view.physicalSize = const Size(800, 1000);
+      tester.view.devicePixelRatio = 1.0;
+      addTearDown(tester.view.resetPhysicalSize);
+      addTearDown(tester.view.resetDevicePixelRatio);
+
+      await pumpRainWidget(
+        tester,
+        const SelectGeolocation(isStart: true),
+        bootstrap: ctx.bootstrap,
+        overrides: [
+          locationServiceProvider.overrideWithValue(FakeLocationService()),
+          weatherRemoteDatasourceProvider.overrideWithValue(
+            createFakeWeatherRemoteDatasource(),
+          ),
+        ],
+      );
+      await tester.pump();
+
+      expect(find.byType(FlutterMap), findsOneWidget);
+      expect(find.text('Done'), findsOneWidget);
+      expect(find.text('Edit details'), findsNothing);
+      expect(find.text('Latitude'), findsOneWidget);
+      expect(find.text('City'), findsOneWidget);
+      expect(tester.getTopLeft(find.byType(FlutterMap)).dx, lessThan(20));
+
+      final buttonSize = tester.getSize(find.byType(FilledButton));
+      expect(buttonSize.width, lessThanOrEqualTo(520));
+      final buttonBottom = tester.getBottomLeft(find.byType(FilledButton)).dy;
+      expect(buttonBottom, lessThanOrEqualTo(tester.view.physicalSize.height));
+      expect(buttonBottom, greaterThan(tester.view.physicalSize.height - 80));
+    });
+
+    testWidgets('portrait tall shows all fields and Done on screen', (
+      tester,
+    ) async {
+      tester.view.physicalSize = const Size(400, 800);
+      tester.view.devicePixelRatio = 1.0;
+      addTearDown(tester.view.resetPhysicalSize);
+      addTearDown(tester.view.resetDevicePixelRatio);
+
+      await pumpRainWidget(
+        tester,
+        const SelectGeolocation(isStart: true),
+        bootstrap: ctx.bootstrap,
+        overrides: [
+          locationServiceProvider.overrideWithValue(FakeLocationService()),
+          weatherRemoteDatasourceProvider.overrideWithValue(
+            createFakeWeatherRemoteDatasource(),
+          ),
+        ],
+      );
+      await tester.pump();
+
+      expect(find.text('Latitude'), findsOneWidget);
+      expect(find.text('Longitude'), findsOneWidget);
+      expect(find.text('City'), findsOneWidget);
+      expect(find.text('District'), findsOneWidget);
+      expect(find.text('Done'), findsOneWidget);
+
+      final screenHeight = tester.view.physicalSize.height;
+      final doneRect = tester.getRect(find.byType(FilledButton));
+      expect(doneRect.bottom, lessThanOrEqualTo(screenHeight));
+      expect(doneRect.top, greaterThan(screenHeight * 0.5));
+    });
+
+    testWidgets('landscape expand keeps sticky Done over full-bleed map', (
+      tester,
+    ) async {
+      tester.view.physicalSize = const Size(800, 400);
+      tester.view.devicePixelRatio = 1.0;
+      addTearDown(tester.view.resetPhysicalSize);
+      addTearDown(tester.view.resetDevicePixelRatio);
+
+      await pumpRainWidget(
+        tester,
+        const SelectGeolocation(isStart: true),
+        bootstrap: ctx.bootstrap,
+        overrides: [
+          locationServiceProvider.overrideWithValue(FakeLocationService()),
+          weatherRemoteDatasourceProvider.overrideWithValue(
+            createFakeWeatherRemoteDatasource(),
+          ),
+        ],
+      );
+      await tester.pump();
+
+      expect(find.text('Edit details'), findsOneWidget);
+      await tester.ensureVisible(find.text('Edit details'));
+      await tester.tap(find.byType(ExpansionTile));
+      await tester.pumpAndSettle();
+
+      expect(find.text('Done'), findsOneWidget);
+      expect(find.text('Latitude'), findsOneWidget);
+      expect(tester.getTopLeft(find.byType(FlutterMap)).dx, lessThan(20));
+      expect(tester.getSize(find.byType(FlutterMap)).width, greaterThan(700));
+
+      final screenHeight = tester.view.physicalSize.height;
+      final doneRect = tester.getRect(find.byType(FilledButton));
+      expect(doneRect.bottom, lessThanOrEqualTo(screenHeight));
+    });
+
+    testWidgets('edit details reveals place fields and marker updates', (
+      tester,
+    ) async {
+      tester.view.physicalSize = const Size(400, 800);
+      tester.view.devicePixelRatio = 1.0;
+      addTearDown(tester.view.resetPhysicalSize);
+      addTearDown(tester.view.resetDevicePixelRatio);
+
+      await pumpRainWidget(
+        tester,
+        const SelectGeolocation(isStart: true),
+        bootstrap: ctx.bootstrap,
+        overrides: [
+          locationServiceProvider.overrideWithValue(FakeLocationService()),
+          weatherRemoteDatasourceProvider.overrideWithValue(
+            createFakeWeatherRemoteDatasource(),
+          ),
+        ],
+      );
+      await tester.pump();
+
+      expect(find.byType(MarkerLayer), findsNothing);
+      expect(find.text('Latitude'), findsOneWidget);
+      expect(find.text('City'), findsOneWidget);
+
+      await _enterGeolocationField(tester, 'Latitude', '55.75');
+      await _enterGeolocationField(tester, 'Longitude', '37.62');
+      await tester.pump();
+
+      expect(find.byType(MarkerLayer), findsOneWidget);
     });
 
     testWidgets('city search shows autocomplete suggestions', (tester) async {
@@ -145,13 +346,8 @@ void main() {
       );
       await tester.pump();
 
-      expect(
-        find.descendant(
-          of: find.byType(SelectGeolocation),
-          matching: find.byType(IconButton),
-        ),
-        findsWidgets,
-      );
+      expect(find.byType(IconButton), findsWidgets);
+      expect(find.byType(FloatingActionButton), findsNothing);
     });
 
     testWidgets('filled location form has no validation errors', (
@@ -170,13 +366,8 @@ void main() {
       );
       await tester.pump();
 
-      await _enterGeolocationField(tester, 'Latitude', '55.75');
-      await _enterGeolocationField(tester, 'Longitude', '37.62');
-      await _enterGeolocationField(tester, 'City', 'Moscow');
-      await _enterGeolocationField(tester, 'District', 'Moscow Oblast');
-
-      await tester.tap(find.text('Done'));
-      await tester.pump();
+      await _fillGeolocationForm(tester);
+      await _tapDone(tester);
 
       expect(tester.takeException(), isNull);
       expect(find.text('Please enter a value'), findsNothing);
@@ -210,13 +401,8 @@ void main() {
       );
       await tester.pump();
 
-      await _enterGeolocationField(tester, 'Latitude', '55.75');
-      await _enterGeolocationField(tester, 'Longitude', '37.62');
-      await _enterGeolocationField(tester, 'City', 'Moscow');
-      await _enterGeolocationField(tester, 'District', 'Moscow Oblast');
-
-      await tester.tap(find.text('Done'));
-      await tester.pump();
+      await _fillGeolocationForm(tester);
+      await _tapDone(tester);
       for (var i = 0; i < 30; i++) {
         await tester.pump(const Duration(milliseconds: 50));
         if (find.text('home-landing').evaluate().isNotEmpty) break;
@@ -258,13 +444,13 @@ void main() {
 
       expect(find.byType(SelectGeolocation), findsOneWidget);
 
+      await _expandEditDetails(tester);
       await _enterGeolocationField(tester, 'Latitude', '52.52');
       await _enterGeolocationField(tester, 'Longitude', '13.41');
       await _enterGeolocationField(tester, 'City', 'Berlin');
       await _enterGeolocationField(tester, 'District', 'Berlin');
 
-      await tester.tap(find.text('Done'));
-      await tester.pump();
+      await _tapDone(tester);
       for (var i = 0; i < 30; i++) {
         await tester.pump(const Duration(milliseconds: 50));
         if (find.text('Edit location').evaluate().isNotEmpty) break;

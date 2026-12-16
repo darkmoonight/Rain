@@ -2,6 +2,7 @@ import 'package:material_ui/material_ui.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:iconsax_plus/iconsax_plus.dart';
 import 'package:rain/core/di/providers.dart';
+import 'package:rain/core/utils/responsive_utils.dart';
 import 'package:rain/core/utils/show_snack_bar.dart';
 import 'package:rain/core/weather/cache_display_helper.dart';
 import 'package:rain/core/widgets/async_state_views.dart';
@@ -75,41 +76,44 @@ class _PlaceListState extends ConsumerState<PlaceList> {
       return EmptyMessageStateView(message: 'noWeatherCard'.tr);
     }
 
-    return Column(
-      children: [
-        if (cities.loadError)
-          MaterialBanner(
-            content: Text('citiesLoadError'.tr),
-            actions: [
-              TextButton(onPressed: _refreshAll, child: Text('retry'.tr)),
-            ],
+    final inset = ResponsiveUtils.getResponsivePadding(context);
+    return ResponsiveCenter(
+      child: Column(
+        children: [
+          if (cities.loadError)
+            MaterialBanner(
+              content: Text('citiesLoadError'.tr),
+              actions: [
+                TextButton(onPressed: _refreshAll, child: Text('retry'.tr)),
+              ],
+            ),
+          MyTextForm(
+            labelText: 'search'.tr,
+            type: TextInputType.text,
+            icon: const Icon(IconsaxPlusLinear.search_normal_1, size: 20),
+            variant: TextFieldVariant.card,
+            controller: searchTasks,
+            margin: EdgeInsets.symmetric(horizontal: inset, vertical: 5),
+            onChanged: applyFilter,
+            iconButton: filter.isNotEmpty
+                ? IconButton(
+                    onPressed: clearSearch,
+                    icon: Icon(
+                      IconsaxPlusLinear.close_circle,
+                      color: Theme.of(context).colorScheme.onSurfaceVariant,
+                      size: 20,
+                    ),
+                  )
+                : null,
           ),
-        MyTextForm(
-          labelText: 'search'.tr,
-          type: TextInputType.text,
-          icon: const Icon(IconsaxPlusLinear.search_normal_1, size: 20),
-          variant: TextFieldVariant.card,
-          controller: searchTasks,
-          margin: const EdgeInsets.symmetric(horizontal: 10, vertical: 5),
-          onChanged: applyFilter,
-          iconButton: filter.isNotEmpty
-              ? IconButton(
-                  onPressed: clearSearch,
-                  icon: Icon(
-                    IconsaxPlusLinear.close_circle,
-                    color: Theme.of(context).colorScheme.onSurfaceVariant,
-                    size: 20,
-                  ),
-                )
-              : null,
-        ),
-        Expanded(
-          child: RefreshIndicator(
-            onRefresh: _refreshAll,
-            child: PlaceCardList(cards: cities.cards, searchCity: filter),
+          Expanded(
+            child: RefreshIndicator(
+              onRefresh: _refreshAll,
+              child: PlaceCardList(cards: cities.cards, searchCity: filter),
+            ),
           ),
-        ),
-      ],
+        ],
+      ),
     );
   }
 }

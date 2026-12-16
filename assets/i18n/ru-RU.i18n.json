@@ -320,5 +320,7 @@
   "notificationChannelForecastSound": "Прогноз Rain (звук)",
   "notificationChannelForecastSoundDesc": "Уведомления о прогнозе со звуком",
   "notificationChannelPersistent": "Погода сейчас",
-  "notificationChannelPersistentDesc": "Текущая погода в строке состояния"
+  "notificationChannelPersistentDesc": "Текущая погода в строке состояния",
+  "editDetails": "Изменить данные",
+  "dropPinHint": "Найдите город или зажмите карту"
 }

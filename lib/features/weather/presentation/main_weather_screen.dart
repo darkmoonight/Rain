@@ -4,6 +4,7 @@ import 'package:material_ui/material_ui.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:rain/core/constants/app_constants.dart';
 import 'package:rain/core/di/providers.dart';
+import 'package:rain/core/utils/responsive_utils.dart';
 import 'package:rain/core/utils/show_snack_bar.dart';
 import 'package:rain/core/widgets/shimmer.dart';
 import 'package:rain/features/weather/presentation/widgets/daily/daily_card_list.dart';
@@ -86,20 +87,21 @@ class _MainWeatherScreenState extends ConsumerState<MainWeatherScreen> {
       }
     });
 
+    final inset = ResponsiveUtils.getResponsivePadding(context);
     return RefreshIndicator(
       onRefresh: notifier.refresh,
-      child: Padding(
-        padding: const EdgeInsets.symmetric(
-          horizontal: AppConstants.screenInsetHorizontal,
-        ),
-        child: _buildBody(
-          context,
-          ref,
-          isLoading: isLoading,
-          mainWeather: mainWeather,
-          hourOfDay: hourOfDay,
-          dayOfNow: dayOfNow,
-          notifier: notifier,
+      child: ResponsiveCenter(
+        child: Padding(
+          padding: EdgeInsets.symmetric(horizontal: inset),
+          child: _buildBody(
+            context,
+            ref,
+            isLoading: isLoading,
+            mainWeather: mainWeather,
+            hourOfDay: hourOfDay,
+            dayOfNow: dayOfNow,
+            notifier: notifier,
+          ),
         ),
       ),
     );

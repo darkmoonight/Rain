@@ -8,6 +8,12 @@ class ResponsiveUtils {
   static const double tabletBreakpoint = 1024;
   static const double desktopBreakpoint = 1440;
 
+  /// Max content width on tablet / phone landscape.
+  static const double tabletMaxContentWidth = 840;
+
+  /// Max content width on desktop-sized windows.
+  static const double desktopMaxContentWidth = 1200;
+
   /// Whether the current width is below the mobile breakpoint.
   static bool isMobile(BuildContext context) =>
       MediaQuery.of(context).size.width < mobileBreakpoint;
@@ -52,11 +58,43 @@ class ResponsiveUtils {
     return 3;
   }
 
-  /// Caps content width on desktop; otherwise returns unbounded width.
+  /// Caps content width on tablet/desktop; unbounded on narrow phones.
   static double getMaxContentWidth(BuildContext context) {
-    if (isDesktop(context)) return 1200;
+    if (isDesktop(context)) return desktopMaxContentWidth;
+    if (isTablet(context)) return tabletMaxContentWidth;
     return double.infinity;
   }
+
+  /// Prefer compact weather header when the viewport is short or landscape.
+  static bool preferCompactNow(BuildContext context) {
+    final size = MediaQuery.sizeOf(context);
+    return MediaQuery.orientationOf(context) == Orientation.landscape ||
+        size.height < 560;
+  }
+
+  /// Side-by-side content when the viewport is wide and short (tablet landscape).
+  static bool preferLandscapeSplit(BuildContext context) {
+    final size = MediaQuery.sizeOf(context);
+    return size.width >= mobileBreakpoint && size.width > size.height;
+  }
+
+  /// Left docked geolocation sidebar on tablet+ (Apple Maps–style).
+  static bool preferGeolocationSidebar(BuildContext context) =>
+      MediaQuery.sizeOf(context).width >= mobileBreakpoint;
+
+  /// Fixed width for the geolocation form sidebar on tablet+.
+  static const double geolocationSidebarWidth = 360;
+
+  /// Caps form / onboarding column width; wider when split for side-by-side panes.
+  static double getFormMaxWidth(BuildContext context) {
+    if (preferLandscapeSplit(context)) return tabletMaxContentWidth;
+    if (isMobile(context)) return double.infinity;
+    return 520;
+  }
+
+  /// Caps onboarding column width (alias of [getFormMaxWidth]).
+  static double getOnboardingMaxWidth(BuildContext context) =>
+      getFormMaxWidth(context);
 
   /// Returns uniform edge insets based on responsive padding.
   static EdgeInsets getResponsiveEdgeInsets(BuildContext context) {
@@ -109,24 +147,26 @@ class ResponsiveLayout extends StatelessWidget {
   }
 }
 
-/// Centers [child] and constrains width on desktop screens.
+/// Centers [child] and constrains width on tablet/desktop screens.
 class ResponsiveCenter extends StatelessWidget {
-  const ResponsiveCenter({super.key, required this.child});
+  const ResponsiveCenter({super.key, required this.child, this.maxWidth});
 
   final Widget child;
 
-  /// Builds [child] centered and width-constrained on desktop screens.
+  /// Optional cap; defaults to [ResponsiveUtils.getMaxContentWidth].
+  final double? maxWidth;
+
   @override
   Widget build(BuildContext context) {
-    final maxWidth = ResponsiveUtils.getMaxContentWidth(context);
+    final effectiveMax = maxWidth ?? ResponsiveUtils.getMaxContentWidth(context);
 
-    if (maxWidth == double.infinity) {
+    if (effectiveMax == double.infinity) {
       return child;
     }
 
     return Center(
       child: ConstrainedBox(
-        constraints: BoxConstraints(maxWidth: maxWidth),
+        constraints: BoxConstraints(maxWidth: effectiveMax),
         child: child,
       ),
     );

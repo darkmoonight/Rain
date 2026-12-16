@@ -1007,6 +1007,12 @@ class Translations with BaseTranslations<AppLocale, Translations> {
 
 	/// en-US: 'Current weather in the status bar'
 	String get notification_channel_persistent_desc => 'Current weather in the status bar';
+
+	/// en-US: 'Edit details'
+	String get edit_details => 'Edit details';
+
+	/// en-US: 'Search or long-press the map'
+	String get drop_pin_hint => 'Search or long-press the map';
 }
 
 /// The flat map containing all translations for locale <en-US>.
@@ -1339,6 +1345,8 @@ extension on Translations {
 			'notification_channel_forecast_sound_desc' => 'Weather forecast alerts with sound',
 			'notification_channel_persistent' => 'Rain Current',
 			'notification_channel_persistent_desc' => 'Current weather in the status bar',
+			'edit_details' => 'Edit details',
+			'drop_pin_hint' => 'Search or long-press the map',
 			_ => null,
 		};
 	}

@@ -49,14 +49,14 @@ void main() {
         PlaceCard(card: completeSavedPlace(), isDefault: true),
         bootstrap: ctx.bootstrap,
       );
-      expect(find.byIcon(IconsaxPlusLinear.home_2), findsOneWidget);
+      expect(find.byIcon(IconsaxPlusBold.home_2), findsOneWidget);
 
       await pumpRainWidget(
         tester,
         PlaceCard(card: completeSavedPlace(), isDefault: false),
         bootstrap: ctx.bootstrap,
       );
-      expect(find.byIcon(IconsaxPlusLinear.home_2), findsNothing);
+      expect(find.byIcon(IconsaxPlusBold.home_2), findsNothing);
     });
   });
 

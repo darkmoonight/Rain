@@ -52,7 +52,7 @@ class RainWeatherTileService : TileService() {
         } else {
             val temperature = current.temperature.ifBlank { "--°" }
             qsTile.icon = QsTemperatureIcon.create(this, temperature)
-            qsTile.label = temperature
+            qsTile.label = getString(R.string.qs_tile_label)
             qsTile.state = Tile.STATE_ACTIVE
             if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.Q) {
                 qsTile.subtitle = current.condition.ifBlank { null }

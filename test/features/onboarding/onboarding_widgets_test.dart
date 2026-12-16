@@ -54,5 +54,23 @@ void main() {
       expect(find.text(slide.description), findsOneWidget);
       expect(find.byType(Image), findsOneWidget);
     });
+
+    testWidgets('uses split row layout on landscape tablet', (tester) async {
+      tester.view.physicalSize = const Size(900, 600);
+      tester.view.devicePixelRatio = 1.0;
+      addTearDown(tester.view.resetPhysicalSize);
+      addTearDown(tester.view.resetDevicePixelRatio);
+
+      final slide = OnboardingConstants.getData().first;
+
+      await pumpRainWidget(
+        tester,
+        Scaffold(body: OnboardingContent(data: slide)),
+      );
+
+      expect(find.byType(Row), findsOneWidget);
+      expect(find.text(slide.title), findsOneWidget);
+      expect(find.byType(Image), findsOneWidget);
+    });
   });
 }

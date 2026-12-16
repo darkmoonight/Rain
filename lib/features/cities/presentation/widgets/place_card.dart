@@ -47,77 +47,93 @@ class PlaceCard extends ConsumerWidget {
 
     return Card(
       margin: const EdgeInsets.symmetric(horizontal: 10, vertical: 8),
-      child: Padding(
-        padding: const EdgeInsets.symmetric(vertical: 15, horizontal: 20),
-        child: Row(
-          children: [
-            Expanded(
-              child: Column(
-                crossAxisAlignment: CrossAxisAlignment.start,
-                children: [
-                  Row(
+      clipBehavior: Clip.antiAlias,
+      child: Stack(
+        children: [
+          Padding(
+            padding: const EdgeInsets.symmetric(vertical: 15, horizontal: 20),
+            child: Row(
+              children: [
+                Expanded(
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
-                      Text(
-                        statusData.getDegree(
-                          card.temperature2M![currentTimeIndex],
-                        ),
-                        style: Theme.of(context).textTheme.titleLarge?.copyWith(
-                          fontSize: 22,
-                          fontWeight: FontWeight.w600,
-                        ),
-                      ),
-                      const Gap(7),
-                      Text(
-                        statusWeather.getText(
-                          card.weathercode![currentTimeIndex],
-                        ),
-                        style: Theme.of(context).textTheme.titleMedium
-                            ?.copyWith(
-                              color: Theme.of(context)
-                                  .colorScheme
-                                  .onSurfaceVariant,
-                              fontWeight: FontWeight.w400,
+                      Row(
+                        children: [
+                          Text(
+                            statusData.getDegree(
+                              card.temperature2M![currentTimeIndex],
                             ),
+                            style: Theme.of(context).textTheme.titleLarge
+                                ?.copyWith(
+                                  fontSize: 22,
+                                  fontWeight: FontWeight.w600,
+                                ),
+                          ),
+                          const Gap(7),
+                          Expanded(
+                            child: Text(
+                              statusWeather.getText(
+                                card.weathercode![currentTimeIndex],
+                              ),
+                              overflow: TextOverflow.ellipsis,
+                              style: Theme.of(context).textTheme.titleMedium
+                                  ?.copyWith(
+                                    color: Theme.of(context)
+                                        .colorScheme
+                                        .onSurfaceVariant,
+                                    fontWeight: FontWeight.w400,
+                                  ),
+                            ),
+                          ),
+                        ],
                       ),
+                      const Gap(10),
+                      Text(
+                        formatLocationLabel(card.city!, card.district!),
+                        style: Theme.of(context).textTheme.titleMedium
+                            ?.copyWith(fontWeight: FontWeight.w500),
+                      ),
+                      const Gap(5),
+                      _CityWallClock(clock: clock, statusData: statusData),
                     ],
                   ),
-                  const Gap(10),
-                  Row(
-                    children: [
-                      if (isDefault) ...[
-                        Icon(
-                          IconsaxPlusLinear.home_2,
-                          size: AppConstants.iconSizeSmall,
-                          color: Theme.of(context).colorScheme.primary,
-                        ),
-                        const Gap(AppConstants.spacingXS),
-                      ],
-                      Expanded(
-                        child: Text(
-                          formatLocationLabel(card.city!, card.district!),
-                          style: Theme.of(context).textTheme.titleMedium
-                              ?.copyWith(fontWeight: FontWeight.w500),
-                        ),
-                      ),
-                    ],
+                ),
+                Image.asset(
+                  statusWeather.getImageNow(
+                    card.weathercode![currentTimeIndex],
+                    TimeIndexHelper.wallClockTimeString(clock),
+                    card.sunrise![currentDayIndex],
+                    card.sunset![currentDayIndex],
                   ),
-                  const Gap(5),
-                  _CityWallClock(clock: clock, statusData: statusData),
-                ],
-              ),
+                  scale: AppConstants.dailyExtendedListIconScale,
+                ),
+              ],
             ),
-            Image.asset(
-              statusWeather.getImageNow(
-                card.weathercode![currentTimeIndex],
-                TimeIndexHelper.wallClockTimeString(clock),
-                card.sunrise![currentDayIndex],
-                card.sunset![currentDayIndex],
-              ),
-              scale: AppConstants.dailyExtendedListIconScale,
+          ),
+          if (isDefault)
+            const Positioned(
+              top: 8,
+              right: 8,
+              child: _MainPlaceBadge(),
             ),
-          ],
-        ),
+        ],
       ),
+    );
+  }
+}
+
+/// Subtle corner mark for the list-top / home city.
+class _MainPlaceBadge extends StatelessWidget {
+  const _MainPlaceBadge();
+
+  @override
+  Widget build(BuildContext context) {
+    final scheme = Theme.of(context).colorScheme;
+    return Icon(
+      IconsaxPlusBold.home_2,
+      size: 16,
+      color: scheme.onSurfaceVariant.withValues(alpha: 0.85),
     );
   }
 }

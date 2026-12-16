@@ -54,6 +54,23 @@ void main() {
       expect(find.text(slides[1].title), findsOneWidget);
     });
 
+    testWidgets('constrains action button width on tablet', (tester) async {
+      tester.view.physicalSize = const Size(800, 1000);
+      tester.view.devicePixelRatio = 1.0;
+      addTearDown(tester.view.resetPhysicalSize);
+      addTearDown(tester.view.resetDevicePixelRatio);
+
+      await pumpRainWidget(
+        tester,
+        const OnBoarding(),
+        bootstrap: ctx.bootstrap,
+      );
+      await tester.pump();
+
+      final buttonSize = tester.getSize(find.byType(FilledButton));
+      expect(buttonSize.width, lessThanOrEqualTo(420));
+    });
+
     testWidgets('skip marks onboarding complete and opens geolocation', (
       tester,
     ) async {

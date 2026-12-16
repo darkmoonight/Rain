@@ -320,5 +320,7 @@
   "notificationChannelForecastSound": "Rain Forecast (sound)",
   "notificationChannelForecastSoundDesc": "Weather forecast alerts with sound",
   "notificationChannelPersistent": "Rain Current",
-  "notificationChannelPersistentDesc": "Current weather in the status bar"
+  "notificationChannelPersistentDesc": "Current weather in the status bar",
+  "editDetails": "Edit details",
+  "dropPinHint": "Search or long-press the map"
 }

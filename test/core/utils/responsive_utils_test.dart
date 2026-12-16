@@ -32,6 +32,10 @@ void main() {
           home: Builder(
             builder: (context) {
               expect(ResponsiveUtils.isTablet(context), isTrue);
+              expect(
+                ResponsiveUtils.getMaxContentWidth(context),
+                ResponsiveUtils.tabletMaxContentWidth,
+              );
               return const SizedBox();
             },
           ),
@@ -44,7 +48,127 @@ void main() {
           home: Builder(
             builder: (context) {
               expect(ResponsiveUtils.isDesktop(context), isTrue);
-              expect(ResponsiveUtils.getMaxContentWidth(context), 1200);
+              expect(
+                ResponsiveUtils.getMaxContentWidth(context),
+                ResponsiveUtils.desktopMaxContentWidth,
+              );
+              return const SizedBox();
+            },
+          ),
+        ),
+      );
+    });
+
+    testWidgets('preferCompactNow for landscape and short height', (
+      tester,
+    ) async {
+      tester.view.physicalSize = const Size(800, 400);
+      tester.view.devicePixelRatio = 1.0;
+      addTearDown(tester.view.resetPhysicalSize);
+      addTearDown(tester.view.resetDevicePixelRatio);
+
+      await tester.pumpWidget(
+        MaterialApp(
+          home: Builder(
+            builder: (context) {
+              expect(ResponsiveUtils.preferCompactNow(context), isTrue);
+              return const SizedBox();
+            },
+          ),
+        ),
+      );
+
+      tester.view.physicalSize = const Size(400, 800);
+      await tester.pumpWidget(
+        MaterialApp(
+          home: Builder(
+            builder: (context) {
+              expect(ResponsiveUtils.preferCompactNow(context), isFalse);
+              return const SizedBox();
+            },
+          ),
+        ),
+      );
+    });
+
+    testWidgets('preferGeolocationSidebar by width', (tester) async {
+      tester.view.physicalSize = const Size(800, 1000);
+      tester.view.devicePixelRatio = 1.0;
+      addTearDown(tester.view.resetPhysicalSize);
+      addTearDown(tester.view.resetDevicePixelRatio);
+
+      await tester.pumpWidget(
+        MaterialApp(
+          home: Builder(
+            builder: (context) {
+              expect(ResponsiveUtils.preferGeolocationSidebar(context), isTrue);
+              return const SizedBox();
+            },
+          ),
+        ),
+      );
+
+      tester.view.physicalSize = const Size(400, 800);
+      await tester.pumpWidget(
+        MaterialApp(
+          home: Builder(
+            builder: (context) {
+              expect(
+                ResponsiveUtils.preferGeolocationSidebar(context),
+                isFalse,
+              );
+              return const SizedBox();
+            },
+          ),
+        ),
+      );
+    });
+
+    testWidgets('preferLandscapeSplit and form max width', (tester) async {
+      tester.view.physicalSize = const Size(900, 600);
+      tester.view.devicePixelRatio = 1.0;
+      addTearDown(tester.view.resetPhysicalSize);
+      addTearDown(tester.view.resetDevicePixelRatio);
+
+      await tester.pumpWidget(
+        MaterialApp(
+          home: Builder(
+            builder: (context) {
+              expect(ResponsiveUtils.preferLandscapeSplit(context), isTrue);
+              expect(
+                ResponsiveUtils.getFormMaxWidth(context),
+                ResponsiveUtils.tabletMaxContentWidth,
+              );
+              expect(
+                ResponsiveUtils.getOnboardingMaxWidth(context),
+                ResponsiveUtils.tabletMaxContentWidth,
+              );
+              return const SizedBox();
+            },
+          ),
+        ),
+      );
+
+      tester.view.physicalSize = const Size(800, 1000);
+      await tester.pumpWidget(
+        MaterialApp(
+          home: Builder(
+            builder: (context) {
+              expect(ResponsiveUtils.preferLandscapeSplit(context), isFalse);
+              expect(ResponsiveUtils.getFormMaxWidth(context), 520);
+              return const SizedBox();
+            },
+          ),
+        ),
+      );
+
+      tester.view.physicalSize = const Size(400, 800);
+      await tester.pumpWidget(
+        MaterialApp(
+          home: Builder(
+            builder: (context) {
+              expect(ResponsiveUtils.preferLandscapeSplit(context), isFalse);
+              expect(ResponsiveUtils.getFormMaxWidth(context), double.infinity);
               return const SizedBox();
             },
           ),
@@ -137,7 +261,15 @@ void main() {
   });
 
   group('ResponsiveCenter', () {
-    testWidgets('centers child on desktop widths', (tester) async {
+    testWidgets('centers child on tablet and desktop widths', (tester) async {
+      await setViewport(tester, 800);
+      await tester.pumpWidget(
+        const MaterialApp(
+          home: ResponsiveCenter(child: SizedBox(width: 100, height: 50)),
+        ),
+      );
+      expect(find.byType(Center), findsOneWidget);
+
       await setViewport(tester, 1200);
       await tester.pumpWidget(
         const MaterialApp(
@@ -146,6 +278,36 @@ void main() {
       );
       expect(find.byType(ResponsiveCenter), findsOneWidget);
       expect(find.byType(Center), findsOneWidget);
+
+      await setViewport(tester, 400);
+      await tester.pumpWidget(
+        const MaterialApp(
+          home: ResponsiveCenter(child: SizedBox(width: 100, height: 50)),
+        ),
+      );
+      // Narrow phones: no Center wrapper.
+      expect(find.byType(Center), findsNothing);
+    });
+
+    testWidgets('honors explicit maxWidth on narrow screens', (tester) async {
+      await setViewport(tester, 400);
+      await tester.pumpWidget(
+        const MaterialApp(
+          home: ResponsiveCenter(
+            maxWidth: 320,
+            child: SizedBox(width: 100, height: 50),
+          ),
+        ),
+      );
+      expect(find.byType(Center), findsOneWidget);
+      final constrained = find.descendant(
+        of: find.byType(ResponsiveCenter),
+        matching: find.byType(ConstrainedBox),
+      );
+      expect(
+        tester.widget<ConstrainedBox>(constrained).constraints.maxWidth,
+        320,
+      );
     });
   });
 }

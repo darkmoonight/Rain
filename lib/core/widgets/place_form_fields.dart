@@ -28,6 +28,7 @@ class PlaceFormFields extends StatelessWidget {
     this.iconColor,
     this.includeCoordinates = true,
     this.includeLabels = true,
+    this.usePairRows = false,
     this.onLatitudeChanged,
     this.onLongitudeChanged,
     this.onCityChanged,
@@ -45,6 +46,9 @@ class PlaceFormFields extends StatelessWidget {
   final Color? iconColor;
   final bool includeCoordinates;
   final bool includeLabels;
+
+  /// Places lat/lon and city/district side by side on wide layouts.
+  final bool usePairRows;
   final ValueChanged<String>? onLatitudeChanged;
   final ValueChanged<String>? onLongitudeChanged;
   final ValueChanged<String>? onCityChanged;
@@ -71,68 +75,87 @@ class PlaceFormFields extends StatelessWidget {
     );
   }
 
+  MyTextForm _latitudeField() => MyTextForm(
+    elevation: elevation,
+    controller: latitudeController,
+    labelText: 'lat'.tr,
+    type: const TextInputType.numberWithOptions(signed: true, decimal: true),
+    icon: _icon(IconsaxPlusLinear.location),
+    margin: _margin,
+    onChanged: onLatitudeChanged,
+    validator: PlaceFormValidators.latitude,
+  );
+
+  MyTextForm _longitudeField() => MyTextForm(
+    elevation: elevation,
+    controller: longitudeController,
+    labelText: 'lon'.tr,
+    type: const TextInputType.numberWithOptions(signed: true, decimal: true),
+    icon: _icon(IconsaxPlusLinear.location),
+    margin: _margin,
+    onChanged: onLongitudeChanged,
+    validator: PlaceFormValidators.longitude,
+  );
+
+  MyTextForm _cityField() => MyTextForm(
+    elevation: elevation,
+    controller: cityController,
+    labelText: 'city'.tr,
+    type: TextInputType.name,
+    icon: _icon(IconsaxPlusLinear.building_3),
+    margin: _margin,
+    onChanged: onCityChanged,
+    validator: PlaceFormValidators.city,
+  );
+
+  MyTextForm _districtField() => MyTextForm(
+    elevation: elevation,
+    controller: districtController,
+    labelText: 'district'.tr,
+    type: TextInputType.streetAddress,
+    icon: _icon(IconsaxPlusLinear.global),
+    margin: _margin,
+    onChanged: onDistrictChanged,
+    validator: PlaceFormValidators.district,
+  );
+
+  static const double _pairGap = 8;
+
+  Widget _pairRow(Widget left, Widget right) => Row(
+    crossAxisAlignment: CrossAxisAlignment.start,
+    children: [
+      Expanded(child: left),
+      const SizedBox(width: _pairGap),
+      Expanded(child: right),
+    ],
+  );
+
   @override
   Widget build(BuildContext context) {
-    final fields = <Widget>[];
-
-    if (includeCoordinates) {
-      fields.add(
-        MyTextForm(
-          elevation: elevation,
-          controller: latitudeController,
-          labelText: 'lat'.tr,
-          type: const TextInputType.numberWithOptions(
-            signed: true,
-            decimal: true,
-          ),
-          icon: _icon(IconsaxPlusLinear.location),
-          margin: _margin,
-          onChanged: onLatitudeChanged,
-          validator: PlaceFormValidators.latitude,
-        ),
-      );
-      fields.add(
-        MyTextForm(
-          elevation: elevation,
-          controller: longitudeController,
-          labelText: 'lon'.tr,
-          type: const TextInputType.numberWithOptions(
-            signed: true,
-            decimal: true,
-          ),
-          icon: _icon(IconsaxPlusLinear.location),
-          margin: _margin,
-          onChanged: onLongitudeChanged,
-          validator: PlaceFormValidators.longitude,
-        ),
+    if (usePairRows) {
+      final rows = <Widget>[];
+      if (includeCoordinates) {
+        rows.add(_pairRow(_latitudeField(), _longitudeField()));
+      }
+      if (includeLabels) {
+        rows.add(_pairRow(_cityField(), _districtField()));
+      }
+      return Column(
+        children: [
+          for (var i = 0; i < rows.length; i++)
+            _spaced(rows[i], addSpacing: i < rows.length - 1),
+        ],
       );
     }
 
+    final fields = <Widget>[];
+    if (includeCoordinates) {
+      fields.add(_latitudeField());
+      fields.add(_longitudeField());
+    }
     if (includeLabels) {
-      fields.add(
-        MyTextForm(
-          elevation: elevation,
-          controller: cityController,
-          labelText: 'city'.tr,
-          type: TextInputType.name,
-          icon: _icon(IconsaxPlusLinear.building_3),
-          margin: _margin,
-          onChanged: onCityChanged,
-          validator: PlaceFormValidators.city,
-        ),
-      );
-      fields.add(
-        MyTextForm(
-          elevation: elevation,
-          controller: districtController,
-          labelText: 'district'.tr,
-          type: TextInputType.streetAddress,
-          icon: _icon(IconsaxPlusLinear.global),
-          margin: _margin,
-          onChanged: onDistrictChanged,
-          validator: PlaceFormValidators.district,
-        ),
-      );
+      fields.add(_cityField());
+      fields.add(_districtField());
     }
 
     return Column(
