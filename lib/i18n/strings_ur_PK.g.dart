@@ -350,6 +350,9 @@ class TranslationsUrPk extends Translations with BaseTranslations<AppLocale, Tra
 	@override String get last_background_refresh => 'آخری پس منظر ریفریش';
 	@override String get last_background_refresh_never => 'ابھی تک کوئی پس منظر ریفریش نہیں';
 	@override String get background_refresh_error => 'آخری پس منظر خرابی';
+	@override String get hide_weather_charts => 'موسم کے چارٹس چھپائیں';
+	@override String get temperature => 'درجہ حرارت';
+	@override String get weather_charts => 'موسم کے چارٹس';
 }
 
 /// The flat map containing all translations for locale <ur-PK>.
@@ -671,6 +674,9 @@ extension on TranslationsUrPk {
 			'last_background_refresh' => 'آخری پس منظر ریفریش',
 			'last_background_refresh_never' => 'ابھی تک کوئی پس منظر ریفریش نہیں',
 			'background_refresh_error' => 'آخری پس منظر خرابی',
+			'hide_weather_charts' => 'موسم کے چارٹس چھپائیں',
+			'temperature' => 'درجہ حرارت',
+			'weather_charts' => 'موسم کے چارٹس',
 			_ => null,
 		};
 	}

@@ -309,5 +309,8 @@
   "colorPaletteSand": "Sable",
   "lastBackgroundRefresh": "Dernière actualisation en arrière-plan",
   "lastBackgroundRefreshNever": "Aucune actualisation en arrière-plan",
-  "backgroundRefreshError": "Dernière erreur en arrière-plan"
+  "backgroundRefreshError": "Dernière erreur en arrière-plan",
+  "hideWeatherCharts": "Masquer les graphiques météo",
+  "temperature": "Température",
+  "weatherCharts": "Graphiques météo"
 }

@@ -350,6 +350,9 @@ class TranslationsEsEs extends Translations with BaseTranslations<AppLocale, Tra
 	@override String get last_background_refresh => 'Última actualización en segundo plano';
 	@override String get last_background_refresh_never => 'Aún no hay actualización en segundo plano';
 	@override String get background_refresh_error => 'Último error en segundo plano';
+	@override String get hide_weather_charts => 'Ocultar gráficos del tiempo';
+	@override String get temperature => 'Temperatura';
+	@override String get weather_charts => 'Gráficos del tiempo';
 }
 
 /// The flat map containing all translations for locale <es-ES>.
@@ -671,6 +674,9 @@ extension on TranslationsEsEs {
 			'last_background_refresh' => 'Última actualización en segundo plano',
 			'last_background_refresh_never' => 'Aún no hay actualización en segundo plano',
 			'background_refresh_error' => 'Último error en segundo plano',
+			'hide_weather_charts' => 'Ocultar gráficos del tiempo',
+			'temperature' => 'Temperatura',
+			'weather_charts' => 'Gráficos del tiempo',
 			_ => null,
 		};
 	}

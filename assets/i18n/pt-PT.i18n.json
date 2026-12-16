@@ -309,5 +309,8 @@
   "colorPaletteSand": "Areia",
   "lastBackgroundRefresh": "Última atualização em segundo plano",
   "lastBackgroundRefreshNever": "Ainda sem atualização em segundo plano",
-  "backgroundRefreshError": "Último erro em segundo plano"
+  "backgroundRefreshError": "Último erro em segundo plano",
+  "hideWeatherCharts": "Ocultar gráficos meteorológicos",
+  "temperature": "Temperatura",
+  "weatherCharts": "Gráficos meteorológicos"
 }

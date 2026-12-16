@@ -309,5 +309,8 @@
   "licensePackages": "пакетов",
   "lastBackgroundRefresh": "Последнее фоновое обновление",
   "lastBackgroundRefreshNever": "Фоновых обновлений ещё не было",
-  "backgroundRefreshError": "Последняя фоновая ошибка"
+  "backgroundRefreshError": "Последняя фоновая ошибка",
+  "hideWeatherCharts": "Скрыть графики погоды",
+  "temperature": "Температура",
+  "weatherCharts": "Графики погоды"
 }

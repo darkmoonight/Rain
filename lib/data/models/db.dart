@@ -19,6 +19,7 @@ class Settings {
   bool roundDegree = false;
   bool largeElement = false;
   bool hideMap = false;
+  bool hideWeatherCharts = false;
   String? widgetBackgroundColor;
   String? widgetTextColor;
   String? widgetBackgroundColorLight;

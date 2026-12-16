@@ -350,6 +350,9 @@ class TranslationsHeIl extends Translations with BaseTranslations<AppLocale, Tra
 	@override String get last_background_refresh => 'רענון רקע אחרון';
 	@override String get last_background_refresh_never => 'עדיין אין רענון רקע';
 	@override String get background_refresh_error => 'שגיאת רקע אחרונה';
+	@override String get hide_weather_charts => 'הסתר גרפי מזג אוויר';
+	@override String get temperature => 'טמפרטורה';
+	@override String get weather_charts => 'גרפי מזג אוויר';
 }
 
 /// The flat map containing all translations for locale <he-IL>.
@@ -671,6 +674,9 @@ extension on TranslationsHeIl {
 			'last_background_refresh' => 'רענון רקע אחרון',
 			'last_background_refresh_never' => 'עדיין אין רענון רקע',
 			'background_refresh_error' => 'שגיאת רקע אחרונה',
+			'hide_weather_charts' => 'הסתר גרפי מזג אוויר',
+			'temperature' => 'טמפרטורה',
+			'weather_charts' => 'גרפי מזג אוויר',
 			_ => null,
 		};
 	}

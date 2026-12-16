@@ -350,6 +350,9 @@ class TranslationsBnIn extends Translations with BaseTranslations<AppLocale, Tra
 	@override String get last_background_refresh => 'সর্বশেষ ব্যাকগ্রাউন্ড রিফ্রেশ';
 	@override String get last_background_refresh_never => 'এখনও কোনো ব্যাকগ্রাউন্ড রিফ্রেশ নেই';
 	@override String get background_refresh_error => 'সর্বশেষ ব্যাকগ্রাউন্ড ত্রুটি';
+	@override String get hide_weather_charts => 'আবহাওয়ার চার্ট লুকান';
+	@override String get temperature => 'তাপমাত্রা';
+	@override String get weather_charts => 'আবহাওয়ার চার্ট';
 }
 
 /// The flat map containing all translations for locale <bn-IN>.
@@ -671,6 +674,9 @@ extension on TranslationsBnIn {
 			'last_background_refresh' => 'সর্বশেষ ব্যাকগ্রাউন্ড রিফ্রেশ',
 			'last_background_refresh_never' => 'এখনও কোনো ব্যাকগ্রাউন্ড রিফ্রেশ নেই',
 			'background_refresh_error' => 'সর্বশেষ ব্যাকগ্রাউন্ড ত্রুটি',
+			'hide_weather_charts' => 'আবহাওয়ার চার্ট লুকান',
+			'temperature' => 'তাপমাত্রা',
+			'weather_charts' => 'আবহাওয়ার চার্ট',
 			_ => null,
 		};
 	}

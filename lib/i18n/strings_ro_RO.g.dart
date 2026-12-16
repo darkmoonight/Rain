@@ -350,6 +350,9 @@ class TranslationsRoRo extends Translations with BaseTranslations<AppLocale, Tra
 	@override String get last_background_refresh => 'Ultima reîmprospătare în fundal';
 	@override String get last_background_refresh_never => 'Nicio reîmprospătare în fundal';
 	@override String get background_refresh_error => 'Ultima eroare în fundal';
+	@override String get hide_weather_charts => 'Ascunde graficele meteo';
+	@override String get temperature => 'Temperatură';
+	@override String get weather_charts => 'Grafice meteo';
 }
 
 /// The flat map containing all translations for locale <ro-RO>.
@@ -671,6 +674,9 @@ extension on TranslationsRoRo {
 			'last_background_refresh' => 'Ultima reîmprospătare în fundal',
 			'last_background_refresh_never' => 'Nicio reîmprospătare în fundal',
 			'background_refresh_error' => 'Ultima eroare în fundal',
+			'hide_weather_charts' => 'Ascunde graficele meteo',
+			'temperature' => 'Temperatură',
+			'weather_charts' => 'Grafice meteo',
 			_ => null,
 		};
 	}

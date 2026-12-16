@@ -350,6 +350,9 @@ class TranslationsTaIn extends Translations with BaseTranslations<AppLocale, Tra
 	@override String get last_background_refresh => 'கடைசி பின்னணி புதுப்பிப்பு';
 	@override String get last_background_refresh_never => 'இன்னும் பின்னணி புதுப்பிப்பு இல்லை';
 	@override String get background_refresh_error => 'கடைசி பின்னணி பிழை';
+	@override String get hide_weather_charts => 'வானிலை வரைபடங்களை மறை';
+	@override String get temperature => 'வெப்பநிலை';
+	@override String get weather_charts => 'வானிலை வரைபடங்கள்';
 }
 
 /// The flat map containing all translations for locale <ta-IN>.
@@ -671,6 +674,9 @@ extension on TranslationsTaIn {
 			'last_background_refresh' => 'கடைசி பின்னணி புதுப்பிப்பு',
 			'last_background_refresh_never' => 'இன்னும் பின்னணி புதுப்பிப்பு இல்லை',
 			'background_refresh_error' => 'கடைசி பின்னணி பிழை',
+			'hide_weather_charts' => 'வானிலை வரைபடங்களை மறை',
+			'temperature' => 'வெப்பநிலை',
+			'weather_charts' => 'வானிலை வரைபடங்கள்',
 			_ => null,
 		};
 	}

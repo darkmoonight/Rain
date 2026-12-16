@@ -309,5 +309,8 @@
   "colorPaletteSand": "Písková",
   "lastBackgroundRefresh": "Poslední aktualizace na pozadí",
   "lastBackgroundRefreshNever": "Zatím žádná aktualizace na pozadí",
-  "backgroundRefreshError": "Poslední chyba na pozadí"
+  "backgroundRefreshError": "Poslední chyba na pozadí",
+  "hideWeatherCharts": "Skrýt grafy počasí",
+  "temperature": "Teplota",
+  "weatherCharts": "Grafy počasí"
 }

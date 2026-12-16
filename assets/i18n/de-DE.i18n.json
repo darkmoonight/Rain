@@ -309,5 +309,8 @@
   "colorPaletteSand": "Sand",
   "lastBackgroundRefresh": "Letzte Hintergrundaktualisierung",
   "lastBackgroundRefreshNever": "Noch keine Hintergrundaktualisierung",
-  "backgroundRefreshError": "Letzter Hintergrundfehler"
+  "backgroundRefreshError": "Letzter Hintergrundfehler",
+  "hideWeatherCharts": "Wetterdiagramme ausblenden",
+  "temperature": "Temperatur",
+  "weatherCharts": "Wetterdiagramme"
 }

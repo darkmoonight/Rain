@@ -350,6 +350,9 @@ class TranslationsFaIr extends Translations with BaseTranslations<AppLocale, Tra
 	@override String get last_background_refresh => 'آخرین به‌روزرسانی پس‌زمینه';
 	@override String get last_background_refresh_never => 'هنوز به‌روزرسانی پس‌زمینه‌ای انجام نشده';
 	@override String get background_refresh_error => 'آخرین خطای پس‌زمینه';
+	@override String get hide_weather_charts => 'پنهان کردن نمودارهای آب‌وهوا';
+	@override String get temperature => 'دما';
+	@override String get weather_charts => 'نمودارهای آب‌وهوا';
 }
 
 /// The flat map containing all translations for locale <fa-IR>.
@@ -671,6 +674,9 @@ extension on TranslationsFaIr {
 			'last_background_refresh' => 'آخرین به‌روزرسانی پس‌زمینه',
 			'last_background_refresh_never' => 'هنوز به‌روزرسانی پس‌زمینه‌ای انجام نشده',
 			'background_refresh_error' => 'آخرین خطای پس‌زمینه',
+			'hide_weather_charts' => 'پنهان کردن نمودارهای آب‌وهوا',
+			'temperature' => 'دما',
+			'weather_charts' => 'نمودارهای آب‌وهوا',
 			_ => null,
 		};
 	}

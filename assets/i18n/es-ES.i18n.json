@@ -309,5 +309,8 @@
   "colorPaletteSand": "Arena",
   "lastBackgroundRefresh": "Última actualización en segundo plano",
   "lastBackgroundRefreshNever": "Aún no hay actualización en segundo plano",
-  "backgroundRefreshError": "Último error en segundo plano"
+  "backgroundRefreshError": "Último error en segundo plano",
+  "hideWeatherCharts": "Ocultar gráficos del tiempo",
+  "temperature": "Temperatura",
+  "weatherCharts": "Gráficos del tiempo"
 }

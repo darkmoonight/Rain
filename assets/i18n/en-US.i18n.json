@@ -309,5 +309,8 @@
   "timeUnavailable": "--:--",
   "licenseAppSummary": "Built with open-source software. Tap a package to read its license.",
   "licenseDependencies": "Dependencies",
-  "licensePackages": "packages"
+  "licensePackages": "packages",
+  "hideWeatherCharts": "Hide weather charts",
+  "temperature": "Temperature",
+  "weatherCharts": "Weather charts"
 }

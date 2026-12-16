@@ -974,6 +974,15 @@ class Translations with BaseTranslations<AppLocale, Translations> {
 
 	/// en-US: 'packages'
 	String get license_packages => 'packages';
+
+	/// en-US: 'Hide weather charts'
+	String get hide_weather_charts => 'Hide weather charts';
+
+	/// en-US: 'Temperature'
+	String get temperature => 'Temperature';
+
+	/// en-US: 'Weather charts'
+	String get weather_charts => 'Weather charts';
 }
 
 /// The flat map containing all translations for locale <en-US>.
@@ -1295,6 +1304,9 @@ extension on Translations {
 			'license_app_summary' => 'Built with open-source software. Tap a package to read its license.',
 			'license_dependencies' => 'Dependencies',
 			'license_packages' => 'packages',
+			'hide_weather_charts' => 'Hide weather charts',
+			'temperature' => 'Temperature',
+			'weather_charts' => 'Weather charts',
 			_ => null,
 		};
 	}

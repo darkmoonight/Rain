@@ -350,6 +350,9 @@ class TranslationsKaGe extends Translations with BaseTranslations<AppLocale, Tra
 	@override String get last_background_refresh => 'ბოლო ფონური განახლება';
 	@override String get last_background_refresh_never => 'ფონური განახლება ჯერ არ მომხდარა';
 	@override String get background_refresh_error => 'ბოლო ფონური შეცდომა';
+	@override String get hide_weather_charts => 'ამინდის გრაფიკების დამალვა';
+	@override String get temperature => 'ტემპერატურა';
+	@override String get weather_charts => 'ამინდის გრაფიკები';
 }
 
 /// The flat map containing all translations for locale <ka-GE>.
@@ -671,6 +674,9 @@ extension on TranslationsKaGe {
 			'last_background_refresh' => 'ბოლო ფონური განახლება',
 			'last_background_refresh_never' => 'ფონური განახლება ჯერ არ მომხდარა',
 			'background_refresh_error' => 'ბოლო ფონური შეცდომა',
+			'hide_weather_charts' => 'ამინდის გრაფიკების დამალვა',
+			'temperature' => 'ტემპერატურა',
+			'weather_charts' => 'ამინდის გრაფიკები',
 			_ => null,
 		};
 	}

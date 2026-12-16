@@ -350,6 +350,9 @@ class TranslationsZhCn extends Translations with BaseTranslations<AppLocale, Tra
 	@override String get last_background_refresh => '上次后台刷新';
 	@override String get last_background_refresh_never => '尚无后台刷新';
 	@override String get background_refresh_error => '上次后台错误';
+	@override String get hide_weather_charts => '隐藏天气图表';
+	@override String get temperature => '温度';
+	@override String get weather_charts => '天气图表';
 }
 
 /// The flat map containing all translations for locale <zh-CN>.
@@ -671,6 +674,9 @@ extension on TranslationsZhCn {
 			'last_background_refresh' => '上次后台刷新',
 			'last_background_refresh_never' => '尚无后台刷新',
 			'background_refresh_error' => '上次后台错误',
+			'hide_weather_charts' => '隐藏天气图表',
+			'temperature' => '温度',
+			'weather_charts' => '天气图表',
 			_ => null,
 		};
 	}

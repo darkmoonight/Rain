@@ -67,6 +67,16 @@ class _SettingsAppearanceSectionState
             );
           },
         ),
+        SettingsSwitchTile(
+          leading: const Icon(IconsaxPlusLinear.chart_1),
+          title: 'hideWeatherCharts',
+          value: settings.hideWeatherCharts,
+          onChanged: (value) async {
+            await actions.saveSettings(
+              mutate: (s) => s.copyWith(hideWeatherCharts: value),
+            );
+          },
+        ),
         for (final def in settingAppearanceCatalogPickers)
           if (def.titleKey != 'colorPalette') _buildCatalogTile(settings, def),
       ],

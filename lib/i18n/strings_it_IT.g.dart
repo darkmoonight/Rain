@@ -350,6 +350,9 @@ class TranslationsItIt extends Translations with BaseTranslations<AppLocale, Tra
 	@override String get last_background_refresh => 'Ultimo aggiornamento in background';
 	@override String get last_background_refresh_never => 'Nessun aggiornamento in background';
 	@override String get background_refresh_error => 'Ultimo errore in background';
+	@override String get hide_weather_charts => 'Nascondi grafici meteo';
+	@override String get temperature => 'Temperatura';
+	@override String get weather_charts => 'Grafici meteo';
 }
 
 /// The flat map containing all translations for locale <it-IT>.
@@ -671,6 +674,9 @@ extension on TranslationsItIt {
 			'last_background_refresh' => 'Ultimo aggiornamento in background',
 			'last_background_refresh_never' => 'Nessun aggiornamento in background',
 			'background_refresh_error' => 'Ultimo errore in background',
+			'hide_weather_charts' => 'Nascondi grafici meteo',
+			'temperature' => 'Temperatura',
+			'weather_charts' => 'Grafici meteo',
 			_ => null,
 		};
 	}

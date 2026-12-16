@@ -1,5 +1,6 @@
 import 'package:material_ui/material_ui.dart';
 import 'package:rain/core/weather/time_index_helper.dart';
+import 'package:rain/features/weather/presentation/widgets/charts/hourly_charts_card.dart';
 import 'package:rain/features/weather/presentation/widgets/daily/daily_container.dart';
 import 'package:rain/features/weather/presentation/widgets/weather_hourly_sections.dart';
 import 'package:rain/features/weather/presentation/widgets/hourly.dart';
@@ -90,6 +91,11 @@ class WeatherDetailView extends StatelessWidget {
           weatherCard: weatherCard,
           hourIndex: hourIndex,
           aqiStandard: aqiStandard,
+        ),
+        HourlyChartsCard(
+          weatherCard: weatherCard,
+          dayIndex: dayIndex,
+          hourIndex: hourIndex,
         ),
         DailyContainer(
           weatherData: weatherCard,

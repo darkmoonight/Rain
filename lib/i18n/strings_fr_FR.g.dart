@@ -350,6 +350,9 @@ class TranslationsFrFr extends Translations with BaseTranslations<AppLocale, Tra
 	@override String get last_background_refresh => 'Dernière actualisation en arrière-plan';
 	@override String get last_background_refresh_never => 'Aucune actualisation en arrière-plan';
 	@override String get background_refresh_error => 'Dernière erreur en arrière-plan';
+	@override String get hide_weather_charts => 'Masquer les graphiques météo';
+	@override String get temperature => 'Température';
+	@override String get weather_charts => 'Graphiques météo';
 }
 
 /// The flat map containing all translations for locale <fr-FR>.
@@ -671,6 +674,9 @@ extension on TranslationsFrFr {
 			'last_background_refresh' => 'Dernière actualisation en arrière-plan',
 			'last_background_refresh_never' => 'Aucune actualisation en arrière-plan',
 			'background_refresh_error' => 'Dernière erreur en arrière-plan',
+			'hide_weather_charts' => 'Masquer les graphiques météo',
+			'temperature' => 'Température',
+			'weather_charts' => 'Graphiques météo',
 			_ => null,
 		};
 	}

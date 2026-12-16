@@ -309,5 +309,8 @@
   "colorPaletteSand": "חול",
   "lastBackgroundRefresh": "רענון רקע אחרון",
   "lastBackgroundRefreshNever": "עדיין אין רענון רקע",
-  "backgroundRefreshError": "שגיאת רקע אחרונה"
+  "backgroundRefreshError": "שגיאת רקע אחרונה",
+  "hideWeatherCharts": "הסתר גרפי מזג אוויר",
+  "temperature": "טמפרטורה",
+  "weatherCharts": "גרפי מזג אוויר"
 }

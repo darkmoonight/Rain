@@ -350,6 +350,9 @@ class TranslationsZhTw extends Translations with BaseTranslations<AppLocale, Tra
 	@override String get last_background_refresh => '上次背景更新';
 	@override String get last_background_refresh_never => '尚無背景更新';
 	@override String get background_refresh_error => '上次背景錯誤';
+	@override String get hide_weather_charts => '隱藏天氣圖表';
+	@override String get temperature => '溫度';
+	@override String get weather_charts => '天氣圖表';
 }
 
 /// The flat map containing all translations for locale <zh-TW>.
@@ -671,6 +674,9 @@ extension on TranslationsZhTw {
 			'last_background_refresh' => '上次背景更新',
 			'last_background_refresh_never' => '尚無背景更新',
 			'background_refresh_error' => '上次背景錯誤',
+			'hide_weather_charts' => '隱藏天氣圖表',
+			'temperature' => '溫度',
+			'weather_charts' => '天氣圖表',
 			_ => null,
 		};
 	}

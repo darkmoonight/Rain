@@ -10,12 +10,16 @@ class DescMetric {
     required this.imageAsset,
     required this.label,
     required this.helpText,
+    required this.labelKey,
   });
 
   final String displayValue;
   final String imageAsset;
   final String label;
   final String helpText;
+
+  /// Stable i18n key used to map into hourly chart metrics.
+  final String labelKey;
 
   /// True when [displayValue] is present and not a stringified null.
   bool get hasValue =>
@@ -101,6 +105,7 @@ class DescMetricsCatalog {
       imageAsset: imageAsset,
       label: labelKey.tr,
       helpText: helpText,
+      labelKey: labelKey,
     );
 
     return [

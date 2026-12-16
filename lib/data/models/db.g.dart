@@ -40,121 +40,126 @@ const SettingsSchema = CollectionSchema(
     ),
     r'degrees': PropertySchema(id: 5, name: r'degrees', type: IsarType.string),
     r'hideMap': PropertySchema(id: 6, name: r'hideMap', type: IsarType.bool),
-    r'language': PropertySchema(
+    r'hideWeatherCharts': PropertySchema(
       id: 7,
+      name: r'hideWeatherCharts',
+      type: IsarType.bool,
+    ),
+    r'language': PropertySchema(
+      id: 8,
       name: r'language',
       type: IsarType.string,
     ),
     r'largeElement': PropertySchema(
-      id: 8,
+      id: 9,
       name: r'largeElement',
       type: IsarType.bool,
     ),
-    r'location': PropertySchema(id: 9, name: r'location', type: IsarType.bool),
+    r'location': PropertySchema(id: 10, name: r'location', type: IsarType.bool),
     r'materialColor': PropertySchema(
-      id: 10,
+      id: 11,
       name: r'materialColor',
       type: IsarType.bool,
     ),
     r'measurements': PropertySchema(
-      id: 11,
+      id: 12,
       name: r'measurements',
       type: IsarType.string,
     ),
     r'notificationChannelVersion': PropertySchema(
-      id: 12,
+      id: 13,
       name: r'notificationChannelVersion',
       type: IsarType.long,
     ),
     r'notificationSound': PropertySchema(
-      id: 13,
+      id: 14,
       name: r'notificationSound',
       type: IsarType.bool,
     ),
     r'notificationWeekdaysMask': PropertySchema(
-      id: 14,
+      id: 15,
       name: r'notificationWeekdaysMask',
       type: IsarType.long,
     ),
     r'notifications': PropertySchema(
-      id: 15,
+      id: 16,
       name: r'notifications',
       type: IsarType.bool,
     ),
-    r'onboard': PropertySchema(id: 16, name: r'onboard', type: IsarType.bool),
+    r'onboard': PropertySchema(id: 17, name: r'onboard', type: IsarType.bool),
     r'persistentNotification': PropertySchema(
-      id: 17,
+      id: 18,
       name: r'persistentNotification',
       type: IsarType.bool,
     ),
     r'pressure': PropertySchema(
-      id: 18,
+      id: 19,
       name: r'pressure',
       type: IsarType.string,
     ),
     r'roundDegree': PropertySchema(
-      id: 19,
+      id: 20,
       name: r'roundDegree',
       type: IsarType.bool,
     ),
-    r'theme': PropertySchema(id: 20, name: r'theme', type: IsarType.string),
-    r'timeEnd': PropertySchema(id: 21, name: r'timeEnd', type: IsarType.string),
+    r'theme': PropertySchema(id: 21, name: r'theme', type: IsarType.string),
+    r'timeEnd': PropertySchema(id: 22, name: r'timeEnd', type: IsarType.string),
     r'timeRange': PropertySchema(
-      id: 22,
+      id: 23,
       name: r'timeRange',
       type: IsarType.long,
     ),
     r'timeStart': PropertySchema(
-      id: 23,
+      id: 24,
       name: r'timeStart',
       type: IsarType.string,
     ),
     r'timeformat': PropertySchema(
-      id: 24,
+      id: 25,
       name: r'timeformat',
       type: IsarType.string,
     ),
     r'weatherCacheVersion': PropertySchema(
-      id: 25,
+      id: 26,
       name: r'weatherCacheVersion',
       type: IsarType.long,
     ),
     r'weatherIconTheme': PropertySchema(
-      id: 26,
+      id: 27,
       name: r'weatherIconTheme',
       type: IsarType.string,
     ),
     r'widgetBackgroundColor': PropertySchema(
-      id: 27,
+      id: 28,
       name: r'widgetBackgroundColor',
       type: IsarType.string,
     ),
     r'widgetBackgroundColorDark': PropertySchema(
-      id: 28,
+      id: 29,
       name: r'widgetBackgroundColorDark',
       type: IsarType.string,
     ),
     r'widgetBackgroundColorLight': PropertySchema(
-      id: 29,
+      id: 30,
       name: r'widgetBackgroundColorLight',
       type: IsarType.string,
     ),
     r'widgetTextColor': PropertySchema(
-      id: 30,
+      id: 31,
       name: r'widgetTextColor',
       type: IsarType.string,
     ),
     r'widgetTextColorDark': PropertySchema(
-      id: 31,
+      id: 32,
       name: r'widgetTextColorDark',
       type: IsarType.string,
     ),
     r'widgetTextColorLight': PropertySchema(
-      id: 32,
+      id: 33,
       name: r'widgetTextColorLight',
       type: IsarType.string,
     ),
-    r'wind': PropertySchema(id: 33, name: r'wind', type: IsarType.string),
+    r'wind': PropertySchema(id: 34, name: r'wind', type: IsarType.string),
   },
 
   estimateSize: _settingsEstimateSize,
@@ -263,33 +268,34 @@ void _settingsSerialize(
   writer.writeString(offsets[4], object.colorPalette);
   writer.writeString(offsets[5], object.degrees);
   writer.writeBool(offsets[6], object.hideMap);
-  writer.writeString(offsets[7], object.language);
-  writer.writeBool(offsets[8], object.largeElement);
-  writer.writeBool(offsets[9], object.location);
-  writer.writeBool(offsets[10], object.materialColor);
-  writer.writeString(offsets[11], object.measurements);
-  writer.writeLong(offsets[12], object.notificationChannelVersion);
-  writer.writeBool(offsets[13], object.notificationSound);
-  writer.writeLong(offsets[14], object.notificationWeekdaysMask);
-  writer.writeBool(offsets[15], object.notifications);
-  writer.writeBool(offsets[16], object.onboard);
-  writer.writeBool(offsets[17], object.persistentNotification);
-  writer.writeString(offsets[18], object.pressure);
-  writer.writeBool(offsets[19], object.roundDegree);
-  writer.writeString(offsets[20], object.theme);
-  writer.writeString(offsets[21], object.timeEnd);
-  writer.writeLong(offsets[22], object.timeRange);
-  writer.writeString(offsets[23], object.timeStart);
-  writer.writeString(offsets[24], object.timeformat);
-  writer.writeLong(offsets[25], object.weatherCacheVersion);
-  writer.writeString(offsets[26], object.weatherIconTheme);
-  writer.writeString(offsets[27], object.widgetBackgroundColor);
-  writer.writeString(offsets[28], object.widgetBackgroundColorDark);
-  writer.writeString(offsets[29], object.widgetBackgroundColorLight);
-  writer.writeString(offsets[30], object.widgetTextColor);
-  writer.writeString(offsets[31], object.widgetTextColorDark);
-  writer.writeString(offsets[32], object.widgetTextColorLight);
-  writer.writeString(offsets[33], object.wind);
+  writer.writeBool(offsets[7], object.hideWeatherCharts);
+  writer.writeString(offsets[8], object.language);
+  writer.writeBool(offsets[9], object.largeElement);
+  writer.writeBool(offsets[10], object.location);
+  writer.writeBool(offsets[11], object.materialColor);
+  writer.writeString(offsets[12], object.measurements);
+  writer.writeLong(offsets[13], object.notificationChannelVersion);
+  writer.writeBool(offsets[14], object.notificationSound);
+  writer.writeLong(offsets[15], object.notificationWeekdaysMask);
+  writer.writeBool(offsets[16], object.notifications);
+  writer.writeBool(offsets[17], object.onboard);
+  writer.writeBool(offsets[18], object.persistentNotification);
+  writer.writeString(offsets[19], object.pressure);
+  writer.writeBool(offsets[20], object.roundDegree);
+  writer.writeString(offsets[21], object.theme);
+  writer.writeString(offsets[22], object.timeEnd);
+  writer.writeLong(offsets[23], object.timeRange);
+  writer.writeString(offsets[24], object.timeStart);
+  writer.writeString(offsets[25], object.timeformat);
+  writer.writeLong(offsets[26], object.weatherCacheVersion);
+  writer.writeString(offsets[27], object.weatherIconTheme);
+  writer.writeString(offsets[28], object.widgetBackgroundColor);
+  writer.writeString(offsets[29], object.widgetBackgroundColorDark);
+  writer.writeString(offsets[30], object.widgetBackgroundColorLight);
+  writer.writeString(offsets[31], object.widgetTextColor);
+  writer.writeString(offsets[32], object.widgetTextColorDark);
+  writer.writeString(offsets[33], object.widgetTextColorLight);
+  writer.writeString(offsets[34], object.wind);
 }
 
 Settings _settingsDeserialize(
@@ -306,34 +312,35 @@ Settings _settingsDeserialize(
   object.colorPalette = reader.readString(offsets[4]);
   object.degrees = reader.readString(offsets[5]);
   object.hideMap = reader.readBool(offsets[6]);
+  object.hideWeatherCharts = reader.readBool(offsets[7]);
   object.id = id;
-  object.language = reader.readStringOrNull(offsets[7]);
-  object.largeElement = reader.readBool(offsets[8]);
-  object.location = reader.readBool(offsets[9]);
-  object.materialColor = reader.readBool(offsets[10]);
-  object.measurements = reader.readString(offsets[11]);
-  object.notificationChannelVersion = reader.readLong(offsets[12]);
-  object.notificationSound = reader.readBool(offsets[13]);
-  object.notificationWeekdaysMask = reader.readLongOrNull(offsets[14]);
-  object.notifications = reader.readBool(offsets[15]);
-  object.onboard = reader.readBool(offsets[16]);
-  object.persistentNotification = reader.readBool(offsets[17]);
-  object.pressure = reader.readString(offsets[18]);
-  object.roundDegree = reader.readBool(offsets[19]);
-  object.theme = reader.readStringOrNull(offsets[20]);
-  object.timeEnd = reader.readStringOrNull(offsets[21]);
-  object.timeRange = reader.readLongOrNull(offsets[22]);
-  object.timeStart = reader.readStringOrNull(offsets[23]);
-  object.timeformat = reader.readString(offsets[24]);
-  object.weatherCacheVersion = reader.readLong(offsets[25]);
-  object.weatherIconTheme = reader.readString(offsets[26]);
-  object.widgetBackgroundColor = reader.readStringOrNull(offsets[27]);
-  object.widgetBackgroundColorDark = reader.readStringOrNull(offsets[28]);
-  object.widgetBackgroundColorLight = reader.readStringOrNull(offsets[29]);
-  object.widgetTextColor = reader.readStringOrNull(offsets[30]);
-  object.widgetTextColorDark = reader.readStringOrNull(offsets[31]);
-  object.widgetTextColorLight = reader.readStringOrNull(offsets[32]);
-  object.wind = reader.readString(offsets[33]);
+  object.language = reader.readStringOrNull(offsets[8]);
+  object.largeElement = reader.readBool(offsets[9]);
+  object.location = reader.readBool(offsets[10]);
+  object.materialColor = reader.readBool(offsets[11]);
+  object.measurements = reader.readString(offsets[12]);
+  object.notificationChannelVersion = reader.readLong(offsets[13]);
+  object.notificationSound = reader.readBool(offsets[14]);
+  object.notificationWeekdaysMask = reader.readLongOrNull(offsets[15]);
+  object.notifications = reader.readBool(offsets[16]);
+  object.onboard = reader.readBool(offsets[17]);
+  object.persistentNotification = reader.readBool(offsets[18]);
+  object.pressure = reader.readString(offsets[19]);
+  object.roundDegree = reader.readBool(offsets[20]);
+  object.theme = reader.readStringOrNull(offsets[21]);
+  object.timeEnd = reader.readStringOrNull(offsets[22]);
+  object.timeRange = reader.readLongOrNull(offsets[23]);
+  object.timeStart = reader.readStringOrNull(offsets[24]);
+  object.timeformat = reader.readString(offsets[25]);
+  object.weatherCacheVersion = reader.readLong(offsets[26]);
+  object.weatherIconTheme = reader.readString(offsets[27]);
+  object.widgetBackgroundColor = reader.readStringOrNull(offsets[28]);
+  object.widgetBackgroundColorDark = reader.readStringOrNull(offsets[29]);
+  object.widgetBackgroundColorLight = reader.readStringOrNull(offsets[30]);
+  object.widgetTextColor = reader.readStringOrNull(offsets[31]);
+  object.widgetTextColorDark = reader.readStringOrNull(offsets[32]);
+  object.widgetTextColorLight = reader.readStringOrNull(offsets[33]);
+  object.wind = reader.readString(offsets[34]);
   return object;
 }
 
@@ -359,47 +366,47 @@ P _settingsDeserializeProp<P>(
     case 6:
       return (reader.readBool(offset)) as P;
     case 7:
-      return (reader.readStringOrNull(offset)) as P;
-    case 8:
       return (reader.readBool(offset)) as P;
+    case 8:
+      return (reader.readStringOrNull(offset)) as P;
     case 9:
       return (reader.readBool(offset)) as P;
     case 10:
       return (reader.readBool(offset)) as P;
     case 11:
-      return (reader.readString(offset)) as P;
+      return (reader.readBool(offset)) as P;
     case 12:
-      return (reader.readLong(offset)) as P;
+      return (reader.readString(offset)) as P;
     case 13:
-      return (reader.readBool(offset)) as P;
+      return (reader.readLong(offset)) as P;
     case 14:
-      return (reader.readLongOrNull(offset)) as P;
-    case 15:
       return (reader.readBool(offset)) as P;
+    case 15:
+      return (reader.readLongOrNull(offset)) as P;
     case 16:
       return (reader.readBool(offset)) as P;
     case 17:
       return (reader.readBool(offset)) as P;
     case 18:
-      return (reader.readString(offset)) as P;
-    case 19:
       return (reader.readBool(offset)) as P;
+    case 19:
+      return (reader.readString(offset)) as P;
     case 20:
-      return (reader.readStringOrNull(offset)) as P;
+      return (reader.readBool(offset)) as P;
     case 21:
       return (reader.readStringOrNull(offset)) as P;
     case 22:
-      return (reader.readLongOrNull(offset)) as P;
+      return (reader.readStringOrNull(offset)) as P;
     case 23:
-      return (reader.readStringOrNull(offset)) as P;
+      return (reader.readLongOrNull(offset)) as P;
     case 24:
-      return (reader.readString(offset)) as P;
-    case 25:
-      return (reader.readLong(offset)) as P;
-    case 26:
-      return (reader.readString(offset)) as P;
-    case 27:
       return (reader.readStringOrNull(offset)) as P;
+    case 25:
+      return (reader.readString(offset)) as P;
+    case 26:
+      return (reader.readLong(offset)) as P;
+    case 27:
+      return (reader.readString(offset)) as P;
     case 28:
       return (reader.readStringOrNull(offset)) as P;
     case 29:
@@ -411,6 +418,8 @@ P _settingsDeserializeProp<P>(
     case 32:
       return (reader.readStringOrNull(offset)) as P;
     case 33:
+      return (reader.readStringOrNull(offset)) as P;
+    case 34:
       return (reader.readString(offset)) as P;
     default:
       throw IsarError('Unknown property with id $propertyId');
@@ -1167,6 +1176,15 @@ extension SettingsQueryFilter
     return QueryBuilder.apply(this, (query) {
       return query.addFilterCondition(
         FilterCondition.equalTo(property: r'hideMap', value: value),
+      );
+    });
+  }
+
+  QueryBuilder<Settings, Settings, QAfterFilterCondition>
+  hideWeatherChartsEqualTo(bool value) {
+    return QueryBuilder.apply(this, (query) {
+      return query.addFilterCondition(
+        FilterCondition.equalTo(property: r'hideWeatherCharts', value: value),
       );
     });
   }
@@ -4039,6 +4057,18 @@ extension SettingsQuerySortBy on QueryBuilder<Settings, Settings, QSortBy> {
     });
   }
 
+  QueryBuilder<Settings, Settings, QAfterSortBy> sortByHideWeatherCharts() {
+    return QueryBuilder.apply(this, (query) {
+      return query.addSortBy(r'hideWeatherCharts', Sort.asc);
+    });
+  }
+
+  QueryBuilder<Settings, Settings, QAfterSortBy> sortByHideWeatherChartsDesc() {
+    return QueryBuilder.apply(this, (query) {
+      return query.addSortBy(r'hideWeatherCharts', Sort.desc);
+    });
+  }
+
   QueryBuilder<Settings, Settings, QAfterSortBy> sortByLanguage() {
     return QueryBuilder.apply(this, (query) {
       return query.addSortBy(r'language', Sort.asc);
@@ -4464,6 +4494,18 @@ extension SettingsQuerySortThenBy
     });
   }
 
+  QueryBuilder<Settings, Settings, QAfterSortBy> thenByHideWeatherCharts() {
+    return QueryBuilder.apply(this, (query) {
+      return query.addSortBy(r'hideWeatherCharts', Sort.asc);
+    });
+  }
+
+  QueryBuilder<Settings, Settings, QAfterSortBy> thenByHideWeatherChartsDesc() {
+    return QueryBuilder.apply(this, (query) {
+      return query.addSortBy(r'hideWeatherCharts', Sort.desc);
+    });
+  }
+
   QueryBuilder<Settings, Settings, QAfterSortBy> thenById() {
     return QueryBuilder.apply(this, (query) {
       return query.addSortBy(r'id', Sort.asc);
@@ -4867,6 +4909,12 @@ extension SettingsQueryWhereDistinct
     });
   }
 
+  QueryBuilder<Settings, Settings, QDistinct> distinctByHideWeatherCharts() {
+    return QueryBuilder.apply(this, (query) {
+      return query.addDistinctBy(r'hideWeatherCharts');
+    });
+  }
+
   QueryBuilder<Settings, Settings, QDistinct> distinctByLanguage({
     bool caseSensitive = true,
   }) {
@@ -5129,6 +5177,12 @@ extension SettingsQueryProperty
   QueryBuilder<Settings, bool, QQueryOperations> hideMapProperty() {
     return QueryBuilder.apply(this, (query) {
       return query.addPropertyName(r'hideMap');
+    });
+  }
+
+  QueryBuilder<Settings, bool, QQueryOperations> hideWeatherChartsProperty() {
+    return QueryBuilder.apply(this, (query) {
+      return query.addPropertyName(r'hideWeatherCharts');
     });
   }
 

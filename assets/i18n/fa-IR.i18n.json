@@ -309,5 +309,8 @@
   "colorPaletteSand": "شن",
   "lastBackgroundRefresh": "آخرین به‌روزرسانی پس‌زمینه",
   "lastBackgroundRefreshNever": "هنوز به‌روزرسانی پس‌زمینه‌ای انجام نشده",
-  "backgroundRefreshError": "آخرین خطای پس‌زمینه"
+  "backgroundRefreshError": "آخرین خطای پس‌زمینه",
+  "hideWeatherCharts": "پنهان کردن نمودارهای آب‌وهوا",
+  "temperature": "دما",
+  "weatherCharts": "نمودارهای آب‌وهوا"
 }

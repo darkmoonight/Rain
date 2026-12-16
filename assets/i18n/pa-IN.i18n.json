@@ -309,5 +309,8 @@
   "colorPaletteSand": "ਰੇਤ",
   "lastBackgroundRefresh": "ਆਖਰੀ ਬੈਕਗ੍ਰਾਊਂਡ ਰਿਫ੍ਰੈਸ਼",
   "lastBackgroundRefreshNever": "ਹਾਲੇ ਕੋਈ ਬੈਕਗ੍ਰਾਊਂਡ ਰਿਫ੍ਰੈਸ਼ ਨਹੀਂ",
-  "backgroundRefreshError": "ਆਖਰੀ ਬੈਕਗ੍ਰਾਊਂਡ ਗਲਤੀ"
+  "backgroundRefreshError": "ਆਖਰੀ ਬੈਕਗ੍ਰਾਊਂਡ ਗਲਤੀ",
+  "hideWeatherCharts": "ਮੌਸਮ ਚਾਰਟ ਲੁਕਾਓ",
+  "temperature": "ਤਾਪਮਾਨ",
+  "weatherCharts": "ਮੌਸਮ ਚਾਰਟ"
 }

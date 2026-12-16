@@ -309,5 +309,8 @@
   "colorPaletteSand": "ریت",
   "lastBackgroundRefresh": "آخری پس منظر ریفریش",
   "lastBackgroundRefreshNever": "ابھی تک کوئی پس منظر ریفریش نہیں",
-  "backgroundRefreshError": "آخری پس منظر خرابی"
+  "backgroundRefreshError": "آخری پس منظر خرابی",
+  "hideWeatherCharts": "موسم کے چارٹس چھپائیں",
+  "temperature": "درجہ حرارت",
+  "weatherCharts": "موسم کے چارٹس"
 }

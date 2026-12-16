@@ -1,6 +1,9 @@
 import 'package:material_ui/material_ui.dart';
 import 'package:gap/gap.dart';
 import 'package:rain/core/widgets/metric_help_tooltip.dart';
+import 'package:rain/domain/entities/saved_place.dart';
+import 'package:rain/features/weather/presentation/widgets/charts/hourly_chart_metric.dart';
+import 'package:rain/features/weather/presentation/widgets/charts/hourly_chart_sheet.dart';
 
 /// Tappable grid cell for a single weather metric with optional help tooltip.
 class DescWeather extends StatefulWidget {
@@ -10,6 +13,10 @@ class DescWeather extends StatefulWidget {
     required this.value,
     required this.desc,
     this.message = '',
+    this.chartMetric,
+    this.weatherCard,
+    this.dayIndex,
+    this.hourIndex,
   });
 
   final String imageName;
@@ -17,16 +24,28 @@ class DescWeather extends StatefulWidget {
   final String desc;
   final String? message;
 
+  /// When set with [weatherCard]/[dayIndex], tap opens the hourly chart sheet.
+  final HourlyChartMetric? chartMetric;
+  final SavedPlace? weatherCard;
+  final int? dayIndex;
+  final int? hourIndex;
+
   /// Creates the [State] for [DescWeather].
   @override
   State<DescWeather> createState() => _DescWeatherState();
 }
 
-/// Manages tap-to-expand label and long-press help for one metric cell.
+/// Manages tap-to-chart / label wrap and long-press help for one metric cell.
 class _DescWeatherState extends State<DescWeather> {
   bool _compactLabel = true;
 
-  /// Tap toggles label wrap; long-press shows [MetricHelpTooltip] when [message] is set.
+  bool get _canOpenChart =>
+      widget.chartMetric != null &&
+      widget.weatherCard != null &&
+      widget.dayIndex != null;
+
+  /// Tap opens chart when available; otherwise toggles label wrap.
+  /// Long-press shows [MetricHelpTooltip] when [message] is set.
   @override
   Widget build(BuildContext context) {
     final content = SizedBox(
@@ -36,7 +55,19 @@ class _DescWeatherState extends State<DescWeather> {
     );
 
     return GestureDetector(
-      onTap: () => setState(() => _compactLabel = !_compactLabel),
+      onTap: () {
+        if (_canOpenChart) {
+          showHourlyChartSheet(
+            context: context,
+            weatherCard: widget.weatherCard!,
+            dayIndex: widget.dayIndex!,
+            metric: widget.chartMetric!,
+            hourIndex: widget.hourIndex,
+          );
+          return;
+        }
+        setState(() => _compactLabel = !_compactLabel);
+      },
       child: MetricHelpTooltip.maybe(message: widget.message, child: content),
     );
   }

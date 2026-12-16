@@ -350,6 +350,9 @@ class TranslationsNlNl extends Translations with BaseTranslations<AppLocale, Tra
 	@override String get last_background_refresh => 'Laatste achtergrondvernieuwing';
 	@override String get last_background_refresh_never => 'Nog geen achtergrondvernieuwing';
 	@override String get background_refresh_error => 'Laatste achtergrondfout';
+	@override String get hide_weather_charts => 'Weergrafieken verbergen';
+	@override String get temperature => 'Temperatuur';
+	@override String get weather_charts => 'Weergrafieken';
 }
 
 /// The flat map containing all translations for locale <nl-NL>.
@@ -671,6 +674,9 @@ extension on TranslationsNlNl {
 			'last_background_refresh' => 'Laatste achtergrondvernieuwing',
 			'last_background_refresh_never' => 'Nog geen achtergrondvernieuwing',
 			'background_refresh_error' => 'Laatste achtergrondfout',
+			'hide_weather_charts' => 'Weergrafieken verbergen',
+			'temperature' => 'Temperatuur',
+			'weather_charts' => 'Weergrafieken',
 			_ => null,
 		};
 	}

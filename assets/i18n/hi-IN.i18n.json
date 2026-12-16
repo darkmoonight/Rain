@@ -309,5 +309,8 @@
   "colorPaletteSand": "रेत",
   "lastBackgroundRefresh": "अंतिम पृष्ठभूमि रीफ़्रेश",
   "lastBackgroundRefreshNever": "अभी तक कोई पृष्ठभूमि रीफ़्रेश नहीं",
-  "backgroundRefreshError": "अंतिम पृष्ठभूमि त्रुटि"
+  "backgroundRefreshError": "अंतिम पृष्ठभूमि त्रुटि",
+  "hideWeatherCharts": "मौसम चार्ट छिपाएँ",
+  "temperature": "तापमान",
+  "weatherCharts": "मौसम चार्ट"
 }

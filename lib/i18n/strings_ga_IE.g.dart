@@ -350,6 +350,9 @@ class TranslationsGaIe extends Translations with BaseTranslations<AppLocale, Tra
 	@override String get last_background_refresh => 'An nuashonrú cúlra is déanaí';
 	@override String get last_background_refresh_never => 'Níl aon nuashonrú cúlra fós';
 	@override String get background_refresh_error => 'An earráid chúlra is déanaí';
+	@override String get hide_weather_charts => 'Folaigh cairteacha aimsire';
+	@override String get temperature => 'Teocht';
+	@override String get weather_charts => 'Cairteacha aimsire';
 }
 
 /// The flat map containing all translations for locale <ga-IE>.
@@ -671,6 +674,9 @@ extension on TranslationsGaIe {
 			'last_background_refresh' => 'An nuashonrú cúlra is déanaí',
 			'last_background_refresh_never' => 'Níl aon nuashonrú cúlra fós',
 			'background_refresh_error' => 'An earráid chúlra is déanaí',
+			'hide_weather_charts' => 'Folaigh cairteacha aimsire',
+			'temperature' => 'Teocht',
+			'weather_charts' => 'Cairteacha aimsire',
 			_ => null,
 		};
 	}

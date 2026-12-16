@@ -350,6 +350,9 @@ class TranslationsKoKr extends Translations with BaseTranslations<AppLocale, Tra
 	@override String get last_background_refresh => '마지막 백그라운드 새로고침';
 	@override String get last_background_refresh_never => '백그라운드 새로고침 없음';
 	@override String get background_refresh_error => '마지막 백그라운드 오류';
+	@override String get hide_weather_charts => '날씨 그래프 숨기기';
+	@override String get temperature => '기온';
+	@override String get weather_charts => '날씨 그래프';
 }
 
 /// The flat map containing all translations for locale <ko-KR>.
@@ -671,6 +674,9 @@ extension on TranslationsKoKr {
 			'last_background_refresh' => '마지막 백그라운드 새로고침',
 			'last_background_refresh_never' => '백그라운드 새로고침 없음',
 			'background_refresh_error' => '마지막 백그라운드 오류',
+			'hide_weather_charts' => '날씨 그래프 숨기기',
+			'temperature' => '기온',
+			'weather_charts' => '날씨 그래프',
 			_ => null,
 		};
 	}

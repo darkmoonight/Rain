@@ -350,6 +350,9 @@ class TranslationsSkSk extends Translations with BaseTranslations<AppLocale, Tra
 	@override String get last_background_refresh => 'Posledná aktualizácia na pozadí';
 	@override String get last_background_refresh_never => 'Zatiaľ žiadna aktualizácia na pozadí';
 	@override String get background_refresh_error => 'Posledná chyba na pozadí';
+	@override String get hide_weather_charts => 'Skryť grafy počasia';
+	@override String get temperature => 'Teplota';
+	@override String get weather_charts => 'Grafy počasia';
 }
 
 /// The flat map containing all translations for locale <sk-SK>.
@@ -671,6 +674,9 @@ extension on TranslationsSkSk {
 			'last_background_refresh' => 'Posledná aktualizácia na pozadí',
 			'last_background_refresh_never' => 'Zatiaľ žiadna aktualizácia na pozadí',
 			'background_refresh_error' => 'Posledná chyba na pozadí',
+			'hide_weather_charts' => 'Skryť grafy počasia',
+			'temperature' => 'Teplota',
+			'weather_charts' => 'Grafy počasia',
 			_ => null,
 		};
 	}

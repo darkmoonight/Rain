@@ -309,5 +309,8 @@
   "colorPaletteSand": "Homok",
   "lastBackgroundRefresh": "Utolsó háttérfrissítés",
   "lastBackgroundRefreshNever": "Még nincs háttérfrissítés",
-  "backgroundRefreshError": "Utolsó háttérhiba"
+  "backgroundRefreshError": "Utolsó háttérhiba",
+  "hideWeatherCharts": "Időjárás-grafikonok elrejtése",
+  "temperature": "Hőmérséklet",
+  "weatherCharts": "Időjárás-grafikonok"
 }

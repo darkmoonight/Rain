@@ -309,5 +309,8 @@
   "colorPaletteSand": "Nisip",
   "lastBackgroundRefresh": "Ultima reîmprospătare în fundal",
   "lastBackgroundRefreshNever": "Nicio reîmprospătare în fundal",
-  "backgroundRefreshError": "Ultima eroare în fundal"
+  "backgroundRefreshError": "Ultima eroare în fundal",
+  "hideWeatherCharts": "Ascunde graficele meteo",
+  "temperature": "Temperatură",
+  "weatherCharts": "Grafice meteo"
 }

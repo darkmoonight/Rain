@@ -350,6 +350,9 @@ class TranslationsMlIn extends Translations with BaseTranslations<AppLocale, Tra
 	@override String get last_background_refresh => 'അവസാന പശ്ചാത്തല റിഫ്രഷ്';
 	@override String get last_background_refresh_never => 'ഇതുവരെ പശ്ചാത്തല റിഫ്രESH ഇല്ല';
 	@override String get background_refresh_error => 'അവസാന പശ്ചാത്തല പിശക്';
+	@override String get hide_weather_charts => 'കാലാവസ്ഥ ചാർട്ടുകൾ മറയ്ക്കുക';
+	@override String get temperature => 'താപനില';
+	@override String get weather_charts => 'കാലാവസ്ഥ ചാർട്ടുകൾ';
 }
 
 /// The flat map containing all translations for locale <ml-IN>.
@@ -671,6 +674,9 @@ extension on TranslationsMlIn {
 			'last_background_refresh' => 'അവസാന പശ്ചാത്തല റിഫ്രഷ്',
 			'last_background_refresh_never' => 'ഇതുവരെ പശ്ചാത്തല റിഫ്രESH ഇല്ല',
 			'background_refresh_error' => 'അവസാന പശ്ചാത്തല പിശക്',
+			'hide_weather_charts' => 'കാലാവസ്ഥ ചാർട്ടുകൾ മറയ്ക്കുക',
+			'temperature' => 'താപനില',
+			'weather_charts' => 'കാലാവസ്ഥ ചാർട്ടുകൾ',
 			_ => null,
 		};
 	}

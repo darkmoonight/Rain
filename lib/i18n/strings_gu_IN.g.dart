@@ -350,6 +350,9 @@ class TranslationsGuIn extends Translations with BaseTranslations<AppLocale, Tra
 	@override String get last_background_refresh => 'છેલ્લું પૃષ્ઠભૂમિ રિફ્રેશ';
 	@override String get last_background_refresh_never => 'હજી સુધી કોઈ પૃષ્ઠભૂમિ રિફ્રેશ નથી';
 	@override String get background_refresh_error => 'છેલ્લી પૃષ્ઠભૂમિ ભૂલ';
+	@override String get hide_weather_charts => 'હવામાન ચાર્ટ છુપાવો';
+	@override String get temperature => 'તાપમાન';
+	@override String get weather_charts => 'હવામાન ચાર્ટ';
 }
 
 /// The flat map containing all translations for locale <gu-IN>.
@@ -671,6 +674,9 @@ extension on TranslationsGuIn {
 			'last_background_refresh' => 'છેલ્લું પૃષ્ઠભૂમિ રિફ્રેશ',
 			'last_background_refresh_never' => 'હજી સુધી કોઈ પૃષ્ઠભૂમિ રિફ્રેશ નથી',
 			'background_refresh_error' => 'છેલ્લી પૃષ્ઠભૂમિ ભૂલ',
+			'hide_weather_charts' => 'હવામાન ચાર્ટ છુપાવો',
+			'temperature' => 'તાપમાન',
+			'weather_charts' => 'હવામાન ચાર્ટ',
 			_ => null,
 		};
 	}

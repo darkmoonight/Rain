@@ -309,5 +309,8 @@
   "colorPaletteSand": "رمل",
   "lastBackgroundRefresh": "آخر تحديث في الخلفية",
   "lastBackgroundRefreshNever": "لا يوجد تحديث في الخلفية بعد",
-  "backgroundRefreshError": "آخر خطأ في الخلفية"
+  "backgroundRefreshError": "آخر خطأ في الخلفية",
+  "hideWeatherCharts": "إخفاء رسوم الطقس البيانية",
+  "temperature": "درجة الحرارة",
+  "weatherCharts": "رسوم الطقس البيانية"
 }

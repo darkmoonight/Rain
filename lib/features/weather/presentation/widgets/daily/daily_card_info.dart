@@ -5,6 +5,7 @@ import 'package:rain/core/i18n/locale_format_helper.dart';
 import 'package:rain/core/theme/theme_text.dart';
 import 'package:rain/core/weather/time_index_helper.dart';
 import 'package:rain/core/widgets/app_back_button.dart';
+import 'package:rain/features/weather/presentation/widgets/charts/hourly_charts_card.dart';
 import 'package:rain/features/weather/presentation/widgets/desc/desc_container.dart';
 import 'package:rain/features/weather/presentation/widgets/weather_hourly_sections.dart';
 import 'package:rain/features/weather/presentation/widgets/hourly.dart';
@@ -125,6 +126,12 @@ class _DailyCardInfoState extends ConsumerState<DailyCardInfo> {
             hourIndex: hourlyIndex,
             aqiStandard: aqiStandard,
             hourlyVariablesExpanded: true,
+          ),
+          HourlyChartsCard(
+            weatherCard: weatherData,
+            dayIndex: dayIndex,
+            hourIndex: hourlyIndex,
+            initiallyExpanded: true,
           ),
           DescContainer.fromDailySlot(
             card: weatherData,

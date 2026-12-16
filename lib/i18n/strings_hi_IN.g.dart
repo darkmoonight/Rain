@@ -350,6 +350,9 @@ class TranslationsHiIn extends Translations with BaseTranslations<AppLocale, Tra
 	@override String get last_background_refresh => 'अंतिम पृष्ठभूमि रीफ़्रेश';
 	@override String get last_background_refresh_never => 'अभी तक कोई पृष्ठभूमि रीफ़्रेश नहीं';
 	@override String get background_refresh_error => 'अंतिम पृष्ठभूमि त्रुटि';
+	@override String get hide_weather_charts => 'मौसम चार्ट छिपाएँ';
+	@override String get temperature => 'तापमान';
+	@override String get weather_charts => 'मौसम चार्ट';
 }
 
 /// The flat map containing all translations for locale <hi-IN>.
@@ -671,6 +674,9 @@ extension on TranslationsHiIn {
 			'last_background_refresh' => 'अंतिम पृष्ठभूमि रीफ़्रेश',
 			'last_background_refresh_never' => 'अभी तक कोई पृष्ठभूमि रीफ़्रेश नहीं',
 			'background_refresh_error' => 'अंतिम पृष्ठभूमि त्रुटि',
+			'hide_weather_charts' => 'मौसम चार्ट छिपाएँ',
+			'temperature' => 'तापमान',
+			'weather_charts' => 'मौसम चार्ट',
 			_ => null,
 		};
 	}

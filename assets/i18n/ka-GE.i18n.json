@@ -309,5 +309,8 @@
   "colorPaletteSand": "ქვიშისფერი",
   "lastBackgroundRefresh": "ბოლო ფონური განახლება",
   "lastBackgroundRefreshNever": "ფონური განახლება ჯერ არ მომხდარა",
-  "backgroundRefreshError": "ბოლო ფონური შეცდომა"
+  "backgroundRefreshError": "ბოლო ფონური შეცდომა",
+  "hideWeatherCharts": "ამინდის გრაფიკების დამალვა",
+  "temperature": "ტემპერატურა",
+  "weatherCharts": "ამინდის გრაფიკები"
 }

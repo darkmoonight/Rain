@@ -350,6 +350,9 @@ class TranslationsAsIn extends Translations with BaseTranslations<AppLocale, Tra
 	@override String get last_background_refresh => 'শেষৰ পটভূমি সতেজকৰণ';
 	@override String get last_background_refresh_never => 'এতিয়ালৈকে কোনো পটভূমি সতেজকৰণ নাই';
 	@override String get background_refresh_error => 'শেষৰ পটভূমি ত্ৰুটি';
+	@override String get hide_weather_charts => 'বতৰৰ চাৰ্ট লুকুৱাওক';
+	@override String get temperature => 'তাপমাত্ৰা';
+	@override String get weather_charts => 'বতৰৰ চাৰ্ট';
 }
 
 /// The flat map containing all translations for locale <as-IN>.
@@ -671,6 +674,9 @@ extension on TranslationsAsIn {
 			'last_background_refresh' => 'শেষৰ পটভূমি সতেজকৰণ',
 			'last_background_refresh_never' => 'এতিয়ালৈকে কোনো পটভূমি সতেজকৰণ নাই',
 			'background_refresh_error' => 'শেষৰ পটভূমি ত্ৰুটি',
+			'hide_weather_charts' => 'বতৰৰ চাৰ্ট লুকুৱাওক',
+			'temperature' => 'তাপমাত্ৰা',
+			'weather_charts' => 'বতৰৰ চাৰ্ট',
 			_ => null,
 		};
 	}

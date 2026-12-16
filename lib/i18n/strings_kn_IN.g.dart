@@ -350,6 +350,9 @@ class TranslationsKnIn extends Translations with BaseTranslations<AppLocale, Tra
 	@override String get last_background_refresh => 'ಕೊನೆಯ ಹಿನ್ನೆಲೆ ರಿಫ್ರೆಶ್';
 	@override String get last_background_refresh_never => 'ಇನ್ನೂ ಹಿನ್ನೆಲೆ ರಿಫ್ರೆಶ್ ಇಲ್ಲ';
 	@override String get background_refresh_error => 'ಕೊನೆಯ ಹಿನ್ನೆಲೆ ದೋಷ';
+	@override String get hide_weather_charts => 'ಹವಾಮಾನ ಚಾರ್ಟ್‌ಗಳನ್ನು ಮರೆಮಾಡಿ';
+	@override String get temperature => 'ತಾಪಮಾನ';
+	@override String get weather_charts => 'ಹವಾಮಾನ ಚಾರ್ಟ್‌ಗಳು';
 }
 
 /// The flat map containing all translations for locale <kn-IN>.
@@ -671,6 +674,9 @@ extension on TranslationsKnIn {
 			'last_background_refresh' => 'ಕೊನೆಯ ಹಿನ್ನೆಲೆ ರಿಫ್ರೆಶ್',
 			'last_background_refresh_never' => 'ಇನ್ನೂ ಹಿನ್ನೆಲೆ ರಿಫ್ರೆಶ್ ಇಲ್ಲ',
 			'background_refresh_error' => 'ಕೊನೆಯ ಹಿನ್ನೆಲೆ ದೋಷ',
+			'hide_weather_charts' => 'ಹವಾಮಾನ ಚಾರ್ಟ್‌ಗಳನ್ನು ಮರೆಮಾಡಿ',
+			'temperature' => 'ತಾಪಮಾನ',
+			'weather_charts' => 'ಹವಾಮಾನ ಚಾರ್ಟ್‌ಗಳು',
 			_ => null,
 		};
 	}

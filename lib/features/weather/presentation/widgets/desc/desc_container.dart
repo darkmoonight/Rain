@@ -6,6 +6,7 @@ import 'package:rain/core/widgets/collapsible_section.dart';
 import 'package:rain/core/weather/desc_metrics_catalog.dart';
 import 'package:rain/core/weather/message.dart';
 import 'package:rain/core/weather/status_data.dart';
+import 'package:rain/features/weather/presentation/widgets/charts/hourly_chart_metric.dart';
 import 'package:rain/features/weather/presentation/widgets/desc/desc.dart';
 import 'package:rain/domain/entities/entities.dart';
 
@@ -39,6 +40,9 @@ class DescContainer extends ConsumerWidget {
     this.precipitationSum,
     required this.initiallyExpanded,
     required this.title,
+    this.weatherCard,
+    this.dayIndex,
+    this.hourIndex,
   });
 
   final int? humidity;
@@ -68,6 +72,11 @@ class DescContainer extends ConsumerWidget {
   final bool initiallyExpanded;
   final String title;
 
+  /// When set, chartable metric taps open the day overview chart sheet.
+  final SavedPlace? weatherCard;
+  final int? dayIndex;
+  final int? hourIndex;
+
   /// Hourly variable grid for one slot in [card].time.
   factory DescContainer.fromHourlySlot({
     Key? key,
@@ -94,6 +103,9 @@ class DescContainer extends ConsumerWidget {
     shortwaveRadiation: card.shortwaveRadiation?[hourIndex],
     initiallyExpanded: initiallyExpanded,
     title: title,
+    weatherCard: card,
+    dayIndex: hourIndex ~/ 24,
+    hourIndex: hourIndex,
   );
 
   /// Daily aggregate variable grid for one slot in [card].timeDaily.
@@ -116,6 +128,9 @@ class DescContainer extends ConsumerWidget {
     precipitationSum: card.precipitationSum?[dayIndex],
     initiallyExpanded: initiallyExpanded,
     title: title,
+    weatherCard: card,
+    dayIndex: dayIndex,
+    hourIndex: dayIndex * 24,
   );
 
   /// Builds the expandable grid of available hourly or daily weather metrics.
@@ -155,6 +170,8 @@ class DescContainer extends ConsumerWidget {
       themeId: settings.weatherIconTheme,
     ).where((m) => m.hasValue).toList();
 
+    final hideCharts = settings.hideWeatherCharts;
+
     return Card(
       margin: const EdgeInsets.only(bottom: AppConstants.cardBottomMargin),
       child: CollapsibleSection(
@@ -188,6 +205,12 @@ class DescContainer extends ConsumerWidget {
                     value: metric.displayValue,
                     desc: metric.label,
                     message: metric.helpText,
+                    chartMetric: hideCharts
+                        ? null
+                        : HourlyChartMetric.fromDescLabelKey(metric.labelKey),
+                    weatherCard: weatherCard,
+                    dayIndex: dayIndex,
+                    hourIndex: hourIndex,
                   );
                 },
               );

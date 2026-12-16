@@ -350,6 +350,9 @@ class TranslationsElGr extends Translations with BaseTranslations<AppLocale, Tra
 	@override String get last_background_refresh => 'Τελευταία ανανέωση στο παρασκήνιο';
 	@override String get last_background_refresh_never => 'Καμία ανανέωση στο παρασκήνιο ακόμα';
 	@override String get background_refresh_error => 'Τελευταίο σφάλμα παρασκηνίου';
+	@override String get hide_weather_charts => 'Απόκρυψη γραφημάτων καιρού';
+	@override String get temperature => 'Θερμοκρασία';
+	@override String get weather_charts => 'Γραφήματα καιρού';
 }
 
 /// The flat map containing all translations for locale <el-GR>.
@@ -671,6 +674,9 @@ extension on TranslationsElGr {
 			'last_background_refresh' => 'Τελευταία ανανέωση στο παρασκήνιο',
 			'last_background_refresh_never' => 'Καμία ανανέωση στο παρασκήνιο ακόμα',
 			'background_refresh_error' => 'Τελευταίο σφάλμα παρασκηνίου',
+			'hide_weather_charts' => 'Απόκρυψη γραφημάτων καιρού',
+			'temperature' => 'Θερμοκρασία',
+			'weather_charts' => 'Γραφήματα καιρού',
 			_ => null,
 		};
 	}

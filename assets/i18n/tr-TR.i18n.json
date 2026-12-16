@@ -309,5 +309,8 @@
   "colorPaletteSand": "Kum",
   "lastBackgroundRefresh": "Son arka plan yenilemesi",
   "lastBackgroundRefreshNever": "Henüz arka plan yenilemesi yok",
-  "backgroundRefreshError": "Son arka plan hatası"
+  "backgroundRefreshError": "Son arka plan hatası",
+  "hideWeatherCharts": "Hava durumu grafiklerini gizle",
+  "temperature": "Sıcaklık",
+  "weatherCharts": "Hava durumu grafikleri"
 }

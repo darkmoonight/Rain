@@ -350,6 +350,9 @@ class TranslationsPlPl extends Translations with BaseTranslations<AppLocale, Tra
 	@override String get last_background_refresh => 'Ostatnie odświeżenie w tle';
 	@override String get last_background_refresh_never => 'Brak odświeżenia w tle';
 	@override String get background_refresh_error => 'Ostatni błąd w tle';
+	@override String get hide_weather_charts => 'Ukryj wykresy pogody';
+	@override String get temperature => 'Temperatura';
+	@override String get weather_charts => 'Wykresy pogody';
 }
 
 /// The flat map containing all translations for locale <pl-PL>.
@@ -671,6 +674,9 @@ extension on TranslationsPlPl {
 			'last_background_refresh' => 'Ostatnie odświeżenie w tle',
 			'last_background_refresh_never' => 'Brak odświeżenia w tle',
 			'background_refresh_error' => 'Ostatni błąd w tle',
+			'hide_weather_charts' => 'Ukryj wykresy pogody',
+			'temperature' => 'Temperatura',
+			'weather_charts' => 'Wykresy pogody',
 			_ => null,
 		};
 	}

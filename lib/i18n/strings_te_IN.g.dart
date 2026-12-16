@@ -350,6 +350,9 @@ class TranslationsTeIn extends Translations with BaseTranslations<AppLocale, Tra
 	@override String get last_background_refresh => 'చివరి నేపథ్య రిఫ్రెష్';
 	@override String get last_background_refresh_never => 'ఇంకా నేపథ్య రిఫ్రెష్ లేదు';
 	@override String get background_refresh_error => 'చివరి నేపథ్య లోపం';
+	@override String get hide_weather_charts => 'వాతావరణ చార్ట్‌లను దాచు';
+	@override String get temperature => 'ఉష్ణోగ్రత';
+	@override String get weather_charts => 'వాతావరణ చార్ట్‌లు';
 }
 
 /// The flat map containing all translations for locale <te-IN>.
@@ -671,6 +674,9 @@ extension on TranslationsTeIn {
 			'last_background_refresh' => 'చివరి నేపథ్య రిఫ్రెష్',
 			'last_background_refresh_never' => 'ఇంకా నేపథ్య రిఫ్రెష్ లేదు',
 			'background_refresh_error' => 'చివరి నేపథ్య లోపం',
+			'hide_weather_charts' => 'వాతావరణ చార్ట్‌లను దాచు',
+			'temperature' => 'ఉష్ణోగ్రత',
+			'weather_charts' => 'వాతావరణ చార్ట్‌లు',
 			_ => null,
 		};
 	}

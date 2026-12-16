@@ -350,6 +350,9 @@ class TranslationsArSa extends Translations with BaseTranslations<AppLocale, Tra
 	@override String get last_background_refresh => 'آخر تحديث في الخلفية';
 	@override String get last_background_refresh_never => 'لا يوجد تحديث في الخلفية بعد';
 	@override String get background_refresh_error => 'آخر خطأ في الخلفية';
+	@override String get hide_weather_charts => 'إخفاء رسوم الطقس البيانية';
+	@override String get temperature => 'درجة الحرارة';
+	@override String get weather_charts => 'رسوم الطقس البيانية';
 }
 
 /// The flat map containing all translations for locale <ar-SA>.
@@ -671,6 +674,9 @@ extension on TranslationsArSa {
 			'last_background_refresh' => 'آخر تحديث في الخلفية',
 			'last_background_refresh_never' => 'لا يوجد تحديث في الخلفية بعد',
 			'background_refresh_error' => 'آخر خطأ في الخلفية',
+			'hide_weather_charts' => 'إخفاء رسوم الطقس البيانية',
+			'temperature' => 'درجة الحرارة',
+			'weather_charts' => 'رسوم الطقس البيانية',
 			_ => null,
 		};
 	}

@@ -350,6 +350,9 @@ class TranslationsMrIn extends Translations with BaseTranslations<AppLocale, Tra
 	@override String get last_background_refresh => 'शेवटचे पार्श्वभूमी रिफ्रेश';
 	@override String get last_background_refresh_never => 'अद्याप पार्श्वभूमी रिफ्रेश नाही';
 	@override String get background_refresh_error => 'शेवटची पार्श्वभूमी त्रुटी';
+	@override String get hide_weather_charts => 'हवामान आलेख लपवा';
+	@override String get temperature => 'तापमान';
+	@override String get weather_charts => 'हवामान आलेख';
 }
 
 /// The flat map containing all translations for locale <mr-IN>.
@@ -671,6 +674,9 @@ extension on TranslationsMrIn {
 			'last_background_refresh' => 'शेवटचे पार्श्वभूमी रिफ्रेश',
 			'last_background_refresh_never' => 'अद्याप पार्श्वभूमी रिफ्रेश नाही',
 			'background_refresh_error' => 'शेवटची पार्श्वभूमी त्रुटी',
+			'hide_weather_charts' => 'हवामान आलेख लपवा',
+			'temperature' => 'तापमान',
+			'weather_charts' => 'हवामान आलेख',
 			_ => null,
 		};
 	}

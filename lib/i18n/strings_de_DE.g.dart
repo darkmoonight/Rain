@@ -350,6 +350,9 @@ class TranslationsDeDe extends Translations with BaseTranslations<AppLocale, Tra
 	@override String get last_background_refresh => 'Letzte Hintergrundaktualisierung';
 	@override String get last_background_refresh_never => 'Noch keine Hintergrundaktualisierung';
 	@override String get background_refresh_error => 'Letzter Hintergrundfehler';
+	@override String get hide_weather_charts => 'Wetterdiagramme ausblenden';
+	@override String get temperature => 'Temperatur';
+	@override String get weather_charts => 'Wetterdiagramme';
 }
 
 /// The flat map containing all translations for locale <de-DE>.
@@ -671,6 +674,9 @@ extension on TranslationsDeDe {
 			'last_background_refresh' => 'Letzte Hintergrundaktualisierung',
 			'last_background_refresh_never' => 'Noch keine Hintergrundaktualisierung',
 			'background_refresh_error' => 'Letzter Hintergrundfehler',
+			'hide_weather_charts' => 'Wetterdiagramme ausblenden',
+			'temperature' => 'Temperatur',
+			'weather_charts' => 'Wetterdiagramme',
 			_ => null,
 		};
 	}

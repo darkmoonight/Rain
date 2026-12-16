@@ -350,6 +350,9 @@ class TranslationsPtBr extends Translations with BaseTranslations<AppLocale, Tra
 	@override String get last_background_refresh => 'Última atualização em segundo plano';
 	@override String get last_background_refresh_never => 'Nenhuma atualização em segundo plano';
 	@override String get background_refresh_error => 'Último erro em segundo plano';
+	@override String get hide_weather_charts => 'Ocultar gráficos do clima';
+	@override String get temperature => 'Temperatura';
+	@override String get weather_charts => 'Gráficos do clima';
 }
 
 /// The flat map containing all translations for locale <pt-BR>.
@@ -671,6 +674,9 @@ extension on TranslationsPtBr {
 			'last_background_refresh' => 'Última atualização em segundo plano',
 			'last_background_refresh_never' => 'Nenhuma atualização em segundo plano',
 			'background_refresh_error' => 'Último erro em segundo plano',
+			'hide_weather_charts' => 'Ocultar gráficos do clima',
+			'temperature' => 'Temperatura',
+			'weather_charts' => 'Gráficos do clima',
 			_ => null,
 		};
 	}

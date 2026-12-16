@@ -309,5 +309,8 @@
   "colorPaletteSand": "Sabbia",
   "lastBackgroundRefresh": "Ultimo aggiornamento in background",
   "lastBackgroundRefreshNever": "Nessun aggiornamento in background",
-  "backgroundRefreshError": "Ultimo errore in background"
+  "backgroundRefreshError": "Ultimo errore in background",
+  "hideWeatherCharts": "Nascondi grafici meteo",
+  "temperature": "Temperatura",
+  "weatherCharts": "Grafici meteo"
 }

@@ -37,6 +37,16 @@ void main() {
       expect(loaded.theme, 'dark');
     });
 
+    test('save persists hideWeatherCharts', () async {
+      final settings = DomainMapper.settingsToDomain(onboardedSettings())
+          .copyWith(hideWeatherCharts: true);
+
+      await repository.save(settings);
+
+      final loaded = await repository.getSettings();
+      expect(loaded.hideWeatherCharts, isTrue);
+    });
+
     test('getLocationCache returns empty model when absent', () async {
       final location = await repository.getLocationCache();
       expect(location.city, isNull);

@@ -309,5 +309,8 @@
   "colorPaletteSand": "ବାଳି",
   "lastBackgroundRefresh": "ଶେଷ ପୃଷ୍ଠପଟି ରିଫ୍ରେଶ",
   "lastBackgroundRefreshNever": "ଏପର୍ଯ୍ୟନ୍ତ କono ପୃଷ୍ଠପଟି ରିଫ୍ରେଶ ନାହିଁ",
-  "backgroundRefreshError": "ଶେଷ ପୃଷ୍ଠପଟି ତ୍ରୁଟି"
+  "backgroundRefreshError": "ଶେଷ ପୃଷ୍ଠପଟି ତ୍ରୁଟି",
+  "hideWeatherCharts": "ପାଣିପାଗ ଚାର୍ଟ ଲୁଚାନ୍ତୁ",
+  "temperature": "ତାପମାତ୍ରା",
+  "weatherCharts": "ପାଣିପାଗ ଚାର୍ଟ"
 }

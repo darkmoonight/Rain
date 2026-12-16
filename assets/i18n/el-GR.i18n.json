@@ -309,5 +309,8 @@
   "colorPaletteSand": "Άμμος",
   "lastBackgroundRefresh": "Τελευταία ανανέωση στο παρασκήνιο",
   "lastBackgroundRefreshNever": "Καμία ανανέωση στο παρασκήνιο ακόμα",
-  "backgroundRefreshError": "Τελευταίο σφάλμα παρασκηνίου"
+  "backgroundRefreshError": "Τελευταίο σφάλμα παρασκηνίου",
+  "hideWeatherCharts": "Απόκρυψη γραφημάτων καιρού",
+  "temperature": "Θερμοκρασία",
+  "weatherCharts": "Γραφήματα καιρού"
 }

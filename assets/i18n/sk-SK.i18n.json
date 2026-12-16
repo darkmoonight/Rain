@@ -309,5 +309,8 @@
   "colorPaletteSand": "Piesková",
   "lastBackgroundRefresh": "Posledná aktualizácia na pozadí",
   "lastBackgroundRefreshNever": "Zatiaľ žiadna aktualizácia na pozadí",
-  "backgroundRefreshError": "Posledná chyba na pozadí"
+  "backgroundRefreshError": "Posledná chyba na pozadí",
+  "hideWeatherCharts": "Skryť grafy počasia",
+  "temperature": "Teplota",
+  "weatherCharts": "Grafy počasia"
 }

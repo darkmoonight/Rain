@@ -309,5 +309,8 @@
   "colorPaletteSand": "રેત",
   "lastBackgroundRefresh": "છેલ્લું પૃષ્ઠભૂમિ રિફ્રેશ",
   "lastBackgroundRefreshNever": "હજી સુધી કોઈ પૃષ્ઠભૂમિ રિફ્રેશ નથી",
-  "backgroundRefreshError": "છેલ્લી પૃષ્ઠભૂમિ ભૂલ"
+  "backgroundRefreshError": "છેલ્લી પૃષ્ઠભૂમિ ભૂલ",
+  "hideWeatherCharts": "હવામાન ચાર્ટ છુપાવો",
+  "temperature": "તાપમાન",
+  "weatherCharts": "હવામાન ચાર્ટ"
 }

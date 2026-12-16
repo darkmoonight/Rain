@@ -309,5 +309,8 @@
   "colorPaletteSand": "砂",
   "lastBackgroundRefresh": "最後のバックグラウンド更新",
   "lastBackgroundRefreshNever": "バックグラウンド更新はまだありません",
-  "backgroundRefreshError": "最後のバックグラウンドエラー"
+  "backgroundRefreshError": "最後のバックグラウンドエラー",
+  "hideWeatherCharts": "天気グラフを非表示",
+  "temperature": "気温",
+  "weatherCharts": "天気グラフ"
 }

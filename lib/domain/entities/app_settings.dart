@@ -19,6 +19,7 @@ abstract class AppSettings with _$AppSettings {
     @Default(false) bool roundDegree,
     @Default(false) bool largeElement,
     @Default(false) bool hideMap,
+    @Default(false) bool hideWeatherCharts,
     String? widgetBackgroundColor,
     String? widgetTextColor,
     String? widgetBackgroundColorLight,

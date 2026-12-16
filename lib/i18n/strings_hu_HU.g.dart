@@ -350,6 +350,9 @@ class TranslationsHuHu extends Translations with BaseTranslations<AppLocale, Tra
 	@override String get last_background_refresh => 'Utolsó háttérfrissítés';
 	@override String get last_background_refresh_never => 'Még nincs háttérfrissítés';
 	@override String get background_refresh_error => 'Utolsó háttérhiba';
+	@override String get hide_weather_charts => 'Időjárás-grafikonok elrejtése';
+	@override String get temperature => 'Hőmérséklet';
+	@override String get weather_charts => 'Időjárás-grafikonok';
 }
 
 /// The flat map containing all translations for locale <hu-HU>.
@@ -671,6 +674,9 @@ extension on TranslationsHuHu {
 			'last_background_refresh' => 'Utolsó háttérfrissítés',
 			'last_background_refresh_never' => 'Még nincs háttérfrissítés',
 			'background_refresh_error' => 'Utolsó háttérhiba',
+			'hide_weather_charts' => 'Időjárás-grafikonok elrejtése',
+			'temperature' => 'Hőmérséklet',
+			'weather_charts' => 'Időjárás-grafikonok',
 			_ => null,
 		};
 	}

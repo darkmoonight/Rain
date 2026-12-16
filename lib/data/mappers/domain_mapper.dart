@@ -20,6 +20,7 @@ class DomainMapper {
     roundDegree: s.roundDegree,
     largeElement: s.largeElement,
     hideMap: s.hideMap,
+    hideWeatherCharts: s.hideWeatherCharts,
     widgetBackgroundColor: s.widgetBackgroundColor,
     widgetTextColor: s.widgetTextColor,
     widgetBackgroundColorLight: s.widgetBackgroundColorLight,
@@ -57,6 +58,7 @@ class DomainMapper {
     s.roundDegree = e.roundDegree;
     s.largeElement = e.largeElement;
     s.hideMap = e.hideMap;
+    s.hideWeatherCharts = e.hideWeatherCharts;
     s.widgetBackgroundColor = e.widgetBackgroundColor;
     s.widgetTextColor = e.widgetTextColor;
     s.widgetBackgroundColorLight = e.widgetBackgroundColorLight;

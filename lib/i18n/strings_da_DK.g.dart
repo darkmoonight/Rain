@@ -350,6 +350,9 @@ class TranslationsDaDk extends Translations with BaseTranslations<AppLocale, Tra
 	@override String get last_background_refresh => 'Seneste baggrundsopdatering';
 	@override String get last_background_refresh_never => 'Ingen baggrundsopdatering endnu';
 	@override String get background_refresh_error => 'Seneste baggrundsfejl';
+	@override String get hide_weather_charts => 'Skjul vejrgrafer';
+	@override String get temperature => 'Temperatur';
+	@override String get weather_charts => 'Vejrgrafer';
 }
 
 /// The flat map containing all translations for locale <da-DK>.
@@ -671,6 +674,9 @@ extension on TranslationsDaDk {
 			'last_background_refresh' => 'Seneste baggrundsopdatering',
 			'last_background_refresh_never' => 'Ingen baggrundsopdatering endnu',
 			'background_refresh_error' => 'Seneste baggrundsfejl',
+			'hide_weather_charts' => 'Skjul vejrgrafer',
+			'temperature' => 'Temperatur',
+			'weather_charts' => 'Vejrgrafer',
 			_ => null,
 		};
 	}

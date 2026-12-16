@@ -350,6 +350,9 @@ class TranslationsJaJp extends Translations with BaseTranslations<AppLocale, Tra
 	@override String get last_background_refresh => '最後のバックグラウンド更新';
 	@override String get last_background_refresh_never => 'バックグラウンド更新はまだありません';
 	@override String get background_refresh_error => '最後のバックグラウンドエラー';
+	@override String get hide_weather_charts => '天気グラフを非表示';
+	@override String get temperature => '気温';
+	@override String get weather_charts => '天気グラフ';
 }
 
 /// The flat map containing all translations for locale <ja-JP>.
@@ -671,6 +674,9 @@ extension on TranslationsJaJp {
 			'last_background_refresh' => '最後のバックグラウンド更新',
 			'last_background_refresh_never' => 'バックグラウンド更新はまだありません',
 			'background_refresh_error' => '最後のバックグラウンドエラー',
+			'hide_weather_charts' => '天気グラフを非表示',
+			'temperature' => '気温',
+			'weather_charts' => '天気グラフ',
 			_ => null,
 		};
 	}

@@ -350,6 +350,9 @@ class TranslationsTrTr extends Translations with BaseTranslations<AppLocale, Tra
 	@override String get last_background_refresh => 'Son arka plan yenilemesi';
 	@override String get last_background_refresh_never => 'Henüz arka plan yenilemesi yok';
 	@override String get background_refresh_error => 'Son arka plan hatası';
+	@override String get hide_weather_charts => 'Hava durumu grafiklerini gizle';
+	@override String get temperature => 'Sıcaklık';
+	@override String get weather_charts => 'Hava durumu grafikleri';
 }
 
 /// The flat map containing all translations for locale <tr-TR>.
@@ -671,6 +674,9 @@ extension on TranslationsTrTr {
 			'last_background_refresh' => 'Son arka plan yenilemesi',
 			'last_background_refresh_never' => 'Henüz arka plan yenilemesi yok',
 			'background_refresh_error' => 'Son arka plan hatası',
+			'hide_weather_charts' => 'Hava durumu grafiklerini gizle',
+			'temperature' => 'Sıcaklık',
+			'weather_charts' => 'Hava durumu grafikleri',
 			_ => null,
 		};
 	}

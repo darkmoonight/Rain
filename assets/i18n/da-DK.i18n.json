@@ -309,5 +309,8 @@
   "colorPaletteSand": "Sand",
   "lastBackgroundRefresh": "Seneste baggrundsopdatering",
   "lastBackgroundRefreshNever": "Ingen baggrundsopdatering endnu",
-  "backgroundRefreshError": "Seneste baggrundsfejl"
+  "backgroundRefreshError": "Seneste baggrundsfejl",
+  "hideWeatherCharts": "Skjul vejrgrafer",
+  "temperature": "Temperatur",
+  "weatherCharts": "Vejrgrafer"
 }

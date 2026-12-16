@@ -350,6 +350,9 @@ class TranslationsPaIn extends Translations with BaseTranslations<AppLocale, Tra
 	@override String get last_background_refresh => 'ਆਖਰੀ ਬੈਕਗ੍ਰਾਊਂਡ ਰਿਫ੍ਰੈਸ਼';
 	@override String get last_background_refresh_never => 'ਹਾਲੇ ਕੋਈ ਬੈਕਗ੍ਰਾਊਂਡ ਰਿਫ੍ਰੈਸ਼ ਨਹੀਂ';
 	@override String get background_refresh_error => 'ਆਖਰੀ ਬੈਕਗ੍ਰਾਊਂਡ ਗਲਤੀ';
+	@override String get hide_weather_charts => 'ਮੌਸਮ ਚਾਰਟ ਲੁਕਾਓ';
+	@override String get temperature => 'ਤਾਪਮਾਨ';
+	@override String get weather_charts => 'ਮੌਸਮ ਚਾਰਟ';
 }
 
 /// The flat map containing all translations for locale <pa-IN>.
@@ -671,6 +674,9 @@ extension on TranslationsPaIn {
 			'last_background_refresh' => 'ਆਖਰੀ ਬੈਕਗ੍ਰਾਊਂਡ ਰਿਫ੍ਰੈਸ਼',
 			'last_background_refresh_never' => 'ਹਾਲੇ ਕੋਈ ਬੈਕਗ੍ਰਾਊਂਡ ਰਿਫ੍ਰੈਸ਼ ਨਹੀਂ',
 			'background_refresh_error' => 'ਆਖਰੀ ਬੈਕਗ੍ਰਾਊਂਡ ਗਲਤੀ',
+			'hide_weather_charts' => 'ਮੌਸਮ ਚਾਰਟ ਲੁਕਾਓ',
+			'temperature' => 'ਤਾਪਮਾਨ',
+			'weather_charts' => 'ਮੌਸਮ ਚਾਰਟ',
 			_ => null,
 		};
 	}

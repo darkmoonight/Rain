@@ -309,5 +309,8 @@
   "colorPaletteSand": "ఇసుక",
   "lastBackgroundRefresh": "చివరి నేపథ్య రిఫ్రెష్",
   "lastBackgroundRefreshNever": "ఇంకా నేపథ్య రిఫ్రెష్ లేదు",
-  "backgroundRefreshError": "చివరి నేపథ్య లోపం"
+  "backgroundRefreshError": "చివరి నేపథ్య లోపం",
+  "hideWeatherCharts": "వాతావరణ చార్ట్‌లను దాచు",
+  "temperature": "ఉష్ణోగ్రత",
+  "weatherCharts": "వాతావరణ చార్ట్‌లు"
 }

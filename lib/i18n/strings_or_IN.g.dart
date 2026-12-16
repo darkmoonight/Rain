@@ -350,6 +350,9 @@ class TranslationsOrIn extends Translations with BaseTranslations<AppLocale, Tra
 	@override String get last_background_refresh => 'ଶେଷ ପୃଷ୍ଠପଟି ରିଫ୍ରେଶ';
 	@override String get last_background_refresh_never => 'ଏପର୍ଯ୍ୟନ୍ତ କono ପୃଷ୍ଠପଟି ରିଫ୍ରେଶ ନାହିଁ';
 	@override String get background_refresh_error => 'ଶେଷ ପୃଷ୍ଠପଟି ତ୍ରୁଟି';
+	@override String get hide_weather_charts => 'ପାଣିପାଗ ଚାର୍ଟ ଲୁଚାନ୍ତୁ';
+	@override String get temperature => 'ତାପମାତ୍ରା';
+	@override String get weather_charts => 'ପାଣିପାଗ ଚାର୍ଟ';
 }
 
 /// The flat map containing all translations for locale <or-IN>.
@@ -671,6 +674,9 @@ extension on TranslationsOrIn {
 			'last_background_refresh' => 'ଶେଷ ପୃଷ୍ଠପଟି ରିଫ୍ରେଶ',
 			'last_background_refresh_never' => 'ଏପର୍ଯ୍ୟନ୍ତ କono ପୃଷ୍ଠପଟି ରିଫ୍ରେଶ ନାହିଁ',
 			'background_refresh_error' => 'ଶେଷ ପୃଷ୍ଠପଟି ତ୍ରୁଟି',
+			'hide_weather_charts' => 'ପାଣିପାଗ ଚାର୍ଟ ଲୁଚାନ୍ତୁ',
+			'temperature' => 'ତାପମାତ୍ରା',
+			'weather_charts' => 'ପାଣିପାଗ ଚାର୍ଟ',
 			_ => null,
 		};
 	}

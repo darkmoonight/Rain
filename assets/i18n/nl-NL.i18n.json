@@ -309,5 +309,8 @@
   "colorPaletteSand": "Zand",
   "lastBackgroundRefresh": "Laatste achtergrondvernieuwing",
   "lastBackgroundRefreshNever": "Nog geen achtergrondvernieuwing",
-  "backgroundRefreshError": "Laatste achtergrondfout"
+  "backgroundRefreshError": "Laatste achtergrondfout",
+  "hideWeatherCharts": "Weergrafieken verbergen",
+  "temperature": "Temperatuur",
+  "weatherCharts": "Weergrafieken"
 }

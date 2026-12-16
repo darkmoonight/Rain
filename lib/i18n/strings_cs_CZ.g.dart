@@ -350,6 +350,9 @@ class TranslationsCsCz extends Translations with BaseTranslations<AppLocale, Tra
 	@override String get last_background_refresh => 'Poslední aktualizace na pozadí';
 	@override String get last_background_refresh_never => 'Zatím žádná aktualizace na pozadí';
 	@override String get background_refresh_error => 'Poslední chyba na pozadí';
+	@override String get hide_weather_charts => 'Skrýt grafy počasí';
+	@override String get temperature => 'Teplota';
+	@override String get weather_charts => 'Grafy počasí';
 }
 
 /// The flat map containing all translations for locale <cs-CZ>.
@@ -671,6 +674,9 @@ extension on TranslationsCsCz {
 			'last_background_refresh' => 'Poslední aktualizace na pozadí',
 			'last_background_refresh_never' => 'Zatím žádná aktualizace na pozadí',
 			'background_refresh_error' => 'Poslední chyba na pozadí',
+			'hide_weather_charts' => 'Skrýt grafy počasí',
+			'temperature' => 'Teplota',
+			'weather_charts' => 'Grafy počasí',
 			_ => null,
 		};
 	}

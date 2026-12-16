@@ -309,5 +309,8 @@
   "colorPaletteSand": "沙",
   "lastBackgroundRefresh": "上次背景更新",
   "lastBackgroundRefreshNever": "尚無背景更新",
-  "backgroundRefreshError": "上次背景錯誤"
+  "backgroundRefreshError": "上次背景錯誤",
+  "hideWeatherCharts": "隱藏天氣圖表",
+  "temperature": "溫度",
+  "weatherCharts": "天氣圖表"
 }

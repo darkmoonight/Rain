@@ -309,5 +309,8 @@
   "colorPaletteSand": "மணல்",
   "lastBackgroundRefresh": "கடைசி பின்னணி புதுப்பிப்பு",
   "lastBackgroundRefreshNever": "இன்னும் பின்னணி புதுப்பிப்பு இல்லை",
-  "backgroundRefreshError": "கடைசி பின்னணி பிழை"
+  "backgroundRefreshError": "கடைசி பின்னணி பிழை",
+  "hideWeatherCharts": "வானிலை வரைபடங்களை மறை",
+  "temperature": "வெப்பநிலை",
+  "weatherCharts": "வானிலை வரைபடங்கள்"
 }
