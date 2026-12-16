@@ -45,8 +45,7 @@ Widget buildRainMapDarkModeFilter({
   );
 }
 
-/// Expandable OSM attribution (flutter_map v8.4+ replacement for
-/// [RichAttributionWidget]).
+/// Expandable OSM attribution.
 Widget buildRainMapAttribution({Alignment alignment = Alignment.bottomLeft}) =>
     ExpandableAttributionLayer(
       alignment: alignment,

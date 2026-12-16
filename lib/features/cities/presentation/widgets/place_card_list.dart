@@ -11,9 +11,7 @@ import 'package:rain/features/cities/presentation/widgets/weather_card_tile.dart
 import 'package:reorderables/reorderables.dart';
 import 'package:rain/domain/entities/entities.dart';
 
-/// Reorderable list of saved city cards with swipe-to-delete.
-///
-/// Receives [cards] from the parent so only one widget watches cities state.
+/// Reorderable list of saved city cards; [cards] come from the parent watch.
 class PlaceCardList extends ConsumerWidget {
   const PlaceCardList({
     super.key,
@@ -24,7 +22,6 @@ class PlaceCardList extends ConsumerWidget {
   final List<SavedPlace> cards;
   final String searchCity;
 
-  /// Builds a filtered, reorderable sliver list of [SavedPlace] tiles.
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final filtered = cards
@@ -38,8 +35,7 @@ class PlaceCardList extends ConsumerWidget {
         ReorderableSliverList(
           delegate: ReorderableSliverChildBuilderDelegate((context, index) {
             final card = filtered[index];
-            // Unfiltered list: builder index tracks drag immediately.
-            // Filtered search: only the real list-top city is home.
+            // Home = index 0 unfiltered; else real list-top id.
             final isDefault = searchCity.isEmpty
                 ? index == 0
                 : card.id == defaultId;
@@ -56,13 +52,11 @@ class PlaceCardList extends ConsumerWidget {
   }
 }
 
-/// Swipeable wrapper that navigates to detail or deletes a city card.
 class _DismissibleCard extends ConsumerWidget {
   const _DismissibleCard({required this.card, required this.isDefault});
   final SavedPlace card;
   final bool isDefault;
 
-  /// Builds a [Dismissible] tile that opens [PlaceInfo] or confirms deletion.
   @override
   Widget build(BuildContext context, WidgetRef ref) => Dismissible(
     key: ValueKey(card.id),

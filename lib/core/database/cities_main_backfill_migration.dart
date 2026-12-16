@@ -10,21 +10,10 @@ String citiesSchemaMarkerFileName([
   int version = AppConstants.citiesSchemaVersion,
 ]) => 'cities_schema_v$version';
 
-/// One-shot: copy main location into the cities list when it is missing.
+/// One-shot: copy main location into cities when missing.
 ///
-/// Completion is tracked by a marker file in [directory] (the Isar DB folder)
-/// rather than `Settings.citiesSchemaVersion`. Adding an Isar Settings field
-/// requires a successful `build_runner` codegen pass; a failed/partial codegen
-/// historically broke Settings deserialize for existing installs. Prefer the
-/// marker until codegen is proven green, then migrate the flag into Settings
-/// like [Settings.weatherCacheVersion] / [Settings.notificationChannelVersion].
-///
-/// Failure modes: if the marker write fails after insert, the next launch may
-/// try again (GeoCoordinates dedupe prevents duplicate cards). If the process
-/// dies mid-txn, Isar rolls back the card write; the marker is only written
-/// after a successful txn.
-///
-/// Returns `true` when the migration ran (insert and/or marker write).
+/// Completion is a marker file in [directory]; idempotent via coordinate dedupe.
+/// Returns true when the migration ran.
 Future<bool> performCitiesMainBackfillIfNeeded(
   Isar isar,
   Settings settings, {

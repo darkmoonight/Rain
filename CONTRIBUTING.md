@@ -80,7 +80,7 @@ FOSS reproducible build: see `tool/pubspec_overrides.floss.yaml` and `scripts/pa
 ## Local signing & cities migration notes
 
 - `android/key.properties` (and the keystore it points at) are gitignored secrets. If either is leaked or shared, **rotate the upload key** with Play App Signing before the next release.
-- Cities main→list backfill uses a **marker file** (`cities_schema_vN` next to the Isar DB), not `Settings.citiesSchemaVersion`, until Isar codegen for a new Settings field is reliably green. See `lib/core/database/cities_main_backfill_migration.dart`.
+- Cities main→list backfill uses marker file `cities_schema_vN` beside the Isar DB. See `lib/core/database/cities_main_backfill_migration.dart`.
 
 ## Documentation
 

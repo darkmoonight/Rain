@@ -28,7 +28,6 @@ class MapPage extends ConsumerStatefulWidget {
   ConsumerState<MapPage> createState() => _MapPageState();
 }
 
-/// Renders the weather map, markers, search, and selected-card overlay.
 class _MapPageState extends ConsumerState<MapPage>
     with TickerProviderStateMixin {
   late final AnimatedMapController _animatedMapController =
@@ -54,7 +53,6 @@ class _MapPageState extends ConsumerState<MapPage>
   GeoPlace? _cachedMainLocation;
   SavedPlace? _cachedMainMarkerCard;
 
-  /// Memoizes [SavedPlace.fromForecastAndPlace] across map rebuilds.
   SavedPlace _mainMarkerCard(
     WeatherForecast mainWeather,
     GeoPlace mainLocation,
@@ -72,7 +70,6 @@ class _MapPageState extends ConsumerState<MapPage>
     );
   }
 
-  /// Initializes slide animation for the selected weather card overlay.
   @override
   void initState() {
     super.initState();
@@ -94,7 +91,6 @@ class _MapPageState extends ConsumerState<MapPage>
     ).animate(_cardCurve);
   }
 
-  /// Disposes map, search, and animation controllers.
   @override
   void dispose() {
     _animatedMapController.dispose();
@@ -105,7 +101,6 @@ class _MapPageState extends ConsumerState<MapPage>
     super.dispose();
   }
 
-  /// Animates the map to [center] and [zoom] with north-up orientation.
   void _resetMapOrientation({LatLng? center, double? zoom}) =>
       _animatedMapController.animateTo(
         customId: _useTransformerId,
@@ -116,7 +111,6 @@ class _MapPageState extends ConsumerState<MapPage>
         curve: Curves.easeInOut,
       );
 
-  /// Shows the weather card overlay for the tapped [weatherCard] marker.
   void _onMarkerTap(SavedPlace weatherCard) {
     setState(() {
       _selectedSavedPlace = weatherCard;
@@ -142,7 +136,6 @@ class _MapPageState extends ConsumerState<MapPage>
     }
   }
 
-  /// Hides the selected weather card overlay and clears search focus.
   void _hideCard() {
     _animationController.reverse().then((_) {
       if (!mounted) return;
@@ -154,7 +147,6 @@ class _MapPageState extends ConsumerState<MapPage>
     _focusNode.unfocus();
   }
 
-  /// Builds the weather icon and temperature label for a map marker.
   Widget _buildStyleMarkers(
     int weathercode,
     String time,
@@ -193,7 +185,6 @@ class _MapPageState extends ConsumerState<MapPage>
     );
   }
 
-  /// Builds a saved-city [Marker] for [weatherCardList].
   Marker _buildCardMarker(
     SavedPlace weatherCardList, {
     required StatusData statusData,
@@ -223,11 +214,9 @@ class _MapPageState extends ConsumerState<MapPage>
     );
   }
 
-  /// Builds the cached OpenStreetMap [TileLayer] for the weather map.
   Widget _buildMapTileLayer(CacheStore cacheStore) =>
       buildRainMapTileLayer(cacheStore: cacheStore);
 
-  /// Builds the sliding [WeatherCardTile] overlay for the selected marker.
   Widget _buildSavedPlace() {
     final place = _selectedSavedPlace;
     if (!_isCardVisible || place == null) return const SizedBox.shrink();
@@ -284,7 +273,6 @@ class _MapPageState extends ConsumerState<MapPage>
         ),
       );
 
-  /// City search field that pans the map to a selected result.
   Widget _buildSearchField() {
     final searchTextStyle = Theme.of(context).textTheme.bodyMedium?.copyWith(
       fontSize: ResponsiveUtils.getResponsiveFontSize(context, 13),
@@ -325,11 +313,8 @@ class _MapPageState extends ConsumerState<MapPage>
     );
   }
 
-  /// Builds the weather map with markers, FAB controls, and search overlay.
   @override
   Widget build(BuildContext context) {
-    // Scaffold watches labels/coords only; marker series live in a child Consumer
-    // so main hour/day index ticks do not rebuild the map shell.
     final (:isLoading, :lat, :lon) = ref.watch(
       mainWeatherNotifierProvider.select(
         (s) =>

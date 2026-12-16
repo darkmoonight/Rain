@@ -8,15 +8,13 @@ import 'package:rain/domain/entities/entities.dart';
 import 'package:rain/features/cities/application/cities_notifier.dart';
 import 'package:rain/features/weather/application/main_weather_notifier.dart';
 
-/// Coordinates main-weather cache and the cities list without circular notifier
-/// imports. Cities and main weather both call this instead of each other.
+/// Syncs main weather cache and the cities list without circular notifier imports.
 class MainCitiesSync {
   MainCitiesSync(this._ref);
 
   final Ref _ref;
 
-  /// Writes [place] into main weather + location cache, turns GPS off, refreshes
-  /// main UI when already mounted, and refreshes home widgets.
+  /// Promotes [place] to main cache, disables GPS, refreshes UI/widgets.
   Future<void> promotePlaceToMain(SavedPlace place) async {
     if (_ref.read(settingsProvider).location) {
       await persistSettings(_ref, (s) => s.copyWith(location: false));
@@ -45,7 +43,7 @@ class MainCitiesSync {
     await _ref.read(widgetSettingsServiceProvider).refreshWidgets();
   }
 
-  /// Upserts the cities list-top card from main forecast data.
+  /// Upserts cities list-top from main forecast data.
   Future<void> upsertCitiesFromMain({
     WeatherForecast? forecast,
     GeoPlace? location,
@@ -60,7 +58,7 @@ class MainCitiesSync {
         createIfMissing: createIfMissing,
       );
 
-  /// After a GPS write to main: load cities, then upsert (create only if empty).
+  /// After GPS write to main: upsert cities (create only if list empty).
   Future<void> syncCitiesAfterGpsWrite({
     required WeatherForecast forecast,
     required GeoPlace location,
@@ -78,8 +76,7 @@ class MainCitiesSync {
     );
   }
 
-  /// Manual city pick from home search or geolocation: set main, then upsert
-  /// cities list-top and disable GPS.
+  /// Sets main from search/geo, then upserts cities list-top and disables GPS.
   Future<void> setMainLocation({
     required double latitude,
     required double longitude,
@@ -95,7 +92,6 @@ class MainCitiesSync {
   }
 }
 
-/// Provides [MainCitiesSync] for UI and notifiers.
 final mainCitiesSyncProvider = Provider<MainCitiesSync>(
   (ref) => MainCitiesSync(ref),
 );

@@ -25,8 +25,6 @@ mixin _MainWeatherLocationOps on _MainWeatherNotifierCore {
       return;
     }
     if (await repo.isCacheExpired(_cacheExpiryThreshold)) {
-      // Stale-while-revalidate: keep showing the last forecast instead of a
-      // full-screen loader while the 12h refresh runs (or times out).
       await _readCacheImpl();
       await _getLocationImpl(
         loc.lat!,

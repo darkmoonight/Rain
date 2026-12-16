@@ -6,15 +6,13 @@ import 'package:rain/core/settings/app_settings_notifier.dart';
 import 'package:rain/core/utils/debug_log.dart';
 import 'package:rain/domain/entities/entities.dart';
 
-/// Android widget and notification side effects for the main weather session.
-///
-/// Keeps [MainWeatherNotifier] focused on cache/location/refresh orchestration.
+/// Android widget and notification side effects for main weather.
 class WeatherSideEffects {
   WeatherSideEffects(this._ref);
 
   final Ref _ref;
 
-  /// Pushes home-widget payload via [WidgetSettingsService] (no direct Isar).
+  /// Refreshes home widgets via [WidgetSettingsService].
   Future<void> updateHomeWidgets() async {
     if (!Platform.isAndroid || !_ref.mounted) return;
     try {

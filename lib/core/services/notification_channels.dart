@@ -1,10 +1,9 @@
 import 'package:rain/i18n/tr.dart';
 
-/// Android notification channel ids, legacy ids, and localized display strings.
+/// Android notification channel ids and localized names.
 ///
-/// Channel *ids* are stable API contracts. Names/descriptions are localized via
-/// slang when LocaleSettings is ready; English constants remain as fallbacks
-/// (Android locks channel metadata after first create until the id changes).
+/// Ids are stable; names fall back to English. Android locks channel metadata
+/// after first create until the id changes.
 class NotificationChannels {
   NotificationChannels._();
 
@@ -13,41 +12,38 @@ class NotificationChannels {
   static const forecastChannelDescriptionEn =
       'Weather forecast alerts without sound';
 
-  /// Ultra-legacy pre-split silent channel; deleted on init/migration.
+  /// Legacy; deleted on migration.
   static const legacyForecastChannelId = 'Rain';
 
-  /// Ultra-legacy pre-split sound channel; deleted on init/migration.
+  /// Legacy; deleted on migration.
   static const legacyPreSplitSoundChannelId = 'RainSound';
 
-  /// Pre-schema-v2 sound channel; deleted on migration (Android locks channel sound).
+  /// Legacy; deleted on migration.
   static const legacyForecastSoundChannelId = 'RainForecastSound';
 
-  /// Schema-v2 sound channel; deleted on migration to v3.
+  /// Legacy; deleted on migration.
   static const legacyForecastSoundChannelIdV2 = 'RainForecastSoundV2';
 
-  /// Primary schema-v3 sound channel (explicit default notification URI).
+  /// Primary sound channel (explicit default notification URI).
   static const forecastSoundChannelIdPrimary = 'RainForecastSoundV3';
 
-  /// Fallback if [forecastSoundChannelIdPrimary] is created without sound on OEM.
+  /// OEM fallback when primary reports no sound.
   static const forecastSoundChannelIdFallback = 'RainForecastSoundV3b';
 
-  /// Active sound channel id for scheduling (may switch to fallback after verify).
   static String _activeForecastSoundChannelId = forecastSoundChannelIdPrimary;
 
-  /// Channel id used when scheduling sounding forecast alerts.
+  /// Active sound channel id used when scheduling.
   static String get forecastSoundChannelId => _activeForecastSoundChannelId;
 
-  /// Sets the runtime sound channel after create/verify (main or background isolate).
   static void setActiveForecastSoundChannelId(String channelId) {
     _activeForecastSoundChannelId = channelId;
   }
 
-  /// Resets runtime sound channel to the primary id (tests / isolate reset).
   static void resetActiveForecastSoundChannelId() {
     _activeForecastSoundChannelId = forecastSoundChannelIdPrimary;
   }
 
-  /// All known sound channel ids (current + legacy) for shade cleanup.
+  /// Current + legacy sound channel ids for shade cleanup.
   static const forecastSoundChannelIds = {
     legacyPreSplitSoundChannelId,
     legacyForecastSoundChannelId,
@@ -70,7 +66,6 @@ class NotificationChannels {
 
   static const persistentNotificationId = 1;
 
-  /// Localized silent forecast channel name (falls back to English).
   static String get forecastChannelName =>
       _localized('notificationChannelForecast', forecastChannelNameEn);
 

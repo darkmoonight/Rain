@@ -57,7 +57,6 @@ class _MainWeatherScreenState extends ConsumerState<MainWeatherScreen> {
     }
   }
 
-  /// Builds the refreshable main weather screen from [MainWeatherState].
   @override
   Widget build(BuildContext context) {
     final notifier = ref.read(mainWeatherNotifierProvider.notifier);
@@ -106,7 +105,6 @@ class _MainWeatherScreenState extends ConsumerState<MainWeatherScreen> {
     );
   }
 
-  /// Renders loading, empty, or [WeatherDetailView] based on forecast fields.
   Widget _buildBody(
     BuildContext context,
     WidgetRef ref, {
@@ -116,8 +114,6 @@ class _MainWeatherScreenState extends ConsumerState<MainWeatherScreen> {
     required int dayOfNow,
     required MainWeatherNotifier notifier,
   }) {
-    // Loading shimmer is controlled by MainWeatherNotifier: isLoading stays
-    // false while stale cached forecast data is still displayable.
     if (isLoading) {
       return _loadingView();
     }
@@ -126,7 +122,6 @@ class _MainWeatherScreenState extends ConsumerState<MainWeatherScreen> {
       return _emptyView(context);
     }
 
-    // Adapter: screen → detail widgets consume [SavedPlace], not raw Isar.
     final weatherCard = SavedPlace.fromForecast(mainWeather);
     final hour = hourOfDay.clamp(0, mainWeather.time!.length - 1);
     final day = dayOfNow.clamp(0, mainWeather.timeDaily!.length - 1);
@@ -148,10 +143,8 @@ class _MainWeatherScreenState extends ConsumerState<MainWeatherScreen> {
     );
   }
 
-  /// Shows shimmer placeholders while data is loading or daily min/max temps are missing.
   Widget _loadingView() => const MainWeatherLoadingShimmer();
 
-  /// Shows an empty state when forecast data is unavailable.
   Widget _emptyView(BuildContext context) => ListView(
     physics: const AlwaysScrollableScrollPhysics(),
     children: [

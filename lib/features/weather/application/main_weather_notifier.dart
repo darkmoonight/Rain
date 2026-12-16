@@ -361,11 +361,7 @@ abstract class _MainWeatherNotifierCore extends Notifier<MainWeatherState> {
     unawaited(refreshPersistentNotification());
   }
 
-  /// Refreshes widgets and notifications after resume without blocking the UI.
-  ///
-  /// Uses the already-open Isar instance and skips [runWidgetBackgroundRefresh]
-  /// (notification plugin re-init, optional network fetch) which caused ANRs
-  /// when awaited on the main isolate during [onAppResumed].
+  /// Resume refresh: open Isar only; skip full widget-background path.
   Future<void> _syncForegroundSideEffects() async {
     if (!ref.mounted || _queue.isCancelled) return;
     try {
@@ -404,11 +400,6 @@ abstract class _MainWeatherNotifierCore extends Notifier<MainWeatherState> {
   }
 }
 
-/// Loads, caches, and refreshes the primary weather location and forecast.
-///
-/// Uses stale-while-revalidate: when cached forecast data is displayable,
-/// [MainWeatherState.isLoading] stays false during refresh so the main tab
-/// does not fall back to shimmer. The cities tab performs the equivalent UI
-/// check in [PlaceList] because its list can be empty independently.
+/// Main weather with stale-while-revalidate (no shimmer while cache is displayable).
 class MainWeatherNotifier extends _MainWeatherNotifierCore
     with _MainWeatherLocationOps, _MainWeatherRefreshOps {}

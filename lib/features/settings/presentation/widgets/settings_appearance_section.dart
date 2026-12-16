@@ -42,7 +42,6 @@ class _SettingsAppearanceSectionState
         ),
       ),
     );
-    // Catalog helpers still take [AppSettings]; read full snapshot on demand.
     AppSettings fullSettings() => ref.read(settingsProvider);
 
     return SettingsSection(

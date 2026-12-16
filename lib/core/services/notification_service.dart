@@ -256,18 +256,10 @@ class NotificationService {
     ]);
   }
 
-  /// Top-up missing forecast alarms; prune pending outside the plan and reconcile
-  /// delivered forecast alerts in the shade.
+  /// Tops up missing forecast alarms; prunes shade (all if persistent, else newest).
   ///
-  /// When [AppSettings.persistentNotification] is on, all delivered forecast
-  /// alerts are cleared so the shade shows only the ongoing persistent card.
-  /// Otherwise at most the newest delivered forecast remains.
-  ///
-  /// If pending alarms exist but were scheduled with a different sound setting,
-  /// performs a full [rescheduleForWeather] so channel ids match (silent↔sound).
-  ///
-  /// Skipped briefly after [rescheduleForWeather] ([notification_reschedule_guard])
-  /// and waits for an in-flight reschedule on this isolate.
+  /// Reschedules when sound/channel differs from last schedule. Skipped briefly
+  /// after [rescheduleForWeather].
   Future<void> ensureForecastNotificationsScheduled({
     required WeatherForecast cache,
     required AppSettings settings,
@@ -286,17 +278,14 @@ class NotificationService {
       cityLabel: cityLabel,
     );
     final hasValidCache = WeatherCacheValidator.hasNotificationSlotData(cache);
-    // Stale/empty cache: keep existing pending alarms until fresh data arrives.
     if (plan.slots.isEmpty && !hasValidCache) return;
 
-    // Drop Doze-late pending before top-up / shade reconcile.
     await cancelExpiredPendingForecastNotifications(
       cache: cache,
       settings: settings,
     );
 
-    // Silent↔sound or V3↔V3b must rebuild pending (top-up keeps ids/channels).
-    // Prefer in-memory flag; fall back to disk so cold starts still reschedule.
+    // Reschedule if sound/channel differs from last schedule.
     final scheduled = await _resolvedScheduledSoundState();
     if (plan.slots.isNotEmpty &&
         scheduled != null &&
@@ -485,11 +474,7 @@ class NotificationService {
     return notificationIdForEpoch(slot.scheduleEpochMillis);
   }
 
-  /// When notifications are enabled, cancels pending/active ones and reschedules.
-  ///
-  /// If [plan.slots] is empty but the cache is valid, pending and shade alarms
-  /// are still cancelled (settings now filter every slot). When the cache lacks
-  /// hourly data, existing alarms are kept until fresh forecast data arrives.
+  /// Cancel + reschedule from plan; keep pending if cache has no hourly data.
   Future<void> rescheduleForWeather({
     required WeatherForecast cache,
     required AppSettings settings,
@@ -507,16 +492,14 @@ class NotificationService {
 
     final hasValidCache = WeatherCacheValidator.hasNotificationSlotData(cache);
     if (plan.slots.isEmpty) {
-      // Stale/empty cache: keep existing pending alarms until fresh data arrives.
       if (!hasValidCache) return;
 
       await _awaitRescheduleIdle();
       final done = Completer<void>();
       _rescheduleInFlight = done.future;
       try {
-        // Stamp early so other isolates skip ensure during cancel.
+        // Mark complete early so concurrent ensures skip.
         await markForecastRescheduleCompleted();
-        // Empty keep set: drop pending and shade forecast alerts (not persistent).
         await _cancelForecastNotificationsExcept(const {});
         await _clearScheduledSoundFlag();
       } finally {
@@ -531,9 +514,7 @@ class NotificationService {
     final done = Completer<void>();
     _rescheduleInFlight = done.future;
     try {
-      // Stamp early so other isolates skip ensure during cancel+schedule.
       await markForecastRescheduleCompleted();
-      // Clear pending + shade before scheduling the new plan.
       await _cancelForecastNotificationsExcept(const {});
       await _scheduleSlots(plan: plan, cache: cache, settings: settings);
     } finally {
@@ -569,10 +550,7 @@ class NotificationService {
     }
   }
 
-  /// Clears pending and visible hourly forecast notifications (not the persistent one).
-  ///
-  /// Waits for an in-flight [rescheduleForWeather] so a settings toggle-off does
-  /// not race with a concurrent cancel+schedule.
+  /// Clears pending/visible hourly forecasts (not persistent); waits for reschedule.
   Future<void> cancelForecastNotifications() async {
     await _awaitRescheduleIdle();
     try {

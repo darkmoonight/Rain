@@ -66,7 +66,6 @@ class _HourlyMetricChartState extends ConsumerState<HourlyMetricChart> {
 
   @override
   Widget build(BuildContext context) {
-    // Narrow watch so unrelated settings (theme, locale flags) skip chart work.
     ref.watch(
       settingsProvider.select(
         (s) => (

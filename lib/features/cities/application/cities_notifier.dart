@@ -75,12 +75,7 @@ final citiesNotifierProvider = NotifierProvider<CitiesNotifier, CitiesState>(
   CitiesNotifier.new,
 );
 
-/// Loads, refreshes, and mutates the user's saved weather cards.
-///
-/// Uses stale-while-revalidate: cached cards stay visible while a 12-hour
-/// background refresh runs. [CitiesState.isLoading] is only meaningful when
-/// there is nothing renderable yet; [PlaceList] mirrors that in UI via
-/// [shouldShowInitialShimmer].
+/// Loads, refreshes, and mutates saved weather cards (stale-while-revalidate).
 class CitiesNotifier extends Notifier<CitiesState> {
   final _queue = AsyncQueue();
 
@@ -126,7 +121,7 @@ class CitiesNotifier extends Notifier<CitiesState> {
     }
   }
 
-  /// Loads cache when the list has nothing renderable yet (stale-while-revalidate).
+  /// Loads cache when the list has nothing renderable yet.
   Future<void> _ensureDisplayableCardsLoaded() async {
     if (!_hasDisplayableCards) {
       await _loadImpl();
@@ -243,9 +238,6 @@ class CitiesNotifier extends Notifier<CitiesState> {
       _enqueue(() => _refreshImpl(all: all));
 
   /// Refreshes only expired cards when the 12h cache window has passed.
-  ///
-  /// Used on app start and resume so saved cities keep showing cached forecasts
-  /// while a background refresh runs (or times out).
   Future<void> refreshIfStale() => _enqueue(_refreshIfStaleImpl);
 
   Future<void> _refreshIfStaleImpl() async {
@@ -271,8 +263,6 @@ class CitiesNotifier extends Notifier<CitiesState> {
 
   /// Refreshes expired or all cards from the network, falling back to cache.
   Future<void> _refreshImpl({required bool all}) async {
-    // Stale-while-revalidate: keep showing cached cards while the 12h refresh
-    // runs (or times out) instead of the full-list shimmer.
     await _ensureDisplayableCardsLoaded();
     if (!ref.mounted || _queue.isCancelled) return;
 
@@ -374,9 +364,6 @@ class CitiesNotifier extends Notifier<CitiesState> {
   );
 
   /// Removes [card] from storage and reloads the list.
-  ///
-  /// Optimistic UI update runs inside the queue so concurrent loads cannot
-  /// restore the card before the delete is applied.
   Future<void> deleteCard(SavedPlace card) => _enqueue(() async {
     final previousCards = state.cards;
     _setState(
@@ -402,10 +389,7 @@ class CitiesNotifier extends Notifier<CitiesState> {
     }
   });
 
-  /// Persists a new card order after drag-and-drop reordering.
-  ///
-  /// When the top city changes, promotes it to the main Weather tab cache and
-  /// disables GPS location mode so a later refresh does not overwrite it.
+  /// Reorders cards; promotes new top to main and disables GPS.
   Future<void> reorder(int oldIndex, int newIndex) => _enqueue(() async {
     final previousTopId = state.cards.isEmpty ? null : state.cards.first.id;
     await _repo.reorder(oldIndex, newIndex);
@@ -426,12 +410,7 @@ class CitiesNotifier extends Notifier<CitiesState> {
     await ref.read(mainCitiesSyncProvider).promotePlaceToMain(place);
   }
 
-  /// Upserts the main location as the list-top (home) city card.
-  ///
-  /// Matches an existing card by lat/lon. When [createIfMissing] is false and
-  /// there is no match, updates the current top card if the list is non-empty
-  /// (GPS refresh); otherwise no-ops. Pass [disableGps] after a manual city
-  /// pick so GPS mode cannot overwrite main on the next refresh.
+  /// Upserts main location as list-top card (match by lat/lon).
   Future<void> upsertDefaultFromMain({
     WeatherForecast? forecast,
     GeoPlace? location,
