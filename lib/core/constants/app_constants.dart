@@ -88,6 +88,9 @@ class AppConstants {
   /// Bumped when Android forecast notification channels change (requires reschedule).
   static const int notificationChannelSchemaVersion = 3;
 
+  /// Bumped when cities list needs a one-shot main-location backfill migration.
+  static const int citiesSchemaVersion = 1;
+
   /// Cutoff before which persisted forecast rows are treated as stale.
   static DateTime weatherCacheExpiryThreshold() =>
       DateTime.now().subtract(cacheExpiry);

@@ -9,6 +9,8 @@ import 'package:rain/core/bootstrap/timezone_bootstrap.dart';
 import 'package:home_widget/home_widget.dart';
 import 'package:isar_community/isar.dart';
 import 'package:rain/core/bootstrap/app_bootstrap.dart';
+import 'package:path_provider/path_provider.dart';
+import 'package:rain/core/database/cities_main_backfill_migration.dart';
 import 'package:rain/core/database/isar_schemas.dart';
 import 'package:rain/core/database/notification_channel_migration.dart';
 import 'package:rain/core/database/weather_cache_migration.dart';
@@ -46,7 +48,8 @@ class AppInitializer {
 
   /// Opens Isar, seeds default settings, and applies the stored locale.
   static Future<AppBootstrap> _initializeIsar() async {
-    final isar = await openRainIsar();
+    final directory = (await getApplicationSupportDirectory()).path;
+    final isar = await openRainIsar(directory: directory);
 
     var settings = await isar.settings.where().findFirst() ?? Settings();
     var locationCache =
@@ -65,10 +68,16 @@ class AppInitializer {
       isar,
       settings,
     );
+    final citiesBackfilled = await performCitiesMainBackfillIfNeeded(
+      isar,
+      settings,
+      directory: directory,
+    );
     if (seeded &&
         !migrated &&
         !widgetColorsMigrated &&
-        !channelMigration.migrated) {
+        !channelMigration.migrated &&
+        !citiesBackfilled) {
       await isar.writeTxn(() => isar.settings.put(settings));
     }
 

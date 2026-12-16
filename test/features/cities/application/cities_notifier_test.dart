@@ -410,6 +410,106 @@ void main() {
       expect(cards.last.city, 'Moscow');
     });
 
+    test(
+      'upsertDefaultFromMain matches nearby coordinates without duplicate',
+      () async {
+        await seedSavedPlace(
+          ctx.isarContext.isar,
+          completeSavedPlace(id: 1, index: 0).copyWith(
+            lat: 52.52001,
+            lon: 13.41001,
+            city: 'Berlin',
+            district: 'Berlin',
+          ),
+        );
+
+        final forecast = DomainMapper.forecastFromSavedPlace(
+          completeSavedPlace().copyWith(
+            city: 'Berlin',
+            district: 'Berlin',
+            lat: 52.52002,
+            lon: 13.41002,
+            temperature2M: [9.0, 10.0],
+          ),
+        );
+        const place = GeoPlace(
+          lat: 52.52002,
+          lon: 13.41002,
+          city: 'Berlin',
+          district: 'Berlin',
+        );
+
+        final container = createContainer(
+          overrides: [
+            homeWidgetServiceProvider.overrideWithValue(
+              FakeHomeWidgetService(),
+            ),
+          ],
+        );
+        final notifier = container.read(citiesNotifierProvider.notifier);
+        await notifier.refresh(all: false);
+
+        await notifier.upsertDefaultFromMain(
+          forecast: forecast,
+          location: place,
+          createIfMissing: true,
+        );
+
+        final cards = container.read(citiesNotifierProvider).cards;
+        expect(cards, hasLength(1));
+        expect(cards.first.city, 'Berlin');
+        expect(cards.first.temperature2M, [9.0, 10.0]);
+      },
+    );
+
+    test(
+      'upsertDefaultFromMain without create updates top on coordinate miss',
+      () async {
+        await seedSavedPlace(
+          ctx.isarContext.isar,
+          completeSavedPlace(id: 1, index: 0),
+        );
+
+        final forecast = DomainMapper.forecastFromSavedPlace(
+          completeSavedPlace().copyWith(
+            city: 'Berlin',
+            district: 'Berlin',
+            lat: 52.52,
+            lon: 13.41,
+            temperature2M: [7.0, 8.0],
+          ),
+        );
+        const place = GeoPlace(
+          lat: 52.52,
+          lon: 13.41,
+          city: 'Berlin',
+          district: 'Berlin',
+        );
+
+        final container = createContainer(
+          overrides: [
+            homeWidgetServiceProvider.overrideWithValue(
+              FakeHomeWidgetService(),
+            ),
+          ],
+        );
+        final notifier = container.read(citiesNotifierProvider.notifier);
+        await notifier.refresh(all: false);
+
+        await notifier.upsertDefaultFromMain(
+          forecast: forecast,
+          location: place,
+          createIfMissing: false,
+        );
+
+        final cards = container.read(citiesNotifierProvider).cards;
+        expect(cards, hasLength(1));
+        expect(cards.first.city, 'Berlin');
+        expect(cards.first.lat, 52.52);
+        expect(cards.first.temperature2M, [7.0, 8.0]);
+      },
+    );
+
     test('upsertDefaultFromMain disables GPS when requested', () async {
       final settings = DomainMapper.settingsToDomain(ctx.bootstrap.settings)
           .copyWith(location: true);

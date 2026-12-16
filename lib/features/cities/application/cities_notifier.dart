@@ -8,6 +8,7 @@ import 'package:rain/core/services/connectivity_service.dart';
 import 'package:rain/core/services/network_cache_handler.dart';
 import 'package:rain/core/utils/async_queue.dart';
 import 'package:rain/core/utils/debug_log.dart';
+import 'package:rain/core/utils/geo_coordinates.dart';
 import 'package:rain/core/utils/parallel_runner.dart';
 import 'package:rain/core/weather/location_timezone_helper.dart';
 import 'package:rain/data/mappers/domain_mapper.dart';
@@ -503,14 +504,14 @@ class CitiesNotifier extends Notifier<CitiesState> {
     await _loadImpl();
   }
 
-  /// Returns the first card with exact [lat]/[lon], if any.
+  /// Returns the first card with the same coordinates as [lat]/[lon], if any.
   static SavedPlace? _matchByCoordinates(
     List<SavedPlace> cards,
     double lat,
     double lon,
   ) {
     for (final card in cards) {
-      if (card.lat == lat && card.lon == lon) return card;
+      if (GeoCoordinates.same(card.lat, card.lon, lat, lon)) return card;
     }
     return null;
   }
