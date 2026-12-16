@@ -314,5 +314,11 @@
   "temperature": "Temperatură",
   "weatherCharts": "Grafice meteo",
   "widgetCity": "Orașul widgetului",
-  "widgetCityMain": "Locația curentă"
+  "widgetCityMain": "Locația curentă",
+  "notificationChannelForecast": "Prognoza Rain",
+  "notificationChannelForecastDesc": "Alerte meteo fără sunet",
+  "notificationChannelForecastSound": "Prognoza Rain (sunet)",
+  "notificationChannelForecastSoundDesc": "Alerte meteo cu sunet",
+  "notificationChannelPersistent": "Vremea actuală",
+  "notificationChannelPersistentDesc": "Vremea actuală în bara de stare"
 }

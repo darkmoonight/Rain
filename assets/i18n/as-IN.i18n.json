@@ -314,5 +314,11 @@
   "temperature": "তাপমাত্ৰা",
   "weatherCharts": "বতৰৰ চাৰ্ট",
   "widgetCity": "ৱিজেট চহৰ",
-  "widgetCityMain": "বৰ্তমান অৱস্থান"
+  "widgetCityMain": "বৰ্তমান অৱস্থান",
+  "notificationChannelForecast": "Rain পূৰ্বানুমান",
+  "notificationChannelForecastDesc": "শব্দ নোহোৱা বতৰৰ সতৰ্কবাণী",
+  "notificationChannelForecastSound": "Rain পূৰ্বানুমান (শব্দ)",
+  "notificationChannelForecastSoundDesc": "শব্দসহ বতৰৰ সতৰ্কবাণী",
+  "notificationChannelPersistent": "বৰ্তমানৰ বতৰ",
+  "notificationChannelPersistentDesc": "ষ্টেটাছ বাৰত বৰ্তমানৰ বতৰ"
 }

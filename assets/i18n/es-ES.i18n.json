@@ -314,5 +314,11 @@
   "temperature": "Temperatura",
   "weatherCharts": "Gráficos del tiempo",
   "widgetCity": "Ciudad del widget",
-  "widgetCityMain": "Ubicación actual"
+  "widgetCityMain": "Ubicación actual",
+  "notificationChannelForecast": "Pronóstico Rain",
+  "notificationChannelForecastDesc": "Alertas del pronóstico sin sonido",
+  "notificationChannelForecastSound": "Pronóstico Rain (sonido)",
+  "notificationChannelForecastSoundDesc": "Alertas del pronóstico con sonido",
+  "notificationChannelPersistent": "Tiempo actual",
+  "notificationChannelPersistentDesc": "Tiempo actual en la barra de estado"
 }

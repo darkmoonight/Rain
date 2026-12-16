@@ -355,6 +355,12 @@ class TranslationsPtPt extends Translations with BaseTranslations<AppLocale, Tra
 	@override String get weather_charts => 'Gráficos meteorológicos';
 	@override String get widget_city => 'Cidade do widget';
 	@override String get widget_city_main => 'Localização atual';
+	@override String get notification_channel_forecast => 'Previsão Rain';
+	@override String get notification_channel_forecast_desc => 'Alertas de previsão sem som';
+	@override String get notification_channel_forecast_sound => 'Previsão Rain (som)';
+	@override String get notification_channel_forecast_sound_desc => 'Alertas de previsão com som';
+	@override String get notification_channel_persistent => 'Tempo atual';
+	@override String get notification_channel_persistent_desc => 'Tempo atual na barra de estado';
 }
 
 /// The flat map containing all translations for locale <pt-PT>.
@@ -681,6 +687,12 @@ extension on TranslationsPtPt {
 			'weather_charts' => 'Gráficos meteorológicos',
 			'widget_city' => 'Cidade do widget',
 			'widget_city_main' => 'Localização atual',
+			'notification_channel_forecast' => 'Previsão Rain',
+			'notification_channel_forecast_desc' => 'Alertas de previsão sem som',
+			'notification_channel_forecast_sound' => 'Previsão Rain (som)',
+			'notification_channel_forecast_sound_desc' => 'Alertas de previsão com som',
+			'notification_channel_persistent' => 'Tempo atual',
+			'notification_channel_persistent_desc' => 'Tempo atual na barra de estado',
 			_ => null,
 		};
 	}

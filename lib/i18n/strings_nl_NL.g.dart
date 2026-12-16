@@ -355,6 +355,12 @@ class TranslationsNlNl extends Translations with BaseTranslations<AppLocale, Tra
 	@override String get weather_charts => 'Weergrafieken';
 	@override String get widget_city => 'Widgetstad';
 	@override String get widget_city_main => 'Huidige locatie';
+	@override String get notification_channel_forecast => 'Rain-voorspelling';
+	@override String get notification_channel_forecast_desc => 'Weersvoorspellingsmeldingen zonder geluid';
+	@override String get notification_channel_forecast_sound => 'Rain-voorspelling (geluid)';
+	@override String get notification_channel_forecast_sound_desc => 'Weersvoorspellingsmeldingen met geluid';
+	@override String get notification_channel_persistent => 'Huidig weer';
+	@override String get notification_channel_persistent_desc => 'Huidig weer in de statusbalk';
 }
 
 /// The flat map containing all translations for locale <nl-NL>.
@@ -681,6 +687,12 @@ extension on TranslationsNlNl {
 			'weather_charts' => 'Weergrafieken',
 			'widget_city' => 'Widgetstad',
 			'widget_city_main' => 'Huidige locatie',
+			'notification_channel_forecast' => 'Rain-voorspelling',
+			'notification_channel_forecast_desc' => 'Weersvoorspellingsmeldingen zonder geluid',
+			'notification_channel_forecast_sound' => 'Rain-voorspelling (geluid)',
+			'notification_channel_forecast_sound_desc' => 'Weersvoorspellingsmeldingen met geluid',
+			'notification_channel_persistent' => 'Huidig weer',
+			'notification_channel_persistent_desc' => 'Huidig weer in de statusbalk',
 			_ => null,
 		};
 	}

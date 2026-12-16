@@ -355,6 +355,12 @@ class TranslationsKnIn extends Translations with BaseTranslations<AppLocale, Tra
 	@override String get weather_charts => 'ಹವಾಮಾನ ಚಾರ್ಟ್‌ಗಳು';
 	@override String get widget_city => 'ವಿಜೆಟ್ ನಗರ';
 	@override String get widget_city_main => 'ಪ್ರಸ್ತುತ ಸ್ಥಳ';
+	@override String get notification_channel_forecast => 'Rain ಮುನ್ಸೂಚನೆ';
+	@override String get notification_channel_forecast_desc => 'ಧ್ವನಿ ಇಲ್ಲದ ಹವಾಮಾನ ಎಚ್ಚರಿಕೆಗಳು';
+	@override String get notification_channel_forecast_sound => 'Rain ಮುನ್ಸೂಚನೆ (ಧ್ವನಿ)';
+	@override String get notification_channel_forecast_sound_desc => 'ಧ್ವನಿಯೊಂದಿಗೆ ಹವಾಮಾನ ಎಚ್ಚರಿಕೆಗಳು';
+	@override String get notification_channel_persistent => 'ಪ್ರಸ್ತುತ ಹವಾಮಾನ';
+	@override String get notification_channel_persistent_desc => 'ಸ್ಥಿತಿ ಪಟ್ಟಿಯಲ್ಲಿ ಪ್ರಸ್ತುತ ಹವಾಮಾನ';
 }
 
 /// The flat map containing all translations for locale <kn-IN>.
@@ -681,6 +687,12 @@ extension on TranslationsKnIn {
 			'weather_charts' => 'ಹವಾಮಾನ ಚಾರ್ಟ್‌ಗಳು',
 			'widget_city' => 'ವಿಜೆಟ್ ನಗರ',
 			'widget_city_main' => 'ಪ್ರಸ್ತುತ ಸ್ಥಳ',
+			'notification_channel_forecast' => 'Rain ಮುನ್ಸೂಚನೆ',
+			'notification_channel_forecast_desc' => 'ಧ್ವನಿ ಇಲ್ಲದ ಹವಾಮಾನ ಎಚ್ಚರಿಕೆಗಳು',
+			'notification_channel_forecast_sound' => 'Rain ಮುನ್ಸೂಚನೆ (ಧ್ವನಿ)',
+			'notification_channel_forecast_sound_desc' => 'ಧ್ವನಿಯೊಂದಿಗೆ ಹವಾಮಾನ ಎಚ್ಚರಿಕೆಗಳು',
+			'notification_channel_persistent' => 'ಪ್ರಸ್ತುತ ಹವಾಮಾನ',
+			'notification_channel_persistent_desc' => 'ಸ್ಥಿತಿ ಪಟ್ಟಿಯಲ್ಲಿ ಪ್ರಸ್ತುತ ಹವಾಮಾನ',
 			_ => null,
 		};
 	}

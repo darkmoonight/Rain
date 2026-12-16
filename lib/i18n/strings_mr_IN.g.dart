@@ -355,6 +355,12 @@ class TranslationsMrIn extends Translations with BaseTranslations<AppLocale, Tra
 	@override String get weather_charts => 'हवामान आलेख';
 	@override String get widget_city => 'विजेट शहर';
 	@override String get widget_city_main => 'सध्याचे स्थान';
+	@override String get notification_channel_forecast => 'Rain अंदाज';
+	@override String get notification_channel_forecast_desc => 'आवाज नसलेल्या हवामान सूचना';
+	@override String get notification_channel_forecast_sound => 'Rain अंदाज (आवाज)';
+	@override String get notification_channel_forecast_sound_desc => 'आवाजासह हवामान सूचना';
+	@override String get notification_channel_persistent => 'सध्याचे हवामान';
+	@override String get notification_channel_persistent_desc => 'स्टेटस बारमधील सध्याचे हवामान';
 }
 
 /// The flat map containing all translations for locale <mr-IN>.
@@ -681,6 +687,12 @@ extension on TranslationsMrIn {
 			'weather_charts' => 'हवामान आलेख',
 			'widget_city' => 'विजेट शहर',
 			'widget_city_main' => 'सध्याचे स्थान',
+			'notification_channel_forecast' => 'Rain अंदाज',
+			'notification_channel_forecast_desc' => 'आवाज नसलेल्या हवामान सूचना',
+			'notification_channel_forecast_sound' => 'Rain अंदाज (आवाज)',
+			'notification_channel_forecast_sound_desc' => 'आवाजासह हवामान सूचना',
+			'notification_channel_persistent' => 'सध्याचे हवामान',
+			'notification_channel_persistent_desc' => 'स्टेटस बारमधील सध्याचे हवामान',
 			_ => null,
 		};
 	}

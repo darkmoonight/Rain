@@ -355,6 +355,12 @@ class TranslationsDaDk extends Translations with BaseTranslations<AppLocale, Tra
 	@override String get weather_charts => 'Vejrgrafer';
 	@override String get widget_city => 'Widget-by';
 	@override String get widget_city_main => 'Nuværende placering';
+	@override String get notification_channel_forecast => 'Rain-vejrudsigt';
+	@override String get notification_channel_forecast_desc => 'Vejrudsigtsalarmer uden lyd';
+	@override String get notification_channel_forecast_sound => 'Rain-vejrudsigt (lyd)';
+	@override String get notification_channel_forecast_sound_desc => 'Vejrudsigtsalarmer med lyd';
+	@override String get notification_channel_persistent => 'Aktuelt vejr';
+	@override String get notification_channel_persistent_desc => 'Aktuelt vejr i statuslinjen';
 }
 
 /// The flat map containing all translations for locale <da-DK>.
@@ -681,6 +687,12 @@ extension on TranslationsDaDk {
 			'weather_charts' => 'Vejrgrafer',
 			'widget_city' => 'Widget-by',
 			'widget_city_main' => 'Nuværende placering',
+			'notification_channel_forecast' => 'Rain-vejrudsigt',
+			'notification_channel_forecast_desc' => 'Vejrudsigtsalarmer uden lyd',
+			'notification_channel_forecast_sound' => 'Rain-vejrudsigt (lyd)',
+			'notification_channel_forecast_sound_desc' => 'Vejrudsigtsalarmer med lyd',
+			'notification_channel_persistent' => 'Aktuelt vejr',
+			'notification_channel_persistent_desc' => 'Aktuelt vejr i statuslinjen',
 			_ => null,
 		};
 	}

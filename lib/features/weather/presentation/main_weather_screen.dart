@@ -60,8 +60,17 @@ class _MainWeatherScreenState extends ConsumerState<MainWeatherScreen> {
   /// Builds the refreshable main weather screen from [MainWeatherState].
   @override
   Widget build(BuildContext context) {
-    final state = ref.watch(mainWeatherNotifierProvider);
     final notifier = ref.read(mainWeatherNotifierProvider.notifier);
+    final (:isLoading, :mainWeather, :hourOfDay, :dayOfNow) = ref.watch(
+      mainWeatherNotifierProvider.select(
+        (s) => (
+          isLoading: s.isLoading,
+          mainWeather: s.mainWeather,
+          hourOfDay: s.hourOfDay,
+          dayOfNow: s.dayOfNow,
+        ),
+      ),
+    );
 
     ref.listen(mainWeatherNotifierProvider, (previous, next) {
       if (notifier.takeScrollToCurrentHourRequest()) {
@@ -81,52 +90,60 @@ class _MainWeatherScreenState extends ConsumerState<MainWeatherScreen> {
     return RefreshIndicator(
       onRefresh: notifier.refresh,
       child: Padding(
-        padding: const EdgeInsets.symmetric(horizontal: 10),
-        child: _buildBody(context, ref, state, notifier),
+        padding: const EdgeInsets.symmetric(
+          horizontal: AppConstants.screenInsetHorizontal,
+        ),
+        child: _buildBody(
+          context,
+          ref,
+          isLoading: isLoading,
+          mainWeather: mainWeather,
+          hourOfDay: hourOfDay,
+          dayOfNow: dayOfNow,
+          notifier: notifier,
+        ),
       ),
     );
   }
 
-  /// Renders loading, empty, or [WeatherDetailView] based on [state] and required forecast fields.
+  /// Renders loading, empty, or [WeatherDetailView] based on forecast fields.
   Widget _buildBody(
     BuildContext context,
-    WidgetRef ref,
-    MainWeatherState state,
-    MainWeatherNotifier notifier,
-  ) {
+    WidgetRef ref, {
+    required bool isLoading,
+    required WeatherForecast mainWeather,
+    required int hourOfDay,
+    required int dayOfNow,
+    required MainWeatherNotifier notifier,
+  }) {
     // Loading shimmer is controlled by MainWeatherNotifier: isLoading stays
     // false while stale cached forecast data is still displayable.
-    if (state.isLoading) {
+    if (isLoading) {
       return _loadingView();
     }
 
-    final mainWeather = state.mainWeather;
     if (!mainWeather.hasDisplayableForecast) {
       return _emptyView(context);
     }
 
     // Adapter: screen → detail widgets consume [SavedPlace], not raw Isar.
     final weatherCard = SavedPlace.fromForecast(mainWeather);
-    final hourOfDay = state.hourOfDay.clamp(0, mainWeather.time!.length - 1);
-    final dayOfNow = state.dayOfNow.clamp(0, mainWeather.timeDaily!.length - 1);
+    final hour = hourOfDay.clamp(0, mainWeather.time!.length - 1);
+    final day = dayOfNow.clamp(0, mainWeather.timeDaily!.length - 1);
 
-    if (mainWeather.dailyTempRangeAt(dayOfNow) == null) {
+    if (mainWeather.dailyTempRangeAt(day) == null) {
       return _emptyView(context);
     }
 
     return WeatherDetailView(
       weatherCard: weatherCard,
-      hourIndex: hourOfDay,
-      dayIndex: dayOfNow,
+      hourIndex: hour,
+      dayIndex: day,
       aqiStandard: ref.watch(settingsProvider.select((s) => s.aqiStandard)),
       itemScrollController: _itemScrollController,
       onHourSelected: notifier.setHourAndDay,
       showDailyTap: () => context.pushRouteUp(
-        DailyCardList(
-          weatherData: weatherCard,
-          dayIndex: dayOfNow,
-          hourIndex: hourOfDay,
-        ),
+        DailyCardList(weatherData: weatherCard, dayIndex: day, hourIndex: hour),
       ),
     );
   }

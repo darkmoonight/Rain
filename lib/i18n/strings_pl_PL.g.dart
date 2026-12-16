@@ -355,6 +355,12 @@ class TranslationsPlPl extends Translations with BaseTranslations<AppLocale, Tra
 	@override String get weather_charts => 'Wykresy pogody';
 	@override String get widget_city => 'Miasto widżetu';
 	@override String get widget_city_main => 'Bieżąca lokalizacja';
+	@override String get notification_channel_forecast => 'Prognoza Rain';
+	@override String get notification_channel_forecast_desc => 'Powiadomienia o prognozie bez dźwięku';
+	@override String get notification_channel_forecast_sound => 'Prognoza Rain (dźwięk)';
+	@override String get notification_channel_forecast_sound_desc => 'Powiadomienia o prognozie z dźwiękiem';
+	@override String get notification_channel_persistent => 'Aktualna pogoda';
+	@override String get notification_channel_persistent_desc => 'Aktualna pogoda na pasku stanu';
 }
 
 /// The flat map containing all translations for locale <pl-PL>.
@@ -681,6 +687,12 @@ extension on TranslationsPlPl {
 			'weather_charts' => 'Wykresy pogody',
 			'widget_city' => 'Miasto widżetu',
 			'widget_city_main' => 'Bieżąca lokalizacja',
+			'notification_channel_forecast' => 'Prognoza Rain',
+			'notification_channel_forecast_desc' => 'Powiadomienia o prognozie bez dźwięku',
+			'notification_channel_forecast_sound' => 'Prognoza Rain (dźwięk)',
+			'notification_channel_forecast_sound_desc' => 'Powiadomienia o prognozie z dźwiękiem',
+			'notification_channel_persistent' => 'Aktualna pogoda',
+			'notification_channel_persistent_desc' => 'Aktualna pogoda na pasku stanu',
 			_ => null,
 		};
 	}

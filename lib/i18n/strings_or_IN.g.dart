@@ -355,6 +355,12 @@ class TranslationsOrIn extends Translations with BaseTranslations<AppLocale, Tra
 	@override String get weather_charts => 'ପାଣିପାଗ ଚାର୍ଟ';
 	@override String get widget_city => 'ୱିଜେଟ୍ ସହର';
 	@override String get widget_city_main => 'ବର୍ତ୍ତମାନ ଅବସ୍ଥାନ';
+	@override String get notification_channel_forecast => 'Rain ପୂର୍ବାନୁମାନ';
+	@override String get notification_channel_forecast_desc => 'ଧ୍ୱନି ବିନା ପାଗ ସତର୍କତା';
+	@override String get notification_channel_forecast_sound => 'Rain ପୂର୍ବାନୁମାନ (ଧ୍ୱନି)';
+	@override String get notification_channel_forecast_sound_desc => 'ଧ୍ୱନି ସହିତ ପାଗ ସତର୍କତା';
+	@override String get notification_channel_persistent => 'ବର୍ତ୍ତମାନର ପାଗ';
+	@override String get notification_channel_persistent_desc => 'ଷ୍ଟାଟସ୍ ବାରରେ ବର୍ତ୍ତମାନର ପାଗ';
 }
 
 /// The flat map containing all translations for locale <or-IN>.
@@ -681,6 +687,12 @@ extension on TranslationsOrIn {
 			'weather_charts' => 'ପାଣିପାଗ ଚାର୍ଟ',
 			'widget_city' => 'ୱିଜେଟ୍ ସହର',
 			'widget_city_main' => 'ବର୍ତ୍ତମାନ ଅବସ୍ଥାନ',
+			'notification_channel_forecast' => 'Rain ପୂର୍ବାନୁମାନ',
+			'notification_channel_forecast_desc' => 'ଧ୍ୱନି ବିନା ପାଗ ସତର୍କତା',
+			'notification_channel_forecast_sound' => 'Rain ପୂର୍ବାନୁମାନ (ଧ୍ୱନି)',
+			'notification_channel_forecast_sound_desc' => 'ଧ୍ୱନି ସହିତ ପାଗ ସତର୍କତା',
+			'notification_channel_persistent' => 'ବର୍ତ୍ତମାନର ପାଗ',
+			'notification_channel_persistent_desc' => 'ଷ୍ଟାଟସ୍ ବାରରେ ବର୍ତ୍ତମାନର ପାଗ',
 			_ => null,
 		};
 	}

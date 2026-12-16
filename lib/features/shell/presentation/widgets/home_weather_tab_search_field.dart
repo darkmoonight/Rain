@@ -26,18 +26,14 @@ class HomeWeatherTabSearchField extends ConsumerWidget {
       optionsWidth: 250,
       onSelected: (selection) async {
         if (!selection.hasCoordinates) return;
-        await ref.read(mainWeatherNotifierProvider.notifier).deleteAll(true);
         await ref
-            .read(mainWeatherNotifierProvider.notifier)
-            .getLocation(
-              selection.latitude!,
-              selection.longitude!,
-              selection.admin1 ?? '',
-              selection.name ?? '',
+            .read(mainCitiesSyncProvider)
+            .setMainLocation(
+              latitude: selection.latitude!,
+              longitude: selection.longitude!,
+              district: selection.admin1 ?? '',
+              city: selection.name ?? '',
             );
-        await ref
-            .read(citiesNotifierProvider.notifier)
-            .upsertDefaultFromMain(disableGps: true);
         onClose();
       },
       fieldViewBuilder: (context, _, _, _) => TextField(

@@ -223,18 +223,13 @@ mixin _MainWeatherLocationOps on _MainWeatherNotifierCore {
     if (!ref.mounted || _queue.isCancelled) return;
     // Only GPS paths pass [syncCities]; manual city pick syncs from UI.
     if (syncCities) {
-      final citiesNotifier = ref.read(citiesNotifierProvider.notifier);
-      // Ensure list is loaded so we do not create a duplicate when cards exist
-      // but the provider has not finished its initial cache read yet.
-      await citiesNotifier.loadFromCache();
-      if (!ref.mounted || _queue.isCancelled) return;
-      final allowCreate =
-          createCitiesCard && ref.read(citiesNotifierProvider).cards.isEmpty;
-      await citiesNotifier.upsertDefaultFromMain(
-        forecast: weather,
-        location: location,
-        createIfMissing: allowCreate,
-      );
+      await ref
+          .read(mainCitiesSyncProvider)
+          .syncCitiesAfterGpsWrite(
+            forecast: weather,
+            location: location,
+            createCitiesCard: createCitiesCard,
+          );
     }
   }
 

@@ -355,6 +355,12 @@ class TranslationsItIt extends Translations with BaseTranslations<AppLocale, Tra
 	@override String get weather_charts => 'Grafici meteo';
 	@override String get widget_city => 'Città del widget';
 	@override String get widget_city_main => 'Posizione attuale';
+	@override String get notification_channel_forecast => 'Previsioni Rain';
+	@override String get notification_channel_forecast_desc => 'Avvisi meteo senza suono';
+	@override String get notification_channel_forecast_sound => 'Previsioni Rain (suono)';
+	@override String get notification_channel_forecast_sound_desc => 'Avvisi meteo con suono';
+	@override String get notification_channel_persistent => 'Meteo attuale';
+	@override String get notification_channel_persistent_desc => 'Meteo attuale nella barra di stato';
 }
 
 /// The flat map containing all translations for locale <it-IT>.
@@ -681,6 +687,12 @@ extension on TranslationsItIt {
 			'weather_charts' => 'Grafici meteo',
 			'widget_city' => 'Città del widget',
 			'widget_city_main' => 'Posizione attuale',
+			'notification_channel_forecast' => 'Previsioni Rain',
+			'notification_channel_forecast_desc' => 'Avvisi meteo senza suono',
+			'notification_channel_forecast_sound' => 'Previsioni Rain (suono)',
+			'notification_channel_forecast_sound_desc' => 'Avvisi meteo con suono',
+			'notification_channel_persistent' => 'Meteo attuale',
+			'notification_channel_persistent_desc' => 'Meteo attuale nella barra di stato',
 			_ => null,
 		};
 	}

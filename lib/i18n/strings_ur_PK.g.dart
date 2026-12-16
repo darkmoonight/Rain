@@ -355,6 +355,12 @@ class TranslationsUrPk extends Translations with BaseTranslations<AppLocale, Tra
 	@override String get weather_charts => 'موسم کے چارٹس';
 	@override String get widget_city => 'وجٹ شہر';
 	@override String get widget_city_main => 'موجودہ مقام';
+	@override String get notification_channel_forecast => 'Rain پیشن گوئی';
+	@override String get notification_channel_forecast_desc => 'بغیر آواز موسم کی اطلاعات';
+	@override String get notification_channel_forecast_sound => 'Rain پیشن گوئی (آواز)';
+	@override String get notification_channel_forecast_sound_desc => 'آواز کے ساتھ موسم کی اطلاعات';
+	@override String get notification_channel_persistent => 'موجودہ موسم';
+	@override String get notification_channel_persistent_desc => 'اسٹیٹس بار میں موجودہ موسم';
 }
 
 /// The flat map containing all translations for locale <ur-PK>.
@@ -681,6 +687,12 @@ extension on TranslationsUrPk {
 			'weather_charts' => 'موسم کے چارٹس',
 			'widget_city' => 'وجٹ شہر',
 			'widget_city_main' => 'موجودہ مقام',
+			'notification_channel_forecast' => 'Rain پیشن گوئی',
+			'notification_channel_forecast_desc' => 'بغیر آواز موسم کی اطلاعات',
+			'notification_channel_forecast_sound' => 'Rain پیشن گوئی (آواز)',
+			'notification_channel_forecast_sound_desc' => 'آواز کے ساتھ موسم کی اطلاعات',
+			'notification_channel_persistent' => 'موجودہ موسم',
+			'notification_channel_persistent_desc' => 'اسٹیٹس بار میں موجودہ موسم',
 			_ => null,
 		};
 	}

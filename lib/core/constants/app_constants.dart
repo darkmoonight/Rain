@@ -110,6 +110,15 @@ class AppConstants {
   static const double cardPaddingHorizontal = 10.0;
   static const double cardPaddingVertical = 5.0;
 
+  /// Common horizontal inset used by list screens and weather cards.
+  static const double screenInsetHorizontal = 10.0;
+
+  /// Trailing inset for swipe-to-delete affordances on city cards.
+  static const double dismissIconInset = 15.0;
+
+  /// Extra bottom inset below map FAB when a card overlay is visible.
+  static const double mapCardFabClearance = 20.0;
+
   /// Hides the widget shape layer on Android when saved as a custom background.
   static const String transparentWidgetColorHex = '#00000000';
 

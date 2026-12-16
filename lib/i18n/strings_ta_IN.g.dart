@@ -355,6 +355,12 @@ class TranslationsTaIn extends Translations with BaseTranslations<AppLocale, Tra
 	@override String get weather_charts => 'வானிலை வரைபடங்கள்';
 	@override String get widget_city => 'விட்ஜெட் நகரம்';
 	@override String get widget_city_main => 'தற்போதைய இடம்';
+	@override String get notification_channel_forecast => 'Rain முன்னறிவிப்பு';
+	@override String get notification_channel_forecast_desc => 'ஒலி இல்லாத வானிலை எச்சரிக்கைகள்';
+	@override String get notification_channel_forecast_sound => 'Rain முன்னறிவிப்பு (ஒலி)';
+	@override String get notification_channel_forecast_sound_desc => 'ஒலியுடன் வானிலை எச்சரிக்கைகள்';
+	@override String get notification_channel_persistent => 'தற்போதைய வானிலை';
+	@override String get notification_channel_persistent_desc => 'நிலைப்பட்டியில் தற்போதைய வானிலை';
 }
 
 /// The flat map containing all translations for locale <ta-IN>.
@@ -681,6 +687,12 @@ extension on TranslationsTaIn {
 			'weather_charts' => 'வானிலை வரைபடங்கள்',
 			'widget_city' => 'விட்ஜெட் நகரம்',
 			'widget_city_main' => 'தற்போதைய இடம்',
+			'notification_channel_forecast' => 'Rain முன்னறிவிப்பு',
+			'notification_channel_forecast_desc' => 'ஒலி இல்லாத வானிலை எச்சரிக்கைகள்',
+			'notification_channel_forecast_sound' => 'Rain முன்னறிவிப்பு (ஒலி)',
+			'notification_channel_forecast_sound_desc' => 'ஒலியுடன் வானிலை எச்சரிக்கைகள்',
+			'notification_channel_persistent' => 'தற்போதைய வானிலை',
+			'notification_channel_persistent_desc' => 'நிலைப்பட்டியில் தற்போதைய வானிலை',
 			_ => null,
 		};
 	}

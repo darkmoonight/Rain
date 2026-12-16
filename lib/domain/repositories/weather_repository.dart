@@ -23,6 +23,9 @@ abstract class WeatherRepository {
   /// Whether any primary location cache row exists.
   Future<bool> hasLocationCache();
 
+  /// Whether the main weather forecast cache has no usable rows.
+  Future<bool> isMainWeatherEmpty();
+
   /// Reads the locally stored main weather and location caches.
   Future<({WeatherForecast? weather, GeoPlace? location})> readCache();
 

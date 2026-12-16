@@ -355,6 +355,12 @@ class TranslationsAsIn extends Translations with BaseTranslations<AppLocale, Tra
 	@override String get weather_charts => 'বতৰৰ চাৰ্ট';
 	@override String get widget_city => 'ৱিজেট চহৰ';
 	@override String get widget_city_main => 'বৰ্তমান অৱস্থান';
+	@override String get notification_channel_forecast => 'Rain পূৰ্বানুমান';
+	@override String get notification_channel_forecast_desc => 'শব্দ নোহোৱা বতৰৰ সতৰ্কবাণী';
+	@override String get notification_channel_forecast_sound => 'Rain পূৰ্বানুমান (শব্দ)';
+	@override String get notification_channel_forecast_sound_desc => 'শব্দসহ বতৰৰ সতৰ্কবাণী';
+	@override String get notification_channel_persistent => 'বৰ্তমানৰ বতৰ';
+	@override String get notification_channel_persistent_desc => 'ষ্টেটাছ বাৰত বৰ্তমানৰ বতৰ';
 }
 
 /// The flat map containing all translations for locale <as-IN>.
@@ -681,6 +687,12 @@ extension on TranslationsAsIn {
 			'weather_charts' => 'বতৰৰ চাৰ্ট',
 			'widget_city' => 'ৱিজেট চহৰ',
 			'widget_city_main' => 'বৰ্তমান অৱস্থান',
+			'notification_channel_forecast' => 'Rain পূৰ্বানুমান',
+			'notification_channel_forecast_desc' => 'শব্দ নোহোৱা বতৰৰ সতৰ্কবাণী',
+			'notification_channel_forecast_sound' => 'Rain পূৰ্বানুমান (শব্দ)',
+			'notification_channel_forecast_sound_desc' => 'শব্দসহ বতৰৰ সতৰ্কবাণী',
+			'notification_channel_persistent' => 'বৰ্তমানৰ বতৰ',
+			'notification_channel_persistent_desc' => 'ষ্টেটাছ বাৰত বৰ্তমানৰ বতৰ',
 			_ => null,
 		};
 	}

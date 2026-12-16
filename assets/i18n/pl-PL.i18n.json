@@ -314,5 +314,11 @@
   "temperature": "Temperatura",
   "weatherCharts": "Wykresy pogody",
   "widgetCity": "Miasto widżetu",
-  "widgetCityMain": "Bieżąca lokalizacja"
+  "widgetCityMain": "Bieżąca lokalizacja",
+  "notificationChannelForecast": "Prognoza Rain",
+  "notificationChannelForecastDesc": "Powiadomienia o prognozie bez dźwięku",
+  "notificationChannelForecastSound": "Prognoza Rain (dźwięk)",
+  "notificationChannelForecastSoundDesc": "Powiadomienia o prognozie z dźwiękiem",
+  "notificationChannelPersistent": "Aktualna pogoda",
+  "notificationChannelPersistentDesc": "Aktualna pogoda na pasku stanu"
 }

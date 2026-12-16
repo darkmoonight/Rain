@@ -314,5 +314,11 @@
   "temperature": "তাপমাত্রা",
   "weatherCharts": "আবহাওয়ার চার্ট",
   "widgetCity": "উইজেট শহর",
-  "widgetCityMain": "বর্তমান অবস্থান"
+  "widgetCityMain": "বর্তমান অবস্থান",
+  "notificationChannelForecast": "Rain পূর্বাভাস",
+  "notificationChannelForecastDesc": "শব্দ ছাড়া আবহাওয়ার সতর্কতা",
+  "notificationChannelForecastSound": "Rain পূর্বাভাস (শব্দ)",
+  "notificationChannelForecastSoundDesc": "শব্দসহ আবহাওয়ার সতর্কতা",
+  "notificationChannelPersistent": "বর্তমান আবহাওয়া",
+  "notificationChannelPersistentDesc": "স্ট্যাটাস বারে বর্তমান আবহাওয়া"
 }

@@ -355,6 +355,12 @@ class TranslationsCsCz extends Translations with BaseTranslations<AppLocale, Tra
 	@override String get weather_charts => 'Grafy počasí';
 	@override String get widget_city => 'Město widgetu';
 	@override String get widget_city_main => 'Aktuální poloha';
+	@override String get notification_channel_forecast => 'Předpověď Rain';
+	@override String get notification_channel_forecast_desc => 'Upozornění na předpověď bez zvuku';
+	@override String get notification_channel_forecast_sound => 'Předpověď Rain (zvuk)';
+	@override String get notification_channel_forecast_sound_desc => 'Upozornění na předpověď se zvukem';
+	@override String get notification_channel_persistent => 'Aktuální počasí';
+	@override String get notification_channel_persistent_desc => 'Aktuální počasí ve stavovém řádku';
 }
 
 /// The flat map containing all translations for locale <cs-CZ>.
@@ -681,6 +687,12 @@ extension on TranslationsCsCz {
 			'weather_charts' => 'Grafy počasí',
 			'widget_city' => 'Město widgetu',
 			'widget_city_main' => 'Aktuální poloha',
+			'notification_channel_forecast' => 'Předpověď Rain',
+			'notification_channel_forecast_desc' => 'Upozornění na předpověď bez zvuku',
+			'notification_channel_forecast_sound' => 'Předpověď Rain (zvuk)',
+			'notification_channel_forecast_sound_desc' => 'Upozornění na předpověď se zvukem',
+			'notification_channel_persistent' => 'Aktuální počasí',
+			'notification_channel_persistent_desc' => 'Aktuální počasí ve stavovém řádku',
 			_ => null,
 		};
 	}

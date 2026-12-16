@@ -24,7 +24,8 @@ class AqiHelper {
   /// Pollutants shown in the summary card, in display order.
   static const pollutantKeys = ['pm25', 'pm10', 'ozone', 'no2', 'so2', 'co'];
 
-  static const _euColors = [
+  /// European AQI band colors (good → extremely poor).
+  static const euBandColors = [
     Color(0xFF5DB88A),
     Color(0xFF9BB86A),
     Color(0xFFD4B84A),
@@ -33,7 +34,8 @@ class AqiHelper {
     Color(0xFFC45C5C),
   ];
 
-  static const _usColors = [
+  /// US AQI band colors (good → hazardous).
+  static const usBandColors = [
     Color(0xFF5CB85C),
     Color(0xFFC9B84A),
     Color(0xFFD9A05C),
@@ -41,6 +43,9 @@ class AqiHelper {
     Color(0xFFB07AB8),
     Color(0xFFB85555),
   ];
+
+  static const _euColors = euBandColors;
+  static const _usColors = usBandColors;
 
   static const _euThresholds = [20.0, 40.0, 60.0, 80.0, 100.0];
   static const _usThresholds = [50.0, 100.0, 150.0, 200.0, 300.0];

@@ -314,5 +314,11 @@
   "temperature": "Temperatuur",
   "weatherCharts": "Weergrafieken",
   "widgetCity": "Widgetstad",
-  "widgetCityMain": "Huidige locatie"
+  "widgetCityMain": "Huidige locatie",
+  "notificationChannelForecast": "Rain-voorspelling",
+  "notificationChannelForecastDesc": "Weersvoorspellingsmeldingen zonder geluid",
+  "notificationChannelForecastSound": "Rain-voorspelling (geluid)",
+  "notificationChannelForecastSoundDesc": "Weersvoorspellingsmeldingen met geluid",
+  "notificationChannelPersistent": "Huidig weer",
+  "notificationChannelPersistentDesc": "Huidig weer in de statusbalk"
 }

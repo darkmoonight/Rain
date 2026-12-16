@@ -314,5 +314,11 @@
   "temperature": "درجہ حرارت",
   "weatherCharts": "موسم کے چارٹس",
   "widgetCity": "وجٹ شہر",
-  "widgetCityMain": "موجودہ مقام"
+  "widgetCityMain": "موجودہ مقام",
+  "notificationChannelForecast": "Rain پیشن گوئی",
+  "notificationChannelForecastDesc": "بغیر آواز موسم کی اطلاعات",
+  "notificationChannelForecastSound": "Rain پیشن گوئی (آواز)",
+  "notificationChannelForecastSoundDesc": "آواز کے ساتھ موسم کی اطلاعات",
+  "notificationChannelPersistent": "موجودہ موسم",
+  "notificationChannelPersistentDesc": "اسٹیٹس بار میں موجودہ موسم"
 }

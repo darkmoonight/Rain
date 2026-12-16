@@ -314,5 +314,11 @@
   "temperature": "温度",
   "weatherCharts": "天气图表",
   "widgetCity": "小组件城市",
-  "widgetCityMain": "当前位置"
+  "widgetCityMain": "当前位置",
+  "notificationChannelForecast": "Rain 预报",
+  "notificationChannelForecastDesc": "无声天气预报提醒",
+  "notificationChannelForecastSound": "Rain 预报（声音）",
+  "notificationChannelForecastSoundDesc": "带声音的天气预报提醒",
+  "notificationChannelPersistent": "当前天气",
+  "notificationChannelPersistentDesc": "状态栏中的当前天气"
 }

@@ -314,5 +314,11 @@
   "temperature": "താപനില",
   "weatherCharts": "കാലാവസ്ഥ ചാർട്ടുകൾ",
   "widgetCity": "വിഡ്ജറ്റ് നഗരം",
-  "widgetCityMain": "നിലവിലെ സ്ഥാനം"
+  "widgetCityMain": "നിലവിലെ സ്ഥാനം",
+  "notificationChannelForecast": "Rain കാലാവസ്ഥാ പ്രവചനം",
+  "notificationChannelForecastDesc": "ശബ്ദമില്ലാത്ത കാലാവസ്ഥാ അലേർട്ടുകൾ",
+  "notificationChannelForecastSound": "Rain കാലാവസ്ഥാ പ്രവചനം (ശബ്ദം)",
+  "notificationChannelForecastSoundDesc": "ശബ്ദത്തോടെയുള്ള കാലാവസ്ഥാ അലേർട്ടുകൾ",
+  "notificationChannelPersistent": "നിലവിലെ കാലാവസ്ഥ",
+  "notificationChannelPersistentDesc": "സ്റ്റാറ്റസ് ബാറിലെ നിലവിലെ കാലാവസ്ഥ"
 }

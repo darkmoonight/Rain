@@ -314,5 +314,11 @@
   "temperature": "Sıcaklık",
   "weatherCharts": "Hava durumu grafikleri",
   "widgetCity": "Widget şehri",
-  "widgetCityMain": "Mevcut konum"
+  "widgetCityMain": "Mevcut konum",
+  "notificationChannelForecast": "Rain Tahmin",
+  "notificationChannelForecastDesc": "Sessiz hava durumu uyarıları",
+  "notificationChannelForecastSound": "Rain Tahmin (ses)",
+  "notificationChannelForecastSoundDesc": "Sesli hava durumu uyarıları",
+  "notificationChannelPersistent": "Güncel hava",
+  "notificationChannelPersistentDesc": "Durum çubuğunda güncel hava durumu"
 }

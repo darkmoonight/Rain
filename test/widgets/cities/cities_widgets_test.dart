@@ -95,7 +95,9 @@ void main() {
           child: Scaffold(
             body: Column(
               children: [
-                const Expanded(child: PlaceCardList(searchCity: '')),
+                Expanded(
+                  child: PlaceCardList(cards: [card], searchCity: ''),
+                ),
                 Consumer(
                   builder: (context, ref, _) {
                     final cities = ref.watch(citiesNotifierProvider);
@@ -141,7 +143,9 @@ void main() {
 
       await pumpRainWidget(
         tester,
-        const Scaffold(body: PlaceCardList(searchCity: 'berlin')),
+        Scaffold(
+          body: PlaceCardList(cards: [moscow, berlin], searchCity: 'berlin'),
+        ),
         bootstrap: ctx.bootstrap,
         overrides: [
           citiesNotifierProvider.overrideWith(
@@ -158,7 +162,9 @@ void main() {
     testWidgets('renders cards from notifier state', (tester) async {
       await pumpRainWidget(
         tester,
-        const Scaffold(body: PlaceCardList(searchCity: '')),
+        Scaffold(
+          body: PlaceCardList(cards: [completeSavedPlace()], searchCity: ''),
+        ),
         bootstrap: ctx.bootstrap,
         overrides: [
           citiesNotifierProvider.overrideWith(_TestCitiesNotifier.new),

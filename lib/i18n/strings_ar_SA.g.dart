@@ -355,6 +355,12 @@ class TranslationsArSa extends Translations with BaseTranslations<AppLocale, Tra
 	@override String get weather_charts => 'رسوم الطقس البيانية';
 	@override String get widget_city => 'مدينة الأداة';
 	@override String get widget_city_main => 'الموقع الحالي';
+	@override String get notification_channel_forecast => 'توقعات Rain';
+	@override String get notification_channel_forecast_desc => 'تنبيهات الطقس بدون صوت';
+	@override String get notification_channel_forecast_sound => 'توقعات Rain (صوت)';
+	@override String get notification_channel_forecast_sound_desc => 'تنبيهات الطقس مع صوت';
+	@override String get notification_channel_persistent => 'الطقس الحالي';
+	@override String get notification_channel_persistent_desc => 'الطقس الحالي في شريط الحالة';
 }
 
 /// The flat map containing all translations for locale <ar-SA>.
@@ -681,6 +687,12 @@ extension on TranslationsArSa {
 			'weather_charts' => 'رسوم الطقس البيانية',
 			'widget_city' => 'مدينة الأداة',
 			'widget_city_main' => 'الموقع الحالي',
+			'notification_channel_forecast' => 'توقعات Rain',
+			'notification_channel_forecast_desc' => 'تنبيهات الطقس بدون صوت',
+			'notification_channel_forecast_sound' => 'توقعات Rain (صوت)',
+			'notification_channel_forecast_sound_desc' => 'تنبيهات الطقس مع صوت',
+			'notification_channel_persistent' => 'الطقس الحالي',
+			'notification_channel_persistent_desc' => 'الطقس الحالي في شريط الحالة',
 			_ => null,
 		};
 	}

@@ -355,6 +355,12 @@ class TranslationsRoRo extends Translations with BaseTranslations<AppLocale, Tra
 	@override String get weather_charts => 'Grafice meteo';
 	@override String get widget_city => 'Orașul widgetului';
 	@override String get widget_city_main => 'Locația curentă';
+	@override String get notification_channel_forecast => 'Prognoza Rain';
+	@override String get notification_channel_forecast_desc => 'Alerte meteo fără sunet';
+	@override String get notification_channel_forecast_sound => 'Prognoza Rain (sunet)';
+	@override String get notification_channel_forecast_sound_desc => 'Alerte meteo cu sunet';
+	@override String get notification_channel_persistent => 'Vremea actuală';
+	@override String get notification_channel_persistent_desc => 'Vremea actuală în bara de stare';
 }
 
 /// The flat map containing all translations for locale <ro-RO>.
@@ -681,6 +687,12 @@ extension on TranslationsRoRo {
 			'weather_charts' => 'Grafice meteo',
 			'widget_city' => 'Orașul widgetului',
 			'widget_city_main' => 'Locația curentă',
+			'notification_channel_forecast' => 'Prognoza Rain',
+			'notification_channel_forecast_desc' => 'Alerte meteo fără sunet',
+			'notification_channel_forecast_sound' => 'Prognoza Rain (sunet)',
+			'notification_channel_forecast_sound_desc' => 'Alerte meteo cu sunet',
+			'notification_channel_persistent' => 'Vremea actuală',
+			'notification_channel_persistent_desc' => 'Vremea actuală în bara de stare',
 			_ => null,
 		};
 	}

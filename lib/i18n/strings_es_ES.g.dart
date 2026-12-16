@@ -355,6 +355,12 @@ class TranslationsEsEs extends Translations with BaseTranslations<AppLocale, Tra
 	@override String get weather_charts => 'Gráficos del tiempo';
 	@override String get widget_city => 'Ciudad del widget';
 	@override String get widget_city_main => 'Ubicación actual';
+	@override String get notification_channel_forecast => 'Pronóstico Rain';
+	@override String get notification_channel_forecast_desc => 'Alertas del pronóstico sin sonido';
+	@override String get notification_channel_forecast_sound => 'Pronóstico Rain (sonido)';
+	@override String get notification_channel_forecast_sound_desc => 'Alertas del pronóstico con sonido';
+	@override String get notification_channel_persistent => 'Tiempo actual';
+	@override String get notification_channel_persistent_desc => 'Tiempo actual en la barra de estado';
 }
 
 /// The flat map containing all translations for locale <es-ES>.
@@ -681,6 +687,12 @@ extension on TranslationsEsEs {
 			'weather_charts' => 'Gráficos del tiempo',
 			'widget_city' => 'Ciudad del widget',
 			'widget_city_main' => 'Ubicación actual',
+			'notification_channel_forecast' => 'Pronóstico Rain',
+			'notification_channel_forecast_desc' => 'Alertas del pronóstico sin sonido',
+			'notification_channel_forecast_sound' => 'Pronóstico Rain (sonido)',
+			'notification_channel_forecast_sound_desc' => 'Alertas del pronóstico con sonido',
+			'notification_channel_persistent' => 'Tiempo actual',
+			'notification_channel_persistent_desc' => 'Tiempo actual en la barra de estado',
 			_ => null,
 		};
 	}

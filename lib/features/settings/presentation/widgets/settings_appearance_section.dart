@@ -28,7 +28,22 @@ class _SettingsAppearanceSectionState
   Widget build(BuildContext context) {
     ref.watch(settingsRevisionProvider);
     ref.watch(themeModeProvider);
-    final settings = ref.watch(settingsProvider);
+    final settings = ref.watch(
+      settingsProvider.select(
+        (s) => (
+          theme: s.theme,
+          amoledTheme: s.amoledTheme,
+          materialColor: s.materialColor,
+          colorPalette: s.colorPalette,
+          appFont: s.appFont,
+          weatherIconTheme: s.weatherIconTheme,
+          largeElement: s.largeElement,
+          hideWeatherCharts: s.hideWeatherCharts,
+        ),
+      ),
+    );
+    // Catalog helpers still take [AppSettings]; read full snapshot on demand.
+    AppSettings fullSettings() => ref.read(settingsProvider);
 
     return SettingsSection(
       title: 'appearance',
@@ -56,7 +71,8 @@ class _SettingsAppearanceSectionState
             await ref.read(themeModeProvider.notifier).saveMaterialTheme(value);
           },
         ),
-        if (!settings.materialColor) _buildColorPaletteTile(context, settings),
+        if (!settings.materialColor)
+          _buildColorPaletteTile(context, fullSettings()),
         SettingsSwitchTile(
           leading: const Icon(IconsaxPlusLinear.additem),
           title: 'largeElement',
@@ -78,7 +94,8 @@ class _SettingsAppearanceSectionState
           },
         ),
         for (final def in settingAppearanceCatalogPickers)
-          if (def.titleKey != 'colorPalette') _buildCatalogTile(settings, def),
+          if (def.titleKey != 'colorPalette')
+            _buildCatalogTile(fullSettings(), def),
       ],
     );
   }

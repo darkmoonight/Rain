@@ -314,5 +314,11 @@
   "temperature": "ఉష్ణోగ్రత",
   "weatherCharts": "వాతావరణ చార్ట్‌లు",
   "widgetCity": "విడ్జెట్ నగరం",
-  "widgetCityMain": "ప్రస్తుత స్థానం"
+  "widgetCityMain": "ప్రస్తుత స్థానం",
+  "notificationChannelForecast": "Rain వాతావరణ సూచన",
+  "notificationChannelForecastDesc": "ధ్వని లేని వాతావరణ హెచ్చరికలు",
+  "notificationChannelForecastSound": "Rain వాతావరణ సూచన (ధ్వని)",
+  "notificationChannelForecastSoundDesc": "ధ్వనితో వాతావరణ హెచ్చరికలు",
+  "notificationChannelPersistent": "ప్రస్తుత వాతావరణం",
+  "notificationChannelPersistentDesc": "స్థితి పట్టీలో ప్రస్తుత వాతావరణం"
 }

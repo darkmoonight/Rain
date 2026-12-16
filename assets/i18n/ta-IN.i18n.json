@@ -314,5 +314,11 @@
   "temperature": "வெப்பநிலை",
   "weatherCharts": "வானிலை வரைபடங்கள்",
   "widgetCity": "விட்ஜெட் நகரம்",
-  "widgetCityMain": "தற்போதைய இடம்"
+  "widgetCityMain": "தற்போதைய இடம்",
+  "notificationChannelForecast": "Rain முன்னறிவிப்பு",
+  "notificationChannelForecastDesc": "ஒலி இல்லாத வானிலை எச்சரிக்கைகள்",
+  "notificationChannelForecastSound": "Rain முன்னறிவிப்பு (ஒலி)",
+  "notificationChannelForecastSoundDesc": "ஒலியுடன் வானிலை எச்சரிக்கைகள்",
+  "notificationChannelPersistent": "தற்போதைய வானிலை",
+  "notificationChannelPersistentDesc": "நிலைப்பட்டியில் தற்போதைய வானிலை"
 }

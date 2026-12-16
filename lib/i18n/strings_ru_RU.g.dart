@@ -355,6 +355,12 @@ class TranslationsRuRu extends Translations with BaseTranslations<AppLocale, Tra
 	@override String get weather_charts => 'Графики погоды';
 	@override String get widget_city => 'Город виджета';
 	@override String get widget_city_main => 'Текущее местоположение';
+	@override String get notification_channel_forecast => 'Прогноз Rain';
+	@override String get notification_channel_forecast_desc => 'Уведомления о прогнозе без звука';
+	@override String get notification_channel_forecast_sound => 'Прогноз Rain (звук)';
+	@override String get notification_channel_forecast_sound_desc => 'Уведомления о прогнозе со звуком';
+	@override String get notification_channel_persistent => 'Погода сейчас';
+	@override String get notification_channel_persistent_desc => 'Текущая погода в строке состояния';
 }
 
 /// The flat map containing all translations for locale <ru-RU>.
@@ -681,6 +687,12 @@ extension on TranslationsRuRu {
 			'weather_charts' => 'Графики погоды',
 			'widget_city' => 'Город виджета',
 			'widget_city_main' => 'Текущее местоположение',
+			'notification_channel_forecast' => 'Прогноз Rain',
+			'notification_channel_forecast_desc' => 'Уведомления о прогнозе без звука',
+			'notification_channel_forecast_sound' => 'Прогноз Rain (звук)',
+			'notification_channel_forecast_sound_desc' => 'Уведомления о прогнозе со звуком',
+			'notification_channel_persistent' => 'Погода сейчас',
+			'notification_channel_persistent_desc' => 'Текущая погода в строке состояния',
 			_ => null,
 		};
 	}

@@ -314,5 +314,11 @@
   "temperature": "درجة الحرارة",
   "weatherCharts": "رسوم الطقس البيانية",
   "widgetCity": "مدينة الأداة",
-  "widgetCityMain": "الموقع الحالي"
+  "widgetCityMain": "الموقع الحالي",
+  "notificationChannelForecast": "توقعات Rain",
+  "notificationChannelForecastDesc": "تنبيهات الطقس بدون صوت",
+  "notificationChannelForecastSound": "توقعات Rain (صوت)",
+  "notificationChannelForecastSoundDesc": "تنبيهات الطقس مع صوت",
+  "notificationChannelPersistent": "الطقس الحالي",
+  "notificationChannelPersistentDesc": "الطقس الحالي في شريط الحالة"
 }

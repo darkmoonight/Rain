@@ -355,6 +355,12 @@ class TranslationsMlIn extends Translations with BaseTranslations<AppLocale, Tra
 	@override String get weather_charts => 'കാലാവസ്ഥ ചാർട്ടുകൾ';
 	@override String get widget_city => 'വിഡ്ജറ്റ് നഗരം';
 	@override String get widget_city_main => 'നിലവിലെ സ്ഥാനം';
+	@override String get notification_channel_forecast => 'Rain കാലാവസ്ഥാ പ്രവചനം';
+	@override String get notification_channel_forecast_desc => 'ശബ്ദമില്ലാത്ത കാലാവസ്ഥാ അലേർട്ടുകൾ';
+	@override String get notification_channel_forecast_sound => 'Rain കാലാവസ്ഥാ പ്രവചനം (ശബ്ദം)';
+	@override String get notification_channel_forecast_sound_desc => 'ശബ്ദത്തോടെയുള്ള കാലാവസ്ഥാ അലേർട്ടുകൾ';
+	@override String get notification_channel_persistent => 'നിലവിലെ കാലാവസ്ഥ';
+	@override String get notification_channel_persistent_desc => 'സ്റ്റാറ്റസ് ബാറിലെ നിലവിലെ കാലാവസ്ഥ';
 }
 
 /// The flat map containing all translations for locale <ml-IN>.
@@ -681,6 +687,12 @@ extension on TranslationsMlIn {
 			'weather_charts' => 'കാലാവസ്ഥ ചാർട്ടുകൾ',
 			'widget_city' => 'വിഡ്ജറ്റ് നഗരം',
 			'widget_city_main' => 'നിലവിലെ സ്ഥാനം',
+			'notification_channel_forecast' => 'Rain കാലാവസ്ഥാ പ്രവചനം',
+			'notification_channel_forecast_desc' => 'ശബ്ദമില്ലാത്ത കാലാവസ്ഥാ അലേർട്ടുകൾ',
+			'notification_channel_forecast_sound' => 'Rain കാലാവസ്ഥാ പ്രവചനം (ശബ്ദം)',
+			'notification_channel_forecast_sound_desc' => 'ശബ്ദത്തോടെയുള്ള കാലാവസ്ഥാ അലേർട്ടുകൾ',
+			'notification_channel_persistent' => 'നിലവിലെ കാലാവസ്ഥ',
+			'notification_channel_persistent_desc' => 'സ്റ്റാറ്റസ് ബാറിലെ നിലവിലെ കാലാവസ്ഥ',
 			_ => null,
 		};
 	}

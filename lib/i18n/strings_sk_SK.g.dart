@@ -355,6 +355,12 @@ class TranslationsSkSk extends Translations with BaseTranslations<AppLocale, Tra
 	@override String get weather_charts => 'Grafy počasia';
 	@override String get widget_city => 'Mesto widgetu';
 	@override String get widget_city_main => 'Aktuálna poloha';
+	@override String get notification_channel_forecast => 'Predpoveď Rain';
+	@override String get notification_channel_forecast_desc => 'Upozornenia na predpoveď bez zvuku';
+	@override String get notification_channel_forecast_sound => 'Predpoveď Rain (zvuk)';
+	@override String get notification_channel_forecast_sound_desc => 'Upozornenia na predpoveď so zvukom';
+	@override String get notification_channel_persistent => 'Aktuálne počasie';
+	@override String get notification_channel_persistent_desc => 'Aktuálne počasie v stavovom riadku';
 }
 
 /// The flat map containing all translations for locale <sk-SK>.
@@ -681,6 +687,12 @@ extension on TranslationsSkSk {
 			'weather_charts' => 'Grafy počasia',
 			'widget_city' => 'Mesto widgetu',
 			'widget_city_main' => 'Aktuálna poloha',
+			'notification_channel_forecast' => 'Predpoveď Rain',
+			'notification_channel_forecast_desc' => 'Upozornenia na predpoveď bez zvuku',
+			'notification_channel_forecast_sound' => 'Predpoveď Rain (zvuk)',
+			'notification_channel_forecast_sound_desc' => 'Upozornenia na predpoveď so zvukom',
+			'notification_channel_persistent' => 'Aktuálne počasie',
+			'notification_channel_persistent_desc' => 'Aktuálne počasie v stavovom riadku',
 			_ => null,
 		};
 	}

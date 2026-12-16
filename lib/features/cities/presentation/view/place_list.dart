@@ -2,6 +2,7 @@ import 'package:material_ui/material_ui.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:iconsax_plus/iconsax_plus.dart';
 import 'package:rain/core/di/providers.dart';
+import 'package:rain/core/utils/show_snack_bar.dart';
 import 'package:rain/core/weather/cache_display_helper.dart';
 import 'package:rain/core/widgets/async_state_views.dart';
 import 'package:rain/core/widgets/text_form.dart';
@@ -47,7 +48,19 @@ class _PlaceListState extends ConsumerState<PlaceList> {
   /// Builds loading, error, empty, or filtered card list states.
   @override
   Widget build(BuildContext context) {
-    final cities = ref.watch(citiesNotifierProvider);
+    final cities = ref.watch(
+      citiesNotifierProvider.select(
+        (s) => (cards: s.cards, isLoading: s.isLoading, loadError: s.loadError),
+      ),
+    );
+    ref.listen(citiesNotifierProvider, (previous, next) {
+      if (next.userMessage != null &&
+          next.userMessageId != previous?.userMessageId) {
+        final message = next.userMessage!;
+        showSnackBar(message.key.tr, isError: message.isError);
+        ref.read(citiesNotifierProvider.notifier).clearUserMessage();
+      }
+    });
     final hasDisplayableCards = WeatherCardValidator.filterComplete(
       cities.cards,
     ).isNotEmpty;
@@ -99,7 +112,7 @@ class _PlaceListState extends ConsumerState<PlaceList> {
         Expanded(
           child: RefreshIndicator(
             onRefresh: _refreshAll,
-            child: PlaceCardList(searchCity: filter),
+            child: PlaceCardList(cards: cities.cards, searchCity: filter),
           ),
         ),
       ],

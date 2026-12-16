@@ -355,6 +355,12 @@ class TranslationsZhTw extends Translations with BaseTranslations<AppLocale, Tra
 	@override String get weather_charts => '天氣圖表';
 	@override String get widget_city => '小工具城市';
 	@override String get widget_city_main => '目前位置';
+	@override String get notification_channel_forecast => 'Rain 預報';
+	@override String get notification_channel_forecast_desc => '無聲天氣預報提醒';
+	@override String get notification_channel_forecast_sound => 'Rain 預報（聲音）';
+	@override String get notification_channel_forecast_sound_desc => '有聲音的天氣預報提醒';
+	@override String get notification_channel_persistent => '目前天氣';
+	@override String get notification_channel_persistent_desc => '狀態列中的目前天氣';
 }
 
 /// The flat map containing all translations for locale <zh-TW>.
@@ -681,6 +687,12 @@ extension on TranslationsZhTw {
 			'weather_charts' => '天氣圖表',
 			'widget_city' => '小工具城市',
 			'widget_city_main' => '目前位置',
+			'notification_channel_forecast' => 'Rain 預報',
+			'notification_channel_forecast_desc' => '無聲天氣預報提醒',
+			'notification_channel_forecast_sound' => 'Rain 預報（聲音）',
+			'notification_channel_forecast_sound_desc' => '有聲音的天氣預報提醒',
+			'notification_channel_persistent' => '目前天氣',
+			'notification_channel_persistent_desc' => '狀態列中的目前天氣',
 			_ => null,
 		};
 	}

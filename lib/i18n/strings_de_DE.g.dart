@@ -355,6 +355,12 @@ class TranslationsDeDe extends Translations with BaseTranslations<AppLocale, Tra
 	@override String get weather_charts => 'Wetterdiagramme';
 	@override String get widget_city => 'Widget-Stadt';
 	@override String get widget_city_main => 'Aktueller Standort';
+	@override String get notification_channel_forecast => 'Rain-Vorhersage';
+	@override String get notification_channel_forecast_desc => 'Wettervorhersage-Benachrichtigungen ohne Ton';
+	@override String get notification_channel_forecast_sound => 'Rain-Vorhersage (Ton)';
+	@override String get notification_channel_forecast_sound_desc => 'Wettervorhersage-Benachrichtigungen mit Ton';
+	@override String get notification_channel_persistent => 'Rain Aktuell';
+	@override String get notification_channel_persistent_desc => 'Aktuelles Wetter in der Statusleiste';
 }
 
 /// The flat map containing all translations for locale <de-DE>.
@@ -681,6 +687,12 @@ extension on TranslationsDeDe {
 			'weather_charts' => 'Wetterdiagramme',
 			'widget_city' => 'Widget-Stadt',
 			'widget_city_main' => 'Aktueller Standort',
+			'notification_channel_forecast' => 'Rain-Vorhersage',
+			'notification_channel_forecast_desc' => 'Wettervorhersage-Benachrichtigungen ohne Ton',
+			'notification_channel_forecast_sound' => 'Rain-Vorhersage (Ton)',
+			'notification_channel_forecast_sound_desc' => 'Wettervorhersage-Benachrichtigungen mit Ton',
+			'notification_channel_persistent' => 'Rain Aktuell',
+			'notification_channel_persistent_desc' => 'Aktuelles Wetter in der Statusleiste',
 			_ => null,
 		};
 	}

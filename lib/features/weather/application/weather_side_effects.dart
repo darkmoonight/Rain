@@ -14,13 +14,11 @@ class WeatherSideEffects {
 
   final Ref _ref;
 
-  /// Pushes home-widget payload from the open Isar instance.
+  /// Pushes home-widget payload via [WidgetSettingsService] (no direct Isar).
   Future<void> updateHomeWidgets() async {
     if (!Platform.isAndroid || !_ref.mounted) return;
     try {
-      await _ref
-          .read(homeWidgetServiceProvider)
-          .updateFromIsar(_ref.read(isarProvider));
+      await _ref.read(widgetSettingsServiceProvider).refreshWidgets();
     } catch (e, st) {
       debugLogError('WeatherSideEffects.updateHomeWidgets', e, st);
     }

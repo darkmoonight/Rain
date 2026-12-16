@@ -314,5 +314,11 @@
   "temperature": "ਤਾਪਮਾਨ",
   "weatherCharts": "ਮੌਸਮ ਚਾਰਟ",
   "widgetCity": "ਵਿਜਟ ਸ਼ਹਿਰ",
-  "widgetCityMain": "ਮੌਜੂਦਾ ਸਥਾਨ"
+  "widgetCityMain": "ਮੌਜੂਦਾ ਸਥਾਨ",
+  "notificationChannelForecast": "Rain ਪੂਰਵ-ਅਨੁਮਾਨ",
+  "notificationChannelForecastDesc": "ਬਿਨਾਂ ਆਵਾਜ਼ ਮੌਸਮ ਚੇਤਾਵਨੀਆਂ",
+  "notificationChannelForecastSound": "Rain ਪੂਰਵ-ਅਨੁਮਾਨ (ਆਵਾਜ਼)",
+  "notificationChannelForecastSoundDesc": "ਆਵਾਜ਼ ਨਾਲ ਮੌਸਮ ਚੇਤਾਵਨੀਆਂ",
+  "notificationChannelPersistent": "ਮੌਜੂਦਾ ਮੌਸਮ",
+  "notificationChannelPersistentDesc": "ਸਟੇਟਸ ਬਾਰ ਵਿੱਚ ਮੌਜੂਦਾ ਮੌਸਮ"
 }

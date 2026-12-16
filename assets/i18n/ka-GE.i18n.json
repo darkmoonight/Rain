@@ -314,5 +314,11 @@
   "temperature": "ტემპერატურა",
   "weatherCharts": "ამინდის გრაფიკები",
   "widgetCity": "ვიჯეტის ქალაქი",
-  "widgetCityMain": "მიმდინარე მდებარეობა"
+  "widgetCityMain": "მიმდინარე მდებარეობა",
+  "notificationChannelForecast": "Rain პროგნოზი",
+  "notificationChannelForecastDesc": "ამინდის შეტყობინებები ხმის გარეშე",
+  "notificationChannelForecastSound": "Rain პროგნოზი (ხმა)",
+  "notificationChannelForecastSoundDesc": "ამინდის შეტყობინებები ხმით",
+  "notificationChannelPersistent": "მიმდინარე ამინდი",
+  "notificationChannelPersistentDesc": "მიმდინარე ამინდი სტატუსის ზოლში"
 }

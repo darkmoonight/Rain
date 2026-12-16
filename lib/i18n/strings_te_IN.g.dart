@@ -355,6 +355,12 @@ class TranslationsTeIn extends Translations with BaseTranslations<AppLocale, Tra
 	@override String get weather_charts => 'వాతావరణ చార్ట్‌లు';
 	@override String get widget_city => 'విడ్జెట్ నగరం';
 	@override String get widget_city_main => 'ప్రస్తుత స్థానం';
+	@override String get notification_channel_forecast => 'Rain వాతావరణ సూచన';
+	@override String get notification_channel_forecast_desc => 'ధ్వని లేని వాతావరణ హెచ్చరికలు';
+	@override String get notification_channel_forecast_sound => 'Rain వాతావరణ సూచన (ధ్వని)';
+	@override String get notification_channel_forecast_sound_desc => 'ధ్వనితో వాతావరణ హెచ్చరికలు';
+	@override String get notification_channel_persistent => 'ప్రస్తుత వాతావరణం';
+	@override String get notification_channel_persistent_desc => 'స్థితి పట్టీలో ప్రస్తుత వాతావరణం';
 }
 
 /// The flat map containing all translations for locale <te-IN>.
@@ -681,6 +687,12 @@ extension on TranslationsTeIn {
 			'weather_charts' => 'వాతావరణ చార్ట్‌లు',
 			'widget_city' => 'విడ్జెట్ నగరం',
 			'widget_city_main' => 'ప్రస్తుత స్థానం',
+			'notification_channel_forecast' => 'Rain వాతావరణ సూచన',
+			'notification_channel_forecast_desc' => 'ధ్వని లేని వాతావరణ హెచ్చరికలు',
+			'notification_channel_forecast_sound' => 'Rain వాతావరణ సూచన (ధ్వని)',
+			'notification_channel_forecast_sound_desc' => 'ధ్వనితో వాతావరణ హెచ్చరికలు',
+			'notification_channel_persistent' => 'ప్రస్తుత వాతావరణం',
+			'notification_channel_persistent_desc' => 'స్థితి పట్టీలో ప్రస్తుత వాతావరణం',
 			_ => null,
 		};
 	}

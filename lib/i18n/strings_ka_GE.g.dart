@@ -355,6 +355,12 @@ class TranslationsKaGe extends Translations with BaseTranslations<AppLocale, Tra
 	@override String get weather_charts => 'ამინდის გრაფიკები';
 	@override String get widget_city => 'ვიჯეტის ქალაქი';
 	@override String get widget_city_main => 'მიმდინარე მდებარეობა';
+	@override String get notification_channel_forecast => 'Rain პროგნოზი';
+	@override String get notification_channel_forecast_desc => 'ამინდის შეტყობინებები ხმის გარეშე';
+	@override String get notification_channel_forecast_sound => 'Rain პროგნოზი (ხმა)';
+	@override String get notification_channel_forecast_sound_desc => 'ამინდის შეტყობინებები ხმით';
+	@override String get notification_channel_persistent => 'მიმდინარე ამინდი';
+	@override String get notification_channel_persistent_desc => 'მიმდინარე ამინდი სტატუსის ზოლში';
 }
 
 /// The flat map containing all translations for locale <ka-GE>.
@@ -681,6 +687,12 @@ extension on TranslationsKaGe {
 			'weather_charts' => 'ამინდის გრაფიკები',
 			'widget_city' => 'ვიჯეტის ქალაქი',
 			'widget_city_main' => 'მიმდინარე მდებარეობა',
+			'notification_channel_forecast' => 'Rain პროგნოზი',
+			'notification_channel_forecast_desc' => 'ამინდის შეტყობინებები ხმის გარეშე',
+			'notification_channel_forecast_sound' => 'Rain პროგნოზი (ხმა)',
+			'notification_channel_forecast_sound_desc' => 'ამინდის შეტყობინებები ხმით',
+			'notification_channel_persistent' => 'მიმდინარე ამინდი',
+			'notification_channel_persistent_desc' => 'მიმდინარე ამინდი სტატუსის ზოლში',
 			_ => null,
 		};
 	}

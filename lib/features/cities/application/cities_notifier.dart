@@ -1,7 +1,6 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:rain/core/constants/app_constants.dart';
 import 'package:rain/core/di/provider_refs.dart';
-import 'package:rain/core/navigation/app_router.dart';
 import 'package:rain/core/settings/clock_skew_persistence.dart';
 import 'package:rain/core/settings/settings_persistence.dart';
 import 'package:rain/core/services/connectivity_service.dart';
@@ -14,11 +13,18 @@ import 'package:rain/core/weather/location_timezone_helper.dart';
 import 'package:rain/data/mappers/domain_mapper.dart';
 import 'package:rain/features/cities/domain/cities_load_resolver.dart';
 import 'package:rain/features/cities/domain/weather_card_validator.dart';
-import 'package:rain/features/weather/application/main_weather_notifier.dart';
-import 'package:rain/i18n/tr.dart';
-import 'package:rain/core/utils/show_snack_bar.dart';
+import 'package:rain/features/weather/application/main_cities_sync.dart';
 import 'package:rain/domain/entities/entities.dart';
 import 'package:rain/domain/repositories/cities_repository.dart';
+
+/// One-shot user-facing feedback for the cities tab (shown as a snackbar).
+class CitiesUserMessage {
+  const CitiesUserMessage(this.key, {this.isError = false});
+
+  /// Slang / `.tr` message key.
+  final String key;
+  final bool isError;
+}
 
 /// Immutable state for the saved-cities list and its load/refresh flags.
 class CitiesState {
@@ -27,6 +33,8 @@ class CitiesState {
     this.isLoading = false,
     this.isRefreshing = false,
     this.loadError = false,
+    this.userMessage,
+    this.userMessageId = 0,
   });
 
   final List<SavedPlace> cards;
@@ -34,17 +42,28 @@ class CitiesState {
   final bool isRefreshing;
   final bool loadError;
 
+  /// Pending snackbar payload; consumed by the presentation layer.
+  final CitiesUserMessage? userMessage;
+
+  /// Monotonic id so identical messages still trigger [ref.listen].
+  final int userMessageId;
+
   /// Returns a copy with selectively replaced cards, loading flags, and error state.
   CitiesState copyWith({
     List<SavedPlace>? cards,
     bool? isLoading,
     bool? isRefreshing,
     bool? loadError,
+    CitiesUserMessage? userMessage,
+    int? userMessageId,
+    bool clearUserMessage = false,
   }) => CitiesState(
     cards: cards ?? this.cards,
     isLoading: isLoading ?? this.isLoading,
     isRefreshing: isRefreshing ?? this.isRefreshing,
     loadError: loadError ?? this.loadError,
+    userMessage: clearUserMessage ? null : (userMessage ?? this.userMessage),
+    userMessageId: userMessageId ?? this.userMessageId,
   );
 
   /// Returns the card with [id], or null when it is not in [cards].
@@ -81,6 +100,21 @@ class CitiesNotifier extends Notifier<CitiesState> {
   void _setState(CitiesState next) {
     if (!ref.mounted) return;
     state = next;
+  }
+
+  /// Queues a snackbar message for the cities screen to display.
+  void _emitUserMessage(String key, {bool isError = false}) {
+    if (!ref.mounted) return;
+    state = state.copyWith(
+      userMessage: CitiesUserMessage(key, isError: isError),
+      userMessageId: state.userMessageId + 1,
+    );
+  }
+
+  /// Clears a consumed user message after the UI shows it.
+  void clearUserMessage() {
+    if (!ref.mounted || state.userMessage == null) return;
+    state = state.copyWith(clearUserMessage: true);
   }
 
   /// Runs [action] on the queue; ignores [AsyncQueueCancelled] after dispose.
@@ -144,7 +178,7 @@ class CitiesNotifier extends Notifier<CitiesState> {
   Future<bool> _requireInternet() async {
     if (await ConnectivityService.hasInternet()) return true;
     if (!ref.mounted) return false;
-    showSnackBar('no_inter'.tr);
+    _emitUserMessage('no_inter');
     return false;
   }
 
@@ -161,7 +195,7 @@ class CitiesNotifier extends Notifier<CitiesState> {
       await _loadImpl();
     } catch (error, stackTrace) {
       debugLogError('CitiesNotifier.$context', error, stackTrace);
-      if (ref.mounted) showSnackBar('error_occurred'.tr, isError: true);
+      if (ref.mounted) _emitUserMessage('error_occurred', isError: true);
     }
   }
 
@@ -249,7 +283,7 @@ class CitiesNotifier extends Notifier<CitiesState> {
         onUseCache: _loadImpl,
         onError: () {
           if (all && ref.mounted) {
-            showSnackBar('error_occurred'.tr, isError: true);
+            _emitUserMessage('error_occurred', isError: true);
           }
         },
       );
@@ -282,7 +316,7 @@ class CitiesNotifier extends Notifier<CitiesState> {
     await _loadImpl();
 
     if (results.contains(false) && all && ref.mounted) {
-      showSnackBar('error_occurred'.tr, isError: true);
+      _emitUserMessage('error_occurred', isError: true);
     }
   }
 
@@ -389,33 +423,7 @@ class CitiesNotifier extends Notifier<CitiesState> {
 
   /// Writes [place] into the main weather + location cache and refreshes UI.
   Future<void> _promoteToMain(SavedPlace place) async {
-    if (ref.read(settingsProvider).location) {
-      await persistSettings(ref, (s) => s.copyWith(location: false));
-      if (!ref.mounted || _queue.isCancelled) return;
-    }
-
-    final forecast = DomainMapper.forecastFromSavedPlace(place);
-    final location = GeoPlace(
-      lat: place.lat,
-      lon: place.lon,
-      city: place.city,
-      district: place.district,
-    );
-    await ref.read(weatherRepositoryProvider).writeCache(forecast, location);
-    if (!ref.mounted || _queue.isCancelled) return;
-    await persistClockSkew(ref, place.clockSkewSeconds ?? 0);
-    if (!ref.mounted || _queue.isCancelled) return;
-    syncBootstrapLocationCache(ref, location);
-    refreshAppRouterFromRef(ref);
-    // Only refresh when already mounted (e.g. HomeScreen); avoid starting
-    // MainWeatherNotifier init just to promote from the cities list.
-    if (ref.exists(mainWeatherNotifierProvider)) {
-      await ref
-          .read(mainWeatherNotifierProvider.notifier)
-          .readCache(rescheduleNotifications: true);
-      if (!ref.mounted || _queue.isCancelled) return;
-    }
-    await ref.read(widgetSettingsServiceProvider).refreshWidgets();
+    await ref.read(mainCitiesSyncProvider).promotePlaceToMain(place);
   }
 
   /// Upserts the main location as the list-top (home) city card.

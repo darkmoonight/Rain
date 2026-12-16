@@ -77,6 +77,11 @@ FOSS reproducible build: see `tool/pubspec_overrides.floss.yaml` and `scripts/pa
 | `line_awesome_flutter` | Overlaps Iconsax usage | Prefer Iconsax for new icons; drop when remaining usages are gone |
 | `home_widget` BACKGROUND receiver | `android:exported="true"` on `HomeWidgetBackgroundReceiver` / service | Required by the plugin for widget refresh intents; other apps can trigger background work. Monitor package updates; do not set `exported=false` without verifying widgets still update |
 
+## Local signing & cities migration notes
+
+- `android/key.properties` (and the keystore it points at) are gitignored secrets. If either is leaked or shared, **rotate the upload key** with Play App Signing before the next release.
+- Cities main→list backfill uses a **marker file** (`cities_schema_vN` next to the Isar DB), not `Settings.citiesSchemaVersion`, until Isar codegen for a new Settings field is reliably green. See `lib/core/database/cities_main_backfill_migration.dart`.
+
 ## Documentation
 
 - [README.md](README.md) / [README_RU.md](README_RU.md) — user-facing overview (keep short; sync both languages)

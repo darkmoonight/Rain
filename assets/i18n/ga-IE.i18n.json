@@ -314,5 +314,11 @@
   "temperature": "Teocht",
   "weatherCharts": "Cairteacha aimsire",
   "widgetCity": "Cathair na giuirléide",
-  "widgetCityMain": "Suíomh reatha"
+  "widgetCityMain": "Suíomh reatha",
+  "notificationChannelForecast": "Réamhaisnéis Rain",
+  "notificationChannelForecastDesc": "Foláirimh aimsire gan fuaim",
+  "notificationChannelForecastSound": "Réamhaisnéis Rain (fuaim)",
+  "notificationChannelForecastSoundDesc": "Foláirimh aimsire le fuaim",
+  "notificationChannelPersistent": "Aimsir reatha",
+  "notificationChannelPersistentDesc": "Aimsir reatha sa bharra stádais"
 }

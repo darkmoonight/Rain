@@ -314,5 +314,11 @@
   "temperature": "دما",
   "weatherCharts": "نمودارهای آب‌وهوا",
   "widgetCity": "شهر ویجت",
-  "widgetCityMain": "موقعیت فعلی"
+  "widgetCityMain": "موقعیت فعلی",
+  "notificationChannelForecast": "پیش‌بینی Rain",
+  "notificationChannelForecastDesc": "هشدارهای پیش‌بینی بدون صدا",
+  "notificationChannelForecastSound": "پیش‌بینی Rain (صدا)",
+  "notificationChannelForecastSoundDesc": "هشدارهای پیش‌بینی با صدا",
+  "notificationChannelPersistent": "آب‌وهوای فعلی",
+  "notificationChannelPersistentDesc": "آب‌وهوای فعلی در نوار وضعیت"
 }

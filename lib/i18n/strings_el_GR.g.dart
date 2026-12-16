@@ -355,6 +355,12 @@ class TranslationsElGr extends Translations with BaseTranslations<AppLocale, Tra
 	@override String get weather_charts => 'Γραφήματα καιρού';
 	@override String get widget_city => 'Πόλη γραφικού στοιχείου';
 	@override String get widget_city_main => 'Τρέχουσα τοποθεσία';
+	@override String get notification_channel_forecast => 'Πρόγνωση Rain';
+	@override String get notification_channel_forecast_desc => 'Ειδοποιήσεις πρόγνωσης χωρίς ήχο';
+	@override String get notification_channel_forecast_sound => 'Πρόγνωση Rain (ήχος)';
+	@override String get notification_channel_forecast_sound_desc => 'Ειδοποιήσεις πρόγνωσης με ήχο';
+	@override String get notification_channel_persistent => 'Τρέχων καιρός';
+	@override String get notification_channel_persistent_desc => 'Τρέχων καιρός στη γραμμή κατάστασης';
 }
 
 /// The flat map containing all translations for locale <el-GR>.
@@ -681,6 +687,12 @@ extension on TranslationsElGr {
 			'weather_charts' => 'Γραφήματα καιρού',
 			'widget_city' => 'Πόλη γραφικού στοιχείου',
 			'widget_city_main' => 'Τρέχουσα τοποθεσία',
+			'notification_channel_forecast' => 'Πρόγνωση Rain',
+			'notification_channel_forecast_desc' => 'Ειδοποιήσεις πρόγνωσης χωρίς ήχο',
+			'notification_channel_forecast_sound' => 'Πρόγνωση Rain (ήχος)',
+			'notification_channel_forecast_sound_desc' => 'Ειδοποιήσεις πρόγνωσης με ήχο',
+			'notification_channel_persistent' => 'Τρέχων καιρός',
+			'notification_channel_persistent_desc' => 'Τρέχων καιρός στη γραμμή κατάστασης',
 			_ => null,
 		};
 	}

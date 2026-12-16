@@ -314,5 +314,11 @@
   "temperature": "तापमान",
   "weatherCharts": "हवामान आलेख",
   "widgetCity": "विजेट शहर",
-  "widgetCityMain": "सध्याचे स्थान"
+  "widgetCityMain": "सध्याचे स्थान",
+  "notificationChannelForecast": "Rain अंदाज",
+  "notificationChannelForecastDesc": "आवाज नसलेल्या हवामान सूचना",
+  "notificationChannelForecastSound": "Rain अंदाज (आवाज)",
+  "notificationChannelForecastSoundDesc": "आवाजासह हवामान सूचना",
+  "notificationChannelPersistent": "सध्याचे हवामान",
+  "notificationChannelPersistentDesc": "स्टेटस बारमधील सध्याचे हवामान"
 }

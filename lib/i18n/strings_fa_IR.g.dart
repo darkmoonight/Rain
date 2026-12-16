@@ -355,6 +355,12 @@ class TranslationsFaIr extends Translations with BaseTranslations<AppLocale, Tra
 	@override String get weather_charts => 'نمودارهای آب‌وهوا';
 	@override String get widget_city => 'شهر ویجت';
 	@override String get widget_city_main => 'موقعیت فعلی';
+	@override String get notification_channel_forecast => 'پیش‌بینی Rain';
+	@override String get notification_channel_forecast_desc => 'هشدارهای پیش‌بینی بدون صدا';
+	@override String get notification_channel_forecast_sound => 'پیش‌بینی Rain (صدا)';
+	@override String get notification_channel_forecast_sound_desc => 'هشدارهای پیش‌بینی با صدا';
+	@override String get notification_channel_persistent => 'آب‌وهوای فعلی';
+	@override String get notification_channel_persistent_desc => 'آب‌وهوای فعلی در نوار وضعیت';
 }
 
 /// The flat map containing all translations for locale <fa-IR>.
@@ -681,6 +687,12 @@ extension on TranslationsFaIr {
 			'weather_charts' => 'نمودارهای آب‌وهوا',
 			'widget_city' => 'شهر ویجت',
 			'widget_city_main' => 'موقعیت فعلی',
+			'notification_channel_forecast' => 'پیش‌بینی Rain',
+			'notification_channel_forecast_desc' => 'هشدارهای پیش‌بینی بدون صدا',
+			'notification_channel_forecast_sound' => 'پیش‌بینی Rain (صدا)',
+			'notification_channel_forecast_sound_desc' => 'هشدارهای پیش‌بینی با صدا',
+			'notification_channel_persistent' => 'آب‌وهوای فعلی',
+			'notification_channel_persistent_desc' => 'آب‌وهوای فعلی در نوار وضعیت',
 			_ => null,
 		};
 	}

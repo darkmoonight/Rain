@@ -355,6 +355,12 @@ class TranslationsGuIn extends Translations with BaseTranslations<AppLocale, Tra
 	@override String get weather_charts => 'હવામાન ચાર્ટ';
 	@override String get widget_city => 'વિજેટ શહેર';
 	@override String get widget_city_main => 'વર્તમાન સ્થાન';
+	@override String get notification_channel_forecast => 'Rain આગાહી';
+	@override String get notification_channel_forecast_desc => 'અવાજ વગરની હવામાન ચેતવણીઓ';
+	@override String get notification_channel_forecast_sound => 'Rain આગાહી (અવાજ)';
+	@override String get notification_channel_forecast_sound_desc => 'અવાજ સાથે હવામાન ચેતવણીઓ';
+	@override String get notification_channel_persistent => 'વર્તમાન હવામાન';
+	@override String get notification_channel_persistent_desc => 'સ્ટેટસ બારમાં વર્તમાન હવામાન';
 }
 
 /// The flat map containing all translations for locale <gu-IN>.
@@ -681,6 +687,12 @@ extension on TranslationsGuIn {
 			'weather_charts' => 'હવામાન ચાર્ટ',
 			'widget_city' => 'વિજેટ શહેર',
 			'widget_city_main' => 'વર્તમાન સ્થાન',
+			'notification_channel_forecast' => 'Rain આગાહી',
+			'notification_channel_forecast_desc' => 'અવાજ વગરની હવામાન ચેતવણીઓ',
+			'notification_channel_forecast_sound' => 'Rain આગાહી (અવાજ)',
+			'notification_channel_forecast_sound_desc' => 'અવાજ સાથે હવામાન ચેતવણીઓ',
+			'notification_channel_persistent' => 'વર્તમાન હવામાન',
+			'notification_channel_persistent_desc' => 'સ્ટેટસ બારમાં વર્તમાન હવામાન',
 			_ => null,
 		};
 	}

@@ -314,5 +314,11 @@
   "temperature": "기온",
   "weatherCharts": "날씨 그래프",
   "widgetCity": "위젯 도시",
-  "widgetCityMain": "현재 위치"
+  "widgetCityMain": "현재 위치",
+  "notificationChannelForecast": "Rain 예보",
+  "notificationChannelForecastDesc": "소리 없는 날씨 예보 알림",
+  "notificationChannelForecastSound": "Rain 예보(소리)",
+  "notificationChannelForecastSoundDesc": "소리 있는 날씨 예보 알림",
+  "notificationChannelPersistent": "현재 날씨",
+  "notificationChannelPersistentDesc": "상태 표시줄의 현재 날씨"
 }

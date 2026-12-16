@@ -79,7 +79,7 @@ Future<void> _ensureAndroidNotificationChannels() async {
   await deleteLegacyForecastNotificationChannels();
 
   await android.createNotificationChannel(
-    const AndroidNotificationChannel(
+    AndroidNotificationChannel(
       NotificationService.forecastChannelId,
       NotificationService.forecastChannelName,
       description: NotificationService.forecastChannelDescription,
@@ -93,7 +93,7 @@ Future<void> _ensureAndroidNotificationChannels() async {
   NotificationService.setActiveForecastSoundChannelId(soundChannelId);
 
   await android.createNotificationChannel(
-    const AndroidNotificationChannel(
+    AndroidNotificationChannel(
       NotificationService.persistentChannelId,
       NotificationService.persistentChannelName,
       description: NotificationService.persistentChannelDescription,

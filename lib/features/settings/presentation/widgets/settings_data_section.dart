@@ -24,6 +24,9 @@ class _SettingsDataSectionState
     extends SettingsSectionConsumerState<SettingsDataSection> {
   @override
   Widget build(BuildContext context) {
+    final roundDegree = ref.watch(
+      settingsProvider.select((s) => s.roundDegree),
+    );
     final settings = ref.watch(settingsProvider);
 
     return SettingsSection(
@@ -33,7 +36,7 @@ class _SettingsDataSectionState
         SettingsSwitchTile(
           leading: const Icon(IconsaxPlusLinear.cloud_notif),
           title: 'roundDegree',
-          value: settings.roundDegree,
+          value: roundDegree,
           onChanged: (value) async {
             await actions.saveSettings(
               mutate: (s) => s.copyWith(roundDegree: value),

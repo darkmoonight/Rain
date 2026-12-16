@@ -314,5 +314,11 @@
   "temperature": "טמפרטורה",
   "weatherCharts": "גרפי מזג אוויר",
   "widgetCity": "עיר הווידג׳ט",
-  "widgetCityMain": "מיקום נוכחי"
+  "widgetCityMain": "מיקום נוכחי",
+  "notificationChannelForecast": "תחזית Rain",
+  "notificationChannelForecastDesc": "התראות תחזית ללא צליל",
+  "notificationChannelForecastSound": "תחזית Rain (צליל)",
+  "notificationChannelForecastSoundDesc": "התראות תחזית עם צליל",
+  "notificationChannelPersistent": "מזג אוויר נוכחי",
+  "notificationChannelPersistentDesc": "מזג אוויר נוכחי בשורת המצב"
 }

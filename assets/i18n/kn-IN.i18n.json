@@ -314,5 +314,11 @@
   "temperature": "ತಾಪಮಾನ",
   "weatherCharts": "ಹವಾಮಾನ ಚಾರ್ಟ್‌ಗಳು",
   "widgetCity": "ವಿಜೆಟ್ ನಗರ",
-  "widgetCityMain": "ಪ್ರಸ್ತುತ ಸ್ಥಳ"
+  "widgetCityMain": "ಪ್ರಸ್ತುತ ಸ್ಥಳ",
+  "notificationChannelForecast": "Rain ಮುನ್ಸೂಚನೆ",
+  "notificationChannelForecastDesc": "ಧ್ವನಿ ಇಲ್ಲದ ಹವಾಮಾನ ಎಚ್ಚರಿಕೆಗಳು",
+  "notificationChannelForecastSound": "Rain ಮುನ್ಸೂಚನೆ (ಧ್ವನಿ)",
+  "notificationChannelForecastSoundDesc": "ಧ್ವನಿಯೊಂದಿಗೆ ಹವಾಮಾನ ಎಚ್ಚರಿಕೆಗಳು",
+  "notificationChannelPersistent": "ಪ್ರಸ್ತುತ ಹವಾಮಾನ",
+  "notificationChannelPersistentDesc": "ಸ್ಥಿತಿ ಪಟ್ಟಿಯಲ್ಲಿ ಪ್ರಸ್ತುತ ಹವಾಮಾನ"
 }

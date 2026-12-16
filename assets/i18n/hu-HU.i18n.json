@@ -314,5 +314,11 @@
   "temperature": "Hőmérséklet",
   "weatherCharts": "Időjárás-grafikonok",
   "widgetCity": "Widget város",
-  "widgetCityMain": "Jelenlegi hely"
+  "widgetCityMain": "Jelenlegi hely",
+  "notificationChannelForecast": "Rain előrejelzés",
+  "notificationChannelForecastDesc": "Időjárás-előrejelzési értesítések hang nélkül",
+  "notificationChannelForecastSound": "Rain előrejelzés (hang)",
+  "notificationChannelForecastSoundDesc": "Időjárás-előrejelzési értesítések hanggal",
+  "notificationChannelPersistent": "Aktuális időjárás",
+  "notificationChannelPersistentDesc": "Aktuális időjárás az állapotsávon"
 }

@@ -17,7 +17,6 @@ import 'package:rain/features/cities/presentation/widgets/place_action.dart';
 import 'package:rain/features/cities/presentation/widgets/weather_card_tile.dart';
 import 'package:rain/core/weather/status_data.dart';
 import 'package:rain/core/utils/navigation_helper.dart';
-import 'package:rain/core/utils/url_launcher_util.dart';
 import 'package:rain/i18n/tr.dart';
 import 'package:rain/domain/entities/entities.dart';
 
@@ -194,35 +193,6 @@ class _MapPageState extends ConsumerState<MapPage>
     );
   }
 
-  /// Builds the primary-location [Marker] for [weatherCard].
-  Marker _buildMainLocationMarker(
-    SavedPlace weatherCard,
-    int hourOfDay,
-    int dayOfNow, {
-    required StatusData statusData,
-  }) {
-    final clock = LocationClock.fromSavedPlace(
-      weatherCard,
-      settingsClockSkewSeconds: statusData.settings.clockSkewSeconds,
-    );
-    return Marker(
-      height: 50,
-      width: 100,
-      point: LatLng(weatherCard.lat!, weatherCard.lon!),
-      child: GestureDetector(
-        onTap: () => _onMarkerTap(weatherCard),
-        child: _buildStyleMarkers(
-          weatherCard.weathercode![hourOfDay],
-          TimeIndexHelper.wallClockTimeString(clock),
-          weatherCard.sunrise![dayOfNow],
-          weatherCard.sunset![dayOfNow],
-          weatherCard.temperature2M![hourOfDay],
-          statusData: statusData,
-        ),
-      ),
-    );
-  }
-
   /// Builds a saved-city [Marker] for [weatherCardList].
   Marker _buildCardMarker(
     SavedPlace weatherCardList, {
@@ -358,28 +328,18 @@ class _MapPageState extends ConsumerState<MapPage>
   /// Builds the weather map with markers, FAB controls, and search overlay.
   @override
   Widget build(BuildContext context) {
-    final (:isLoading, :location, :mainWeather, :hourOfDay, :dayOfNow) = ref
-        .watch(
-          mainWeatherNotifierProvider.select(
-            (s) => (
-              isLoading: s.isLoading,
-              location: s.location,
-              mainWeather: s.mainWeather,
-              hourOfDay: s.hourOfDay,
-              dayOfNow: s.dayOfNow,
-            ),
-          ),
-        );
-    final settings = ref.watch(settingsProvider);
-    final statusData = StatusData(settings: settings);
-    final mainLocation = location;
+    // Scaffold watches labels/coords only; marker series live in a child Consumer
+    // so main hour/day index ticks do not rebuild the map shell.
+    final (:isLoading, :lat, :lon) = ref.watch(
+      mainWeatherNotifierProvider.select(
+        (s) =>
+            (isLoading: s.isLoading, lat: s.location.lat, lon: s.location.lon),
+      ),
+    );
 
-    if (isLoading || mainLocation.lat == null || mainLocation.lon == null) {
+    if (isLoading || lat == null || lon == null) {
       return const Scaffold(body: Center(child: CircularProgressIndicator()));
     }
-
-    final lat = mainLocation.lat!;
-    final lon = mainLocation.lon!;
 
     return Scaffold(
       body: FutureBuilder<CacheStore>(
@@ -429,38 +389,44 @@ class _MapPageState extends ConsumerState<MapPage>
                     isDark: Theme.of(context).brightness == Brightness.dark,
                     child: _buildMapTileLayer(cacheStore),
                   ),
-                  RichAttributionWidget(
-                    animationConfig: const ScaleRAWA(),
-                    alignment: AttributionAlignment.bottomLeft,
-                    attributions: [
-                      TextSourceAttribution(
-                        'openStreetMapContributors'.tr,
-                        onTap: () =>
-                            openUrl(AppConstants.openStreetMapCopyrightUrl),
-                      ),
-                    ],
-                  ),
+                  buildRainMapAttribution(),
                   Consumer(
                     builder: (context, ref, _) {
-                      final mainMarker = _buildMainLocationMarker(
-                        _mainMarkerCard(mainWeather, mainLocation),
-                        hourOfDay,
-                        dayOfNow,
-                        statusData: statusData,
+                      final markerSettings = StatusData(
+                        settings: ref.watch(settingsProvider),
                       );
-
-                      final cardMarkers = ref
-                          .watch(citiesNotifierProvider)
-                          .cards
-                          .map(
-                            (weatherCardList) => _buildCardMarker(
-                              weatherCardList,
-                              statusData: statusData,
+                      final (:mainWeather, :location) = ref.watch(
+                        mainWeatherNotifierProvider.select(
+                          (s) => (
+                            mainWeather: s.mainWeather,
+                            location: s.location,
+                          ),
+                        ),
+                      );
+                      final markers = <Marker>[];
+                      if (location.lat != null &&
+                          location.lon != null &&
+                          mainWeather.hasDisplayableForecast) {
+                        markers.add(
+                          _buildCardMarker(
+                            _mainMarkerCard(mainWeather, location),
+                            statusData: markerSettings,
+                          ),
+                        );
+                      }
+                      markers.addAll(
+                        ref
+                            .watch(
+                              citiesNotifierProvider.select((s) => s.cards),
+                            )
+                            .map(
+                              (card) => _buildCardMarker(
+                                card,
+                                statusData: markerSettings,
+                              ),
                             ),
-                          )
-                          .toList();
-
-                      return MarkerLayer(markers: [mainMarker, ...cardMarkers]);
+                      );
+                      return MarkerLayer(markers: markers);
                     },
                   ),
                 ],

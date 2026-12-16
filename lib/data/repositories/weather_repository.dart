@@ -36,6 +36,9 @@ class IsarWeatherRepository implements WeatherRepository {
   Future<bool> hasLocationCache() => _local.hasLocationCache();
 
   @override
+  Future<bool> isMainWeatherEmpty() => _local.isMainWeatherEmpty();
+
+  @override
   Future<({WeatherForecast? weather, GeoPlace? location})> readCache() async {
     final weather = await _local.getMainWeather();
     final location = await _local.getLocation();

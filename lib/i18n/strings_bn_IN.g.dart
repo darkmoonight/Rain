@@ -355,6 +355,12 @@ class TranslationsBnIn extends Translations with BaseTranslations<AppLocale, Tra
 	@override String get weather_charts => 'আবহাওয়ার চার্ট';
 	@override String get widget_city => 'উইজেট শহর';
 	@override String get widget_city_main => 'বর্তমান অবস্থান';
+	@override String get notification_channel_forecast => 'Rain পূর্বাভাস';
+	@override String get notification_channel_forecast_desc => 'শব্দ ছাড়া আবহাওয়ার সতর্কতা';
+	@override String get notification_channel_forecast_sound => 'Rain পূর্বাভাস (শব্দ)';
+	@override String get notification_channel_forecast_sound_desc => 'শব্দসহ আবহাওয়ার সতর্কতা';
+	@override String get notification_channel_persistent => 'বর্তমান আবহাওয়া';
+	@override String get notification_channel_persistent_desc => 'স্ট্যাটাস বারে বর্তমান আবহাওয়া';
 }
 
 /// The flat map containing all translations for locale <bn-IN>.
@@ -681,6 +687,12 @@ extension on TranslationsBnIn {
 			'weather_charts' => 'আবহাওয়ার চার্ট',
 			'widget_city' => 'উইজেট শহর',
 			'widget_city_main' => 'বর্তমান অবস্থান',
+			'notification_channel_forecast' => 'Rain পূর্বাভাস',
+			'notification_channel_forecast_desc' => 'শব্দ ছাড়া আবহাওয়ার সতর্কতা',
+			'notification_channel_forecast_sound' => 'Rain পূর্বাভাস (শব্দ)',
+			'notification_channel_forecast_sound_desc' => 'শব্দসহ আবহাওয়ার সতর্কতা',
+			'notification_channel_persistent' => 'বর্তমান আবহাওয়া',
+			'notification_channel_persistent_desc' => 'স্ট্যাটাস বারে বর্তমান আবহাওয়া',
 			_ => null,
 		};
 	}

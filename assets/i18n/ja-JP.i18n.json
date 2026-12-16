@@ -314,5 +314,11 @@
   "temperature": "気温",
   "weatherCharts": "天気グラフ",
   "widgetCity": "ウィジェットの都市",
-  "widgetCityMain": "現在地"
+  "widgetCityMain": "現在地",
+  "notificationChannelForecast": "Rain 天気予報",
+  "notificationChannelForecastDesc": "無音の天気予報アラート",
+  "notificationChannelForecastSound": "Rain 天気予報（音声）",
+  "notificationChannelForecastSoundDesc": "音声付き天気予報アラート",
+  "notificationChannelPersistent": "現在の天気",
+  "notificationChannelPersistentDesc": "ステータスバーの現在の天気"
 }

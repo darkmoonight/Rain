@@ -355,6 +355,12 @@ class TranslationsHeIl extends Translations with BaseTranslations<AppLocale, Tra
 	@override String get weather_charts => 'גרפי מזג אוויר';
 	@override String get widget_city => 'עיר הווידג׳ט';
 	@override String get widget_city_main => 'מיקום נוכחי';
+	@override String get notification_channel_forecast => 'תחזית Rain';
+	@override String get notification_channel_forecast_desc => 'התראות תחזית ללא צליל';
+	@override String get notification_channel_forecast_sound => 'תחזית Rain (צליל)';
+	@override String get notification_channel_forecast_sound_desc => 'התראות תחזית עם צליל';
+	@override String get notification_channel_persistent => 'מזג אוויר נוכחי';
+	@override String get notification_channel_persistent_desc => 'מזג אוויר נוכחי בשורת המצב';
 }
 
 /// The flat map containing all translations for locale <he-IL>.
@@ -681,6 +687,12 @@ extension on TranslationsHeIl {
 			'weather_charts' => 'גרפי מזג אוויר',
 			'widget_city' => 'עיר הווידג׳ט',
 			'widget_city_main' => 'מיקום נוכחי',
+			'notification_channel_forecast' => 'תחזית Rain',
+			'notification_channel_forecast_desc' => 'התראות תחזית ללא צליל',
+			'notification_channel_forecast_sound' => 'תחזית Rain (צליל)',
+			'notification_channel_forecast_sound_desc' => 'התראות תחזית עם צליל',
+			'notification_channel_persistent' => 'מזג אוויר נוכחי',
+			'notification_channel_persistent_desc' => 'מזג אוויר נוכחי בשורת המצב',
 			_ => null,
 		};
 	}

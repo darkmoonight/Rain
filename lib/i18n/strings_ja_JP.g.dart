@@ -355,6 +355,12 @@ class TranslationsJaJp extends Translations with BaseTranslations<AppLocale, Tra
 	@override String get weather_charts => '天気グラフ';
 	@override String get widget_city => 'ウィジェットの都市';
 	@override String get widget_city_main => '現在地';
+	@override String get notification_channel_forecast => 'Rain 天気予報';
+	@override String get notification_channel_forecast_desc => '無音の天気予報アラート';
+	@override String get notification_channel_forecast_sound => 'Rain 天気予報（音声）';
+	@override String get notification_channel_forecast_sound_desc => '音声付き天気予報アラート';
+	@override String get notification_channel_persistent => '現在の天気';
+	@override String get notification_channel_persistent_desc => 'ステータスバーの現在の天気';
 }
 
 /// The flat map containing all translations for locale <ja-JP>.
@@ -681,6 +687,12 @@ extension on TranslationsJaJp {
 			'weather_charts' => '天気グラフ',
 			'widget_city' => 'ウィジェットの都市',
 			'widget_city_main' => '現在地',
+			'notification_channel_forecast' => 'Rain 天気予報',
+			'notification_channel_forecast_desc' => '無音の天気予報アラート',
+			'notification_channel_forecast_sound' => 'Rain 天気予報（音声）',
+			'notification_channel_forecast_sound_desc' => '音声付き天気予報アラート',
+			'notification_channel_persistent' => '現在の天気',
+			'notification_channel_persistent_desc' => 'ステータスバーの現在の天気',
 			_ => null,
 		};
 	}

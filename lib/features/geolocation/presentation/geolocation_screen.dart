@@ -16,7 +16,6 @@ import 'package:rain/core/di/providers.dart';
 import 'package:rain/core/utils/debug_log.dart';
 import 'package:rain/core/navigation/app_routes.dart';
 import 'package:rain/i18n/tr.dart';
-import 'package:rain/core/utils/url_launcher_util.dart';
 import 'package:go_router/go_router.dart';
 import 'package:rain/core/theme/theme_text.dart';
 import 'package:rain/core/widgets/app_back_button.dart';
@@ -125,15 +124,7 @@ class _SelectGeolocationState extends ConsumerState<SelectGeolocation> {
               isDark: isDark,
               child: buildRainMapTileLayer(),
             ),
-            RichAttributionWidget(
-              animationConfig: const ScaleRAWA(),
-              attributions: [
-                TextSourceAttribution(
-                  'openStreetMapContributors'.tr,
-                  onTap: () => openUrl(AppConstants.openStreetMapCopyrightUrl),
-                ),
-              ],
-            ),
+            buildRainMapAttribution(),
           ],
         ),
       ),
@@ -260,18 +251,14 @@ class _SelectGeolocationState extends ConsumerState<SelectGeolocation> {
     trimPlaceController(_controllerDistrict);
     setState(() => _isSubmitting = true);
     try {
-      await ref.read(mainWeatherNotifierProvider.notifier).deleteAll(true);
       await ref
-          .read(mainWeatherNotifierProvider.notifier)
-          .getLocation(
-            double.parse(_controllerLat.text),
-            double.parse(_controllerLon.text),
-            _controllerDistrict.text,
-            _controllerCity.text,
+          .read(mainCitiesSyncProvider)
+          .setMainLocation(
+            latitude: double.parse(_controllerLat.text),
+            longitude: double.parse(_controllerLon.text),
+            district: _controllerDistrict.text,
+            city: _controllerCity.text,
           );
-      await ref
-          .read(citiesNotifierProvider.notifier)
-          .upsertDefaultFromMain(disableGps: true);
       if (!mounted) return;
       if (widget.isStart) {
         context.go(AppRoutes.home);

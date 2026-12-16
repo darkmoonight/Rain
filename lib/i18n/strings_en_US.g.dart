@@ -989,6 +989,24 @@ class Translations with BaseTranslations<AppLocale, Translations> {
 
 	/// en-US: 'Current location'
 	String get widget_city_main => 'Current location';
+
+	/// en-US: 'Rain Forecast'
+	String get notification_channel_forecast => 'Rain Forecast';
+
+	/// en-US: 'Weather forecast alerts without sound'
+	String get notification_channel_forecast_desc => 'Weather forecast alerts without sound';
+
+	/// en-US: 'Rain Forecast (sound)'
+	String get notification_channel_forecast_sound => 'Rain Forecast (sound)';
+
+	/// en-US: 'Weather forecast alerts with sound'
+	String get notification_channel_forecast_sound_desc => 'Weather forecast alerts with sound';
+
+	/// en-US: 'Rain Current'
+	String get notification_channel_persistent => 'Rain Current';
+
+	/// en-US: 'Current weather in the status bar'
+	String get notification_channel_persistent_desc => 'Current weather in the status bar';
 }
 
 /// The flat map containing all translations for locale <en-US>.
@@ -1315,6 +1333,12 @@ extension on Translations {
 			'weather_charts' => 'Weather charts',
 			'widget_city' => 'Widget city',
 			'widget_city_main' => 'Current location',
+			'notification_channel_forecast' => 'Rain Forecast',
+			'notification_channel_forecast_desc' => 'Weather forecast alerts without sound',
+			'notification_channel_forecast_sound' => 'Rain Forecast (sound)',
+			'notification_channel_forecast_sound_desc' => 'Weather forecast alerts with sound',
+			'notification_channel_persistent' => 'Rain Current',
+			'notification_channel_persistent_desc' => 'Current weather in the status bar',
 			_ => null,
 		};
 	}

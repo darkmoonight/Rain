@@ -314,5 +314,11 @@
   "temperature": "Teplota",
   "weatherCharts": "Grafy počasí",
   "widgetCity": "Město widgetu",
-  "widgetCityMain": "Aktuální poloha"
+  "widgetCityMain": "Aktuální poloha",
+  "notificationChannelForecast": "Předpověď Rain",
+  "notificationChannelForecastDesc": "Upozornění na předpověď bez zvuku",
+  "notificationChannelForecastSound": "Předpověď Rain (zvuk)",
+  "notificationChannelForecastSoundDesc": "Upozornění na předpověď se zvukem",
+  "notificationChannelPersistent": "Aktuální počasí",
+  "notificationChannelPersistentDesc": "Aktuální počasí ve stavovém řádku"
 }

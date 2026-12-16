@@ -355,6 +355,12 @@ class TranslationsZhCn extends Translations with BaseTranslations<AppLocale, Tra
 	@override String get weather_charts => '天气图表';
 	@override String get widget_city => '小组件城市';
 	@override String get widget_city_main => '当前位置';
+	@override String get notification_channel_forecast => 'Rain 预报';
+	@override String get notification_channel_forecast_desc => '无声天气预报提醒';
+	@override String get notification_channel_forecast_sound => 'Rain 预报（声音）';
+	@override String get notification_channel_forecast_sound_desc => '带声音的天气预报提醒';
+	@override String get notification_channel_persistent => '当前天气';
+	@override String get notification_channel_persistent_desc => '状态栏中的当前天气';
 }
 
 /// The flat map containing all translations for locale <zh-CN>.
@@ -681,6 +687,12 @@ extension on TranslationsZhCn {
 			'weather_charts' => '天气图表',
 			'widget_city' => '小组件城市',
 			'widget_city_main' => '当前位置',
+			'notification_channel_forecast' => 'Rain 预报',
+			'notification_channel_forecast_desc' => '无声天气预报提醒',
+			'notification_channel_forecast_sound' => 'Rain 预报（声音）',
+			'notification_channel_forecast_sound_desc' => '带声音的天气预报提醒',
+			'notification_channel_persistent' => '当前天气',
+			'notification_channel_persistent_desc' => '状态栏中的当前天气',
 			_ => null,
 		};
 	}

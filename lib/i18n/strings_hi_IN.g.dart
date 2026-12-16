@@ -355,6 +355,12 @@ class TranslationsHiIn extends Translations with BaseTranslations<AppLocale, Tra
 	@override String get weather_charts => 'मौसम चार्ट';
 	@override String get widget_city => 'विजेट शहर';
 	@override String get widget_city_main => 'वर्तमान स्थान';
+	@override String get notification_channel_forecast => 'Rain पूर्वानुमान';
+	@override String get notification_channel_forecast_desc => 'बिना ध्वनि के मौसम अलर्ट';
+	@override String get notification_channel_forecast_sound => 'Rain पूर्वानुमान (ध्वनि)';
+	@override String get notification_channel_forecast_sound_desc => 'ध्वनि के साथ मौसम अलर्ट';
+	@override String get notification_channel_persistent => 'वर्तमान मौसम';
+	@override String get notification_channel_persistent_desc => 'स्टेटस बार में वर्तमान मौसम';
 }
 
 /// The flat map containing all translations for locale <hi-IN>.
@@ -681,6 +687,12 @@ extension on TranslationsHiIn {
 			'weather_charts' => 'मौसम चार्ट',
 			'widget_city' => 'विजेट शहर',
 			'widget_city_main' => 'वर्तमान स्थान',
+			'notification_channel_forecast' => 'Rain पूर्वानुमान',
+			'notification_channel_forecast_desc' => 'बिना ध्वनि के मौसम अलर्ट',
+			'notification_channel_forecast_sound' => 'Rain पूर्वानुमान (ध्वनि)',
+			'notification_channel_forecast_sound_desc' => 'ध्वनि के साथ मौसम अलर्ट',
+			'notification_channel_persistent' => 'वर्तमान मौसम',
+			'notification_channel_persistent_desc' => 'स्टेटस बार में वर्तमान मौसम',
 			_ => null,
 		};
 	}

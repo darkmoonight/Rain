@@ -355,6 +355,12 @@ class TranslationsTrTr extends Translations with BaseTranslations<AppLocale, Tra
 	@override String get weather_charts => 'Hava durumu grafikleri';
 	@override String get widget_city => 'Widget şehri';
 	@override String get widget_city_main => 'Mevcut konum';
+	@override String get notification_channel_forecast => 'Rain Tahmin';
+	@override String get notification_channel_forecast_desc => 'Sessiz hava durumu uyarıları';
+	@override String get notification_channel_forecast_sound => 'Rain Tahmin (ses)';
+	@override String get notification_channel_forecast_sound_desc => 'Sesli hava durumu uyarıları';
+	@override String get notification_channel_persistent => 'Güncel hava';
+	@override String get notification_channel_persistent_desc => 'Durum çubuğunda güncel hava durumu';
 }
 
 /// The flat map containing all translations for locale <tr-TR>.
@@ -681,6 +687,12 @@ extension on TranslationsTrTr {
 			'weather_charts' => 'Hava durumu grafikleri',
 			'widget_city' => 'Widget şehri',
 			'widget_city_main' => 'Mevcut konum',
+			'notification_channel_forecast' => 'Rain Tahmin',
+			'notification_channel_forecast_desc' => 'Sessiz hava durumu uyarıları',
+			'notification_channel_forecast_sound' => 'Rain Tahmin (ses)',
+			'notification_channel_forecast_sound_desc' => 'Sesli hava durumu uyarıları',
+			'notification_channel_persistent' => 'Güncel hava',
+			'notification_channel_persistent_desc' => 'Durum çubuğunda güncel hava durumu',
 			_ => null,
 		};
 	}

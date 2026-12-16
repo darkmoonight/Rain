@@ -314,5 +314,11 @@
   "temperature": "ତାପମାତ୍ରା",
   "weatherCharts": "ପାଣିପାଗ ଚାର୍ଟ",
   "widgetCity": "ୱିଜେଟ୍ ସହର",
-  "widgetCityMain": "ବର୍ତ୍ତମାନ ଅବସ୍ଥାନ"
+  "widgetCityMain": "ବର୍ତ୍ତମାନ ଅବସ୍ଥାନ",
+  "notificationChannelForecast": "Rain ପୂର୍ବାନୁମାନ",
+  "notificationChannelForecastDesc": "ଧ୍ୱନି ବିନା ପାଗ ସତର୍କତା",
+  "notificationChannelForecastSound": "Rain ପୂର୍ବାନୁମାନ (ଧ୍ୱନି)",
+  "notificationChannelForecastSoundDesc": "ଧ୍ୱନି ସହିତ ପାଗ ସତର୍କତା",
+  "notificationChannelPersistent": "ବର୍ତ୍ତମାନର ପାଗ",
+  "notificationChannelPersistentDesc": "ଷ୍ଟାଟସ୍ ବାରରେ ବର୍ତ୍ତମାନର ପାଗ"
 }

@@ -355,6 +355,12 @@ class TranslationsKoKr extends Translations with BaseTranslations<AppLocale, Tra
 	@override String get weather_charts => '날씨 그래프';
 	@override String get widget_city => '위젯 도시';
 	@override String get widget_city_main => '현재 위치';
+	@override String get notification_channel_forecast => 'Rain 예보';
+	@override String get notification_channel_forecast_desc => '소리 없는 날씨 예보 알림';
+	@override String get notification_channel_forecast_sound => 'Rain 예보(소리)';
+	@override String get notification_channel_forecast_sound_desc => '소리 있는 날씨 예보 알림';
+	@override String get notification_channel_persistent => '현재 날씨';
+	@override String get notification_channel_persistent_desc => '상태 표시줄의 현재 날씨';
 }
 
 /// The flat map containing all translations for locale <ko-KR>.
@@ -681,6 +687,12 @@ extension on TranslationsKoKr {
 			'weather_charts' => '날씨 그래프',
 			'widget_city' => '위젯 도시',
 			'widget_city_main' => '현재 위치',
+			'notification_channel_forecast' => 'Rain 예보',
+			'notification_channel_forecast_desc' => '소리 없는 날씨 예보 알림',
+			'notification_channel_forecast_sound' => 'Rain 예보(소리)',
+			'notification_channel_forecast_sound_desc' => '소리 있는 날씨 예보 알림',
+			'notification_channel_persistent' => '현재 날씨',
+			'notification_channel_persistent_desc' => '상태 표시줄의 현재 날씨',
 			_ => null,
 		};
 	}

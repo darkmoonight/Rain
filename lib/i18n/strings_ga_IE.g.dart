@@ -355,6 +355,12 @@ class TranslationsGaIe extends Translations with BaseTranslations<AppLocale, Tra
 	@override String get weather_charts => 'Cairteacha aimsire';
 	@override String get widget_city => 'Cathair na giuirléide';
 	@override String get widget_city_main => 'Suíomh reatha';
+	@override String get notification_channel_forecast => 'Réamhaisnéis Rain';
+	@override String get notification_channel_forecast_desc => 'Foláirimh aimsire gan fuaim';
+	@override String get notification_channel_forecast_sound => 'Réamhaisnéis Rain (fuaim)';
+	@override String get notification_channel_forecast_sound_desc => 'Foláirimh aimsire le fuaim';
+	@override String get notification_channel_persistent => 'Aimsir reatha';
+	@override String get notification_channel_persistent_desc => 'Aimsir reatha sa bharra stádais';
 }
 
 /// The flat map containing all translations for locale <ga-IE>.
@@ -681,6 +687,12 @@ extension on TranslationsGaIe {
 			'weather_charts' => 'Cairteacha aimsire',
 			'widget_city' => 'Cathair na giuirléide',
 			'widget_city_main' => 'Suíomh reatha',
+			'notification_channel_forecast' => 'Réamhaisnéis Rain',
+			'notification_channel_forecast_desc' => 'Foláirimh aimsire gan fuaim',
+			'notification_channel_forecast_sound' => 'Réamhaisnéis Rain (fuaim)',
+			'notification_channel_forecast_sound_desc' => 'Foláirimh aimsire le fuaim',
+			'notification_channel_persistent' => 'Aimsir reatha',
+			'notification_channel_persistent_desc' => 'Aimsir reatha sa bharra stádais',
 			_ => null,
 		};
 	}

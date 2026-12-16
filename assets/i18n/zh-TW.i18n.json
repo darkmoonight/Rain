@@ -314,5 +314,11 @@
   "temperature": "溫度",
   "weatherCharts": "天氣圖表",
   "widgetCity": "小工具城市",
-  "widgetCityMain": "目前位置"
+  "widgetCityMain": "目前位置",
+  "notificationChannelForecast": "Rain 預報",
+  "notificationChannelForecastDesc": "無聲天氣預報提醒",
+  "notificationChannelForecastSound": "Rain 預報（聲音）",
+  "notificationChannelForecastSoundDesc": "有聲音的天氣預報提醒",
+  "notificationChannelPersistent": "目前天氣",
+  "notificationChannelPersistentDesc": "狀態列中的目前天氣"
 }

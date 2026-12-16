@@ -7,6 +7,9 @@ import 'package:rain/core/services/asset_cache_service.dart';
 import 'package:rain/core/services/forecast_notification_time.dart';
 import 'package:rain/core/services/notification_content_builder.dart';
 import 'package:rain/core/services/notification_reschedule_guard.dart';
+import 'package:rain/core/services/notification_channels.dart';
+import 'package:rain/core/services/notification_persistent.dart';
+import 'package:rain/core/services/notification_scheduler.dart';
 import 'package:rain/core/services/notification_sound_schedule.dart';
 import 'package:rain/core/settings/app_settings_state.dart';
 import 'package:rain/core/utils/debug_log.dart';
@@ -129,73 +132,46 @@ class NotificationService {
     return olderActiveForecastIdsToCancel(activeForecastIds);
   }
 
-  static const forecastChannelId = 'RainForecastSilent';
-  static const forecastChannelName = 'Rain Forecast';
-  static const forecastChannelDescription =
-      'Weather forecast alerts without sound';
-
-  /// Ultra-legacy pre-split silent channel; deleted on init/migration.
-  static const legacyForecastChannelId = 'Rain';
-
-  /// Ultra-legacy pre-split sound channel; deleted on init/migration.
-  static const legacyPreSplitSoundChannelId = 'RainSound';
-
-  /// Pre-schema-v2 sound channel; deleted on migration (Android locks channel sound).
-  static const legacyForecastSoundChannelId = 'RainForecastSound';
-
-  /// Schema-v2 sound channel; deleted on migration to v3.
-  static const legacyForecastSoundChannelIdV2 = 'RainForecastSoundV2';
-
-  /// Primary schema-v3 sound channel (explicit default notification URI).
-  static const forecastSoundChannelIdPrimary = 'RainForecastSoundV3';
-
-  /// Fallback if [forecastSoundChannelIdPrimary] is created without sound on OEM.
-  static const forecastSoundChannelIdFallback = 'RainForecastSoundV3b';
-
-  /// Active sound channel id for scheduling (may switch to fallback after verify).
-  static String _activeForecastSoundChannelId = forecastSoundChannelIdPrimary;
-
-  /// Channel id used when scheduling sounding forecast alerts.
-  static String get forecastSoundChannelId => _activeForecastSoundChannelId;
-
-  /// Sets the runtime sound channel after create/verify (main or background isolate).
-  static void setActiveForecastSoundChannelId(String channelId) {
-    _activeForecastSoundChannelId = channelId;
-  }
-
-  /// Resets runtime sound channel to the primary id (tests).
+  // Channel ids / localized names — see [NotificationChannels].
+  static const forecastChannelId = NotificationChannels.forecastChannelId;
+  static String get forecastChannelName =>
+      NotificationChannels.forecastChannelName;
+  static String get forecastChannelDescription =>
+      NotificationChannels.forecastChannelDescription;
+  static const legacyForecastChannelId =
+      NotificationChannels.legacyForecastChannelId;
+  static const legacyPreSplitSoundChannelId =
+      NotificationChannels.legacyPreSplitSoundChannelId;
+  static const legacyForecastSoundChannelId =
+      NotificationChannels.legacyForecastSoundChannelId;
+  static const legacyForecastSoundChannelIdV2 =
+      NotificationChannels.legacyForecastSoundChannelIdV2;
+  static const forecastSoundChannelIdPrimary =
+      NotificationChannels.forecastSoundChannelIdPrimary;
+  static const forecastSoundChannelIdFallback =
+      NotificationChannels.forecastSoundChannelIdFallback;
+  static String get forecastSoundChannelId =>
+      NotificationChannels.forecastSoundChannelId;
+  static void setActiveForecastSoundChannelId(String channelId) =>
+      NotificationChannels.setActiveForecastSoundChannelId(channelId);
   @visibleForTesting
-  static void resetActiveForecastSoundChannelId() {
-    _activeForecastSoundChannelId = forecastSoundChannelIdPrimary;
-  }
-
-  /// All known sound channel ids (current + legacy) for shade cleanup.
-  static const forecastSoundChannelIds = {
-    legacyPreSplitSoundChannelId,
-    legacyForecastSoundChannelId,
-    legacyForecastSoundChannelIdV2,
-    forecastSoundChannelIdPrimary,
-    forecastSoundChannelIdFallback,
-  };
-
-  /// Default system notification sound URI for Android channel create/details.
+  static void resetActiveForecastSoundChannelId() =>
+      NotificationChannels.resetActiveForecastSoundChannelId();
+  static const forecastSoundChannelIds =
+      NotificationChannels.forecastSoundChannelIds;
   static const defaultNotificationSoundUri =
-      'content://settings/system/notification_sound';
-
-  static const forecastSoundChannelName = 'Rain Forecast (sound)';
-  static const forecastSoundChannelDescription =
-      'Weather forecast alerts with sound';
-  static const persistentChannelId = 'RainPersistent';
-  static const persistentChannelName = 'Rain Current';
-  static const persistentChannelDescription =
-      'Current weather in the status bar';
-
-  /// Android [Notification.FLAG_NO_CLEAR] — not removed by "Clear all".
-  static final Int32List _persistentNotificationFlags = Int32List.fromList([
-    32,
-  ]);
-
-  static const persistentNotificationId = 1;
+      NotificationChannels.defaultNotificationSoundUri;
+  static String get forecastSoundChannelName =>
+      NotificationChannels.forecastSoundChannelName;
+  static String get forecastSoundChannelDescription =>
+      NotificationChannels.forecastSoundChannelDescription;
+  static const persistentChannelId = NotificationChannels.persistentChannelId;
+  static String get persistentChannelName =>
+      NotificationChannels.persistentChannelName;
+  static String get persistentChannelDescription =>
+      NotificationChannels.persistentChannelDescription;
+  static const persistentNotificationId =
+      NotificationChannels.persistentNotificationId;
 
   AndroidFlutterLocalNotificationsPlugin? get _android =>
       androidNotificationsPlugin;
@@ -567,62 +543,22 @@ class NotificationService {
     }
   }
 
+  NotificationPersistent get _persistent => NotificationPersistent(
+    _assets,
+    onShown: () => _cancelActiveForecast(clearAll: true),
+  );
+
   Future<void> updatePersistentNotification({
     required WeatherForecast cache,
     required AppSettings settings,
     required String cityLabel,
-  }) async {
-    if (!settings.persistentNotification) return;
+  }) => _persistent.update(
+    cache: cache,
+    settings: settings,
+    cityLabel: cityLabel,
+  );
 
-    final content = buildPersistentNotificationContent(
-      cache: cache,
-      settings: settings,
-      cityLabel: cityLabel,
-    );
-    if (content == null) return;
-
-    try {
-      final imagePath = await _assets.getLocalImagePath(
-        content.icon,
-        assetRoot: WeatherIconTheme.assetRoot(settings.weatherIconTheme),
-      );
-      await flutterLocalNotificationsPlugin.show(
-        id: persistentNotificationId,
-        title: content.title,
-        body: content.body,
-        notificationDetails: NotificationDetails(
-          android: AndroidNotificationDetails(
-            persistentChannelId,
-            persistentChannelName,
-            channelDescription: persistentChannelDescription,
-            icon: 'ic_notification',
-            priority: Priority.low,
-            importance: Importance.low,
-            category: AndroidNotificationCategory.service,
-            ongoing: true,
-            autoCancel: false,
-            onlyAlertOnce: true,
-            playSound: false,
-            enableVibration: false,
-            additionalFlags: _persistentNotificationFlags,
-            largeIcon: FilePathAndroidBitmap(imagePath),
-          ),
-        ),
-        payload: imagePath,
-      );
-      // Ongoing card replaces current weather; drop delivered hourly twins.
-      await _cancelActiveForecast(clearAll: true);
-    } catch (e, stackTrace) {
-      debugLogError(
-        'NotificationService.updatePersistentNotification',
-        e,
-        stackTrace,
-      );
-    }
-  }
-
-  Future<void> cancelPersistentNotification() =>
-      flutterLocalNotificationsPlugin.cancel(id: persistentNotificationId);
+  Future<void> cancelPersistentNotification() => _persistent.cancel();
 
   Future<void> cancelScheduled() async {
     final pending = await flutterLocalNotificationsPlugin
@@ -664,36 +600,10 @@ class NotificationService {
   static AndroidNotificationDetails forecastAndroidDetails(
     String imagePath, {
     required bool playSound,
-  }) {
-    if (playSound) {
-      return AndroidNotificationDetails(
-        forecastSoundChannelId,
-        forecastSoundChannelName,
-        channelDescription: forecastSoundChannelDescription,
-        icon: 'ic_notification',
-        priority: Priority.high,
-        importance: Importance.max,
-        playSound: true,
-        enableVibration: true,
-        sound: const UriAndroidNotificationSound(defaultNotificationSoundUri),
-        audioAttributesUsage: AudioAttributesUsage.notification,
-        largeIcon: FilePathAndroidBitmap(imagePath),
-      );
-    }
-
-    return AndroidNotificationDetails(
-      forecastChannelId,
-      forecastChannelName,
-      channelDescription: forecastChannelDescription,
-      icon: 'ic_notification',
-      priority: Priority.high,
-      importance: Importance.high,
-      playSound: false,
-      enableVibration: false,
-      silent: true,
-      largeIcon: FilePathAndroidBitmap(imagePath),
-    );
-  }
+  }) => NotificationScheduler.forecastAndroidDetails(
+    imagePath,
+    playSound: playSound,
+  );
 
   Future<void> _showScheduled(
     int id,
@@ -705,48 +615,18 @@ class NotificationService {
     required tz.Location tzLocation,
     required int deviceNowMillis,
     required bool playSound,
-  }) async {
-    final aligned = alignScheduleEpochForPlugin(
-      scheduleEpochMillis: scheduleEpochMillis,
-      deviceNowMillis: deviceNowMillis,
-    );
-    if (aligned == null) return;
+  }) => NotificationScheduler.showScheduled(
+    id: id,
+    title: title,
+    body: body,
+    imagePath: imagePath,
+    scheduleEpochMillis: scheduleEpochMillis,
+    scheduleMode: scheduleMode,
+    tzLocation: tzLocation,
+    deviceNowMillis: deviceNowMillis,
+    playSound: playSound,
+  );
 
-    try {
-      await flutterLocalNotificationsPlugin.zonedSchedule(
-        id: id,
-        title: title,
-        body: body,
-        scheduledDate: tz.TZDateTime.fromMillisecondsSinceEpoch(
-          tzLocation,
-          aligned,
-        ),
-        notificationDetails: NotificationDetails(
-          android: forecastAndroidDetails(imagePath, playSound: playSound),
-          iOS: DarwinNotificationDetails(
-            presentSound: playSound,
-            sound: playSound ? 'default' : null,
-          ),
-        ),
-        androidScheduleMode: scheduleMode,
-        payload: imagePath,
-      );
-    } catch (e, stackTrace) {
-      debugLogError('NotificationService._showScheduled', e, stackTrace);
-    }
-  }
-
-  Future<AndroidScheduleMode> _androidScheduleMode() async {
-    try {
-      final canScheduleExact =
-          await _android?.canScheduleExactNotifications() ?? false;
-      if (canScheduleExact) {
-        // Wakes the device on time; less affected by Doze than inexact alarms.
-        return AndroidScheduleMode.alarmClock;
-      }
-      return AndroidScheduleMode.inexactAllowWhileIdle;
-    } catch (_) {
-      return AndroidScheduleMode.inexactAllowWhileIdle;
-    }
-  }
+  Future<AndroidScheduleMode> _androidScheduleMode() =>
+      NotificationScheduler.androidScheduleMode(_android);
 }

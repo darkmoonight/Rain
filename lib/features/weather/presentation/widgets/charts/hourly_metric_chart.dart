@@ -4,12 +4,13 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:rain/core/constants/app_constants.dart';
 import 'package:rain/core/di/provider_refs.dart';
 import 'package:rain/core/weather/status_data.dart';
+import 'package:rain/domain/entities/app_settings.dart';
 import 'package:rain/domain/entities/saved_place.dart';
 import 'package:rain/features/weather/presentation/widgets/charts/hourly_chart_metric.dart';
 import 'package:rain/features/weather/presentation/widgets/charts/hourly_chart_series.dart';
 
 /// Line or bar chart for one [HourlyChartMetric] over a forecast day.
-class HourlyMetricChart extends ConsumerWidget {
+class HourlyMetricChart extends ConsumerStatefulWidget {
   const HourlyMetricChart({
     super.key,
     required this.weatherCard,
@@ -26,16 +27,68 @@ class HourlyMetricChart extends ConsumerWidget {
   final double height;
 
   @override
-  Widget build(BuildContext context, WidgetRef ref) {
-    final settings = ref.watch(settingsProvider);
-    final statusData = StatusData(settings: settings);
-    final raw = HourlyChartSeries.slice(
-      weatherCard,
-      dayIndex,
-      metric,
+  ConsumerState<HourlyMetricChart> createState() => _HourlyMetricChartState();
+}
+
+class _HourlyMetricChartState extends ConsumerState<HourlyMetricChart> {
+  List<HourlyChartPoint>? _cachedRaw;
+  List<HourlyChartPoint>? _cachedPoints;
+  Object? _cacheKey;
+
+  void _ensureSeriesCache(AppSettings settings) {
+    final cacheKey = (
+      widget.weatherCard,
+      widget.dayIndex,
+      widget.metric,
+      settings.degrees,
+      settings.roundDegree,
+      settings.measurements,
+      settings.wind,
+      settings.pressure,
+      settings.timeformat,
+    );
+    if (_cacheKey == cacheKey && _cachedRaw != null && _cachedPoints != null) {
+      return;
+    }
+    _cacheKey = cacheKey;
+    _cachedRaw = HourlyChartSeries.slice(
+      widget.weatherCard,
+      widget.dayIndex,
+      widget.metric,
       settings: settings,
     );
-    final points = HourlyChartSeries.convert(raw, metric, settings);
+    _cachedPoints = HourlyChartSeries.convert(
+      _cachedRaw!,
+      widget.metric,
+      settings,
+    );
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    // Narrow watch so unrelated settings (theme, locale flags) skip chart work.
+    ref.watch(
+      settingsProvider.select(
+        (s) => (
+          degrees: s.degrees,
+          roundDegree: s.roundDegree,
+          measurements: s.measurements,
+          wind: s.wind,
+          pressure: s.pressure,
+          timeformat: s.timeformat,
+        ),
+      ),
+    );
+    final fullSettings = ref.read(settingsProvider);
+    _ensureSeriesCache(fullSettings);
+    final statusData = StatusData(settings: fullSettings);
+    final raw = _cachedRaw!;
+    final points = _cachedPoints!;
+    final weatherCard = widget.weatherCard;
+    final dayIndex = widget.dayIndex;
+    final metric = widget.metric;
+    final hourIndex = widget.hourIndex;
+    final height = widget.height;
 
     if (points.isEmpty || points.every((p) => p.value == null)) {
       return SizedBox(
@@ -51,12 +104,13 @@ class HourlyMetricChart extends ConsumerWidget {
       );
     }
 
-    final highlight = hourIndex == null
+    final selectedHour = hourIndex;
+    final highlight = selectedHour == null
         ? -1
         : HourlyChartSeries.highlightIndexInDay(
             weatherCard,
             dayIndex,
-            hourIndex!,
+            selectedHour,
           );
 
     final scheme = Theme.of(context).colorScheme;

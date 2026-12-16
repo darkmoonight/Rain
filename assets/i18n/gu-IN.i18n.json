@@ -314,5 +314,11 @@
   "temperature": "તાપમાન",
   "weatherCharts": "હવામાન ચાર્ટ",
   "widgetCity": "વિજેટ શહેર",
-  "widgetCityMain": "વર્તમાન સ્થાન"
+  "widgetCityMain": "વર્તમાન સ્થાન",
+  "notificationChannelForecast": "Rain આગાહી",
+  "notificationChannelForecastDesc": "અવાજ વગરની હવામાન ચેતવણીઓ",
+  "notificationChannelForecastSound": "Rain આગાહી (અવાજ)",
+  "notificationChannelForecastSoundDesc": "અવાજ સાથે હવામાન ચેતવણીઓ",
+  "notificationChannelPersistent": "વર્તમાન હવામાન",
+  "notificationChannelPersistentDesc": "સ્ટેટસ બારમાં વર્તમાન હવામાન"
 }

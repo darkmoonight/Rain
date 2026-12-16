@@ -314,5 +314,11 @@
   "temperature": "Θερμοκρασία",
   "weatherCharts": "Γραφήματα καιρού",
   "widgetCity": "Πόλη γραφικού στοιχείου",
-  "widgetCityMain": "Τρέχουσα τοποθεσία"
+  "widgetCityMain": "Τρέχουσα τοποθεσία",
+  "notificationChannelForecast": "Πρόγνωση Rain",
+  "notificationChannelForecastDesc": "Ειδοποιήσεις πρόγνωσης χωρίς ήχο",
+  "notificationChannelForecastSound": "Πρόγνωση Rain (ήχος)",
+  "notificationChannelForecastSoundDesc": "Ειδοποιήσεις πρόγνωσης με ήχο",
+  "notificationChannelPersistent": "Τρέχων καιρός",
+  "notificationChannelPersistentDesc": "Τρέχων καιρός στη γραμμή κατάστασης"
 }

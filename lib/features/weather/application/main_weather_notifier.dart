@@ -16,7 +16,7 @@ import 'package:rain/core/weather/location_timezone_helper.dart';
 import 'package:rain/core/weather/time_index_helper.dart';
 import 'package:rain/core/weather/weather_cache_validator.dart';
 import 'package:rain/core/services/widget_background_service.dart';
-import 'package:rain/features/cities/application/cities_notifier.dart';
+import 'package:rain/features/weather/application/main_cities_sync.dart';
 import 'package:rain/features/weather/application/weather_side_effects.dart';
 import 'package:rain/features/weather/application/main_weather_state.dart';
 import 'package:rain/domain/entities/entities.dart';
@@ -121,7 +121,7 @@ abstract class _MainWeatherNotifierCore extends Notifier<MainWeatherState> {
   Future<void> _init() async {
     if (!ref.mounted || _queue.isCancelled) return;
     if (await ConnectivityService.hasInternet() &&
-        await ref.read(weatherLocalDatasourceProvider).isMainWeatherEmpty() &&
+        await ref.read(weatherRepositoryProvider).isMainWeatherEmpty() &&
         !ref.read(settingsProvider).notifications) {
       if (!ref.mounted || _queue.isCancelled) return;
       await ref.read(notificationServiceProvider).cancelForecastNotifications();

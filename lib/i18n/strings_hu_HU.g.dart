@@ -355,6 +355,12 @@ class TranslationsHuHu extends Translations with BaseTranslations<AppLocale, Tra
 	@override String get weather_charts => 'Időjárás-grafikonok';
 	@override String get widget_city => 'Widget város';
 	@override String get widget_city_main => 'Jelenlegi hely';
+	@override String get notification_channel_forecast => 'Rain előrejelzés';
+	@override String get notification_channel_forecast_desc => 'Időjárás-előrejelzési értesítések hang nélkül';
+	@override String get notification_channel_forecast_sound => 'Rain előrejelzés (hang)';
+	@override String get notification_channel_forecast_sound_desc => 'Időjárás-előrejelzési értesítések hanggal';
+	@override String get notification_channel_persistent => 'Aktuális időjárás';
+	@override String get notification_channel_persistent_desc => 'Aktuális időjárás az állapotsávon';
 }
 
 /// The flat map containing all translations for locale <hu-HU>.
@@ -681,6 +687,12 @@ extension on TranslationsHuHu {
 			'weather_charts' => 'Időjárás-grafikonok',
 			'widget_city' => 'Widget város',
 			'widget_city_main' => 'Jelenlegi hely',
+			'notification_channel_forecast' => 'Rain előrejelzés',
+			'notification_channel_forecast_desc' => 'Időjárás-előrejelzési értesítések hang nélkül',
+			'notification_channel_forecast_sound' => 'Rain előrejelzés (hang)',
+			'notification_channel_forecast_sound_desc' => 'Időjárás-előrejelzési értesítések hanggal',
+			'notification_channel_persistent' => 'Aktuális időjárás',
+			'notification_channel_persistent_desc' => 'Aktuális időjárás az állapotsávon',
 			_ => null,
 		};
 	}

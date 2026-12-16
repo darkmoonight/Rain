@@ -1,6 +1,7 @@
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:iconsax_plus/iconsax_plus.dart';
+import 'package:rain/core/constants/app_constants.dart';
 import 'package:rain/core/di/providers.dart';
 import 'package:rain/core/utils/navigation_helper.dart';
 import 'package:rain/core/widgets/confirmation_dialog.dart';
@@ -11,32 +12,39 @@ import 'package:reorderables/reorderables.dart';
 import 'package:rain/domain/entities/entities.dart';
 
 /// Reorderable list of saved city cards with swipe-to-delete.
+///
+/// Receives [cards] from the parent so only one widget watches cities state.
 class PlaceCardList extends ConsumerWidget {
-  const PlaceCardList({super.key, required this.searchCity});
+  const PlaceCardList({
+    super.key,
+    required this.cards,
+    required this.searchCity,
+  });
+
+  final List<SavedPlace> cards;
   final String searchCity;
 
   /// Builds a filtered, reorderable sliver list of [SavedPlace] tiles.
   @override
   Widget build(BuildContext context, WidgetRef ref) {
-    final allCards = ref.watch(citiesNotifierProvider).cards;
-    final cards = allCards
+    final filtered = cards
         .where((card) => WeatherCardValidator.matchesSearch(card, searchCity))
         .toList();
-    final defaultId = allCards.isEmpty ? null : allCards.first.id;
+    final defaultId = cards.isEmpty ? null : cards.first.id;
 
     return CustomScrollView(
       physics: const AlwaysScrollableScrollPhysics(),
       slivers: [
         ReorderableSliverList(
           delegate: ReorderableSliverChildBuilderDelegate((context, index) {
-            final card = cards[index];
+            final card = filtered[index];
             // Unfiltered list: builder index tracks drag immediately.
             // Filtered search: only the real list-top city is home.
             final isDefault = searchCity.isEmpty
                 ? index == 0
                 : card.id == defaultId;
             return _DismissibleCard(card: card, isDefault: isDefault);
-          }, childCount: cards.length),
+          }, childCount: filtered.length),
           onReorder: searchCity.isEmpty
               ? (oldIndex, newIndex) => ref
                     .read(citiesNotifierProvider.notifier)
@@ -62,7 +70,7 @@ class _DismissibleCard extends ConsumerWidget {
     background: Container(
       alignment: Alignment.centerRight,
       child: Padding(
-        padding: const EdgeInsets.only(right: 15),
+        padding: const EdgeInsets.only(right: AppConstants.dismissIconInset),
         child: Icon(
           IconsaxPlusLinear.trash_square,
           color: Theme.of(context).colorScheme.error,

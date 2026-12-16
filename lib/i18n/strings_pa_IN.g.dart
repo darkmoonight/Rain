@@ -355,6 +355,12 @@ class TranslationsPaIn extends Translations with BaseTranslations<AppLocale, Tra
 	@override String get weather_charts => 'ਮੌਸਮ ਚਾਰਟ';
 	@override String get widget_city => 'ਵਿਜਟ ਸ਼ਹਿਰ';
 	@override String get widget_city_main => 'ਮੌਜੂਦਾ ਸਥਾਨ';
+	@override String get notification_channel_forecast => 'Rain ਪੂਰਵ-ਅਨੁਮਾਨ';
+	@override String get notification_channel_forecast_desc => 'ਬਿਨਾਂ ਆਵਾਜ਼ ਮੌਸਮ ਚੇਤਾਵਨੀਆਂ';
+	@override String get notification_channel_forecast_sound => 'Rain ਪੂਰਵ-ਅਨੁਮਾਨ (ਆਵਾਜ਼)';
+	@override String get notification_channel_forecast_sound_desc => 'ਆਵਾਜ਼ ਨਾਲ ਮੌਸਮ ਚੇਤਾਵਨੀਆਂ';
+	@override String get notification_channel_persistent => 'ਮੌਜੂਦਾ ਮੌਸਮ';
+	@override String get notification_channel_persistent_desc => 'ਸਟੇਟਸ ਬਾਰ ਵਿੱਚ ਮੌਜੂਦਾ ਮੌਸਮ';
 }
 
 /// The flat map containing all translations for locale <pa-IN>.
@@ -681,6 +687,12 @@ extension on TranslationsPaIn {
 			'weather_charts' => 'ਮੌਸਮ ਚਾਰਟ',
 			'widget_city' => 'ਵਿਜਟ ਸ਼ਹਿਰ',
 			'widget_city_main' => 'ਮੌਜੂਦਾ ਸਥਾਨ',
+			'notification_channel_forecast' => 'Rain ਪੂਰਵ-ਅਨੁਮਾਨ',
+			'notification_channel_forecast_desc' => 'ਬਿਨਾਂ ਆਵਾਜ਼ ਮੌਸਮ ਚੇਤਾਵਨੀਆਂ',
+			'notification_channel_forecast_sound' => 'Rain ਪੂਰਵ-ਅਨੁਮਾਨ (ਆਵਾਜ਼)',
+			'notification_channel_forecast_sound_desc' => 'ਆਵਾਜ਼ ਨਾਲ ਮੌਸਮ ਚੇਤਾਵਨੀਆਂ',
+			'notification_channel_persistent' => 'ਮੌਜੂਦਾ ਮੌਸਮ',
+			'notification_channel_persistent_desc' => 'ਸਟੇਟਸ ਬਾਰ ਵਿੱਚ ਮੌਜੂਦਾ ਮੌਸਮ',
 			_ => null,
 		};
 	}

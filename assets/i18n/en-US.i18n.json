@@ -314,5 +314,11 @@
   "temperature": "Temperature",
   "weatherCharts": "Weather charts",
   "widgetCity": "Widget city",
-  "widgetCityMain": "Current location"
+  "widgetCityMain": "Current location",
+  "notificationChannelForecast": "Rain Forecast",
+  "notificationChannelForecastDesc": "Weather forecast alerts without sound",
+  "notificationChannelForecastSound": "Rain Forecast (sound)",
+  "notificationChannelForecastSoundDesc": "Weather forecast alerts with sound",
+  "notificationChannelPersistent": "Rain Current",
+  "notificationChannelPersistentDesc": "Current weather in the status bar"
 }

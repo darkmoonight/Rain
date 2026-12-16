@@ -314,5 +314,11 @@
   "temperature": "Температура",
   "weatherCharts": "Графики погоды",
   "widgetCity": "Город виджета",
-  "widgetCityMain": "Текущее местоположение"
+  "widgetCityMain": "Текущее местоположение",
+  "notificationChannelForecast": "Прогноз Rain",
+  "notificationChannelForecastDesc": "Уведомления о прогнозе без звука",
+  "notificationChannelForecastSound": "Прогноз Rain (звук)",
+  "notificationChannelForecastSoundDesc": "Уведомления о прогнозе со звуком",
+  "notificationChannelPersistent": "Погода сейчас",
+  "notificationChannelPersistentDesc": "Текущая погода в строке состояния"
 }
