@@ -18,20 +18,25 @@ class PlaceCardList extends ConsumerWidget {
   /// Builds a filtered, reorderable sliver list of [SavedPlace] tiles.
   @override
   Widget build(BuildContext context, WidgetRef ref) {
-    final cards = ref
-        .watch(citiesNotifierProvider)
-        .cards
+    final allCards = ref.watch(citiesNotifierProvider).cards;
+    final cards = allCards
         .where((card) => WeatherCardValidator.matchesSearch(card, searchCity))
         .toList();
+    final defaultId = allCards.isEmpty ? null : allCards.first.id;
 
     return CustomScrollView(
       physics: const AlwaysScrollableScrollPhysics(),
       slivers: [
         ReorderableSliverList(
-          delegate: ReorderableSliverChildBuilderDelegate(
-            (context, index) => _DismissibleCard(card: cards[index]),
-            childCount: cards.length,
-          ),
+          delegate: ReorderableSliverChildBuilderDelegate((context, index) {
+            final card = cards[index];
+            // Unfiltered list: builder index tracks drag immediately.
+            // Filtered search: only the real list-top city is home.
+            final isDefault = searchCity.isEmpty
+                ? index == 0
+                : card.id == defaultId;
+            return _DismissibleCard(card: card, isDefault: isDefault);
+          }, childCount: cards.length),
           onReorder: searchCity.isEmpty
               ? (oldIndex, newIndex) => ref
                     .read(citiesNotifierProvider.notifier)
@@ -45,8 +50,9 @@ class PlaceCardList extends ConsumerWidget {
 
 /// Swipeable wrapper that navigates to detail or deletes a city card.
 class _DismissibleCard extends ConsumerWidget {
-  const _DismissibleCard({required this.card});
+  const _DismissibleCard({required this.card, required this.isDefault});
   final SavedPlace card;
+  final bool isDefault;
 
   /// Builds a [Dismissible] tile that opens [PlaceInfo] or confirms deletion.
   @override
@@ -79,7 +85,7 @@ class _DismissibleCard extends ConsumerWidget {
         context,
         () => PlaceInfo(cardId: card.id),
       ),
-      child: WeatherCardTile(card: card),
+      child: WeatherCardTile(card: card, isDefault: isDefault),
     ),
   );
 }

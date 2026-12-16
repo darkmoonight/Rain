@@ -22,6 +22,12 @@ abstract class CitiesRepository {
   /// Appends a new weather card at the end of the saved list.
   Future<SavedPlace> addCard(SavedPlace place);
 
+  /// Inserts or moves [place] to index 0 and rewrites display indices.
+  ///
+  /// When [place.id] is set and exists, updates that card and moves it front.
+  /// Otherwise inserts a new card at the front.
+  Future<SavedPlace> upsertAtFront(SavedPlace place);
+
   /// Persists changes to an existing weather card.
   Future<SavedPlace> updateCard(SavedPlace place);
 

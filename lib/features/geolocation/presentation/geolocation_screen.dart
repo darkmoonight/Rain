@@ -269,6 +269,9 @@ class _SelectGeolocationState extends ConsumerState<SelectGeolocation> {
             _controllerDistrict.text,
             _controllerCity.text,
           );
+      await ref
+          .read(citiesNotifierProvider.notifier)
+          .upsertDefaultFromMain(disableGps: true);
       if (!mounted) return;
       if (widget.isStart) {
         context.go(AppRoutes.home);

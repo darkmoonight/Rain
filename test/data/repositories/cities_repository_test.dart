@@ -86,6 +86,41 @@ void main() {
       expect(cards.map((c) => c.index).toList(), [0, 1]);
     });
 
+    test('upsertAtFront inserts new card at index 0', () async {
+      await repository.addCard(completeSavedPlace(id: 1, index: 0));
+
+      await repository.upsertAtFront(
+        completeSavedPlace(
+          id: 2,
+          index: 1,
+        ).copyWith(city: 'Berlin', district: 'Berlin', lat: 52.52, lon: 13.41),
+      );
+
+      final cards = await repository.getAllSorted();
+      expect(cards, hasLength(2));
+      expect(cards.first.city, 'Berlin');
+      expect(cards.map((c) => c.index).toList(), [0, 1]);
+    });
+
+    test('upsertAtFront moves existing card to front', () async {
+      await repository.addCard(completeSavedPlace(id: 1, index: 0));
+      await repository.addCard(
+        completeSavedPlace(
+          id: 2,
+          index: 1,
+        ).copyWith(city: 'Berlin', district: 'Berlin'),
+      );
+      final berlin = (await repository.getAllSorted()).last;
+
+      await repository.upsertAtFront(berlin.copyWith(city: 'Berlin Updated'));
+
+      final cards = await repository.getAllSorted();
+      expect(cards, hasLength(2));
+      expect(cards.first.city, 'Berlin Updated');
+      expect(cards.first.id, berlin.id);
+      expect(cards.map((c) => c.index).toList(), [0, 1]);
+    });
+
     test('updateCard persists field changes', () async {
       final card = completeSavedPlace();
       await repository.addCard(card);

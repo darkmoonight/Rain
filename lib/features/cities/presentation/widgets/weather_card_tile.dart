@@ -9,14 +9,21 @@ import 'package:rain/domain/entities/entities.dart';
 
 /// Renders a saved card as [PlaceCard] or a retry placeholder when incomplete.
 class WeatherCardTile extends ConsumerWidget {
-  const WeatherCardTile({super.key, required this.card});
+  const WeatherCardTile({
+    super.key,
+    required this.card,
+    this.isDefault = false,
+  });
 
   final SavedPlace card;
+
+  /// Whether this tile is the list-top / home location (house icon).
+  final bool isDefault;
 
   /// Builds a [PlaceCard] or [InvalidWeatherCard] for the given [card].
   @override
   Widget build(BuildContext context, WidgetRef ref) {
-    final placeCard = PlaceCard.tryFromSavedPlace(card);
+    final placeCard = PlaceCard.tryFromSavedPlace(card, isDefault: isDefault);
     if (placeCard != null) return placeCard;
     return InvalidWeatherCard(card: card);
   }

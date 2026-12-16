@@ -66,6 +66,41 @@ class IsarCitiesRepository implements CitiesRepository {
   }
 
   @override
+  Future<SavedPlace> upsertAtFront(SavedPlace place) async {
+    final places = await getAllSorted();
+    final id = place.id;
+    final existingIndex = id == null
+        ? -1
+        : places.indexWhere((p) => p.id == id);
+
+    late final List<SavedPlace> next;
+    if (existingIndex >= 0) {
+      final updated = place.copyWith(id: places[existingIndex].id);
+      next = [...places]
+        ..removeAt(existingIndex)
+        ..insert(0, updated);
+    } else {
+      next = [place, ...places];
+    }
+
+    final repaired = WeatherCardValidator.applyRepairedIndices(next);
+    late SavedPlace saved;
+    await _isar.writeTxn(() async {
+      for (final entry in repaired) {
+        final existing = entry.id == null
+            ? null
+            : await _isar.weatherCards.get(entry.id!);
+        final card = DomainMapper.cardToIsar(entry, existing: existing);
+        await _isar.weatherCards.put(card);
+        if (card.index == 0) {
+          saved = DomainMapper.cardToDomain(card);
+        }
+      }
+    });
+    return saved;
+  }
+
+  @override
   Future<SavedPlace> updateCard(SavedPlace place) async {
     final existing = place.id == null
         ? null

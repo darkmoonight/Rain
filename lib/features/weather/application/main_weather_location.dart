@@ -51,6 +51,8 @@ mixin _MainWeatherLocationOps on _MainWeatherNotifierCore {
     () => _getCurrentLocationImpl(
       showLoading: showLoading,
       forceLoading: forceLoading,
+      // Explicit GPS actions (settings toggle / geo button) may create a card.
+      createCitiesCard: true,
     ),
   );
 
@@ -58,6 +60,7 @@ mixin _MainWeatherLocationOps on _MainWeatherNotifierCore {
   Future<void> _getCurrentLocationImpl({
     bool showLoading = true,
     bool forceLoading = false,
+    bool createCitiesCard = false,
   }) async {
     if (!ref.mounted || _queue.isCancelled) return;
     if (showLoading && (!_hasDisplayableForecast || forceLoading)) {
@@ -78,7 +81,7 @@ mixin _MainWeatherLocationOps on _MainWeatherNotifierCore {
     if (!ref.mounted || _queue.isCancelled) return;
     try {
       await NetworkCacheHandler.fetchOrKeepCache(
-        onNetworkFetch: _fetchFromGps,
+        onNetworkFetch: () => _fetchFromGps(createCitiesCard: createCitiesCard),
         onUseCache: _readCacheImpl,
         onError: () {
           if (ref.mounted) _emitUserMessage('error_occurred', isError: true);
@@ -144,7 +147,7 @@ mixin _MainWeatherLocationOps on _MainWeatherNotifierCore {
 
   /// Resolves the current GPS position and persists its forecast.
   @override
-  Future<void> _fetchFromGps() async {
+  Future<void> _fetchFromGps({bool createCitiesCard = false}) async {
     if (!ref.mounted || _queue.isCancelled) return;
     final place = await ref
         .read(locationServiceProvider)
@@ -155,7 +158,14 @@ mixin _MainWeatherLocationOps on _MainWeatherNotifierCore {
       await _readCacheImpl();
       return;
     }
-    await _fetchAndSave(place.lat, place.lon, place.district, place.city);
+    await _fetchAndSave(
+      place.lat,
+      place.lon,
+      place.district,
+      place.city,
+      syncCities: true,
+      createCitiesCard: createCitiesCard,
+    );
   }
 
   Future<({String city, String district})?> _reverseGeocodeLabels(
@@ -174,8 +184,10 @@ mixin _MainWeatherLocationOps on _MainWeatherNotifierCore {
     double lat,
     double lon,
     String district,
-    String city,
-  ) async {
+    String city, {
+    bool syncCities = false,
+    bool createCitiesCard = false,
+  }) async {
     if (!ref.mounted || _queue.isCancelled) return;
     final resolvedLabels = await _resolveMissingLabels(
       lat,
@@ -208,6 +220,17 @@ mixin _MainWeatherLocationOps on _MainWeatherNotifierCore {
     syncBootstrapLocationCache(ref, location);
     refreshAppRouterFromRef(ref);
     await _readCacheImpl(rescheduleNotifications: true);
+    if (!ref.mounted || _queue.isCancelled) return;
+    // Only GPS paths pass [syncCities]; manual city pick syncs from UI.
+    if (syncCities) {
+      await ref
+          .read(citiesNotifierProvider.notifier)
+          .upsertDefaultFromMain(
+            forecast: weather,
+            location: location,
+            createIfMissing: createCitiesCard,
+          );
+    }
   }
 
   /// Fills missing city or district labels via reverse geocoding when needed.

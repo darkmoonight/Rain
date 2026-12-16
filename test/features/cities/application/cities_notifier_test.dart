@@ -244,7 +244,11 @@ void main() {
         ).copyWith(city: 'Berlin', district: 'Berlin'),
       );
 
-      final container = createContainer();
+      final container = createContainer(
+        overrides: [
+          homeWidgetServiceProvider.overrideWithValue(FakeHomeWidgetService()),
+        ],
+      );
 
       final notifier = container.read(citiesNotifierProvider.notifier);
       await notifier.refresh(all: false);
@@ -254,6 +258,190 @@ void main() {
       expect(cards, hasLength(2));
       expect(cards.first.city, 'Berlin');
       expect(cards.last.city, 'Moscow');
+    });
+
+    test('reorder to top promotes main location and disables GPS', () async {
+      await seedSavedPlace(
+        ctx.isarContext.isar,
+        completeSavedPlace(id: 1, index: 0),
+      );
+      await seedSavedPlace(
+        ctx.isarContext.isar,
+        completeSavedPlace(
+          id: 2,
+          index: 1,
+          timestamp: DateTime(2026, 6, 5, 13),
+        ).copyWith(city: 'Berlin', district: 'Berlin', lat: 52.52, lon: 13.41),
+      );
+      await seedMainWeatherCache(
+        ctx.isarContext.isar,
+        location: sampleGeoPlace(),
+      );
+
+      final settings = DomainMapper.settingsToDomain(ctx.bootstrap.settings)
+          .copyWith(location: true);
+      DomainMapper.applySettingsToIsar(settings, ctx.bootstrap.settings);
+      await seedSettings(ctx.isarContext.isar, ctx.bootstrap.settings);
+
+      final fakeHomeWidget = FakeHomeWidgetService();
+      final container = createContainer(
+        overrides: [
+          homeWidgetServiceProvider.overrideWithValue(fakeHomeWidget),
+        ],
+      );
+
+      final notifier = container.read(citiesNotifierProvider.notifier);
+      await notifier.refresh(all: false);
+      expect(container.read(settingsProvider).location, isTrue);
+      expect(container.read(locationCacheProvider).city, 'Moscow');
+
+      await notifier.reorder(0, 2);
+
+      final cards = container.read(citiesNotifierProvider).cards;
+      expect(cards.first.city, 'Berlin');
+      expect(cards.first.index, 0);
+
+      expect(container.read(settingsProvider).location, isFalse);
+      expect(container.read(locationCacheProvider).city, 'Berlin');
+
+      final cached = await container
+          .read(weatherRepositoryProvider)
+          .readCache();
+      expect(cached.location?.city, 'Berlin');
+      expect(cached.location?.lat, 52.52);
+      expect(cached.weather?.temperature2M, isNotNull);
+
+      expect(fakeHomeWidget.updateCalls, greaterThan(0));
+    });
+
+    test('upsertDefaultFromMain inserts top card from main cache', () async {
+      await seedSavedPlace(
+        ctx.isarContext.isar,
+        completeSavedPlace(id: 1, index: 0),
+      );
+      final berlinForecast = DomainMapper.forecastFromSavedPlace(
+        completeSavedPlace().copyWith(
+          city: 'Berlin',
+          district: 'Berlin',
+          lat: 52.52,
+          lon: 13.41,
+        ),
+      );
+      const berlinPlace = GeoPlace(
+        lat: 52.52,
+        lon: 13.41,
+        city: 'Berlin',
+        district: 'Berlin',
+      );
+      await seedMainWeatherCache(
+        ctx.isarContext.isar,
+        weather: berlinForecast,
+        location: berlinPlace,
+      );
+
+      final container = createContainer(
+        overrides: [
+          homeWidgetServiceProvider.overrideWithValue(FakeHomeWidgetService()),
+        ],
+      );
+      final notifier = container.read(citiesNotifierProvider.notifier);
+      await notifier.refresh(all: false);
+
+      await notifier.upsertDefaultFromMain(
+        forecast: berlinForecast,
+        location: berlinPlace,
+        disableGps: true,
+      );
+
+      final cards = container.read(citiesNotifierProvider).cards;
+      expect(cards, hasLength(2));
+      expect(cards.first.city, 'Berlin');
+      expect(cards.first.lat, 52.52);
+      expect(cards.first.index, 0);
+      expect(cards.last.city, 'Moscow');
+    });
+
+    test('upsertDefaultFromMain does not duplicate same coordinates', () async {
+      await seedSavedPlace(
+        ctx.isarContext.isar,
+        completeSavedPlace(id: 1, index: 0),
+      );
+      await seedSavedPlace(
+        ctx.isarContext.isar,
+        completeSavedPlace(
+          id: 2,
+          index: 1,
+        ).copyWith(city: 'Berlin', district: 'Berlin', lat: 52.52, lon: 13.41),
+      );
+
+      final berlinForecast = DomainMapper.forecastFromSavedPlace(
+        completeSavedPlace().copyWith(
+          city: 'Berlin',
+          district: 'Berlin',
+          lat: 52.52,
+          lon: 13.41,
+          temperature2M: [11.0, 12.0],
+        ),
+      );
+      const berlinPlace = GeoPlace(
+        lat: 52.52,
+        lon: 13.41,
+        city: 'Berlin',
+        district: 'Berlin',
+      );
+
+      final container = createContainer(
+        overrides: [
+          homeWidgetServiceProvider.overrideWithValue(FakeHomeWidgetService()),
+        ],
+      );
+      final notifier = container.read(citiesNotifierProvider.notifier);
+      await notifier.refresh(all: false);
+
+      await notifier.upsertDefaultFromMain(
+        forecast: berlinForecast,
+        location: berlinPlace,
+      );
+
+      final cards = container.read(citiesNotifierProvider).cards;
+      expect(cards, hasLength(2));
+      expect(cards.first.city, 'Berlin');
+      expect(cards.first.temperature2M, [11.0, 12.0]);
+      expect(cards.last.city, 'Moscow');
+    });
+
+    test('upsertDefaultFromMain disables GPS when requested', () async {
+      final settings = DomainMapper.settingsToDomain(ctx.bootstrap.settings)
+          .copyWith(location: true);
+      DomainMapper.applySettingsToIsar(settings, ctx.bootstrap.settings);
+      await seedSettings(ctx.isarContext.isar, ctx.bootstrap.settings);
+
+      final forecast = DomainMapper.forecastFromSavedPlace(
+        completeSavedPlace(),
+      );
+      await seedMainWeatherCache(
+        ctx.isarContext.isar,
+        weather: forecast,
+        location: sampleGeoPlace(),
+      );
+
+      final container = createContainer(
+        overrides: [
+          homeWidgetServiceProvider.overrideWithValue(FakeHomeWidgetService()),
+        ],
+      );
+      expect(container.read(settingsProvider).location, isTrue);
+
+      await container
+          .read(citiesNotifierProvider.notifier)
+          .upsertDefaultFromMain(
+            forecast: forecast,
+            location: sampleGeoPlace(),
+            disableGps: true,
+          );
+
+      expect(container.read(settingsProvider).location, isFalse);
+      expect(container.read(citiesNotifierProvider).cards.first.city, 'Moscow');
     });
 
     test('addCard online persists new city', () async {

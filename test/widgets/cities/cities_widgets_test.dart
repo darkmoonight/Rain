@@ -6,6 +6,7 @@ import '../../helpers/widget_test_harness.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:iconsax_plus/iconsax_plus.dart';
 import 'package:rain/domain/entities/entities.dart';
 import 'package:rain/features/cities/application/cities_notifier.dart';
 import 'package:rain/features/cities/presentation/view/place_list.dart';
@@ -40,6 +41,22 @@ void main() {
       await pumpRainWidget(tester, cardWidget, bootstrap: ctx.bootstrap);
 
       expect(find.textContaining('Moscow'), findsWidgets);
+    });
+
+    testWidgets('shows home icon only when isDefault', (tester) async {
+      await pumpRainWidget(
+        tester,
+        PlaceCard(card: completeSavedPlace(), isDefault: true),
+        bootstrap: ctx.bootstrap,
+      );
+      expect(find.byIcon(IconsaxPlusLinear.home_2), findsOneWidget);
+
+      await pumpRainWidget(
+        tester,
+        PlaceCard(card: completeSavedPlace(), isDefault: false),
+        bootstrap: ctx.bootstrap,
+      );
+      expect(find.byIcon(IconsaxPlusLinear.home_2), findsNothing);
     });
   });
 

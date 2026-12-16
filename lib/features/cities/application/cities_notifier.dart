@@ -1,15 +1,19 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:rain/core/constants/app_constants.dart';
 import 'package:rain/core/di/provider_refs.dart';
+import 'package:rain/core/navigation/app_router.dart';
 import 'package:rain/core/settings/clock_skew_persistence.dart';
+import 'package:rain/core/settings/settings_persistence.dart';
 import 'package:rain/core/services/connectivity_service.dart';
 import 'package:rain/core/services/network_cache_handler.dart';
 import 'package:rain/core/utils/async_queue.dart';
 import 'package:rain/core/utils/debug_log.dart';
 import 'package:rain/core/utils/parallel_runner.dart';
 import 'package:rain/core/weather/location_timezone_helper.dart';
+import 'package:rain/data/mappers/domain_mapper.dart';
 import 'package:rain/features/cities/domain/cities_load_resolver.dart';
 import 'package:rain/features/cities/domain/weather_card_validator.dart';
+import 'package:rain/features/weather/application/main_weather_notifier.dart';
 import 'package:rain/i18n/tr.dart';
 import 'package:rain/core/utils/show_snack_bar.dart';
 import 'package:rain/domain/entities/entities.dart';
@@ -364,9 +368,150 @@ class CitiesNotifier extends Notifier<CitiesState> {
   });
 
   /// Persists a new card order after drag-and-drop reordering.
+  ///
+  /// When the top city changes, promotes it to the main Weather tab cache and
+  /// disables GPS location mode so a later refresh does not overwrite it.
   Future<void> reorder(int oldIndex, int newIndex) => _enqueue(() async {
+    final previousTopId = state.cards.isEmpty ? null : state.cards.first.id;
     await _repo.reorder(oldIndex, newIndex);
     if (!ref.mounted || _queue.isCancelled) return;
     await _loadImpl();
+    if (!ref.mounted || _queue.isCancelled) return;
+    final newTop = state.cards.isEmpty ? null : state.cards.first;
+    if (newTop != null &&
+        newTop.id != previousTopId &&
+        newTop.lat != null &&
+        newTop.lon != null) {
+      await _promoteToMain(newTop);
+    }
   });
+
+  /// Writes [place] into the main weather + location cache and refreshes UI.
+  Future<void> _promoteToMain(SavedPlace place) async {
+    if (ref.read(settingsProvider).location) {
+      await persistSettings(ref, (s) => s.copyWith(location: false));
+      if (!ref.mounted || _queue.isCancelled) return;
+    }
+
+    final forecast = DomainMapper.forecastFromSavedPlace(place);
+    final location = GeoPlace(
+      lat: place.lat,
+      lon: place.lon,
+      city: place.city,
+      district: place.district,
+    );
+    await ref.read(weatherRepositoryProvider).writeCache(forecast, location);
+    if (!ref.mounted || _queue.isCancelled) return;
+    await persistClockSkew(ref, place.clockSkewSeconds ?? 0);
+    if (!ref.mounted || _queue.isCancelled) return;
+    syncBootstrapLocationCache(ref, location);
+    refreshAppRouterFromRef(ref);
+    // Only refresh when already mounted (e.g. HomeScreen); avoid starting
+    // MainWeatherNotifier init just to promote from the cities list.
+    if (ref.exists(mainWeatherNotifierProvider)) {
+      await ref
+          .read(mainWeatherNotifierProvider.notifier)
+          .readCache(rescheduleNotifications: true);
+      if (!ref.mounted || _queue.isCancelled) return;
+    }
+    await ref.read(widgetSettingsServiceProvider).refreshWidgets();
+  }
+
+  /// Upserts the main location as the list-top (home) city card.
+  ///
+  /// Matches an existing card by lat/lon. When [createIfMissing] is false and
+  /// there is no match, updates the current top card if the list is non-empty
+  /// (GPS refresh); otherwise no-ops. Pass [disableGps] after a manual city
+  /// pick so GPS mode cannot overwrite main on the next refresh.
+  Future<void> upsertDefaultFromMain({
+    WeatherForecast? forecast,
+    GeoPlace? location,
+    bool disableGps = false,
+    bool createIfMissing = true,
+  }) => _enqueue(
+    () => _upsertDefaultFromMainImpl(
+      forecast: forecast,
+      location: location,
+      disableGps: disableGps,
+      createIfMissing: createIfMissing,
+    ),
+  );
+
+  Future<void> _upsertDefaultFromMainImpl({
+    WeatherForecast? forecast,
+    GeoPlace? location,
+    required bool disableGps,
+    required bool createIfMissing,
+  }) async {
+    if (disableGps && ref.read(settingsProvider).location) {
+      await persistSettings(ref, (s) => s.copyWith(location: false));
+      if (!ref.mounted || _queue.isCancelled) return;
+    }
+
+    var weather = forecast;
+    var place = location;
+    if (weather == null || place == null) {
+      final cached = await ref.read(weatherRepositoryProvider).readCache();
+      if (!ref.mounted || _queue.isCancelled) return;
+      weather ??= cached.weather;
+      place ??= cached.location;
+    }
+    if (weather == null ||
+        place == null ||
+        place.lat == null ||
+        place.lon == null) {
+      return;
+    }
+
+    await _ensureDisplayableCardsLoaded();
+    if (!ref.mounted || _queue.isCancelled) return;
+
+    final match = _matchByCoordinates(state.cards, place.lat!, place.lon!);
+    late final SavedPlace toSave;
+    if (match != null) {
+      toSave =
+          DomainMapper.mergeSavedPlaceForecast(
+            match,
+            SavedPlace.fromForecastAndPlace(weather, place),
+          ).copyWith(
+            lat: place.lat,
+            lon: place.lon,
+            city: place.city,
+            district: place.district,
+          );
+    } else if (createIfMissing) {
+      toSave = SavedPlace.fromForecastAndPlace(weather, place);
+    } else if (state.cards.isNotEmpty) {
+      // GPS background refresh: keep a single top "current location" card.
+      final top = state.cards.first;
+      toSave =
+          DomainMapper.mergeSavedPlaceForecast(
+            top,
+            SavedPlace.fromForecastAndPlace(weather, place),
+          ).copyWith(
+            lat: place.lat,
+            lon: place.lon,
+            city: place.city,
+            district: place.district,
+          );
+    } else {
+      return;
+    }
+
+    await _repo.upsertAtFront(toSave);
+    if (!ref.mounted || _queue.isCancelled) return;
+    await _loadImpl();
+  }
+
+  /// Returns the first card with exact [lat]/[lon], if any.
+  static SavedPlace? _matchByCoordinates(
+    List<SavedPlace> cards,
+    double lat,
+    double lon,
+  ) {
+    for (final card in cards) {
+      if (card.lat == lat && card.lon == lon) return card;
+    }
+    return null;
+  }
 }

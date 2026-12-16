@@ -35,6 +35,9 @@ class HomeWeatherTabSearchField extends ConsumerWidget {
               selection.admin1 ?? '',
               selection.name ?? '',
             );
+        await ref
+            .read(citiesNotifierProvider.notifier)
+            .upsertDefaultFromMain(disableGps: true);
         onClose();
       },
       fieldViewBuilder: (context, _, _, _) => TextField(
