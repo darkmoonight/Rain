@@ -312,5 +312,7 @@
   "backgroundRefreshError": "শেষৰ পটভূমি ত্ৰুটি",
   "hideWeatherCharts": "বতৰৰ চাৰ্ট লুকুৱাওক",
   "temperature": "তাপমাত্ৰা",
-  "weatherCharts": "বতৰৰ চাৰ্ট"
+  "weatherCharts": "বতৰৰ চাৰ্ট",
+  "widgetCity": "ৱিজেট চহৰ",
+  "widgetCityMain": "বৰ্তমান অৱস্থান"
 }

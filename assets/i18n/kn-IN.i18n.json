@@ -312,5 +312,7 @@
   "backgroundRefreshError": "ಕೊನೆಯ ಹಿನ್ನೆಲೆ ದೋಷ",
   "hideWeatherCharts": "ಹವಾಮಾನ ಚಾರ್ಟ್‌ಗಳನ್ನು ಮರೆಮಾಡಿ",
   "temperature": "ತಾಪಮಾನ",
-  "weatherCharts": "ಹವಾಮಾನ ಚಾರ್ಟ್‌ಗಳು"
+  "weatherCharts": "ಹವಾಮಾನ ಚಾರ್ಟ್‌ಗಳು",
+  "widgetCity": "ವಿಜೆಟ್ ನಗರ",
+  "widgetCityMain": "ಪ್ರಸ್ತುತ ಸ್ಥಳ"
 }

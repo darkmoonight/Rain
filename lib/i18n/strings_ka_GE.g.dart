@@ -353,6 +353,8 @@ class TranslationsKaGe extends Translations with BaseTranslations<AppLocale, Tra
 	@override String get hide_weather_charts => 'ამინდის გრაფიკების დამალვა';
 	@override String get temperature => 'ტემპერატურა';
 	@override String get weather_charts => 'ამინდის გრაფიკები';
+	@override String get widget_city => 'ვიჯეტის ქალაქი';
+	@override String get widget_city_main => 'მიმდინარე მდებარეობა';
 }
 
 /// The flat map containing all translations for locale <ka-GE>.
@@ -677,6 +679,8 @@ extension on TranslationsKaGe {
 			'hide_weather_charts' => 'ამინდის გრაფიკების დამალვა',
 			'temperature' => 'ტემპერატურა',
 			'weather_charts' => 'ამინდის გრაფიკები',
+			'widget_city' => 'ვიჯეტის ქალაქი',
+			'widget_city_main' => 'მიმდინარე მდებარეობა',
 			_ => null,
 		};
 	}

@@ -312,5 +312,7 @@
   "backgroundRefreshError": "সর্বশেষ ব্যাকগ্রাউন্ড ত্রুটি",
   "hideWeatherCharts": "আবহাওয়ার চার্ট লুকান",
   "temperature": "তাপমাত্রা",
-  "weatherCharts": "আবহাওয়ার চার্ট"
+  "weatherCharts": "আবহাওয়ার চার্ট",
+  "widgetCity": "উইজেট শহর",
+  "widgetCityMain": "বর্তমান অবস্থান"
 }

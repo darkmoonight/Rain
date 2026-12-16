@@ -312,5 +312,7 @@
   "backgroundRefreshError": "शेवटची पार्श्वभूमी त्रुटी",
   "hideWeatherCharts": "हवामान आलेख लपवा",
   "temperature": "तापमान",
-  "weatherCharts": "हवामान आलेख"
+  "weatherCharts": "हवामान आलेख",
+  "widgetCity": "विजेट शहर",
+  "widgetCityMain": "सध्याचे स्थान"
 }

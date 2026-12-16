@@ -353,6 +353,8 @@ class TranslationsMrIn extends Translations with BaseTranslations<AppLocale, Tra
 	@override String get hide_weather_charts => 'हवामान आलेख लपवा';
 	@override String get temperature => 'तापमान';
 	@override String get weather_charts => 'हवामान आलेख';
+	@override String get widget_city => 'विजेट शहर';
+	@override String get widget_city_main => 'सध्याचे स्थान';
 }
 
 /// The flat map containing all translations for locale <mr-IN>.
@@ -677,6 +679,8 @@ extension on TranslationsMrIn {
 			'hide_weather_charts' => 'हवामान आलेख लपवा',
 			'temperature' => 'तापमान',
 			'weather_charts' => 'हवामान आलेख',
+			'widget_city' => 'विजेट शहर',
+			'widget_city_main' => 'सध्याचे स्थान',
 			_ => null,
 		};
 	}

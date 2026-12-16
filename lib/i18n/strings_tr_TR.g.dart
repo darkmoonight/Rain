@@ -353,6 +353,8 @@ class TranslationsTrTr extends Translations with BaseTranslations<AppLocale, Tra
 	@override String get hide_weather_charts => 'Hava durumu grafiklerini gizle';
 	@override String get temperature => 'Sıcaklık';
 	@override String get weather_charts => 'Hava durumu grafikleri';
+	@override String get widget_city => 'Widget şehri';
+	@override String get widget_city_main => 'Mevcut konum';
 }
 
 /// The flat map containing all translations for locale <tr-TR>.
@@ -677,6 +679,8 @@ extension on TranslationsTrTr {
 			'hide_weather_charts' => 'Hava durumu grafiklerini gizle',
 			'temperature' => 'Sıcaklık',
 			'weather_charts' => 'Hava durumu grafikleri',
+			'widget_city' => 'Widget şehri',
+			'widget_city_main' => 'Mevcut konum',
 			_ => null,
 		};
 	}

@@ -312,5 +312,7 @@
   "backgroundRefreshError": "Последняя фоновая ошибка",
   "hideWeatherCharts": "Скрыть графики погоды",
   "temperature": "Температура",
-  "weatherCharts": "Графики погоды"
+  "weatherCharts": "Графики погоды",
+  "widgetCity": "Город виджета",
+  "widgetCityMain": "Текущее местоположение"
 }

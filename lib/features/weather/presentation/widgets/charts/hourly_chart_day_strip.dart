@@ -22,7 +22,9 @@ class HourlyChartDayStrip extends StatefulWidget {
 }
 
 class _HourlyChartDayStripState extends State<HourlyChartDayStrip> {
-  final _itemKeys = <int, GlobalKey>{};
+  static const _itemExtent = 48.0;
+
+  final _scrollController = ScrollController();
 
   @override
   void initState() {
@@ -38,18 +40,27 @@ class _HourlyChartDayStripState extends State<HourlyChartDayStrip> {
     }
   }
 
+  @override
+  void dispose() {
+    _scrollController.dispose();
+    super.dispose();
+  }
+
   void _scrollToSelected() {
-    final ctx = _itemKeys[widget.dayIndex]?.currentContext;
-    if (ctx == null) return;
-    Scrollable.ensureVisible(
-      ctx,
-      alignment: 0.4,
+    if (!_scrollController.hasClients) return;
+    final max = _scrollController.position.maxScrollExtent;
+    final viewport = _scrollController.position.viewportDimension;
+    final target =
+        (widget.dayIndex * _itemExtent - (viewport - _itemExtent) / 2).clamp(
+          0.0,
+          max,
+        );
+    _scrollController.animateTo(
+      target,
       duration: AppConstants.shortAnimation,
       curve: Curves.easeOutCubic,
     );
   }
-
-  GlobalKey _keyFor(int index) => _itemKeys.putIfAbsent(index, GlobalKey.new);
 
   @override
   Widget build(BuildContext context) {
@@ -64,7 +75,9 @@ class _HourlyChartDayStripState extends State<HourlyChartDayStrip> {
     return SizedBox(
       height: 52,
       child: ListView.builder(
+        controller: _scrollController,
         scrollDirection: Axis.horizontal,
+        itemExtent: _itemExtent,
         itemCount: days.length,
         itemBuilder: (context, index) {
           final selected = index == widget.dayIndex;
@@ -81,51 +94,43 @@ class _HourlyChartDayStripState extends State<HourlyChartDayStrip> {
               ? scheme.primary
               : scheme.onSurface;
 
-          return KeyedSubtree(
-            key: _keyFor(index),
-            child: InkWell(
-              onTap: () => widget.onDaySelected(index),
-              customBorder: const CircleBorder(),
-              child: Padding(
-                padding: const EdgeInsets.symmetric(
-                  horizontal: AppConstants.spacingS,
+          return InkWell(
+            onTap: () => widget.onDaySelected(index),
+            customBorder: const CircleBorder(),
+            child: Column(
+              mainAxisAlignment: MainAxisAlignment.center,
+              children: [
+                Text(
+                  weekday,
+                  style: textTheme.labelSmall?.copyWith(
+                    color: weekdayColor,
+                    fontWeight: selected || isToday
+                        ? FontWeight.w600
+                        : FontWeight.w500,
+                    letterSpacing: 0.2,
+                  ),
                 ),
-                child: Column(
-                  mainAxisAlignment: MainAxisAlignment.center,
-                  children: [
-                    Text(
-                      weekday,
-                      style: textTheme.labelSmall?.copyWith(
-                        color: weekdayColor,
-                        fontWeight: selected || isToday
-                            ? FontWeight.w600
-                            : FontWeight.w500,
-                        letterSpacing: 0.2,
-                      ),
+                const SizedBox(height: 4),
+                AnimatedContainer(
+                  duration: AppConstants.shortAnimation,
+                  curve: Curves.easeOutCubic,
+                  width: 32,
+                  height: 32,
+                  alignment: Alignment.center,
+                  decoration: BoxDecoration(
+                    shape: BoxShape.circle,
+                    color: selected ? scheme.primary : Colors.transparent,
+                  ),
+                  child: Text(
+                    '${date.day}',
+                    style: textTheme.titleSmall?.copyWith(
+                      color: dayColor,
+                      fontWeight: FontWeight.w600,
+                      height: 1,
                     ),
-                    const SizedBox(height: 4),
-                    AnimatedContainer(
-                      duration: AppConstants.shortAnimation,
-                      curve: Curves.easeOutCubic,
-                      width: 32,
-                      height: 32,
-                      alignment: Alignment.center,
-                      decoration: BoxDecoration(
-                        shape: BoxShape.circle,
-                        color: selected ? scheme.primary : Colors.transparent,
-                      ),
-                      child: Text(
-                        '${date.day}',
-                        style: textTheme.titleSmall?.copyWith(
-                          color: dayColor,
-                          fontWeight: FontWeight.w600,
-                          height: 1,
-                        ),
-                      ),
-                    ),
-                  ],
+                  ),
                 ),
-              ),
+              ],
             ),
           );
         },

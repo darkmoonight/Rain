@@ -71,4 +71,8 @@ class WidgetSettingsService {
       widgetTextColor: null,
     ),
   );
+
+  /// Sets which saved city widgets show; null = main location.
+  Future<bool> updateWidgetPlaceId(int? placeId) =>
+      _saveAndRefresh((settings) => settings.copyWith(widgetPlaceId: placeId));
 }

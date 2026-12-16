@@ -113,6 +113,8 @@ class HourlyMetricChart extends ConsumerWidget {
                     touchTooltipData: BarTouchTooltipData(
                       getTooltipColor: (_) => tooltipBg,
                       fitInsideHorizontally: true,
+                      fitInsideVertically: true,
+                      tooltipMargin: 8,
                       getTooltipItem: (group, groupIndex, rod, rodIndex) {
                         final i = group.x;
                         if (i < 0 || i >= raw.length) return null;
@@ -164,6 +166,8 @@ class HourlyMetricChart extends ConsumerWidget {
                     touchTooltipData: LineTouchTooltipData(
                       getTooltipColor: (_) => tooltipBg,
                       fitInsideHorizontally: true,
+                      fitInsideVertically: true,
+                      tooltipMargin: 8,
                       getTooltipItems: (touched) => touched.map((t) {
                         final i = t.x.round();
                         if (i < 0 || i >= raw.length) return null;
@@ -204,12 +208,16 @@ class HourlyMetricChart extends ConsumerWidget {
       leftTitles: AxisTitles(
         sideTitles: SideTitles(
           showTitles: true,
-          reservedSize: 36,
-          getTitlesWidget: (value, meta) => Text(
-            _compactY(value),
-            style: TextStyle(
-              fontSize: 10,
-              color: onSurface.withValues(alpha: 0.6),
+          reservedSize: 40,
+          getTitlesWidget: (value, meta) => SizedBox(
+            width: 36,
+            child: Text(
+              _compactY(value),
+              textAlign: TextAlign.right,
+              style: TextStyle(
+                fontSize: 10,
+                color: onSurface.withValues(alpha: 0.6),
+              ),
             ),
           ),
         ),
@@ -243,9 +251,8 @@ class HourlyMetricChart extends ConsumerWidget {
     show: true,
     drawVerticalLine: false,
     getDrawingHorizontalLine: (_) => FlLine(
-      color: Theme.of(context).colorScheme.outlineVariant.withValues(
-        alpha: 0.4,
-      ),
+      color: Theme.of(context).colorScheme.outlineVariant
+          .withValues(alpha: 0.4),
       strokeWidth: 1,
     ),
   );

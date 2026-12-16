@@ -312,5 +312,7 @@
   "backgroundRefreshError": "Utolsó háttérhiba",
   "hideWeatherCharts": "Időjárás-grafikonok elrejtése",
   "temperature": "Hőmérséklet",
-  "weatherCharts": "Időjárás-grafikonok"
+  "weatherCharts": "Időjárás-grafikonok",
+  "widgetCity": "Widget város",
+  "widgetCityMain": "Jelenlegi hely"
 }

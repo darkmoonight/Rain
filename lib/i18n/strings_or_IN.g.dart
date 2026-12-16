@@ -353,6 +353,8 @@ class TranslationsOrIn extends Translations with BaseTranslations<AppLocale, Tra
 	@override String get hide_weather_charts => 'ପାଣିପାଗ ଚାର୍ଟ ଲୁଚାନ୍ତୁ';
 	@override String get temperature => 'ତାପମାତ୍ରା';
 	@override String get weather_charts => 'ପାଣିପାଗ ଚାର୍ଟ';
+	@override String get widget_city => 'ୱିଜେଟ୍ ସହର';
+	@override String get widget_city_main => 'ବର୍ତ୍ତମାନ ଅବସ୍ଥାନ';
 }
 
 /// The flat map containing all translations for locale <or-IN>.
@@ -677,6 +679,8 @@ extension on TranslationsOrIn {
 			'hide_weather_charts' => 'ପାଣିପାଗ ଚାର୍ଟ ଲୁଚାନ୍ତୁ',
 			'temperature' => 'ତାପମାତ୍ରା',
 			'weather_charts' => 'ପାଣିପାଗ ଚାର୍ଟ',
+			'widget_city' => 'ୱିଜେଟ୍ ସହର',
+			'widget_city_main' => 'ବର୍ତ୍ତମାନ ଅବସ୍ଥାନ',
 			_ => null,
 		};
 	}

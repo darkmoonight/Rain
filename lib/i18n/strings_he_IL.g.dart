@@ -353,6 +353,8 @@ class TranslationsHeIl extends Translations with BaseTranslations<AppLocale, Tra
 	@override String get hide_weather_charts => 'הסתר גרפי מזג אוויר';
 	@override String get temperature => 'טמפרטורה';
 	@override String get weather_charts => 'גרפי מזג אוויר';
+	@override String get widget_city => 'עיר הווידג׳ט';
+	@override String get widget_city_main => 'מיקום נוכחי';
 }
 
 /// The flat map containing all translations for locale <he-IL>.
@@ -677,6 +679,8 @@ extension on TranslationsHeIl {
 			'hide_weather_charts' => 'הסתר גרפי מזג אוויר',
 			'temperature' => 'טמפרטורה',
 			'weather_charts' => 'גרפי מזג אוויר',
+			'widget_city' => 'עיר הווידג׳ט',
+			'widget_city_main' => 'מיקום נוכחי',
 			_ => null,
 		};
 	}

@@ -353,6 +353,8 @@ class TranslationsKnIn extends Translations with BaseTranslations<AppLocale, Tra
 	@override String get hide_weather_charts => 'ಹವಾಮಾನ ಚಾರ್ಟ್‌ಗಳನ್ನು ಮರೆಮಾಡಿ';
 	@override String get temperature => 'ತಾಪಮಾನ';
 	@override String get weather_charts => 'ಹವಾಮಾನ ಚಾರ್ಟ್‌ಗಳು';
+	@override String get widget_city => 'ವಿಜೆಟ್ ನಗರ';
+	@override String get widget_city_main => 'ಪ್ರಸ್ತುತ ಸ್ಥಳ';
 }
 
 /// The flat map containing all translations for locale <kn-IN>.
@@ -677,6 +679,8 @@ extension on TranslationsKnIn {
 			'hide_weather_charts' => 'ಹವಾಮಾನ ಚಾರ್ಟ್‌ಗಳನ್ನು ಮರೆಮಾಡಿ',
 			'temperature' => 'ತಾಪಮಾನ',
 			'weather_charts' => 'ಹವಾಮಾನ ಚಾರ್ಟ್‌ಗಳು',
+			'widget_city' => 'ವಿಜೆಟ್ ನಗರ',
+			'widget_city_main' => 'ಪ್ರಸ್ತುತ ಸ್ಥಳ',
 			_ => null,
 		};
 	}

@@ -115,5 +115,29 @@ void main() {
         );
       },
     );
+
+    test('updateFromIsar uses saved city when widgetPlaceId is set', () async {
+      await seedWeatherForecast(
+        ctx.isarContext.isar,
+        weather: sampleWeatherForecast(),
+        location: sampleGeoPlace(),
+      );
+      final place = await seedWeatherCard(
+        ctx.isarContext.isar,
+        completeSavedPlace().copyWith(
+          city: 'Widget City',
+          district: 'District',
+        ),
+      );
+      final settings = ctx.bootstrap.settings..widgetPlaceId = place.id;
+      await seedSettings(ctx.isarContext.isar, settings);
+
+      await service.updateFromIsar(ctx.isarContext.isar);
+
+      final raw = savedWidgetData['widget_bundle'] as String?;
+      expect(raw, isNotNull);
+      final current = jsonDecode(raw!)['current'] as Map<String, dynamic>;
+      expect(current['location'], contains('Widget City'));
+    });
   });
 }

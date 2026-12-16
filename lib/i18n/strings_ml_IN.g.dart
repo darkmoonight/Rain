@@ -353,6 +353,8 @@ class TranslationsMlIn extends Translations with BaseTranslations<AppLocale, Tra
 	@override String get hide_weather_charts => 'കാലാവസ്ഥ ചാർട്ടുകൾ മറയ്ക്കുക';
 	@override String get temperature => 'താപനില';
 	@override String get weather_charts => 'കാലാവസ്ഥ ചാർട്ടുകൾ';
+	@override String get widget_city => 'വിഡ്ജറ്റ് നഗരം';
+	@override String get widget_city_main => 'നിലവിലെ സ്ഥാനം';
 }
 
 /// The flat map containing all translations for locale <ml-IN>.
@@ -677,6 +679,8 @@ extension on TranslationsMlIn {
 			'hide_weather_charts' => 'കാലാവസ്ഥ ചാർട്ടുകൾ മറയ്ക്കുക',
 			'temperature' => 'താപനില',
 			'weather_charts' => 'കാലാവസ്ഥ ചാർട്ടുകൾ',
+			'widget_city' => 'വിഡ്ജറ്റ് നഗരം',
+			'widget_city_main' => 'നിലവിലെ സ്ഥാനം',
 			_ => null,
 		};
 	}

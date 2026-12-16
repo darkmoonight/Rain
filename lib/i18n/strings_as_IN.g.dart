@@ -353,6 +353,8 @@ class TranslationsAsIn extends Translations with BaseTranslations<AppLocale, Tra
 	@override String get hide_weather_charts => 'বতৰৰ চাৰ্ট লুকুৱাওক';
 	@override String get temperature => 'তাপমাত্ৰা';
 	@override String get weather_charts => 'বতৰৰ চাৰ্ট';
+	@override String get widget_city => 'ৱিজেট চহৰ';
+	@override String get widget_city_main => 'বৰ্তমান অৱস্থান';
 }
 
 /// The flat map containing all translations for locale <as-IN>.
@@ -677,6 +679,8 @@ extension on TranslationsAsIn {
 			'hide_weather_charts' => 'বতৰৰ চাৰ্ট লুকুৱাওক',
 			'temperature' => 'তাপমাত্ৰা',
 			'weather_charts' => 'বতৰৰ চাৰ্ট',
+			'widget_city' => 'ৱিজেট চহৰ',
+			'widget_city_main' => 'বৰ্তমান অৱস্থান',
 			_ => null,
 		};
 	}

@@ -353,6 +353,8 @@ class TranslationsSkSk extends Translations with BaseTranslations<AppLocale, Tra
 	@override String get hide_weather_charts => 'Skryť grafy počasia';
 	@override String get temperature => 'Teplota';
 	@override String get weather_charts => 'Grafy počasia';
+	@override String get widget_city => 'Mesto widgetu';
+	@override String get widget_city_main => 'Aktuálna poloha';
 }
 
 /// The flat map containing all translations for locale <sk-SK>.
@@ -677,6 +679,8 @@ extension on TranslationsSkSk {
 			'hide_weather_charts' => 'Skryť grafy počasia',
 			'temperature' => 'Teplota',
 			'weather_charts' => 'Grafy počasia',
+			'widget_city' => 'Mesto widgetu',
+			'widget_city_main' => 'Aktuálna poloha',
 			_ => null,
 		};
 	}

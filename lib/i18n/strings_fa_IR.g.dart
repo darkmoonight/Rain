@@ -353,6 +353,8 @@ class TranslationsFaIr extends Translations with BaseTranslations<AppLocale, Tra
 	@override String get hide_weather_charts => 'پنهان کردن نمودارهای آب‌وهوا';
 	@override String get temperature => 'دما';
 	@override String get weather_charts => 'نمودارهای آب‌وهوا';
+	@override String get widget_city => 'شهر ویجت';
+	@override String get widget_city_main => 'موقعیت فعلی';
 }
 
 /// The flat map containing all translations for locale <fa-IR>.
@@ -677,6 +679,8 @@ extension on TranslationsFaIr {
 			'hide_weather_charts' => 'پنهان کردن نمودارهای آب‌وهوا',
 			'temperature' => 'دما',
 			'weather_charts' => 'نمودارهای آب‌وهوا',
+			'widget_city' => 'شهر ویجت',
+			'widget_city_main' => 'موقعیت فعلی',
 			_ => null,
 		};
 	}

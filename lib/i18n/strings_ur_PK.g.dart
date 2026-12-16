@@ -353,6 +353,8 @@ class TranslationsUrPk extends Translations with BaseTranslations<AppLocale, Tra
 	@override String get hide_weather_charts => 'موسم کے چارٹس چھپائیں';
 	@override String get temperature => 'درجہ حرارت';
 	@override String get weather_charts => 'موسم کے چارٹس';
+	@override String get widget_city => 'وجٹ شہر';
+	@override String get widget_city_main => 'موجودہ مقام';
 }
 
 /// The flat map containing all translations for locale <ur-PK>.
@@ -677,6 +679,8 @@ extension on TranslationsUrPk {
 			'hide_weather_charts' => 'موسم کے چارٹس چھپائیں',
 			'temperature' => 'درجہ حرارت',
 			'weather_charts' => 'موسم کے چارٹس',
+			'widget_city' => 'وجٹ شہر',
+			'widget_city_main' => 'موجودہ مقام',
 			_ => null,
 		};
 	}

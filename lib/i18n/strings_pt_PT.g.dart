@@ -353,6 +353,8 @@ class TranslationsPtPt extends Translations with BaseTranslations<AppLocale, Tra
 	@override String get hide_weather_charts => 'Ocultar gráficos meteorológicos';
 	@override String get temperature => 'Temperatura';
 	@override String get weather_charts => 'Gráficos meteorológicos';
+	@override String get widget_city => 'Cidade do widget';
+	@override String get widget_city_main => 'Localização atual';
 }
 
 /// The flat map containing all translations for locale <pt-PT>.
@@ -677,6 +679,8 @@ extension on TranslationsPtPt {
 			'hide_weather_charts' => 'Ocultar gráficos meteorológicos',
 			'temperature' => 'Temperatura',
 			'weather_charts' => 'Gráficos meteorológicos',
+			'widget_city' => 'Cidade do widget',
+			'widget_city_main' => 'Localização atual',
 			_ => null,
 		};
 	}

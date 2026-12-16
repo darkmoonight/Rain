@@ -353,6 +353,8 @@ class TranslationsTaIn extends Translations with BaseTranslations<AppLocale, Tra
 	@override String get hide_weather_charts => 'வானிலை வரைபடங்களை மறை';
 	@override String get temperature => 'வெப்பநிலை';
 	@override String get weather_charts => 'வானிலை வரைபடங்கள்';
+	@override String get widget_city => 'விட்ஜெட் நகரம்';
+	@override String get widget_city_main => 'தற்போதைய இடம்';
 }
 
 /// The flat map containing all translations for locale <ta-IN>.
@@ -677,6 +679,8 @@ extension on TranslationsTaIn {
 			'hide_weather_charts' => 'வானிலை வரைபடங்களை மறை',
 			'temperature' => 'வெப்பநிலை',
 			'weather_charts' => 'வானிலை வரைபடங்கள்',
+			'widget_city' => 'விட்ஜெட் நகரம்',
+			'widget_city_main' => 'தற்போதைய இடம்',
 			_ => null,
 		};
 	}

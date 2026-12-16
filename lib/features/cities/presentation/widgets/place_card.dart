@@ -1,6 +1,7 @@
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:gap/gap.dart';
+import 'package:iconsax_plus/iconsax_plus.dart';
 import 'package:rain/core/di/city_clock_provider.dart';
 import 'package:rain/core/di/provider_refs.dart';
 import 'package:rain/core/utils/location_label.dart';
@@ -75,10 +76,24 @@ class PlaceCard extends ConsumerWidget {
                     ],
                   ),
                   const Gap(10),
-                  Text(
-                    formatLocationLabel(card.city!, card.district!),
-                    style: Theme.of(context).textTheme.titleMedium
-                        ?.copyWith(fontWeight: FontWeight.w500),
+                  Row(
+                    children: [
+                      if (card.index == 0) ...[
+                        Icon(
+                          IconsaxPlusLinear.home_2,
+                          size: AppConstants.iconSizeSmall,
+                          color: Theme.of(context).colorScheme.primary,
+                        ),
+                        const Gap(AppConstants.spacingXS),
+                      ],
+                      Expanded(
+                        child: Text(
+                          formatLocationLabel(card.city!, card.district!),
+                          style: Theme.of(context).textTheme.titleMedium
+                              ?.copyWith(fontWeight: FontWeight.w500),
+                        ),
+                      ),
+                    ],
                   ),
                   const Gap(5),
                   _CityWallClock(clock: clock, statusData: statusData),

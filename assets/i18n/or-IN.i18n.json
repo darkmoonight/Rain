@@ -312,5 +312,7 @@
   "backgroundRefreshError": "ଶେଷ ପୃଷ୍ଠପଟି ତ୍ରୁଟି",
   "hideWeatherCharts": "ପାଣିପାଗ ଚାର୍ଟ ଲୁଚାନ୍ତୁ",
   "temperature": "ତାପମାତ୍ରା",
-  "weatherCharts": "ପାଣିପାଗ ଚାର୍ଟ"
+  "weatherCharts": "ପାଣିପାଗ ଚାର୍ଟ",
+  "widgetCity": "ୱିଜେଟ୍ ସହର",
+  "widgetCityMain": "ବର୍ତ୍ତମାନ ଅବସ୍ଥାନ"
 }

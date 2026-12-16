@@ -312,5 +312,7 @@
   "backgroundRefreshError": "Son arka plan hatası",
   "hideWeatherCharts": "Hava durumu grafiklerini gizle",
   "temperature": "Sıcaklık",
-  "weatherCharts": "Hava durumu grafikleri"
+  "weatherCharts": "Hava durumu grafikleri",
+  "widgetCity": "Widget şehri",
+  "widgetCityMain": "Mevcut konum"
 }

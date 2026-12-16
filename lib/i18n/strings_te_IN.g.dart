@@ -353,6 +353,8 @@ class TranslationsTeIn extends Translations with BaseTranslations<AppLocale, Tra
 	@override String get hide_weather_charts => 'వాతావరణ చార్ట్‌లను దాచు';
 	@override String get temperature => 'ఉష్ణోగ్రత';
 	@override String get weather_charts => 'వాతావరణ చార్ట్‌లు';
+	@override String get widget_city => 'విడ్జెట్ నగరం';
+	@override String get widget_city_main => 'ప్రస్తుత స్థానం';
 }
 
 /// The flat map containing all translations for locale <te-IN>.
@@ -677,6 +679,8 @@ extension on TranslationsTeIn {
 			'hide_weather_charts' => 'వాతావరణ చార్ట్‌లను దాచు',
 			'temperature' => 'ఉష్ణోగ్రత',
 			'weather_charts' => 'వాతావరణ చార్ట్‌లు',
+			'widget_city' => 'విడ్జెట్ నగరం',
+			'widget_city_main' => 'ప్రస్తుత స్థానం',
 			_ => null,
 		};
 	}

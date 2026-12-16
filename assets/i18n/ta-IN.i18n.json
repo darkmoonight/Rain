@@ -312,5 +312,7 @@
   "backgroundRefreshError": "கடைசி பின்னணி பிழை",
   "hideWeatherCharts": "வானிலை வரைபடங்களை மறை",
   "temperature": "வெப்பநிலை",
-  "weatherCharts": "வானிலை வரைபடங்கள்"
+  "weatherCharts": "வானிலை வரைபடங்கள்",
+  "widgetCity": "விட்ஜெட் நகரம்",
+  "widgetCityMain": "தற்போதைய இடம்"
 }

@@ -353,6 +353,8 @@ class TranslationsKoKr extends Translations with BaseTranslations<AppLocale, Tra
 	@override String get hide_weather_charts => '날씨 그래프 숨기기';
 	@override String get temperature => '기온';
 	@override String get weather_charts => '날씨 그래프';
+	@override String get widget_city => '위젯 도시';
+	@override String get widget_city_main => '현재 위치';
 }
 
 /// The flat map containing all translations for locale <ko-KR>.
@@ -677,6 +679,8 @@ extension on TranslationsKoKr {
 			'hide_weather_charts' => '날씨 그래프 숨기기',
 			'temperature' => '기온',
 			'weather_charts' => '날씨 그래프',
+			'widget_city' => '위젯 도시',
+			'widget_city_main' => '현재 위치',
 			_ => null,
 		};
 	}

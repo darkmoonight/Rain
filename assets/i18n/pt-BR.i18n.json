@@ -312,5 +312,7 @@
   "backgroundRefreshError": "Último erro em segundo plano",
   "hideWeatherCharts": "Ocultar gráficos do clima",
   "temperature": "Temperatura",
-  "weatherCharts": "Gráficos do clima"
+  "weatherCharts": "Gráficos do clima",
+  "widgetCity": "Cidade do widget",
+  "widgetCityMain": "Localização atual"
 }

@@ -16,6 +16,7 @@ import 'package:rain/data/datasources/weather_remote_datasource.dart';
 import 'package:rain/data/mappers/domain_mapper.dart';
 import 'package:rain/data/models/db.dart';
 import 'package:rain/data/repositories/weather_repository.dart';
+import 'package:rain/features/cities/domain/weather_card_validator.dart';
 import 'package:workmanager/workmanager.dart';
 
 const _widgetUpdateTaskName = 'widgetUpdate';
@@ -83,6 +84,36 @@ Future<void> refreshMainWeatherIfStale(Isar isar) async {
   }
 }
 
+/// Refreshes the saved city selected for home widgets when its cache is stale.
+Future<void> refreshWidgetPlaceIfStale(Isar isar) async {
+  final settings = await isar.settings.where().findFirst();
+  final placeId = settings?.widgetPlaceId;
+  if (placeId == null) return;
+
+  final card = await isar.weatherCards.get(placeId);
+  if (card == null || card.lat == null || card.lon == null) return;
+
+  final staleAfter = AppConstants.weatherCacheExpiryThreshold();
+  final place = DomainMapper.cardToDomain(card);
+  if (!WeatherCardValidator.isExpired(place, staleAfter)) return;
+  if (!await hasBackgroundInternetAccess()) return;
+
+  final remote = WeatherRemoteDatasource();
+  final updated = await remote.fetchWeatherCard(
+    card.lat!,
+    card.lon!,
+    card.city ?? '',
+    card.district ?? '',
+  );
+  final merged = DomainMapper.mergeSavedPlaceForecast(
+    place,
+    DomainMapper.cardToDomain(updated),
+  );
+  final existing = await isar.weatherCards.get(placeId);
+  final toSave = DomainMapper.cardToIsar(merged, existing: existing);
+  await isar.writeTxn(() => isar.weatherCards.put(toSave));
+}
+
 /// Applies the stored UI locale before formatting weather in a background isolate.
 Future<void> _applyBackgroundLocale(Isar isar) async {
   try {
@@ -130,6 +161,13 @@ Future<bool> runWidgetBackgroundRefresh(
       await (refreshStaleWeather ?? refreshMainWeatherIfStale)(isar);
     } catch (e, st) {
       logBackgroundError('refreshMainWeatherIfStale', e, st);
+      failureError ??= sanitizeErrorCode(e);
+    }
+
+    try {
+      await refreshWidgetPlaceIfStale(isar);
+    } catch (e, st) {
+      logBackgroundError('refreshWidgetPlaceIfStale', e, st);
       failureError ??= sanitizeErrorCode(e);
     }
 

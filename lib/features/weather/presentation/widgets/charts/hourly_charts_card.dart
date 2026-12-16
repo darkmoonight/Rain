@@ -49,21 +49,17 @@ class _HourlyChartsCardState extends ConsumerState<HourlyChartsCard> {
 
   @override
   Widget build(BuildContext context) {
-    final hide = ref.watch(
-      settingsProvider.select((s) => s.hideWeatherCharts),
-    );
+    final hide = ref.watch(settingsProvider.select((s) => s.hideWeatherCharts));
     if (hide) return const SizedBox.shrink();
 
     final scheme = Theme.of(context).colorScheme;
+    final textTheme = Theme.of(context).textTheme;
 
     return Card(
       margin: const EdgeInsets.only(bottom: AppConstants.cardBottomMargin),
       child: CollapsibleSection(
         initiallyExpanded: widget.initiallyExpanded,
-        title: Text(
-          'weatherCharts'.tr,
-          style: Theme.of(context).textTheme.labelLarge,
-        ),
+        title: Text('weatherCharts'.tr, style: textTheme.labelLarge),
         child: Padding(
           padding: CollapsibleSection.cardBodyPadding,
           child: Column(
@@ -80,8 +76,7 @@ class _HourlyChartsCardState extends ConsumerState<HourlyChartsCard> {
                 child: ListView.separated(
                   scrollDirection: Axis.horizontal,
                   itemCount: HourlyChartMetric.values.length,
-                  separatorBuilder: (_, _) =>
-                      const Gap(AppConstants.spacingS),
+                  separatorBuilder: (_, _) => const Gap(AppConstants.spacingS),
                   itemBuilder: (context, index) {
                     final metric = HourlyChartMetric.values[index];
                     final selected = metric == _metric;
@@ -92,15 +87,14 @@ class _HourlyChartsCardState extends ConsumerState<HourlyChartsCard> {
                       onSelected: (_) => setState(() => _metric = metric),
                       selectedColor: scheme.primaryContainer,
                       backgroundColor: scheme.surfaceContainerHighest,
-                      labelStyle: Theme.of(context).textTheme.labelMedium
-                          ?.copyWith(
-                            color: selected
-                                ? scheme.onPrimaryContainer
-                                : scheme.onSurfaceVariant,
-                            fontWeight: selected
-                                ? FontWeight.w600
-                                : FontWeight.w500,
-                          ),
+                      labelStyle: textTheme.labelMedium?.copyWith(
+                        color: selected
+                            ? scheme.onPrimaryContainer
+                            : scheme.onSurfaceVariant,
+                        fontWeight: selected
+                            ? FontWeight.w600
+                            : FontWeight.w500,
+                      ),
                       visualDensity: VisualDensity.compact,
                       materialTapTargetSize: MaterialTapTargetSize.shrinkWrap,
                     );

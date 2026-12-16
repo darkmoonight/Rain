@@ -312,5 +312,7 @@
   "backgroundRefreshError": "Letzter Hintergrundfehler",
   "hideWeatherCharts": "Wetterdiagramme ausblenden",
   "temperature": "Temperatur",
-  "weatherCharts": "Wetterdiagramme"
+  "weatherCharts": "Wetterdiagramme",
+  "widgetCity": "Widget-Stadt",
+  "widgetCityMain": "Aktueller Standort"
 }

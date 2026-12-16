@@ -353,6 +353,8 @@ class TranslationsItIt extends Translations with BaseTranslations<AppLocale, Tra
 	@override String get hide_weather_charts => 'Nascondi grafici meteo';
 	@override String get temperature => 'Temperatura';
 	@override String get weather_charts => 'Grafici meteo';
+	@override String get widget_city => 'Città del widget';
+	@override String get widget_city_main => 'Posizione attuale';
 }
 
 /// The flat map containing all translations for locale <it-IT>.
@@ -677,6 +679,8 @@ extension on TranslationsItIt {
 			'hide_weather_charts' => 'Nascondi grafici meteo',
 			'temperature' => 'Temperatura',
 			'weather_charts' => 'Grafici meteo',
+			'widget_city' => 'Città del widget',
+			'widget_city_main' => 'Posizione attuale',
 			_ => null,
 		};
 	}

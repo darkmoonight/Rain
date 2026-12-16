@@ -353,6 +353,8 @@ class TranslationsFrFr extends Translations with BaseTranslations<AppLocale, Tra
 	@override String get hide_weather_charts => 'Masquer les graphiques météo';
 	@override String get temperature => 'Température';
 	@override String get weather_charts => 'Graphiques météo';
+	@override String get widget_city => 'Ville du widget';
+	@override String get widget_city_main => 'Position actuelle';
 }
 
 /// The flat map containing all translations for locale <fr-FR>.
@@ -677,6 +679,8 @@ extension on TranslationsFrFr {
 			'hide_weather_charts' => 'Masquer les graphiques météo',
 			'temperature' => 'Température',
 			'weather_charts' => 'Graphiques météo',
+			'widget_city' => 'Ville du widget',
+			'widget_city_main' => 'Position actuelle',
 			_ => null,
 		};
 	}

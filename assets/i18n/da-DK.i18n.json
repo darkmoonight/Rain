@@ -312,5 +312,7 @@
   "backgroundRefreshError": "Seneste baggrundsfejl",
   "hideWeatherCharts": "Skjul vejrgrafer",
   "temperature": "Temperatur",
-  "weatherCharts": "Vejrgrafer"
+  "weatherCharts": "Vejrgrafer",
+  "widgetCity": "Widget-by",
+  "widgetCityMain": "Nuværende placering"
 }

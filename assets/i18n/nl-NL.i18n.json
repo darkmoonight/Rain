@@ -312,5 +312,7 @@
   "backgroundRefreshError": "Laatste achtergrondfout",
   "hideWeatherCharts": "Weergrafieken verbergen",
   "temperature": "Temperatuur",
-  "weatherCharts": "Weergrafieken"
+  "weatherCharts": "Weergrafieken",
+  "widgetCity": "Widgetstad",
+  "widgetCityMain": "Huidige locatie"
 }

@@ -21,6 +21,7 @@ class DomainMapper {
     largeElement: s.largeElement,
     hideMap: s.hideMap,
     hideWeatherCharts: s.hideWeatherCharts,
+    widgetPlaceId: s.widgetPlaceId,
     widgetBackgroundColor: s.widgetBackgroundColor,
     widgetTextColor: s.widgetTextColor,
     widgetBackgroundColorLight: s.widgetBackgroundColorLight,
@@ -59,6 +60,7 @@ class DomainMapper {
     s.largeElement = e.largeElement;
     s.hideMap = e.hideMap;
     s.hideWeatherCharts = e.hideWeatherCharts;
+    s.widgetPlaceId = e.widgetPlaceId;
     s.widgetBackgroundColor = e.widgetBackgroundColor;
     s.widgetTextColor = e.widgetTextColor;
     s.widgetBackgroundColorLight = e.widgetBackgroundColorLight;

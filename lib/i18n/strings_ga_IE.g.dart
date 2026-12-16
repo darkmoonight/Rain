@@ -353,6 +353,8 @@ class TranslationsGaIe extends Translations with BaseTranslations<AppLocale, Tra
 	@override String get hide_weather_charts => 'Folaigh cairteacha aimsire';
 	@override String get temperature => 'Teocht';
 	@override String get weather_charts => 'Cairteacha aimsire';
+	@override String get widget_city => 'Cathair na giuirléide';
+	@override String get widget_city_main => 'Suíomh reatha';
 }
 
 /// The flat map containing all translations for locale <ga-IE>.
@@ -677,6 +679,8 @@ extension on TranslationsGaIe {
 			'hide_weather_charts' => 'Folaigh cairteacha aimsire',
 			'temperature' => 'Teocht',
 			'weather_charts' => 'Cairteacha aimsire',
+			'widget_city' => 'Cathair na giuirléide',
+			'widget_city_main' => 'Suíomh reatha',
 			_ => null,
 		};
 	}

@@ -353,6 +353,8 @@ class TranslationsDeDe extends Translations with BaseTranslations<AppLocale, Tra
 	@override String get hide_weather_charts => 'Wetterdiagramme ausblenden';
 	@override String get temperature => 'Temperatur';
 	@override String get weather_charts => 'Wetterdiagramme';
+	@override String get widget_city => 'Widget-Stadt';
+	@override String get widget_city_main => 'Aktueller Standort';
 }
 
 /// The flat map containing all translations for locale <de-DE>.
@@ -677,6 +679,8 @@ extension on TranslationsDeDe {
 			'hide_weather_charts' => 'Wetterdiagramme ausblenden',
 			'temperature' => 'Temperatur',
 			'weather_charts' => 'Wetterdiagramme',
+			'widget_city' => 'Widget-Stadt',
+			'widget_city_main' => 'Aktueller Standort',
 			_ => null,
 		};
 	}

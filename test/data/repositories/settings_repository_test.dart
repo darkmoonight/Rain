@@ -47,6 +47,16 @@ void main() {
       expect(loaded.hideWeatherCharts, isTrue);
     });
 
+    test('save persists widgetPlaceId', () async {
+      final settings = DomainMapper.settingsToDomain(onboardedSettings())
+          .copyWith(widgetPlaceId: 42);
+
+      await repository.save(settings);
+
+      final loaded = await repository.getSettings();
+      expect(loaded.widgetPlaceId, 42);
+    });
+
     test('getLocationCache returns empty model when absent', () async {
       final location = await repository.getLocationCache();
       expect(location.city, isNull);

@@ -312,5 +312,7 @@
   "backgroundRefreshError": "마지막 백그라운드 오류",
   "hideWeatherCharts": "날씨 그래프 숨기기",
   "temperature": "기온",
-  "weatherCharts": "날씨 그래프"
+  "weatherCharts": "날씨 그래프",
+  "widgetCity": "위젯 도시",
+  "widgetCityMain": "현재 위치"
 }

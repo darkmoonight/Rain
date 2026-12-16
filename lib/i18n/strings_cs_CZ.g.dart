@@ -353,6 +353,8 @@ class TranslationsCsCz extends Translations with BaseTranslations<AppLocale, Tra
 	@override String get hide_weather_charts => 'Skrýt grafy počasí';
 	@override String get temperature => 'Teplota';
 	@override String get weather_charts => 'Grafy počasí';
+	@override String get widget_city => 'Město widgetu';
+	@override String get widget_city_main => 'Aktuální poloha';
 }
 
 /// The flat map containing all translations for locale <cs-CZ>.
@@ -677,6 +679,8 @@ extension on TranslationsCsCz {
 			'hide_weather_charts' => 'Skrýt grafy počasí',
 			'temperature' => 'Teplota',
 			'weather_charts' => 'Grafy počasí',
+			'widget_city' => 'Město widgetu',
+			'widget_city_main' => 'Aktuální poloha',
 			_ => null,
 		};
 	}

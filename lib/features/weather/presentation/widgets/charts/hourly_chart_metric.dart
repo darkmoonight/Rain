@@ -19,11 +19,8 @@ enum HourlyChartMetric {
   evaporation,
   airQuality;
 
-  /// i18n key for the metric label chip / sheet title.
-  String get labelKey => name;
-
   /// Localized label for UI chips and sheet titles.
-  String get label => labelKey.tr;
+  String get label => name.tr;
 
   /// Whether this metric is drawn as bars (amounts) vs a line.
   bool get useBarChart =>

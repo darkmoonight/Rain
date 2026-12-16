@@ -22,13 +22,16 @@ void main() {
       );
     });
 
-    test('dayHourIndices returns 24 slots for day 0 when enough hours exist', () {
-      final extended = dailyDetailSavedPlace();
-      final indices = HourlyChartSeries.dayHourIndices(extended, 0);
-      expect(indices.length, 24);
-      expect(indices.first, 0);
-      expect(indices.last, 23);
-    });
+    test(
+      'dayHourIndices returns 24 slots for day 0 when enough hours exist',
+      () {
+        final extended = dailyDetailSavedPlace();
+        final indices = HourlyChartSeries.dayHourIndices(extended, 0);
+        expect(indices.length, 24);
+        expect(indices.first, 0);
+        expect(indices.last, 23);
+      },
+    );
 
     test('slice extracts temperature for the selected day', () {
       final points = HourlyChartSeries.slice(

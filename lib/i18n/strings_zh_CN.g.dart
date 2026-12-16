@@ -353,6 +353,8 @@ class TranslationsZhCn extends Translations with BaseTranslations<AppLocale, Tra
 	@override String get hide_weather_charts => '隐藏天气图表';
 	@override String get temperature => '温度';
 	@override String get weather_charts => '天气图表';
+	@override String get widget_city => '小组件城市';
+	@override String get widget_city_main => '当前位置';
 }
 
 /// The flat map containing all translations for locale <zh-CN>.
@@ -677,6 +679,8 @@ extension on TranslationsZhCn {
 			'hide_weather_charts' => '隐藏天气图表',
 			'temperature' => '温度',
 			'weather_charts' => '天气图表',
+			'widget_city' => '小组件城市',
+			'widget_city_main' => '当前位置',
 			_ => null,
 		};
 	}

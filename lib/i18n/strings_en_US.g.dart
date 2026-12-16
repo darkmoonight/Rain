@@ -983,6 +983,12 @@ class Translations with BaseTranslations<AppLocale, Translations> {
 
 	/// en-US: 'Weather charts'
 	String get weather_charts => 'Weather charts';
+
+	/// en-US: 'Widget city'
+	String get widget_city => 'Widget city';
+
+	/// en-US: 'Current location'
+	String get widget_city_main => 'Current location';
 }
 
 /// The flat map containing all translations for locale <en-US>.
@@ -1307,6 +1313,8 @@ extension on Translations {
 			'hide_weather_charts' => 'Hide weather charts',
 			'temperature' => 'Temperature',
 			'weather_charts' => 'Weather charts',
+			'widget_city' => 'Widget city',
+			'widget_city_main' => 'Current location',
 			_ => null,
 		};
 	}

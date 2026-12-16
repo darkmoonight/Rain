@@ -353,6 +353,8 @@ class TranslationsRoRo extends Translations with BaseTranslations<AppLocale, Tra
 	@override String get hide_weather_charts => 'Ascunde graficele meteo';
 	@override String get temperature => 'Temperatură';
 	@override String get weather_charts => 'Grafice meteo';
+	@override String get widget_city => 'Orașul widgetului';
+	@override String get widget_city_main => 'Locația curentă';
 }
 
 /// The flat map containing all translations for locale <ro-RO>.
@@ -677,6 +679,8 @@ extension on TranslationsRoRo {
 			'hide_weather_charts' => 'Ascunde graficele meteo',
 			'temperature' => 'Temperatură',
 			'weather_charts' => 'Grafice meteo',
+			'widget_city' => 'Orașul widgetului',
+			'widget_city_main' => 'Locația curentă',
 			_ => null,
 		};
 	}

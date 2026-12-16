@@ -312,5 +312,7 @@
   "backgroundRefreshError": "അവസാന പശ്ചാത്തല പിശക്",
   "hideWeatherCharts": "കാലാവസ്ഥ ചാർട്ടുകൾ മറയ്ക്കുക",
   "temperature": "താപനില",
-  "weatherCharts": "കാലാവസ്ഥ ചാർട്ടുകൾ"
+  "weatherCharts": "കാലാവസ്ഥ ചാർട്ടുകൾ",
+  "widgetCity": "വിഡ്ജറ്റ് നഗരം",
+  "widgetCityMain": "നിലവിലെ സ്ഥാനം"
 }

@@ -353,6 +353,8 @@ class TranslationsHiIn extends Translations with BaseTranslations<AppLocale, Tra
 	@override String get hide_weather_charts => 'मौसम चार्ट छिपाएँ';
 	@override String get temperature => 'तापमान';
 	@override String get weather_charts => 'मौसम चार्ट';
+	@override String get widget_city => 'विजेट शहर';
+	@override String get widget_city_main => 'वर्तमान स्थान';
 }
 
 /// The flat map containing all translations for locale <hi-IN>.
@@ -677,6 +679,8 @@ extension on TranslationsHiIn {
 			'hide_weather_charts' => 'मौसम चार्ट छिपाएँ',
 			'temperature' => 'तापमान',
 			'weather_charts' => 'मौसम चार्ट',
+			'widget_city' => 'विजेट शहर',
+			'widget_city_main' => 'वर्तमान स्थान',
 			_ => null,
 		};
 	}

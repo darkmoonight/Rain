@@ -353,6 +353,8 @@ class TranslationsNlNl extends Translations with BaseTranslations<AppLocale, Tra
 	@override String get hide_weather_charts => 'Weergrafieken verbergen';
 	@override String get temperature => 'Temperatuur';
 	@override String get weather_charts => 'Weergrafieken';
+	@override String get widget_city => 'Widgetstad';
+	@override String get widget_city_main => 'Huidige locatie';
 }
 
 /// The flat map containing all translations for locale <nl-NL>.
@@ -677,6 +679,8 @@ extension on TranslationsNlNl {
 			'hide_weather_charts' => 'Weergrafieken verbergen',
 			'temperature' => 'Temperatuur',
 			'weather_charts' => 'Weergrafieken',
+			'widget_city' => 'Widgetstad',
+			'widget_city_main' => 'Huidige locatie',
 			_ => null,
 		};
 	}

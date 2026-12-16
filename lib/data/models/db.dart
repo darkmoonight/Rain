@@ -20,6 +20,7 @@ class Settings {
   bool largeElement = false;
   bool hideMap = false;
   bool hideWeatherCharts = false;
+  int? widgetPlaceId;
   String? widgetBackgroundColor;
   String? widgetTextColor;
   String? widgetBackgroundColorLight;

@@ -353,6 +353,8 @@ class TranslationsBnIn extends Translations with BaseTranslations<AppLocale, Tra
 	@override String get hide_weather_charts => 'আবহাওয়ার চার্ট লুকান';
 	@override String get temperature => 'তাপমাত্রা';
 	@override String get weather_charts => 'আবহাওয়ার চার্ট';
+	@override String get widget_city => 'উইজেট শহর';
+	@override String get widget_city_main => 'বর্তমান অবস্থান';
 }
 
 /// The flat map containing all translations for locale <bn-IN>.
@@ -677,6 +679,8 @@ extension on TranslationsBnIn {
 			'hide_weather_charts' => 'আবহাওয়ার চার্ট লুকান',
 			'temperature' => 'তাপমাত্রা',
 			'weather_charts' => 'আবহাওয়ার চার্ট',
+			'widget_city' => 'উইজেট শহর',
+			'widget_city_main' => 'বর্তমান অবস্থান',
 			_ => null,
 		};
 	}

@@ -312,5 +312,7 @@
   "backgroundRefreshError": "An earráid chúlra is déanaí",
   "hideWeatherCharts": "Folaigh cairteacha aimsire",
   "temperature": "Teocht",
-  "weatherCharts": "Cairteacha aimsire"
+  "weatherCharts": "Cairteacha aimsire",
+  "widgetCity": "Cathair na giuirléide",
+  "widgetCityMain": "Suíomh reatha"
 }

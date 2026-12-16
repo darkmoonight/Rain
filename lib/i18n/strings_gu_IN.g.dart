@@ -353,6 +353,8 @@ class TranslationsGuIn extends Translations with BaseTranslations<AppLocale, Tra
 	@override String get hide_weather_charts => 'હવામાન ચાર્ટ છુપાવો';
 	@override String get temperature => 'તાપમાન';
 	@override String get weather_charts => 'હવામાન ચાર્ટ';
+	@override String get widget_city => 'વિજેટ શહેર';
+	@override String get widget_city_main => 'વર્તમાન સ્થાન';
 }
 
 /// The flat map containing all translations for locale <gu-IN>.
@@ -677,6 +679,8 @@ extension on TranslationsGuIn {
 			'hide_weather_charts' => 'હવામાન ચાર્ટ છુપાવો',
 			'temperature' => 'તાપમાન',
 			'weather_charts' => 'હવામાન ચાર્ટ',
+			'widget_city' => 'વિજેટ શહેર',
+			'widget_city_main' => 'વર્તમાન સ્થાન',
 			_ => null,
 		};
 	}

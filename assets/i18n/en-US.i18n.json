@@ -312,5 +312,7 @@
   "licensePackages": "packages",
   "hideWeatherCharts": "Hide weather charts",
   "temperature": "Temperature",
-  "weatherCharts": "Weather charts"
+  "weatherCharts": "Weather charts",
+  "widgetCity": "Widget city",
+  "widgetCityMain": "Current location"
 }

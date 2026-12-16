@@ -312,5 +312,7 @@
   "backgroundRefreshError": "Posledná chyba na pozadí",
   "hideWeatherCharts": "Skryť grafy počasia",
   "temperature": "Teplota",
-  "weatherCharts": "Grafy počasia"
+  "weatherCharts": "Grafy počasia",
+  "widgetCity": "Mesto widgetu",
+  "widgetCityMain": "Aktuálna poloha"
 }

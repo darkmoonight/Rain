@@ -312,5 +312,7 @@
   "backgroundRefreshError": "ਆਖਰੀ ਬੈਕਗ੍ਰਾਊਂਡ ਗਲਤੀ",
   "hideWeatherCharts": "ਮੌਸਮ ਚਾਰਟ ਲੁਕਾਓ",
   "temperature": "ਤਾਪਮਾਨ",
-  "weatherCharts": "ਮੌਸਮ ਚਾਰਟ"
+  "weatherCharts": "ਮੌਸਮ ਚਾਰਟ",
+  "widgetCity": "ਵਿਜਟ ਸ਼ਹਿਰ",
+  "widgetCityMain": "ਮੌਜੂਦਾ ਸਥਾਨ"
 }

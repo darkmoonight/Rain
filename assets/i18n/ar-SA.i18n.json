@@ -312,5 +312,7 @@
   "backgroundRefreshError": "آخر خطأ في الخلفية",
   "hideWeatherCharts": "إخفاء رسوم الطقس البيانية",
   "temperature": "درجة الحرارة",
-  "weatherCharts": "رسوم الطقس البيانية"
+  "weatherCharts": "رسوم الطقس البيانية",
+  "widgetCity": "مدينة الأداة",
+  "widgetCityMain": "الموقع الحالي"
 }

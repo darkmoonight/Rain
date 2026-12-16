@@ -144,22 +144,27 @@ const SettingsSchema = CollectionSchema(
       name: r'widgetBackgroundColorLight',
       type: IsarType.string,
     ),
-    r'widgetTextColor': PropertySchema(
+    r'widgetPlaceId': PropertySchema(
       id: 31,
+      name: r'widgetPlaceId',
+      type: IsarType.long,
+    ),
+    r'widgetTextColor': PropertySchema(
+      id: 32,
       name: r'widgetTextColor',
       type: IsarType.string,
     ),
     r'widgetTextColorDark': PropertySchema(
-      id: 32,
+      id: 33,
       name: r'widgetTextColorDark',
       type: IsarType.string,
     ),
     r'widgetTextColorLight': PropertySchema(
-      id: 33,
+      id: 34,
       name: r'widgetTextColorLight',
       type: IsarType.string,
     ),
-    r'wind': PropertySchema(id: 34, name: r'wind', type: IsarType.string),
+    r'wind': PropertySchema(id: 35, name: r'wind', type: IsarType.string),
   },
 
   estimateSize: _settingsEstimateSize,
@@ -292,10 +297,11 @@ void _settingsSerialize(
   writer.writeString(offsets[28], object.widgetBackgroundColor);
   writer.writeString(offsets[29], object.widgetBackgroundColorDark);
   writer.writeString(offsets[30], object.widgetBackgroundColorLight);
-  writer.writeString(offsets[31], object.widgetTextColor);
-  writer.writeString(offsets[32], object.widgetTextColorDark);
-  writer.writeString(offsets[33], object.widgetTextColorLight);
-  writer.writeString(offsets[34], object.wind);
+  writer.writeLong(offsets[31], object.widgetPlaceId);
+  writer.writeString(offsets[32], object.widgetTextColor);
+  writer.writeString(offsets[33], object.widgetTextColorDark);
+  writer.writeString(offsets[34], object.widgetTextColorLight);
+  writer.writeString(offsets[35], object.wind);
 }
 
 Settings _settingsDeserialize(
@@ -337,10 +343,11 @@ Settings _settingsDeserialize(
   object.widgetBackgroundColor = reader.readStringOrNull(offsets[28]);
   object.widgetBackgroundColorDark = reader.readStringOrNull(offsets[29]);
   object.widgetBackgroundColorLight = reader.readStringOrNull(offsets[30]);
-  object.widgetTextColor = reader.readStringOrNull(offsets[31]);
-  object.widgetTextColorDark = reader.readStringOrNull(offsets[32]);
-  object.widgetTextColorLight = reader.readStringOrNull(offsets[33]);
-  object.wind = reader.readString(offsets[34]);
+  object.widgetPlaceId = reader.readLongOrNull(offsets[31]);
+  object.widgetTextColor = reader.readStringOrNull(offsets[32]);
+  object.widgetTextColorDark = reader.readStringOrNull(offsets[33]);
+  object.widgetTextColorLight = reader.readStringOrNull(offsets[34]);
+  object.wind = reader.readString(offsets[35]);
   return object;
 }
 
@@ -414,12 +421,14 @@ P _settingsDeserializeProp<P>(
     case 30:
       return (reader.readStringOrNull(offset)) as P;
     case 31:
-      return (reader.readStringOrNull(offset)) as P;
+      return (reader.readLongOrNull(offset)) as P;
     case 32:
       return (reader.readStringOrNull(offset)) as P;
     case 33:
       return (reader.readStringOrNull(offset)) as P;
     case 34:
+      return (reader.readStringOrNull(offset)) as P;
+    case 35:
       return (reader.readString(offset)) as P;
     default:
       throw IsarError('Unknown property with id $propertyId');
@@ -3337,6 +3346,81 @@ extension SettingsQueryFilter
   }
 
   QueryBuilder<Settings, Settings, QAfterFilterCondition>
+  widgetPlaceIdIsNull() {
+    return QueryBuilder.apply(this, (query) {
+      return query.addFilterCondition(
+        const FilterCondition.isNull(property: r'widgetPlaceId'),
+      );
+    });
+  }
+
+  QueryBuilder<Settings, Settings, QAfterFilterCondition>
+  widgetPlaceIdIsNotNull() {
+    return QueryBuilder.apply(this, (query) {
+      return query.addFilterCondition(
+        const FilterCondition.isNotNull(property: r'widgetPlaceId'),
+      );
+    });
+  }
+
+  QueryBuilder<Settings, Settings, QAfterFilterCondition> widgetPlaceIdEqualTo(
+    int? value,
+  ) {
+    return QueryBuilder.apply(this, (query) {
+      return query.addFilterCondition(
+        FilterCondition.equalTo(property: r'widgetPlaceId', value: value),
+      );
+    });
+  }
+
+  QueryBuilder<Settings, Settings, QAfterFilterCondition>
+  widgetPlaceIdGreaterThan(int? value, {bool include = false}) {
+    return QueryBuilder.apply(this, (query) {
+      return query.addFilterCondition(
+        FilterCondition.greaterThan(
+          include: include,
+          property: r'widgetPlaceId',
+          value: value,
+        ),
+      );
+    });
+  }
+
+  QueryBuilder<Settings, Settings, QAfterFilterCondition> widgetPlaceIdLessThan(
+    int? value, {
+    bool include = false,
+  }) {
+    return QueryBuilder.apply(this, (query) {
+      return query.addFilterCondition(
+        FilterCondition.lessThan(
+          include: include,
+          property: r'widgetPlaceId',
+          value: value,
+        ),
+      );
+    });
+  }
+
+  QueryBuilder<Settings, Settings, QAfterFilterCondition> widgetPlaceIdBetween(
+    int? lower,
+    int? upper, {
+    bool includeLower = true,
+    bool includeUpper = true,
+  }) {
+    return QueryBuilder.apply(this, (query) {
+      return query.addFilterCondition(
+        FilterCondition.between(
+          property: r'widgetPlaceId',
+          lower: lower,
+          includeLower: includeLower,
+          upper: upper,
+          includeUpper: includeUpper,
+        ),
+      );
+    });
+  }
+
+  QueryBuilder<Settings, Settings, QAfterFilterCondition>
   widgetTextColorIsNull() {
     return QueryBuilder.apply(this, (query) {
       return query.addFilterCondition(
@@ -4357,6 +4441,18 @@ extension SettingsQuerySortBy on QueryBuilder<Settings, Settings, QSortBy> {
     });
   }
 
+  QueryBuilder<Settings, Settings, QAfterSortBy> sortByWidgetPlaceId() {
+    return QueryBuilder.apply(this, (query) {
+      return query.addSortBy(r'widgetPlaceId', Sort.asc);
+    });
+  }
+
+  QueryBuilder<Settings, Settings, QAfterSortBy> sortByWidgetPlaceIdDesc() {
+    return QueryBuilder.apply(this, (query) {
+      return query.addSortBy(r'widgetPlaceId', Sort.desc);
+    });
+  }
+
   QueryBuilder<Settings, Settings, QAfterSortBy> sortByWidgetTextColor() {
     return QueryBuilder.apply(this, (query) {
       return query.addSortBy(r'widgetTextColor', Sort.asc);
@@ -4806,6 +4902,18 @@ extension SettingsQuerySortThenBy
     });
   }
 
+  QueryBuilder<Settings, Settings, QAfterSortBy> thenByWidgetPlaceId() {
+    return QueryBuilder.apply(this, (query) {
+      return query.addSortBy(r'widgetPlaceId', Sort.asc);
+    });
+  }
+
+  QueryBuilder<Settings, Settings, QAfterSortBy> thenByWidgetPlaceIdDesc() {
+    return QueryBuilder.apply(this, (query) {
+      return query.addSortBy(r'widgetPlaceId', Sort.desc);
+    });
+  }
+
   QueryBuilder<Settings, Settings, QAfterSortBy> thenByWidgetTextColor() {
     return QueryBuilder.apply(this, (query) {
       return query.addSortBy(r'widgetTextColor', Sort.asc);
@@ -5088,6 +5196,12 @@ extension SettingsQueryWhereDistinct
     });
   }
 
+  QueryBuilder<Settings, Settings, QDistinct> distinctByWidgetPlaceId() {
+    return QueryBuilder.apply(this, (query) {
+      return query.addDistinctBy(r'widgetPlaceId');
+    });
+  }
+
   QueryBuilder<Settings, Settings, QDistinct> distinctByWidgetTextColor({
     bool caseSensitive = true,
   }) {
@@ -5327,6 +5441,12 @@ extension SettingsQueryProperty
   widgetBackgroundColorLightProperty() {
     return QueryBuilder.apply(this, (query) {
       return query.addPropertyName(r'widgetBackgroundColorLight');
+    });
+  }
+
+  QueryBuilder<Settings, int?, QQueryOperations> widgetPlaceIdProperty() {
+    return QueryBuilder.apply(this, (query) {
+      return query.addPropertyName(r'widgetPlaceId');
     });
   }
 

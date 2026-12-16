@@ -349,6 +349,12 @@ class CitiesNotifier extends Notifier<CitiesState> {
     try {
       await _repo.deleteCard(card);
       if (!ref.mounted || _queue.isCancelled) return;
+      final placeId = card.id;
+      if (placeId != null &&
+          ref.read(settingsProvider).widgetPlaceId == placeId) {
+        await ref.read(widgetSettingsServiceProvider).updateWidgetPlaceId(null);
+      }
+      if (!ref.mounted || _queue.isCancelled) return;
       await _loadImpl();
     } catch (error, stackTrace) {
       debugLogError('CitiesNotifier.deleteCard', error, stackTrace);

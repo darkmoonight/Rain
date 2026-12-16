@@ -1,3 +1,4 @@
+import '../../../helpers/fake_services.dart';
 import '../../../helpers/fixtures.dart';
 import '../../../helpers/isar_test_helper.dart';
 import '../../../helpers/test_bootstrap.dart';
@@ -9,6 +10,7 @@ import 'dart:async';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:rain/core/di/provider_refs.dart';
+import 'package:rain/data/mappers/domain_mapper.dart';
 import 'package:rain/data/repositories/cities_repository.dart';
 import 'package:rain/domain/entities/entities.dart';
 import 'package:rain/features/cities/application/cities_notifier.dart';
@@ -125,6 +127,31 @@ void main() {
         await container.read(citiesRepositoryProvider).getAllSorted(),
         isEmpty,
       );
+    });
+
+    test('deleteCard clears widgetPlaceId for that city', () async {
+      final card = await seedSavedPlace(
+        ctx.isarContext.isar,
+        completeSavedPlace(),
+      );
+      final settings = DomainMapper.settingsToDomain(ctx.bootstrap.settings)
+          .copyWith(widgetPlaceId: card.id);
+      DomainMapper.applySettingsToIsar(settings, ctx.bootstrap.settings);
+      await seedSettings(ctx.isarContext.isar, ctx.bootstrap.settings);
+
+      final fakeHomeWidget = FakeHomeWidgetService();
+      final container = createContainer(
+        overrides: [
+          homeWidgetServiceProvider.overrideWithValue(fakeHomeWidget),
+        ],
+      );
+
+      expect(container.read(settingsProvider).widgetPlaceId, card.id);
+
+      await container.read(citiesNotifierProvider.notifier).deleteCard(card);
+
+      expect(container.read(settingsProvider).widgetPlaceId, isNull);
+      expect(fakeHomeWidget.updateCalls, greaterThan(0));
     });
 
     test(

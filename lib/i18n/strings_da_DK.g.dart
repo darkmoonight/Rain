@@ -353,6 +353,8 @@ class TranslationsDaDk extends Translations with BaseTranslations<AppLocale, Tra
 	@override String get hide_weather_charts => 'Skjul vejrgrafer';
 	@override String get temperature => 'Temperatur';
 	@override String get weather_charts => 'Vejrgrafer';
+	@override String get widget_city => 'Widget-by';
+	@override String get widget_city_main => 'Nuværende placering';
 }
 
 /// The flat map containing all translations for locale <da-DK>.
@@ -677,6 +679,8 @@ extension on TranslationsDaDk {
 			'hide_weather_charts' => 'Skjul vejrgrafer',
 			'temperature' => 'Temperatur',
 			'weather_charts' => 'Vejrgrafer',
+			'widget_city' => 'Widget-by',
+			'widget_city_main' => 'Nuværende placering',
 			_ => null,
 		};
 	}

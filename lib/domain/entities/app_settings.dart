@@ -20,6 +20,9 @@ abstract class AppSettings with _$AppSettings {
     @Default(false) bool largeElement,
     @Default(false) bool hideMap,
     @Default(false) bool hideWeatherCharts,
+
+    /// Isar [WeatherCard] id for home widgets; null = main location.
+    int? widgetPlaceId,
     String? widgetBackgroundColor,
     String? widgetTextColor,
     String? widgetBackgroundColorLight,

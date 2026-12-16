@@ -353,6 +353,8 @@ class TranslationsEsEs extends Translations with BaseTranslations<AppLocale, Tra
 	@override String get hide_weather_charts => 'Ocultar gráficos del tiempo';
 	@override String get temperature => 'Temperatura';
 	@override String get weather_charts => 'Gráficos del tiempo';
+	@override String get widget_city => 'Ciudad del widget';
+	@override String get widget_city_main => 'Ubicación actual';
 }
 
 /// The flat map containing all translations for locale <es-ES>.
@@ -677,6 +679,8 @@ extension on TranslationsEsEs {
 			'hide_weather_charts' => 'Ocultar gráficos del tiempo',
 			'temperature' => 'Temperatura',
 			'weather_charts' => 'Gráficos del tiempo',
+			'widget_city' => 'Ciudad del widget',
+			'widget_city_main' => 'Ubicación actual',
 			_ => null,
 		};
 	}

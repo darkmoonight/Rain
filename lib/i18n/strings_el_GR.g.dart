@@ -353,6 +353,8 @@ class TranslationsElGr extends Translations with BaseTranslations<AppLocale, Tra
 	@override String get hide_weather_charts => 'Απόκρυψη γραφημάτων καιρού';
 	@override String get temperature => 'Θερμοκρασία';
 	@override String get weather_charts => 'Γραφήματα καιρού';
+	@override String get widget_city => 'Πόλη γραφικού στοιχείου';
+	@override String get widget_city_main => 'Τρέχουσα τοποθεσία';
 }
 
 /// The flat map containing all translations for locale <el-GR>.
@@ -677,6 +679,8 @@ extension on TranslationsElGr {
 			'hide_weather_charts' => 'Απόκρυψη γραφημάτων καιρού',
 			'temperature' => 'Θερμοκρασία',
 			'weather_charts' => 'Γραφήματα καιρού',
+			'widget_city' => 'Πόλη γραφικού στοιχείου',
+			'widget_city_main' => 'Τρέχουσα τοποθεσία',
 			_ => null,
 		};
 	}

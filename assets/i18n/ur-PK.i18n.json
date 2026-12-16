@@ -312,5 +312,7 @@
   "backgroundRefreshError": "آخری پس منظر خرابی",
   "hideWeatherCharts": "موسم کے چارٹس چھپائیں",
   "temperature": "درجہ حرارت",
-  "weatherCharts": "موسم کے چارٹس"
+  "weatherCharts": "موسم کے چارٹس",
+  "widgetCity": "وجٹ شہر",
+  "widgetCityMain": "موجودہ مقام"
 }

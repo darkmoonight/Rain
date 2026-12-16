@@ -353,6 +353,8 @@ class TranslationsArSa extends Translations with BaseTranslations<AppLocale, Tra
 	@override String get hide_weather_charts => 'إخفاء رسوم الطقس البيانية';
 	@override String get temperature => 'درجة الحرارة';
 	@override String get weather_charts => 'رسوم الطقس البيانية';
+	@override String get widget_city => 'مدينة الأداة';
+	@override String get widget_city_main => 'الموقع الحالي';
 }
 
 /// The flat map containing all translations for locale <ar-SA>.
@@ -677,6 +679,8 @@ extension on TranslationsArSa {
 			'hide_weather_charts' => 'إخفاء رسوم الطقس البيانية',
 			'temperature' => 'درجة الحرارة',
 			'weather_charts' => 'رسوم الطقس البيانية',
+			'widget_city' => 'مدينة الأداة',
+			'widget_city_main' => 'الموقع الحالي',
 			_ => null,
 		};
 	}

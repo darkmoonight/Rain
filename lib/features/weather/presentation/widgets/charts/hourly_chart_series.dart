@@ -102,11 +102,7 @@ class HourlyChartSeries {
       statusData.getTimeFormat(timeIso);
 
   /// Index within the day slice of [hourIndex], or -1 if outside.
-  static int highlightIndexInDay(
-    SavedPlace card,
-    int dayIndex,
-    int hourIndex,
-  ) {
+  static int highlightIndexInDay(SavedPlace card, int dayIndex, int hourIndex) {
     final indices = dayHourIndices(card, dayIndex);
     return indices.indexOf(hourIndex);
   }

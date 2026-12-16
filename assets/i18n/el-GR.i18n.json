@@ -312,5 +312,7 @@
   "backgroundRefreshError": "Τελευταίο σφάλμα παρασκηνίου",
   "hideWeatherCharts": "Απόκρυψη γραφημάτων καιρού",
   "temperature": "Θερμοκρασία",
-  "weatherCharts": "Γραφήματα καιρού"
+  "weatherCharts": "Γραφήματα καιρού",
+  "widgetCity": "Πόλη γραφικού στοιχείου",
+  "widgetCityMain": "Τρέχουσα τοποθεσία"
 }

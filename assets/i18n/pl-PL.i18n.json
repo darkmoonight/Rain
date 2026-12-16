@@ -312,5 +312,7 @@
   "backgroundRefreshError": "Ostatni błąd w tle",
   "hideWeatherCharts": "Ukryj wykresy pogody",
   "temperature": "Temperatura",
-  "weatherCharts": "Wykresy pogody"
+  "weatherCharts": "Wykresy pogody",
+  "widgetCity": "Miasto widżetu",
+  "widgetCityMain": "Bieżąca lokalizacja"
 }

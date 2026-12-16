@@ -312,5 +312,7 @@
   "backgroundRefreshError": "ბოლო ფონური შეცდომა",
   "hideWeatherCharts": "ამინდის გრაფიკების დამალვა",
   "temperature": "ტემპერატურა",
-  "weatherCharts": "ამინდის გრაფიკები"
+  "weatherCharts": "ამინდის გრაფიკები",
+  "widgetCity": "ვიჯეტის ქალაქი",
+  "widgetCityMain": "მიმდინარე მდებარეობა"
 }

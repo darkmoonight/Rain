@@ -312,5 +312,7 @@
   "backgroundRefreshError": "अंतिम पृष्ठभूमि त्रुटि",
   "hideWeatherCharts": "मौसम चार्ट छिपाएँ",
   "temperature": "तापमान",
-  "weatherCharts": "मौसम चार्ट"
+  "weatherCharts": "मौसम चार्ट",
+  "widgetCity": "विजेट शहर",
+  "widgetCityMain": "वर्तमान स्थान"
 }

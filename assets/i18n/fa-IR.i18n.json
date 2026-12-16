@@ -312,5 +312,7 @@
   "backgroundRefreshError": "آخرین خطای پس‌زمینه",
   "hideWeatherCharts": "پنهان کردن نمودارهای آب‌وهوا",
   "temperature": "دما",
-  "weatherCharts": "نمودارهای آب‌وهوا"
+  "weatherCharts": "نمودارهای آب‌وهوا",
+  "widgetCity": "شهر ویجت",
+  "widgetCityMain": "موقعیت فعلی"
 }

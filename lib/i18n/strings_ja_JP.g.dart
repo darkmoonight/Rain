@@ -353,6 +353,8 @@ class TranslationsJaJp extends Translations with BaseTranslations<AppLocale, Tra
 	@override String get hide_weather_charts => '天気グラフを非表示';
 	@override String get temperature => '気温';
 	@override String get weather_charts => '天気グラフ';
+	@override String get widget_city => 'ウィジェットの都市';
+	@override String get widget_city_main => '現在地';
 }
 
 /// The flat map containing all translations for locale <ja-JP>.
@@ -677,6 +679,8 @@ extension on TranslationsJaJp {
 			'hide_weather_charts' => '天気グラフを非表示',
 			'temperature' => '気温',
 			'weather_charts' => '天気グラフ',
+			'widget_city' => 'ウィジェットの都市',
+			'widget_city_main' => '現在地',
 			_ => null,
 		};
 	}

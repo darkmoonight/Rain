@@ -353,6 +353,8 @@ class TranslationsRuRu extends Translations with BaseTranslations<AppLocale, Tra
 	@override String get hide_weather_charts => 'Скрыть графики погоды';
 	@override String get temperature => 'Температура';
 	@override String get weather_charts => 'Графики погоды';
+	@override String get widget_city => 'Город виджета';
+	@override String get widget_city_main => 'Текущее местоположение';
 }
 
 /// The flat map containing all translations for locale <ru-RU>.
@@ -677,6 +679,8 @@ extension on TranslationsRuRu {
 			'hide_weather_charts' => 'Скрыть графики погоды',
 			'temperature' => 'Температура',
 			'weather_charts' => 'Графики погоды',
+			'widget_city' => 'Город виджета',
+			'widget_city_main' => 'Текущее местоположение',
 			_ => null,
 		};
 	}

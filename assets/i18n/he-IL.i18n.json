@@ -312,5 +312,7 @@
   "backgroundRefreshError": "שגיאת רקע אחרונה",
   "hideWeatherCharts": "הסתר גרפי מזג אוויר",
   "temperature": "טמפרטורה",
-  "weatherCharts": "גרפי מזג אוויר"
+  "weatherCharts": "גרפי מזג אוויר",
+  "widgetCity": "עיר הווידג׳ט",
+  "widgetCityMain": "מיקום נוכחי"
 }

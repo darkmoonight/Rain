@@ -312,5 +312,7 @@
   "backgroundRefreshError": "上次后台错误",
   "hideWeatherCharts": "隐藏天气图表",
   "temperature": "温度",
-  "weatherCharts": "天气图表"
+  "weatherCharts": "天气图表",
+  "widgetCity": "小组件城市",
+  "widgetCityMain": "当前位置"
 }

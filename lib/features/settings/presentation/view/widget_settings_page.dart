@@ -11,7 +11,9 @@ import 'package:rain/core/di/providers.dart';
 import 'package:rain/core/services/background_platform_service.dart';
 import 'package:rain/core/services/background_refresh_log.dart';
 import 'package:rain/core/utils/color_converter.dart';
+import 'package:rain/core/utils/location_label.dart';
 import 'package:rain/core/utils/show_snack_bar.dart';
+import 'package:rain/features/settings/presentation/widgets/selection_dialog.dart';
 import 'package:rain/features/settings/presentation/widgets/settings_secondary_app_bar.dart';
 import 'package:rain/features/settings/presentation/widgets/settings_section.dart';
 import 'package:rain/features/settings/presentation/widgets/settings_tile.dart';
@@ -99,12 +101,52 @@ class _WidgetSettingsPageState extends ConsumerState<WidgetSettingsPage> {
     final supported = await HomeWidget.isRequestPinWidgetSupported() ?? false;
     if (!supported || !mounted) return;
 
+    await _pickWidgetCity();
+    if (!mounted) return;
+
     await HomeWidget.requestPinWidget(
       name: widget.androidName,
       androidName: widget.androidName,
       qualifiedAndroidName: widget.qualifiedAndroidName,
     );
     await _service.refreshWidgets();
+  }
+
+  String _widgetCitySubtitle() {
+    final placeId = ref.watch(settingsProvider).widgetPlaceId;
+    if (placeId == null) return 'widgetCityMain'.tr;
+    final card = ref.watch(citiesNotifierProvider).cardById(placeId);
+    if (card == null) return 'widgetCityMain'.tr;
+    return formatLocationLabel(card.city, card.district);
+  }
+
+  Future<void> _pickWidgetCity() async {
+    final cities = ref.read(citiesNotifierProvider).cards;
+    final current = ref.read(settingsProvider).widgetPlaceId;
+    final items = <int?>[
+      null,
+      for (final card in cities)
+        if (card.id != null) card.id,
+    ];
+
+    await showSelectionDialog<int?>(
+      context: context,
+      title: 'widgetCity'.tr,
+      icon: IconsaxPlusLinear.location,
+      items: items,
+      currentValue: current,
+      itemBuilder: (id) {
+        if (id == null) return 'widgetCityMain'.tr;
+        final card = cities.where((c) => c.id == id).firstOrNull;
+        if (card == null) return 'widgetCityMain'.tr;
+        return formatLocationLabel(card.city, card.district);
+      },
+      onSelected: (id) => _runWidgetAction(
+        () => _service.updateWidgetPlaceId(id),
+        successKey: 'widgetCity',
+        showSuccess: false,
+      ),
+    );
   }
 
   Color _resolvedColor(String hex, Color fallback) =>
@@ -195,6 +237,12 @@ class _WidgetSettingsPageState extends ConsumerState<WidgetSettingsPage> {
               title: 'widget',
               icon: IconsaxPlusBold.setting_3,
               children: [
+                SettingsTile(
+                  leading: const Icon(IconsaxPlusLinear.location),
+                  title: 'widgetCity',
+                  subtitleText: _widgetCitySubtitle(),
+                  onTap: _pickWidgetCity,
+                ),
                 ...rainWidgetRegistry.map(
                   (widget) => SettingsTile(
                     leading: const Icon(IconsaxPlusLinear.add_square),

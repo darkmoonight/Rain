@@ -353,6 +353,8 @@ class TranslationsPaIn extends Translations with BaseTranslations<AppLocale, Tra
 	@override String get hide_weather_charts => 'ਮੌਸਮ ਚਾਰਟ ਲੁਕਾਓ';
 	@override String get temperature => 'ਤਾਪਮਾਨ';
 	@override String get weather_charts => 'ਮੌਸਮ ਚਾਰਟ';
+	@override String get widget_city => 'ਵਿਜਟ ਸ਼ਹਿਰ';
+	@override String get widget_city_main => 'ਮੌਜੂਦਾ ਸਥਾਨ';
 }
 
 /// The flat map containing all translations for locale <pa-IN>.
@@ -677,6 +679,8 @@ extension on TranslationsPaIn {
 			'hide_weather_charts' => 'ਮੌਸਮ ਚਾਰਟ ਲੁਕਾਓ',
 			'temperature' => 'ਤਾਪਮਾਨ',
 			'weather_charts' => 'ਮੌਸਮ ਚਾਰਟ',
+			'widget_city' => 'ਵਿਜਟ ਸ਼ਹਿਰ',
+			'widget_city_main' => 'ਮੌਜੂਦਾ ਸਥਾਨ',
 			_ => null,
 		};
 	}
