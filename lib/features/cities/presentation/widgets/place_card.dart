@@ -88,7 +88,7 @@ class PlaceCard extends ConsumerWidget {
             Image.asset(
               statusWeather.getImageNow(
                 card.weathercode![currentTimeIndex],
-                time[currentTimeIndex],
+                TimeIndexHelper.wallClockTimeString(clock),
                 card.sunrise![currentDayIndex],
                 card.sunset![currentDayIndex],
               ),

@@ -124,7 +124,7 @@ class HomeWidgetService {
     final currentIcon = await _assets.getLocalImagePath(
       statusWeather.getImageNotification(
         cache.weathercode![hour],
-        cache.time![hour],
+        TimeIndexHelper.wallClockTimeString(clock),
         sunrise ?? '06:00',
         sunset ?? '18:00',
       ),
@@ -140,6 +140,7 @@ class HomeWidgetService {
             ? '--°'
             : _widgetTemperature(temp, settings),
         'icon': currentIcon,
+        'condition': statusWeather.getText(cache.weathercode![hour]),
       },
     };
   }

@@ -3,6 +3,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:rain/core/di/providers.dart';
 import 'package:rain/core/i18n/locale_format_helper.dart';
 import 'package:rain/core/theme/theme_text.dart';
+import 'package:rain/core/weather/time_index_helper.dart';
 import 'package:rain/core/widgets/app_back_button.dart';
 import 'package:rain/features/weather/presentation/widgets/desc/desc_container.dart';
 import 'package:rain/features/weather/presentation/widgets/weather_hourly_sections.dart';
@@ -161,6 +162,21 @@ class _DailyCardInfoState extends ConsumerState<DailyCardInfo> {
       return const SizedBox.shrink();
     }
 
+    final clockSkew = ref.watch(
+      settingsProvider.select((s) => s.clockSkewSeconds),
+    );
+    final clock = LocationClock.fromSavedPlace(
+      weatherData,
+      settingsClockSkewSeconds: clockSkew,
+    );
+    final viewingCurrent = TimeIndexHelper.isCurrentTimeSlot(
+      hourly: weatherData.time!,
+      daily: weatherData.timeDaily!,
+      clock: clock,
+      hourIndex: slot,
+      dayIndex: dayIndex,
+    );
+
     return Now(
       weather: weatherCode,
       degree: temperature,
@@ -171,6 +187,9 @@ class _DailyCardInfoState extends ConsumerState<DailyCardInfo> {
       tempMax: tempMax,
       tempMin: tempMin,
       updatedAt: weatherData.timestamp,
+      dayNightTime: viewingCurrent
+          ? TimeIndexHelper.wallClockTimeString(clock)
+          : null,
     );
   }
 

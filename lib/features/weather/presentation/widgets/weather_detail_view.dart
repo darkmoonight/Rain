@@ -1,4 +1,5 @@
 import 'package:material_ui/material_ui.dart';
+import 'package:rain/core/weather/time_index_helper.dart';
 import 'package:rain/features/weather/presentation/widgets/daily/daily_container.dart';
 import 'package:rain/features/weather/presentation/widgets/weather_hourly_sections.dart';
 import 'package:rain/features/weather/presentation/widgets/hourly.dart';
@@ -35,6 +36,14 @@ class WeatherDetailView extends StatelessWidget {
     final sunset = weatherCard.sunset![dayIndex];
     final tempMax = weatherCard.temperature2MMax![dayIndex]!;
     final tempMin = weatherCard.temperature2MMin![dayIndex]!;
+    final clock = LocationClock.fromSavedPlace(weatherCard);
+    final viewingCurrent = TimeIndexHelper.isCurrentTimeSlot(
+      hourly: weatherCard.time!,
+      daily: weatherCard.timeDaily!,
+      clock: clock,
+      hourIndex: hourIndex,
+      dayIndex: dayIndex,
+    );
 
     return ListView(
       children: [
@@ -48,6 +57,9 @@ class WeatherDetailView extends StatelessWidget {
           tempMax: tempMax,
           tempMin: tempMin,
           updatedAt: weatherCard.timestamp,
+          dayNightTime: viewingCurrent
+              ? TimeIndexHelper.wallClockTimeString(clock)
+              : null,
         ),
         HourlyStripCard(
           child: ScrollablePositionedList.separated(

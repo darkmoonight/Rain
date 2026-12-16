@@ -200,22 +200,28 @@ class _MapPageState extends ConsumerState<MapPage>
     int hourOfDay,
     int dayOfNow, {
     required StatusData statusData,
-  }) => Marker(
-    height: 50,
-    width: 100,
-    point: LatLng(weatherCard.lat!, weatherCard.lon!),
-    child: GestureDetector(
-      onTap: () => _onMarkerTap(weatherCard),
-      child: _buildStyleMarkers(
-        weatherCard.weathercode![hourOfDay],
-        weatherCard.time![hourOfDay],
-        weatherCard.sunrise![dayOfNow],
-        weatherCard.sunset![dayOfNow],
-        weatherCard.temperature2M![hourOfDay],
-        statusData: statusData,
+  }) {
+    final clock = LocationClock.fromSavedPlace(
+      weatherCard,
+      settingsClockSkewSeconds: statusData.settings.clockSkewSeconds,
+    );
+    return Marker(
+      height: 50,
+      width: 100,
+      point: LatLng(weatherCard.lat!, weatherCard.lon!),
+      child: GestureDetector(
+        onTap: () => _onMarkerTap(weatherCard),
+        child: _buildStyleMarkers(
+          weatherCard.weathercode![hourOfDay],
+          TimeIndexHelper.wallClockTimeString(clock),
+          weatherCard.sunrise![dayOfNow],
+          weatherCard.sunset![dayOfNow],
+          weatherCard.temperature2M![hourOfDay],
+          statusData: statusData,
+        ),
       ),
-    ),
-  );
+    );
+  }
 
   /// Builds a saved-city [Marker] for [weatherCardList].
   Marker _buildCardMarker(
@@ -237,7 +243,7 @@ class _MapPageState extends ConsumerState<MapPage>
         onTap: () => _onMarkerTap(weatherCardList),
         child: _buildStyleMarkers(
           weatherCardList.weathercode![hourOfDay],
-          weatherCardList.time![hourOfDay],
+          TimeIndexHelper.wallClockTimeString(clock),
           weatherCardList.sunrise![dayOfNow],
           weatherCardList.sunset![dayOfNow],
           weatherCardList.temperature2M![hourOfDay],

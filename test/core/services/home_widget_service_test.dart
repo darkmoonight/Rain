@@ -1,3 +1,5 @@
+import 'dart:convert';
+
 import '../../helpers/fake_home_widget.dart';
 
 import '../../helpers/fake_path_provider.dart';
@@ -42,6 +44,23 @@ void main() {
       final result = await service.updateFromIsar(ctx.isarContext.isar);
 
       expect(result, isTrue);
+    });
+
+    test('updateFromIsar writes condition into widget_bundle', () async {
+      await seedWeatherForecast(
+        ctx.isarContext.isar,
+        weather: sampleWeatherForecast(),
+        location: sampleGeoPlace(),
+      );
+
+      await service.updateFromIsar(ctx.isarContext.isar);
+
+      final raw = savedWidgetData['widget_bundle'] as String?;
+      expect(raw, isNotNull);
+      final current = jsonDecode(raw!)['current'] as Map<String, dynamic>;
+      expect(current['condition'], isA<String>());
+      expect((current['condition'] as String).isNotEmpty, isTrue);
+      expect(current['temperature'], isNotNull);
     });
 
     test('updateFromIsar writes per-theme widget color prefs', () async {

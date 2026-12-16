@@ -64,9 +64,10 @@ String _weatherNotificationIcon({
   required WeatherForecast cache,
   required int hourIndex,
   required int dayIndex,
+  String? dayNightTime,
 }) => weather.getImageNotification(
   cache.weathercode![hourIndex],
-  cache.time![hourIndex],
+  dayNightTime ?? cache.time![hourIndex],
   cache.sunrise![dayIndex],
   cache.sunset![dayIndex],
 );
@@ -223,6 +224,7 @@ PersistentNotificationContent? buildPersistentNotificationContent({
       cache: cache,
       hourIndex: hourIndex,
       dayIndex: day,
+      dayNightTime: TimeIndexHelper.wallClockTimeString(alarm.clock),
     ),
   );
 }

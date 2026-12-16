@@ -42,6 +42,28 @@ void main() {
       expect(day, isNot(equals(night)));
     });
 
+    test('flips day/night at sunrise minute within the same hour', () {
+      const sunrise = '09:02';
+      const sunset = '18:00';
+      final beforeSunrise = statusWeather.getImageNow(
+        0,
+        '09:00',
+        sunrise,
+        sunset,
+      );
+      final afterSunrise = statusWeather.getImageNow(
+        0,
+        '09:50',
+        sunrise,
+        sunset,
+      );
+      expect(beforeSunrise, isNotEmpty);
+      expect(afterSunrise, isNotEmpty);
+      expect(beforeSunrise, isNot(equals(afterSunrise)));
+      expect(afterSunrise, contains('sun'));
+      expect(beforeSunrise, contains('moon'));
+    });
+
     test('uses custom asset root when provided', () {
       final themed = StatusWeather(assetRoot: 'assets/weather_icons/minimal/');
       expect(

@@ -73,6 +73,12 @@ void main() {
         isFalse,
       );
     });
+
+    test('flips at sunrise minute not the hourly slot', () {
+      expect(TimeIndexHelper.isDaytime('09:00', '09:02', '18:00'), isFalse);
+      expect(TimeIndexHelper.isDaytime('09:50', '09:02', '18:00'), isTrue);
+      expect(TimeIndexHelper.isDaytime('09:02', '09:02', '18:00'), isTrue);
+    });
   });
 
   group('TimeIndexHelper.wallClockNow', () {
@@ -85,6 +91,23 @@ void main() {
       expect(wall.isUtc, isFalse);
       expect(wall.hour, expected.hour);
       expect(wall.minute, expected.minute);
+    });
+  });
+
+  group('TimeIndexHelper.wallClockTimeString', () {
+    test('formats wall clock as HH:mm', () {
+      final clock = const LocationClock(
+        utcOffsetSeconds: 0,
+        clockSkewSeconds: 0,
+      );
+      final wall = TimeIndexHelper.wallClockNow(clock);
+      final formatted = TimeIndexHelper.wallClockTimeString(clock);
+      expect(
+        formatted,
+        '${wall.hour.toString().padLeft(2, '0')}:'
+        '${wall.minute.toString().padLeft(2, '0')}',
+      );
+      expect(RegExp(r'^\d{2}:\d{2}$').hasMatch(formatted), isTrue);
     });
   });
 

@@ -9,6 +9,7 @@ import android.os.Bundle
 import android.util.Log
 import android.widget.RemoteViews
 import com.yoshi.rain.R
+import com.yoshi.rain.tile.RainWeatherTileService
 import com.yoshi.rain.widget.providers.WidgetClockDayHorizontalProvider
 import com.yoshi.rain.widget.providers.WidgetMaterialYouCurrentProvider
 import com.yoshi.rain.widget.providers.WidgetMaterialYouForecast1x1Provider
@@ -36,6 +37,7 @@ abstract class RainHomeWidgetProvider : HomeWidgetProvider() {
                         as RainHomeWidgetProvider
                 provider.refreshWidgets(context, configuration)
             }
+            RainWeatherTileService.requestRefresh(context)
         }
     }
 
@@ -78,6 +80,7 @@ abstract class RainHomeWidgetProvider : HomeWidgetProvider() {
         appWidgetIds.forEach { id ->
             updateWidget(context, appWidgetManager, id, widgetData, configuration)
         }
+        RainWeatherTileService.requestRefresh(context)
     }
 
     private fun updateWidget(

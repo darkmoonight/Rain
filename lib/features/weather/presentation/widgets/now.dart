@@ -21,6 +21,7 @@ class Now extends ConsumerWidget {
     required this.tempMin,
     required this.feels,
     this.updatedAt,
+    this.dayNightTime,
   });
 
   final String time;
@@ -32,6 +33,9 @@ class Now extends ConsumerWidget {
   final double tempMin;
   final double feels;
   final DateTime? updatedAt;
+
+  /// Wall-clock time for day/night icon selection; defaults to [time].
+  final String? dayNightTime;
 
   /// Builds the current-conditions header using the compact or large layout.
   @override
@@ -122,7 +126,12 @@ class Now extends ConsumerWidget {
   Widget _buildWeatherImage(StatusWeather statusWeather, double height) =>
       Image(
         image: AssetImage(
-          statusWeather.getImageNow(weather, time, timeDay, timeNight),
+          statusWeather.getImageNow(
+            weather,
+            dayNightTime ?? time,
+            timeDay,
+            timeNight,
+          ),
         ),
         fit: BoxFit.fill,
         height: height,

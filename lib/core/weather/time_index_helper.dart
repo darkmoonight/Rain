@@ -231,6 +231,16 @@ class TimeIndexHelper {
     return current >= rise && current < set;
   }
 
+  /// Location wall clock as `HH:mm` for day/night icon comparisons.
+  ///
+  /// Prefer this over the hourly forecast slot timestamp for live "current"
+  /// surfaces so icons flip at the real sunrise/sunset minute.
+  static String wallClockTimeString(LocationClock clock) {
+    final now = wallClockNow(clock);
+    return '${now.hour.toString().padLeft(2, '0')}:'
+        '${now.minute.toString().padLeft(2, '0')}';
+  }
+
   /// Parses a time string in 12h, 24h, or ISO form into [TimeOfDay].
   static TimeOfDay parseTime(String? timeStr) {
     if (timeStr == null || timeStr.isEmpty) {

@@ -9,6 +9,7 @@ data class WidgetCurrent(
     val location: String,
     val temperature: String,
     val icon: String?,
+    val condition: String,
 )
 
 data class WidgetSettings(
@@ -76,6 +77,7 @@ object WidgetDataBridge {
             location = currentObj.optString("location", ""),
             temperature = currentObj.optString("temperature", "--°"),
             icon = currentObj.optString("icon", null),
+            condition = currentObj.optString("condition", ""),
         )
     }
 }
