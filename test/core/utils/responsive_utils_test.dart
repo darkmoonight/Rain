@@ -71,7 +71,7 @@ void main() {
             builder: (context) {
               expect(ResponsiveUtils.preferWeatherSplit(context), isFalse);
               expect(ResponsiveUtils.preferNavigationRail(context), isFalse);
-              expect(ResponsiveUtils.weatherDailyPreviewCount(context), 5);
+              expect(ResponsiveUtils.weatherDailyPreviewCount(context), 7);
               expect(ResponsiveUtils.getWeatherPagePadding(context), 16);
               return const SizedBox();
             },

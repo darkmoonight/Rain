@@ -95,9 +95,8 @@ class ResponsiveUtils {
   /// Fixed width for the shell [NavigationRail] on tablet+.
   static const double navigationRailWidth = 88;
 
-  /// Daily forecast preview rows: fewer on phone, a week on tablet+.
-  static int weatherDailyPreviewCount(BuildContext context) =>
-      isMobile(context) ? 5 : 7;
+  /// Daily forecast preview rows (one week) on all breakpoints.
+  static int weatherDailyPreviewCount(BuildContext context) => 7;
 
   /// Horizontal page padding for weather detail screens.
   static double getWeatherPagePadding(BuildContext context) {

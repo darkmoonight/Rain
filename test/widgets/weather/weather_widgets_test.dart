@@ -180,29 +180,9 @@ void main() {
     expect(find.text('Tomorrow'), findsOneWidget);
   });
 
-  testWidgets('DailyContainer preview count follows viewport', (tester) async {
+  testWidgets('DailyContainer shows a week of preview rows', (tester) async {
     final weekly = weeklySavedPlace();
 
-    tester.view.physicalSize = const Size(390, 844);
-    tester.view.devicePixelRatio = 1.0;
-    addTearDown(tester.view.resetPhysicalSize);
-    addTearDown(tester.view.resetDevicePixelRatio);
-
-    await pumpRainWidget(
-      tester,
-      DailyContainer(
-        weatherData: weekly,
-        dayIndex: 0,
-        hourIndex: 0,
-        onTap: () {},
-      ),
-      bootstrap: ctx.bootstrap,
-    );
-
-    // 5 day rows + more-info footer.
-    expect(find.byType(InkWell), findsNWidgets(6));
-
-    tester.view.physicalSize = const Size(768, 1024);
     await pumpRainWidget(
       tester,
       DailyContainer(
