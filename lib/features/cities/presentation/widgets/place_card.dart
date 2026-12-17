@@ -108,6 +108,8 @@ class PlaceCard extends ConsumerWidget {
                       const Gap(10),
                       Text(
                         formatLocationLabel(card.city!, card.district!),
+                        maxLines: 1,
+                        overflow: TextOverflow.ellipsis,
                         style: Theme.of(context).textTheme.titleMedium
                             ?.copyWith(fontWeight: FontWeight.w500),
                       ),
