@@ -320,5 +320,9 @@
   "notificationChannelForecastSound": "Rain 預報（聲音）",
   "notificationChannelForecastSoundDesc": "有聲音的天氣預報提醒",
   "notificationChannelPersistent": "目前天氣",
-  "notificationChannelPersistentDesc": "狀態列中的目前天氣"
+  "notificationChannelPersistentDesc": "狀態列中的目前天氣",
+  "editDetails": "編輯詳細資料",
+  "dropPinHint": "搜尋或長按地圖",
+  "location_permission_denied": "已拒絕位置權限",
+  "location_permission_denied_forever": "位置權限已被永久拒絕。請在設定中開啟。"
 }

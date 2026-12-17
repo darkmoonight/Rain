@@ -320,5 +320,9 @@
   "notificationChannelForecastSound": "Rain 예보(소리)",
   "notificationChannelForecastSoundDesc": "소리 있는 날씨 예보 알림",
   "notificationChannelPersistent": "현재 날씨",
-  "notificationChannelPersistentDesc": "상태 표시줄의 현재 날씨"
+  "notificationChannelPersistentDesc": "상태 표시줄의 현재 날씨",
+  "editDetails": "세부정보 편집",
+  "dropPinHint": "검색하거나 지도를 길게 누르세요",
+  "location_permission_denied": "위치 권한이 거부되었습니다",
+  "location_permission_denied_forever": "위치 권한이 영구적으로 거부되었습니다. 설정에서 허용하세요."
 }

@@ -57,7 +57,10 @@ class IsarWeatherRepository implements WeatherRepository {
       );
 
   @override
-  Future<WeatherForecast?> backfillMainAirQuality(double lat, double lon) async {
+  Future<WeatherForecast?> backfillMainAirQuality(
+    double lat,
+    double lon,
+  ) async {
     final weather = await _local.getMainWeather();
     final location = await _local.getLocation();
     if (weather == null || location == null) return null;

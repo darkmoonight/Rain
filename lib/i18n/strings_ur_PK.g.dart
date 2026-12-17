@@ -361,6 +361,10 @@ class TranslationsUrPk extends Translations with BaseTranslations<AppLocale, Tra
 	@override String get notification_channel_forecast_sound_desc => 'آواز کے ساتھ موسم کی اطلاعات';
 	@override String get notification_channel_persistent => 'موجودہ موسم';
 	@override String get notification_channel_persistent_desc => 'اسٹیٹس بار میں موجودہ موسم';
+	@override String get edit_details => 'تفصیلات میں ترمیم کریں';
+	@override String get drop_pin_hint => 'تلاش کریں یا نقشے کو دیر تک دبائیں';
+	@override String get location_permission_denied => 'مقام کی اجازت مسترد';
+	@override String get location_permission_denied_forever => 'مقام کی اجازت مستقل طور پر مسترد۔ سیٹنگز میں فعال کریں۔';
 }
 
 /// The flat map containing all translations for locale <ur-PK>.
@@ -693,6 +697,10 @@ extension on TranslationsUrPk {
 			'notification_channel_forecast_sound_desc' => 'آواز کے ساتھ موسم کی اطلاعات',
 			'notification_channel_persistent' => 'موجودہ موسم',
 			'notification_channel_persistent_desc' => 'اسٹیٹس بار میں موجودہ موسم',
+			'edit_details' => 'تفصیلات میں ترمیم کریں',
+			'drop_pin_hint' => 'تلاش کریں یا نقشے کو دیر تک دبائیں',
+			'location_permission_denied' => 'مقام کی اجازت مسترد',
+			'location_permission_denied_forever' => 'مقام کی اجازت مستقل طور پر مسترد۔ سیٹنگز میں فعال کریں۔',
 			_ => null,
 		};
 	}

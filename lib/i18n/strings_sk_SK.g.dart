@@ -361,6 +361,10 @@ class TranslationsSkSk extends Translations with BaseTranslations<AppLocale, Tra
 	@override String get notification_channel_forecast_sound_desc => 'Upozornenia na predpoveď so zvukom';
 	@override String get notification_channel_persistent => 'Aktuálne počasie';
 	@override String get notification_channel_persistent_desc => 'Aktuálne počasie v stavovom riadku';
+	@override String get edit_details => 'Upraviť podrobnosti';
+	@override String get drop_pin_hint => 'Hľadajte alebo dlho stlačte mapu';
+	@override String get location_permission_denied => 'Povolenie polohy zamietnuté';
+	@override String get location_permission_denied_forever => 'Povolenie polohy trvalo zamietnuté. Povoľte ho v nastaveniach.';
 }
 
 /// The flat map containing all translations for locale <sk-SK>.
@@ -693,6 +697,10 @@ extension on TranslationsSkSk {
 			'notification_channel_forecast_sound_desc' => 'Upozornenia na predpoveď so zvukom',
 			'notification_channel_persistent' => 'Aktuálne počasie',
 			'notification_channel_persistent_desc' => 'Aktuálne počasie v stavovom riadku',
+			'edit_details' => 'Upraviť podrobnosti',
+			'drop_pin_hint' => 'Hľadajte alebo dlho stlačte mapu',
+			'location_permission_denied' => 'Povolenie polohy zamietnuté',
+			'location_permission_denied_forever' => 'Povolenie polohy trvalo zamietnuté. Povoľte ho v nastaveniach.',
 			_ => null,
 		};
 	}

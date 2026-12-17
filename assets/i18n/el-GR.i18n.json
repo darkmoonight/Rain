@@ -320,5 +320,9 @@
   "notificationChannelForecastSound": "Πρόγνωση Rain (ήχος)",
   "notificationChannelForecastSoundDesc": "Ειδοποιήσεις πρόγνωσης με ήχο",
   "notificationChannelPersistent": "Τρέχων καιρός",
-  "notificationChannelPersistentDesc": "Τρέχων καιρός στη γραμμή κατάστασης"
+  "notificationChannelPersistentDesc": "Τρέχων καιρός στη γραμμή κατάστασης",
+  "editDetails": "Επεξεργασία λεπτομερειών",
+  "dropPinHint": "Αναζήτηση ή παρατεταμένο πάτημα στον χάρτη",
+  "location_permission_denied": "Άρνηση άδειας τοποθεσίας",
+  "location_permission_denied_forever": "Μόνιμη άρνηση άδειας τοποθεσίας. Ενεργοποιήστε από τις ρυθμίσεις."
 }

@@ -320,5 +320,9 @@
   "notificationChannelForecastSound": "Rain Tahmin (ses)",
   "notificationChannelForecastSoundDesc": "Sesli hava durumu uyarıları",
   "notificationChannelPersistent": "Güncel hava",
-  "notificationChannelPersistentDesc": "Durum çubuğunda güncel hava durumu"
+  "notificationChannelPersistentDesc": "Durum çubuğunda güncel hava durumu",
+  "editDetails": "Ayrıntıları düzenle",
+  "dropPinHint": "Arayın veya haritaya uzun basın",
+  "location_permission_denied": "Konum izni reddedildi",
+  "location_permission_denied_forever": "Konum izni kalıcı olarak reddedildi. Ayarlardan izin verin."
 }

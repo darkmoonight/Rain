@@ -361,6 +361,10 @@ class TranslationsPlPl extends Translations with BaseTranslations<AppLocale, Tra
 	@override String get notification_channel_forecast_sound_desc => 'Powiadomienia o prognozie z dźwiękiem';
 	@override String get notification_channel_persistent => 'Aktualna pogoda';
 	@override String get notification_channel_persistent_desc => 'Aktualna pogoda na pasku stanu';
+	@override String get edit_details => 'Edytuj szczegóły';
+	@override String get drop_pin_hint => 'Szukaj lub długo naciśnij mapę';
+	@override String get location_permission_denied => 'Odmowa dostępu do lokalizacji';
+	@override String get location_permission_denied_forever => 'Trwała odmowa lokalizacji. Włącz dostęp w ustawieniach.';
 }
 
 /// The flat map containing all translations for locale <pl-PL>.
@@ -693,6 +697,10 @@ extension on TranslationsPlPl {
 			'notification_channel_forecast_sound_desc' => 'Powiadomienia o prognozie z dźwiękiem',
 			'notification_channel_persistent' => 'Aktualna pogoda',
 			'notification_channel_persistent_desc' => 'Aktualna pogoda na pasku stanu',
+			'edit_details' => 'Edytuj szczegóły',
+			'drop_pin_hint' => 'Szukaj lub długo naciśnij mapę',
+			'location_permission_denied' => 'Odmowa dostępu do lokalizacji',
+			'location_permission_denied_forever' => 'Trwała odmowa lokalizacji. Włącz dostęp w ustawieniach.',
 			_ => null,
 		};
 	}

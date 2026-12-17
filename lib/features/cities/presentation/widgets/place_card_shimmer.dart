@@ -6,10 +6,7 @@ import 'package:rain/core/widgets/shimmer_bone.dart';
 
 /// Skeleton placeholder matching [PlaceCard] layout while city cards load.
 class PlaceCardShimmer extends StatelessWidget {
-  const PlaceCardShimmer({
-    super.key,
-    this.margin,
-  });
+  const PlaceCardShimmer({super.key, this.margin});
 
   /// Defaults to responsive horizontal card margin (phone list).
   final EdgeInsetsGeometry? margin;
@@ -78,6 +75,7 @@ class PlaceCardsLoadingView extends StatelessWidget {
 
     final inset = ResponsiveUtils.getResponsivePadding(context);
     final rowCount = (count / columns).ceil();
+    const gridGap = 12.0;
     const gridCardMargin = EdgeInsets.symmetric(vertical: 8);
     return ListView.builder(
       padding: EdgeInsets.fromLTRB(inset, 4, inset, 0),
@@ -87,12 +85,14 @@ class PlaceCardsLoadingView extends StatelessWidget {
         return Row(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
-            for (var col = 0; col < columns; col++)
+            for (var col = 0; col < columns; col++) ...[
+              if (col > 0) const SizedBox(width: gridGap),
               Expanded(
                 child: start + col < count
                     ? const PlaceCardShimmer(margin: gridCardMargin)
                     : const SizedBox.shrink(),
               ),
+            ],
           ],
         );
       },

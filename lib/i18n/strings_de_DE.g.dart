@@ -361,6 +361,10 @@ class TranslationsDeDe extends Translations with BaseTranslations<AppLocale, Tra
 	@override String get notification_channel_forecast_sound_desc => 'Wettervorhersage-Benachrichtigungen mit Ton';
 	@override String get notification_channel_persistent => 'Rain Aktuell';
 	@override String get notification_channel_persistent_desc => 'Aktuelles Wetter in der Statusleiste';
+	@override String get edit_details => 'Details bearbeiten';
+	@override String get drop_pin_hint => 'Suchen oder lange auf die Karte tippen';
+	@override String get location_permission_denied => 'Standortberechtigung verweigert';
+	@override String get location_permission_denied_forever => 'Standortberechtigung dauerhaft verweigert. Bitte in den Einstellungen erlauben.';
 }
 
 /// The flat map containing all translations for locale <de-DE>.
@@ -693,6 +697,10 @@ extension on TranslationsDeDe {
 			'notification_channel_forecast_sound_desc' => 'Wettervorhersage-Benachrichtigungen mit Ton',
 			'notification_channel_persistent' => 'Rain Aktuell',
 			'notification_channel_persistent_desc' => 'Aktuelles Wetter in der Statusleiste',
+			'edit_details' => 'Details bearbeiten',
+			'drop_pin_hint' => 'Suchen oder lange auf die Karte tippen',
+			'location_permission_denied' => 'Standortberechtigung verweigert',
+			'location_permission_denied_forever' => 'Standortberechtigung dauerhaft verweigert. Bitte in den Einstellungen erlauben.',
 			_ => null,
 		};
 	}

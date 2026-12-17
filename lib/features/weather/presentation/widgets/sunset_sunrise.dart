@@ -19,7 +19,10 @@ class SunsetSunrise extends ConsumerWidget {
   /// Builds the sunrise and sunset times card for the selected day.
   @override
   Widget build(BuildContext context, WidgetRef ref) {
-    final settings = ref.watch(settingsProvider);
+    ref.watch(
+      settingsProvider.select((s) => (s.timeformat, s.weatherIconTheme)),
+    );
+    final settings = ref.read(settingsProvider);
     final statusData = StatusData(settings: settings);
     final themeId = settings.weatherIconTheme;
     final textTheme = Theme.of(context).textTheme;

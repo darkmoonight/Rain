@@ -361,6 +361,10 @@ class TranslationsDaDk extends Translations with BaseTranslations<AppLocale, Tra
 	@override String get notification_channel_forecast_sound_desc => 'Vejrudsigtsalarmer med lyd';
 	@override String get notification_channel_persistent => 'Aktuelt vejr';
 	@override String get notification_channel_persistent_desc => 'Aktuelt vejr i statuslinjen';
+	@override String get edit_details => 'Rediger detaljer';
+	@override String get drop_pin_hint => 'Søg eller tryk længe på kortet';
+	@override String get location_permission_denied => 'Placeringstilladelse nægtet';
+	@override String get location_permission_denied_forever => 'Placeringstilladelse permanent nægtet. Tillad i indstillinger.';
 }
 
 /// The flat map containing all translations for locale <da-DK>.
@@ -693,6 +697,10 @@ extension on TranslationsDaDk {
 			'notification_channel_forecast_sound_desc' => 'Vejrudsigtsalarmer med lyd',
 			'notification_channel_persistent' => 'Aktuelt vejr',
 			'notification_channel_persistent_desc' => 'Aktuelt vejr i statuslinjen',
+			'edit_details' => 'Rediger detaljer',
+			'drop_pin_hint' => 'Søg eller tryk længe på kortet',
+			'location_permission_denied' => 'Placeringstilladelse nægtet',
+			'location_permission_denied_forever' => 'Placeringstilladelse permanent nægtet. Tillad i indstillinger.',
 			_ => null,
 		};
 	}

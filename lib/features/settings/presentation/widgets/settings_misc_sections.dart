@@ -118,7 +118,7 @@ class _SettingsMiscSectionsState
   }
 
   Future<void> _updateLanguage(Locale locale) async {
-    await ref.read(appSettingsProvider.notifier).update(locale: locale);
+    await ref.read(settingsProvider.notifier).update(locale: locale);
     await applyAppLocale(appLocaleFromFlutterLocale(locale));
     await actions.refreshWidgets();
     actions.runInBackground(

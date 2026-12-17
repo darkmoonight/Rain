@@ -16,12 +16,16 @@ class DailyCard extends ConsumerStatefulWidget {
     required this.weathercodeDaily,
     required this.temperature2MMax,
     required this.temperature2MMin,
+    this.margin = const EdgeInsets.symmetric(horizontal: 10, vertical: 8),
   });
 
   final DateTime timeDaily;
   final int? weathercodeDaily;
   final double? temperature2MMax;
   final double? temperature2MMin;
+
+  /// Outer card margin.
+  final EdgeInsetsGeometry margin;
 
   /// Creates the [ConsumerState] for [DailyCard].
   @override
@@ -37,13 +41,14 @@ class _DailyCardState extends ConsumerState<DailyCard> {
   Widget build(BuildContext context) {
     _locale = ref.watch(localeProvider);
     final statusWeather = ref.watch(statusWeatherProvider);
-    final statusData = StatusData(settings: ref.watch(settingsProvider));
+    ref.watch(settingsProvider.select((s) => (s.degrees, s.roundDegree)));
+    final statusData = StatusData(settings: ref.read(settingsProvider));
     if (widget.weathercodeDaily == null) {
       return Container();
     }
 
     return Card(
-      margin: const EdgeInsets.symmetric(horizontal: 10, vertical: 8),
+      margin: widget.margin,
       child: Padding(
         padding: const EdgeInsets.symmetric(vertical: 15, horizontal: 20),
         child: Row(

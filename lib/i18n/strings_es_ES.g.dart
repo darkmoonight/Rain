@@ -361,6 +361,10 @@ class TranslationsEsEs extends Translations with BaseTranslations<AppLocale, Tra
 	@override String get notification_channel_forecast_sound_desc => 'Alertas del pronóstico con sonido';
 	@override String get notification_channel_persistent => 'Tiempo actual';
 	@override String get notification_channel_persistent_desc => 'Tiempo actual en la barra de estado';
+	@override String get edit_details => 'Editar detalles';
+	@override String get drop_pin_hint => 'Busca o mantén pulsado el mapa';
+	@override String get location_permission_denied => 'Permiso de ubicación denegado';
+	@override String get location_permission_denied_forever => 'Permiso de ubicación denegado permanentemente. Actívalo en ajustes.';
 }
 
 /// The flat map containing all translations for locale <es-ES>.
@@ -693,6 +697,10 @@ extension on TranslationsEsEs {
 			'notification_channel_forecast_sound_desc' => 'Alertas del pronóstico con sonido',
 			'notification_channel_persistent' => 'Tiempo actual',
 			'notification_channel_persistent_desc' => 'Tiempo actual en la barra de estado',
+			'edit_details' => 'Editar detalles',
+			'drop_pin_hint' => 'Busca o mantén pulsado el mapa',
+			'location_permission_denied' => 'Permiso de ubicación denegado',
+			'location_permission_denied_forever' => 'Permiso de ubicación denegado permanentemente. Actívalo en ajustes.',
 			_ => null,
 		};
 	}

@@ -119,7 +119,6 @@ class WeatherDetailView extends StatelessWidget {
       );
     }
 
-    // Phone parity for the left stack: AQI sits under sunrise, then variables.
     final hourlySections = WeatherHourlySections(
       weatherCard: weatherCard,
       hourIndex: hourIndex,

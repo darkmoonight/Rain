@@ -72,85 +72,94 @@ void main() {
       expect(cached.location, isNotNull);
     });
 
-    test('soft-fail refresh preserves previous AQI before writeCache', () async {
-      final previous = sampleWeatherForecast().copyWith(
-        europeanAqi: [28.0, 32.0],
-        usAqi: [45.0, 55.0],
-      );
-      await repository.writeCache(previous, sampleGeoPlace());
+    test(
+      'soft-fail refresh preserves previous AQI before writeCache',
+      () async {
+        final previous = sampleWeatherForecast().copyWith(
+          europeanAqi: [28.0, 32.0],
+          usAqi: [45.0, 55.0],
+        );
+        await repository.writeCache(previous, sampleGeoPlace());
 
-      final failingAq = AirQualityRemoteDatasource(
-        dio: Dio()
-          ..interceptors.add(
-            InterceptorsWrapper(
-              onRequest: (options, handler) => handler.reject(
-                DioException(
-                  requestOptions: options,
-                  type: DioExceptionType.connectionError,
+        final failingAq = AirQualityRemoteDatasource(
+          dio: Dio()
+            ..interceptors.add(
+              InterceptorsWrapper(
+                onRequest: (options, handler) => handler.reject(
+                  DioException(
+                    requestOptions: options,
+                    type: DioExceptionType.connectionError,
+                  ),
                 ),
               ),
             ),
+        );
+        final dio = createFakeWeatherDio();
+        final resilient = IsarWeatherRepository(
+          WeatherRemoteDatasource(
+            dio: dio,
+            dioLocation: dio,
+            airQuality: failingAq,
           ),
-      );
-      final dio = createFakeWeatherDio();
-      final resilient = IsarWeatherRepository(
-        WeatherRemoteDatasource(
-          dio: dio,
-          dioLocation: dio,
-          airQuality: failingAq,
-        ),
-        WeatherLocalDatasource(ctx.isar),
-      );
+          WeatherLocalDatasource(ctx.isar),
+        );
 
-      final fetched = await resilient.fetchWeather(55.75, 37.62);
-      expect(AqiSeries.hasForecastSeries(fetched), isFalse);
+        final fetched = await resilient.fetchWeather(55.75, 37.62);
+        expect(AqiSeries.hasForecastSeries(fetched), isFalse);
 
-      final cached = await resilient.readCache();
-      final preserved = AqiSeries.preserveForecast(fetched, cached.weather);
-      await resilient.writeCache(preserved, sampleGeoPlace());
+        final cached = await resilient.readCache();
+        final preserved = AqiSeries.preserveForecast(fetched, cached.weather);
+        await resilient.writeCache(preserved, sampleGeoPlace());
 
-      final after = await resilient.readCache();
-      expect(after.weather?.europeanAqi, [28.0, 32.0]);
-      expect(after.weather?.usAqi, [45.0, 55.0]);
-    });
+        final after = await resilient.readCache();
+        expect(after.weather?.europeanAqi, [28.0, 32.0]);
+        expect(after.weather?.usAqi, [45.0, 55.0]);
+      },
+    );
 
-    test('backfillMainAirQuality merges AQ into cache without series', () async {
-      await repository.writeCache(
-        sampleWeatherForecast().copyWith(
-          europeanAqi: null,
-          usAqi: null,
-          pm25: null,
-          pm10: null,
-          ozone: null,
-          co: null,
-          no2: null,
-          so2: null,
-        ),
-        sampleGeoPlace(),
-      );
-      expect(
-        AqiSeries.hasForecastSeries((await repository.readCache()).weather!),
-        isFalse,
-      );
+    test(
+      'backfillMainAirQuality merges AQ into cache without series',
+      () async {
+        await repository.writeCache(
+          sampleWeatherForecast().copyWith(
+            europeanAqi: null,
+            usAqi: null,
+            pm25: null,
+            pm10: null,
+            ozone: null,
+            co: null,
+            no2: null,
+            so2: null,
+          ),
+          sampleGeoPlace(),
+        );
+        expect(
+          AqiSeries.hasForecastSeries((await repository.readCache()).weather!),
+          isFalse,
+        );
 
-      final updated = await repository.backfillMainAirQuality(55.75, 37.62);
+        final updated = await repository.backfillMainAirQuality(55.75, 37.62);
 
-      expect(updated, isNotNull);
-      expect(AqiSeries.hasForecastSeries(updated!), isTrue);
-      expect(updated.europeanAqi, isNotEmpty);
+        expect(updated, isNotNull);
+        expect(AqiSeries.hasForecastSeries(updated!), isTrue);
+        expect(updated.europeanAqi, isNotEmpty);
 
-      final cached = await repository.readCache();
-      expect(AqiSeries.hasForecastSeries(cached.weather!), isTrue);
-    });
+        final cached = await repository.readCache();
+        expect(AqiSeries.hasForecastSeries(cached.weather!), isTrue);
+      },
+    );
 
-    test('backfillMainAirQuality is a no-op when AQI already present', () async {
-      await repository.writeCache(
-        sampleWeatherForecast().copyWith(europeanAqi: [28.0, 32.0]),
-        sampleGeoPlace(),
-      );
+    test(
+      'backfillMainAirQuality is a no-op when AQI already present',
+      () async {
+        await repository.writeCache(
+          sampleWeatherForecast().copyWith(europeanAqi: [28.0, 32.0]),
+          sampleGeoPlace(),
+        );
 
-      final updated = await repository.backfillMainAirQuality(55.75, 37.62);
-      expect(updated, isNull);
-    });
+        final updated = await repository.backfillMainAirQuality(55.75, 37.62);
+        expect(updated, isNull);
+      },
+    );
   });
 }

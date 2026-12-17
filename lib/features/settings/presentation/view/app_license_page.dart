@@ -66,7 +66,9 @@ class _LicensePackageList extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final inset = ResponsiveUtils.getResponsivePadding(context);
+    final inset = ResponsiveUtils.isMobile(context)
+        ? AppConstants.spacingL
+        : ResponsiveUtils.getResponsivePadding(context);
     return ResponsiveCenter(
       maxWidth: ResponsiveUtils.getFormMaxWidth(context),
       child: ListView(

@@ -1,7 +1,10 @@
+import '../../helpers/fake_geolocator.dart';
+
 import 'package:flutter_test/flutter_test.dart';
 import 'package:rain/core/utils/location_label.dart';
 import 'package:geocoding/geocoding.dart';
 import 'package:geolocator/geolocator.dart';
+import 'package:rain/core/services/location_permission_failure.dart';
 import 'package:rain/core/services/location_service.dart';
 
 Position _testPosition({double lat = 55.75, double lon = 37.62}) {
@@ -64,5 +67,66 @@ void main() {
         isNull,
       );
     });
+  });
+
+  group('LocationPermissionFailure', () {
+    test('maps denied to location_permission_denied', () {
+      expect(
+        const LocationPermissionFailure(deniedForever: false).messageKey,
+        'location_permission_denied',
+      );
+    });
+
+    test('maps deniedForever to location_permission_denied_forever', () {
+      expect(
+        const LocationPermissionFailure(deniedForever: true).messageKey,
+        'location_permission_denied_forever',
+      );
+    });
+  });
+
+  group('LocationService.determinePosition', () {
+    setUp(() {
+      TestWidgetsFlutterBinding.ensureInitialized();
+    });
+
+    test('throws LocationPermissionFailure when permission denied', () async {
+      installFakeGeolocator(
+        FakeGeolocatorConfig(permission: LocationPermission.denied.index),
+      );
+
+      await expectLater(
+        LocationService().determinePosition(),
+        throwsA(
+          isA<LocationPermissionFailure>().having(
+            (e) => e.deniedForever,
+            'deniedForever',
+            isFalse,
+          ),
+        ),
+      );
+    });
+
+    test(
+      'throws LocationPermissionFailure when permission denied forever',
+      () async {
+        installFakeGeolocator(
+          FakeGeolocatorConfig(
+            permission: LocationPermission.deniedForever.index,
+          ),
+        );
+
+        await expectLater(
+          LocationService().determinePosition(),
+          throwsA(
+            isA<LocationPermissionFailure>().having(
+              (e) => e.deniedForever,
+              'deniedForever',
+              isTrue,
+            ),
+          ),
+        );
+      },
+    );
   });
 }

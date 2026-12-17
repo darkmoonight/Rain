@@ -320,5 +320,9 @@
   "notificationChannelForecastSound": "Prognoza Rain (dźwięk)",
   "notificationChannelForecastSoundDesc": "Powiadomienia o prognozie z dźwiękiem",
   "notificationChannelPersistent": "Aktualna pogoda",
-  "notificationChannelPersistentDesc": "Aktualna pogoda na pasku stanu"
+  "notificationChannelPersistentDesc": "Aktualna pogoda na pasku stanu",
+  "editDetails": "Edytuj szczegóły",
+  "dropPinHint": "Szukaj lub długo naciśnij mapę",
+  "location_permission_denied": "Odmowa dostępu do lokalizacji",
+  "location_permission_denied_forever": "Trwała odmowa lokalizacji. Włącz dostęp w ustawieniach."
 }

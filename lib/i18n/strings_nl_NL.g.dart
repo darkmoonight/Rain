@@ -361,6 +361,10 @@ class TranslationsNlNl extends Translations with BaseTranslations<AppLocale, Tra
 	@override String get notification_channel_forecast_sound_desc => 'Weersvoorspellingsmeldingen met geluid';
 	@override String get notification_channel_persistent => 'Huidig weer';
 	@override String get notification_channel_persistent_desc => 'Huidig weer in de statusbalk';
+	@override String get edit_details => 'Details bewerken';
+	@override String get drop_pin_hint => 'Zoek of houd de kaart ingedrukt';
+	@override String get location_permission_denied => 'Locatietoestemming geweigerd';
+	@override String get location_permission_denied_forever => 'Locatietoestemming permanent geweigerd. Schakel in via instellingen.';
 }
 
 /// The flat map containing all translations for locale <nl-NL>.
@@ -693,6 +697,10 @@ extension on TranslationsNlNl {
 			'notification_channel_forecast_sound_desc' => 'Weersvoorspellingsmeldingen met geluid',
 			'notification_channel_persistent' => 'Huidig weer',
 			'notification_channel_persistent_desc' => 'Huidig weer in de statusbalk',
+			'edit_details' => 'Details bewerken',
+			'drop_pin_hint' => 'Zoek of houd de kaart ingedrukt',
+			'location_permission_denied' => 'Locatietoestemming geweigerd',
+			'location_permission_denied_forever' => 'Locatietoestemming permanent geweigerd. Schakel in via instellingen.',
 			_ => null,
 		};
 	}

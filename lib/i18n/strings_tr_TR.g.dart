@@ -361,6 +361,10 @@ class TranslationsTrTr extends Translations with BaseTranslations<AppLocale, Tra
 	@override String get notification_channel_forecast_sound_desc => 'Sesli hava durumu uyarıları';
 	@override String get notification_channel_persistent => 'Güncel hava';
 	@override String get notification_channel_persistent_desc => 'Durum çubuğunda güncel hava durumu';
+	@override String get edit_details => 'Ayrıntıları düzenle';
+	@override String get drop_pin_hint => 'Arayın veya haritaya uzun basın';
+	@override String get location_permission_denied => 'Konum izni reddedildi';
+	@override String get location_permission_denied_forever => 'Konum izni kalıcı olarak reddedildi. Ayarlardan izin verin.';
 }
 
 /// The flat map containing all translations for locale <tr-TR>.
@@ -693,6 +697,10 @@ extension on TranslationsTrTr {
 			'notification_channel_forecast_sound_desc' => 'Sesli hava durumu uyarıları',
 			'notification_channel_persistent' => 'Güncel hava',
 			'notification_channel_persistent_desc' => 'Durum çubuğunda güncel hava durumu',
+			'edit_details' => 'Ayrıntıları düzenle',
+			'drop_pin_hint' => 'Arayın veya haritaya uzun basın',
+			'location_permission_denied' => 'Konum izni reddedildi',
+			'location_permission_denied_forever' => 'Konum izni kalıcı olarak reddedildi. Ayarlardan izin verin.',
 			_ => null,
 		};
 	}

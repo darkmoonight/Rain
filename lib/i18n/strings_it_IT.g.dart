@@ -361,6 +361,10 @@ class TranslationsItIt extends Translations with BaseTranslations<AppLocale, Tra
 	@override String get notification_channel_forecast_sound_desc => 'Avvisi meteo con suono';
 	@override String get notification_channel_persistent => 'Meteo attuale';
 	@override String get notification_channel_persistent_desc => 'Meteo attuale nella barra di stato';
+	@override String get edit_details => 'Modifica dettagli';
+	@override String get drop_pin_hint => 'Cerca o tieni premuto sulla mappa';
+	@override String get location_permission_denied => 'Autorizzazione posizione negata';
+	@override String get location_permission_denied_forever => 'Autorizzazione posizione negata in modo permanente. Abilitala nelle impostazioni.';
 }
 
 /// The flat map containing all translations for locale <it-IT>.
@@ -693,6 +697,10 @@ extension on TranslationsItIt {
 			'notification_channel_forecast_sound_desc' => 'Avvisi meteo con suono',
 			'notification_channel_persistent' => 'Meteo attuale',
 			'notification_channel_persistent_desc' => 'Meteo attuale nella barra di stato',
+			'edit_details' => 'Modifica dettagli',
+			'drop_pin_hint' => 'Cerca o tieni premuto sulla mappa',
+			'location_permission_denied' => 'Autorizzazione posizione negata',
+			'location_permission_denied_forever' => 'Autorizzazione posizione negata in modo permanente. Abilitala nelle impostazioni.',
 			_ => null,
 		};
 	}

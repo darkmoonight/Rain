@@ -322,5 +322,7 @@
   "notificationChannelPersistent": "Rain Current",
   "notificationChannelPersistentDesc": "Current weather in the status bar",
   "editDetails": "Edit details",
-  "dropPinHint": "Search or long-press the map"
+  "dropPinHint": "Search or long-press the map",
+  "location_permission_denied": "Location permission denied",
+  "location_permission_denied_forever": "Location permission permanently denied. Open settings to allow access."
 }

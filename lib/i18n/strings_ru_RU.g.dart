@@ -363,6 +363,8 @@ class TranslationsRuRu extends Translations with BaseTranslations<AppLocale, Tra
 	@override String get notification_channel_persistent_desc => 'Текущая погода в строке состояния';
 	@override String get edit_details => 'Изменить данные';
 	@override String get drop_pin_hint => 'Найдите город или зажмите карту';
+	@override String get location_permission_denied => 'Нет доступа к геолокации';
+	@override String get location_permission_denied_forever => 'Геолокация запрещена навсегда. Разрешите доступ в настройках.';
 }
 
 /// The flat map containing all translations for locale <ru-RU>.
@@ -697,6 +699,8 @@ extension on TranslationsRuRu {
 			'notification_channel_persistent_desc' => 'Текущая погода в строке состояния',
 			'edit_details' => 'Изменить данные',
 			'drop_pin_hint' => 'Найдите город или зажмите карту',
+			'location_permission_denied' => 'Нет доступа к геолокации',
+			'location_permission_denied_forever' => 'Геолокация запрещена навсегда. Разрешите доступ в настройках.',
 			_ => null,
 		};
 	}

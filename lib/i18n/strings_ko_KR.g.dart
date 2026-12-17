@@ -361,6 +361,10 @@ class TranslationsKoKr extends Translations with BaseTranslations<AppLocale, Tra
 	@override String get notification_channel_forecast_sound_desc => '소리 있는 날씨 예보 알림';
 	@override String get notification_channel_persistent => '현재 날씨';
 	@override String get notification_channel_persistent_desc => '상태 표시줄의 현재 날씨';
+	@override String get edit_details => '세부정보 편집';
+	@override String get drop_pin_hint => '검색하거나 지도를 길게 누르세요';
+	@override String get location_permission_denied => '위치 권한이 거부되었습니다';
+	@override String get location_permission_denied_forever => '위치 권한이 영구적으로 거부되었습니다. 설정에서 허용하세요.';
 }
 
 /// The flat map containing all translations for locale <ko-KR>.
@@ -693,6 +697,10 @@ extension on TranslationsKoKr {
 			'notification_channel_forecast_sound_desc' => '소리 있는 날씨 예보 알림',
 			'notification_channel_persistent' => '현재 날씨',
 			'notification_channel_persistent_desc' => '상태 표시줄의 현재 날씨',
+			'edit_details' => '세부정보 편집',
+			'drop_pin_hint' => '검색하거나 지도를 길게 누르세요',
+			'location_permission_denied' => '위치 권한이 거부되었습니다',
+			'location_permission_denied_forever' => '위치 권한이 영구적으로 거부되었습니다. 설정에서 허용하세요.',
 			_ => null,
 		};
 	}

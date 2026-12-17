@@ -25,8 +25,7 @@ class AirQualityMapper {
     if (weatherTimes == null || aqTimes == null || source == null) return null;
 
     final indexByTime = <String, int>{
-      for (var i = 0; i < aqTimes.length; i++)
-        _normalizeHourKey(aqTimes[i]): i,
+      for (var i = 0; i < aqTimes.length; i++) _normalizeHourKey(aqTimes[i]): i,
     };
 
     final byTime = List<T?>.generate(weatherTimes.length, (i) {

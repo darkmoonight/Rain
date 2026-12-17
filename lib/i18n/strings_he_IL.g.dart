@@ -361,6 +361,10 @@ class TranslationsHeIl extends Translations with BaseTranslations<AppLocale, Tra
 	@override String get notification_channel_forecast_sound_desc => 'התראות תחזית עם צליל';
 	@override String get notification_channel_persistent => 'מזג אוויר נוכחי';
 	@override String get notification_channel_persistent_desc => 'מזג אוויר נוכחי בשורת המצב';
+	@override String get edit_details => 'עריכת פרטים';
+	@override String get drop_pin_hint => 'חפש או לחץ לחיצה ארוכה על המפה';
+	@override String get location_permission_denied => 'הרשאת מיקום נדחתה';
+	@override String get location_permission_denied_forever => 'הרשאת מיקום נדחתה לצמיתות. אפשר בהגדרות.';
 }
 
 /// The flat map containing all translations for locale <he-IL>.
@@ -693,6 +697,10 @@ extension on TranslationsHeIl {
 			'notification_channel_forecast_sound_desc' => 'התראות תחזית עם צליל',
 			'notification_channel_persistent' => 'מזג אוויר נוכחי',
 			'notification_channel_persistent_desc' => 'מזג אוויר נוכחי בשורת המצב',
+			'edit_details' => 'עריכת פרטים',
+			'drop_pin_hint' => 'חפש או לחץ לחיצה ארוכה על המפה',
+			'location_permission_denied' => 'הרשאת מיקום נדחתה',
+			'location_permission_denied_forever' => 'הרשאת מיקום נדחתה לצמיתות. אפשר בהגדרות.',
 			_ => null,
 		};
 	}

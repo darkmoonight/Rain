@@ -320,5 +320,9 @@
   "notificationChannelForecastSound": "Rain 天気予報（音声）",
   "notificationChannelForecastSoundDesc": "音声付き天気予報アラート",
   "notificationChannelPersistent": "現在の天気",
-  "notificationChannelPersistentDesc": "ステータスバーの現在の天気"
+  "notificationChannelPersistentDesc": "ステータスバーの現在の天気",
+  "editDetails": "詳細を編集",
+  "dropPinHint": "検索するか地図を長押し",
+  "location_permission_denied": "位置情報の許可が拒否されました",
+  "location_permission_denied_forever": "位置情報が永久に拒否されています。設定で許可してください。"
 }

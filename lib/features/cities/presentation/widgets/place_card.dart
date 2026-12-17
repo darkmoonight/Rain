@@ -36,16 +36,21 @@ class PlaceCard extends ConsumerWidget {
 
   final SavedPlace card;
 
-  /// Whether this card is the list-top / home location (house icon).
+  /// Whether this is the default/home city card.
   final bool isDefault;
 
-  /// Outer card margin; grid layouts use zero horizontal to match search inset.
+  /// Outer card margin.
   final EdgeInsetsGeometry margin;
 
   /// Builds the card showing current temperature, conditions, location, and time.
   @override
   Widget build(BuildContext context, WidgetRef ref) {
-    final settings = ref.watch(settingsProvider);
+    ref.watch(
+      settingsProvider.select(
+        (s) => (s.degrees, s.roundDegree, s.timeformat, s.clockSkewSeconds),
+      ),
+    );
+    final settings = ref.read(settingsProvider);
     final statusWeather = ref.watch(statusWeatherProvider);
     final statusData = StatusData(settings: settings);
     final clock = LocationClock.fromSavedPlace(
@@ -124,18 +129,14 @@ class PlaceCard extends ConsumerWidget {
             ),
           ),
           if (isDefault)
-            const Positioned(
-              top: 8,
-              right: 8,
-              child: _MainPlaceBadge(),
-            ),
+            const Positioned(top: 8, right: 8, child: _MainPlaceBadge()),
         ],
       ),
     );
   }
 }
 
-/// Subtle corner mark for the list-top / home city.
+/// Corner mark for the default/home city.
 class _MainPlaceBadge extends StatelessWidget {
   const _MainPlaceBadge();
 

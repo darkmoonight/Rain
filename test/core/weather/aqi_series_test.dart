@@ -1,6 +1,5 @@
 import 'package:flutter_test/flutter_test.dart';
 import 'package:rain/core/weather/aqi_series.dart';
-import 'package:rain/data/mappers/domain_mapper.dart';
 
 import '../../helpers/fixtures.dart';
 
@@ -16,10 +15,7 @@ void main() {
     test('hasForecastSeries is false when series are null or all null', () {
       expect(
         AqiSeries.hasForecastSeries(
-          sampleWeatherForecast().copyWith(
-            europeanAqi: null,
-            usAqi: null,
-          ),
+          sampleWeatherForecast().copyWith(europeanAqi: null, usAqi: null),
         ),
         isFalse,
       );
@@ -93,7 +89,7 @@ void main() {
     });
   });
 
-  group('DomainMapper.mergeSavedPlaceForecast AQI', () {
+  group('SavedPlace.mergeForecast AQI', () {
     test('keeps target AQI when source soft-failed', () {
       final target = completeSavedPlace().copyWith(
         id: 3,
@@ -107,7 +103,7 @@ void main() {
         temperature2M: [0.5, 1.5],
       );
 
-      final merged = DomainMapper.mergeSavedPlaceForecast(target, source);
+      final merged = target.mergeForecast(source);
 
       expect(merged.id, 3);
       expect(merged.temperature2M, [0.5, 1.5]);

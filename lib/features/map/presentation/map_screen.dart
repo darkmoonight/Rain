@@ -233,7 +233,6 @@ class _MapPageState extends ConsumerState<MapPage>
       AnimatedBuilder(
         animation: _fabClearanceAnimation,
         builder: (context, _) {
-          // Wide chrome leaves room beside the centered card; raise only on phone.
           final clearance = ResponsiveUtils.isMobile(context)
               ? _fabClearanceAnimation.value
               : 0.0;
@@ -279,7 +278,7 @@ class _MapPageState extends ConsumerState<MapPage>
         },
       );
 
-  /// Centers and caps overlay chrome on tablet+; phone keeps full width.
+  /// Caps overlay chrome width on tablet+.
   Widget _constrainMapChrome(Widget child, {required Alignment alignment}) {
     final maxWidth = ResponsiveUtils.getFormMaxWidth(context);
     if (maxWidth == double.infinity) return child;
@@ -322,14 +321,27 @@ class _MapPageState extends ConsumerState<MapPage>
                 horizontal: AppConstants.cardPaddingHorizontal,
                 vertical: AppConstants.cardPaddingVertical,
               ),
-              iconButton: IconButton(
-                tooltip: 'location'.tr,
-                onPressed: () => _resetMapOrientation(
-                  center: LatLng(lat, lon),
-                  zoom: AppConstants.mapDefaultZoom,
-                ),
-                icon: const Icon(IconsaxPlusLinear.location),
-              ),
+              onChanged: (_) => setState(() {}),
+              iconButton: _controllerSearch.text.isNotEmpty
+                  ? IconButton(
+                      onPressed: () {
+                        _controllerSearch.clear();
+                        setState(() {});
+                      },
+                      icon: Icon(
+                        IconsaxPlusLinear.close_circle,
+                        color: Theme.of(context).colorScheme.onSurfaceVariant,
+                        size: 20,
+                      ),
+                    )
+                  : IconButton(
+                      tooltip: 'location'.tr,
+                      onPressed: () => _resetMapOrientation(
+                        center: LatLng(lat, lon),
+                        zoom: AppConstants.mapDefaultZoom,
+                      ),
+                      icon: const Icon(IconsaxPlusLinear.location),
+                    ),
               onSelected: (selection) {
                 if (!selection.hasCoordinates) return;
                 _animatedMapController.mapController.move(
@@ -369,8 +381,6 @@ class _MapPageState extends ConsumerState<MapPage>
       body: FutureBuilder<CacheStore>(
         future: _cacheStoreFuture,
         builder: (context, snapshot) {
-          // Show map immediately; enable disk cache when the store is ready
-          // (same fail-open pattern as geolocation — null store skips caching).
           final cacheStore = snapshot.data;
 
           return Stack(
@@ -410,8 +420,13 @@ class _MapPageState extends ConsumerState<MapPage>
                   buildRainMapAttribution(),
                   Consumer(
                     builder: (context, ref, _) {
+                      ref.watch(
+                        settingsProvider.select(
+                          (s) => (s.degrees, s.roundDegree),
+                        ),
+                      );
                       final markerSettings = StatusData(
-                        settings: ref.watch(settingsProvider),
+                        settings: ref.read(settingsProvider),
                       );
                       final (:mainWeather, :location) = ref.watch(
                         mainWeatherNotifierProvider.select(

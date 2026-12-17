@@ -361,6 +361,10 @@ class TranslationsOrIn extends Translations with BaseTranslations<AppLocale, Tra
 	@override String get notification_channel_forecast_sound_desc => 'ଧ୍ୱନି ସହିତ ପାଗ ସତର୍କତା';
 	@override String get notification_channel_persistent => 'ବର୍ତ୍ତମାନର ପାଗ';
 	@override String get notification_channel_persistent_desc => 'ଷ୍ଟାଟସ୍ ବାରରେ ବର୍ତ୍ତମାନର ପାଗ';
+	@override String get edit_details => 'ବିବରଣୀ ସମ୍ପାଦନା କରନ୍ତୁ';
+	@override String get drop_pin_hint => 'ଖୋଜନ୍ତୁ କିମ୍ବା ମାନଚିତ୍ରରେ ଦୀର୍ଘ ସମୟ ଦବାନ୍ତୁ';
+	@override String get location_permission_denied => 'ଅବସ୍ଥାନ ଅନୁମତି ପ୍ରତ୍ୟାଖ୍ୟାନ';
+	@override String get location_permission_denied_forever => 'ଅବସ୍ଥାନ ଅନୁମତି ସ୍ଥାୟୀ ଭାବେ ପ୍ରତ୍ୟାଖ୍ୟାନ। ସେଟିଂରେ ଅନୁମତି ଦିଅନ୍ତୁ।';
 }
 
 /// The flat map containing all translations for locale <or-IN>.
@@ -693,6 +697,10 @@ extension on TranslationsOrIn {
 			'notification_channel_forecast_sound_desc' => 'ଧ୍ୱନି ସହିତ ପାଗ ସତର୍କତା',
 			'notification_channel_persistent' => 'ବର୍ତ୍ତମାନର ପାଗ',
 			'notification_channel_persistent_desc' => 'ଷ୍ଟାଟସ୍ ବାରରେ ବର୍ତ୍ତମାନର ପାଗ',
+			'edit_details' => 'ବିବରଣୀ ସମ୍ପାଦନା କରନ୍ତୁ',
+			'drop_pin_hint' => 'ଖୋଜନ୍ତୁ କିମ୍ବା ମାନଚିତ୍ରରେ ଦୀର୍ଘ ସମୟ ଦବାନ୍ତୁ',
+			'location_permission_denied' => 'ଅବସ୍ଥାନ ଅନୁମତି ପ୍ରତ୍ୟାଖ୍ୟାନ',
+			'location_permission_denied_forever' => 'ଅବସ୍ଥାନ ଅନୁମତି ସ୍ଥାୟୀ ଭାବେ ପ୍ରତ୍ୟାଖ୍ୟାନ। ସେଟିଂରେ ଅନୁମତି ଦିଅନ୍ତୁ।',
 			_ => null,
 		};
 	}

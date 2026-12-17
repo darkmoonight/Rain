@@ -320,5 +320,9 @@
   "notificationChannelForecastSound": "Réamhaisnéis Rain (fuaim)",
   "notificationChannelForecastSoundDesc": "Foláirimh aimsire le fuaim",
   "notificationChannelPersistent": "Aimsir reatha",
-  "notificationChannelPersistentDesc": "Aimsir reatha sa bharra stádais"
+  "notificationChannelPersistentDesc": "Aimsir reatha sa bharra stádais",
+  "editDetails": "Cuir sonraí in eagar",
+  "dropPinHint": "Cuardaigh nó brúigh an léarscáil go fada",
+  "location_permission_denied": "Cead suímh diúltaithe",
+  "location_permission_denied_forever": "Cead suímh diúltaithe go buan. Cumasaigh sna socruithe."
 }

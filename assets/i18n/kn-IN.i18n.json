@@ -320,5 +320,9 @@
   "notificationChannelForecastSound": "Rain ಮುನ್ಸೂಚನೆ (ಧ್ವನಿ)",
   "notificationChannelForecastSoundDesc": "ಧ್ವನಿಯೊಂದಿಗೆ ಹವಾಮಾನ ಎಚ್ಚರಿಕೆಗಳು",
   "notificationChannelPersistent": "ಪ್ರಸ್ತುತ ಹವಾಮಾನ",
-  "notificationChannelPersistentDesc": "ಸ್ಥಿತಿ ಪಟ್ಟಿಯಲ್ಲಿ ಪ್ರಸ್ತುತ ಹವಾಮಾನ"
+  "notificationChannelPersistentDesc": "ಸ್ಥಿತಿ ಪಟ್ಟಿಯಲ್ಲಿ ಪ್ರಸ್ತುತ ಹವಾಮಾನ",
+  "editDetails": "ವಿವರಗಳನ್ನು ಸಂಪಾದಿಸಿ",
+  "dropPinHint": "ಹುಡುಕಿ ಅಥವಾ ನಕ್ಷೆಯನ್ನು ದೀರ್ಘವಾಗಿ ಒತ್ತಿ",
+  "location_permission_denied": "ಸ್ಥಳ ಅನುಮತಿ ನಿರಾಕರಿಸಲಾಗಿದೆ",
+  "location_permission_denied_forever": "ಸ್ಥಳ ಅನುಮತಿ ಶಾಶ್ವತವಾಗಿ ನಿರಾಕರಿಸಲಾಗಿದೆ. ಸೆಟ್ಟಿಂಗ್‌ಗಳಲ್ಲಿ ಅನುಮತಿಸಿ."
 }

@@ -320,5 +320,9 @@
   "notificationChannelForecastSound": "Rain अंदाज (आवाज)",
   "notificationChannelForecastSoundDesc": "आवाजासह हवामान सूचना",
   "notificationChannelPersistent": "सध्याचे हवामान",
-  "notificationChannelPersistentDesc": "स्टेटस बारमधील सध्याचे हवामान"
+  "notificationChannelPersistentDesc": "स्टेटस बारमधील सध्याचे हवामान",
+  "editDetails": "तपशील संपादित करा",
+  "dropPinHint": "शोधा किंवा नकाशावर दीर्घकाळ दाबा",
+  "location_permission_denied": "स्थान परवानगी नाकारली",
+  "location_permission_denied_forever": "स्थान परवानगी कायमची नाकारली. सेटिंग्जमध्ये परवानगी द्या."
 }

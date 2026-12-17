@@ -105,10 +105,7 @@ Future<void> refreshWidgetPlaceIfStale(Isar isar) async {
     card.city ?? '',
     card.district ?? '',
   );
-  final merged = DomainMapper.mergeSavedPlaceForecast(
-    place,
-    DomainMapper.cardToDomain(updated),
-  );
+  final merged = place.mergeForecast(DomainMapper.cardToDomain(updated));
   final existing = await isar.weatherCards.get(placeId);
   final toSave = DomainMapper.cardToIsar(merged, existing: existing);
   await isar.writeTxn(() => isar.weatherCards.put(toSave));

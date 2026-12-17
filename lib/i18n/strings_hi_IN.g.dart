@@ -361,6 +361,10 @@ class TranslationsHiIn extends Translations with BaseTranslations<AppLocale, Tra
 	@override String get notification_channel_forecast_sound_desc => 'ध्वनि के साथ मौसम अलर्ट';
 	@override String get notification_channel_persistent => 'वर्तमान मौसम';
 	@override String get notification_channel_persistent_desc => 'स्टेटस बार में वर्तमान मौसम';
+	@override String get edit_details => 'विवरण संपादित करें';
+	@override String get drop_pin_hint => 'खोजें या मानचित्र को देर तक दबाएँ';
+	@override String get location_permission_denied => 'स्थान अनुमति अस्वीकृत';
+	@override String get location_permission_denied_forever => 'स्थान अनुमति स्थायी रूप से अस्वीकृत। सेटिंग्स में अनुमति दें।';
 }
 
 /// The flat map containing all translations for locale <hi-IN>.
@@ -693,6 +697,10 @@ extension on TranslationsHiIn {
 			'notification_channel_forecast_sound_desc' => 'ध्वनि के साथ मौसम अलर्ट',
 			'notification_channel_persistent' => 'वर्तमान मौसम',
 			'notification_channel_persistent_desc' => 'स्टेटस बार में वर्तमान मौसम',
+			'edit_details' => 'विवरण संपादित करें',
+			'drop_pin_hint' => 'खोजें या मानचित्र को देर तक दबाएँ',
+			'location_permission_denied' => 'स्थान अनुमति अस्वीकृत',
+			'location_permission_denied_forever' => 'स्थान अनुमति स्थायी रूप से अस्वीकृत। सेटिंग्स में अनुमति दें।',
 			_ => null,
 		};
 	}

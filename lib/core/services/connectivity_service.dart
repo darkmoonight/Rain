@@ -1,3 +1,5 @@
+import 'dart:async';
+
 import 'package:connectivity_plus/connectivity_plus.dart';
 import 'package:flutter/foundation.dart';
 import 'package:internet_connection_checker_plus/internet_connection_checker_plus.dart';
@@ -7,6 +9,8 @@ class ConnectivityService {
   static final ValueNotifier<Future<bool>> isOnline = ValueNotifier(
     InternetConnection().hasInternetAccess,
   );
+
+  static StreamSubscription<List<ConnectivityResult>>? _subscription;
 
   static Stream<List<ConnectivityResult>> Function()?
   _connectivityStreamFactory;
@@ -25,21 +29,29 @@ class ConnectivityService {
   /// Resets test overrides to production defaults.
   @visibleForTesting
   static void resetTestDependencies() {
+    unawaited(dispose());
     _connectivityStreamFactory = null;
     _internetChecker = null;
   }
 
   /// Starts listening for connectivity changes and updates [isOnline].
   static void setup() {
+    unawaited(dispose());
     final stream =
         (_connectivityStreamFactory ??
         () => Connectivity().onConnectivityChanged)();
-    stream.listen((result) {
+    _subscription = stream.listen((result) {
       isOnline.value = result.contains(ConnectivityResult.none)
           ? Future.value(false)
           : (_internetChecker ??
                 () => InternetConnection().hasInternetAccess)();
     });
+  }
+
+  /// Cancels the connectivity subscription.
+  static Future<void> dispose() async {
+    await _subscription?.cancel();
+    _subscription = null;
   }
 
   /// Returns whether the device currently has internet access.

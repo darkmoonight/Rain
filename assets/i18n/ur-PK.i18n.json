@@ -320,5 +320,9 @@
   "notificationChannelForecastSound": "Rain پیشن گوئی (آواز)",
   "notificationChannelForecastSoundDesc": "آواز کے ساتھ موسم کی اطلاعات",
   "notificationChannelPersistent": "موجودہ موسم",
-  "notificationChannelPersistentDesc": "اسٹیٹس بار میں موجودہ موسم"
+  "notificationChannelPersistentDesc": "اسٹیٹس بار میں موجودہ موسم",
+  "editDetails": "تفصیلات میں ترمیم کریں",
+  "dropPinHint": "تلاش کریں یا نقشے کو دیر تک دبائیں",
+  "location_permission_denied": "مقام کی اجازت مسترد",
+  "location_permission_denied_forever": "مقام کی اجازت مستقل طور پر مسترد۔ سیٹنگز میں فعال کریں۔"
 }

@@ -361,6 +361,10 @@ class TranslationsCsCz extends Translations with BaseTranslations<AppLocale, Tra
 	@override String get notification_channel_forecast_sound_desc => 'Upozornění na předpověď se zvukem';
 	@override String get notification_channel_persistent => 'Aktuální počasí';
 	@override String get notification_channel_persistent_desc => 'Aktuální počasí ve stavovém řádku';
+	@override String get edit_details => 'Upravit podrobnosti';
+	@override String get drop_pin_hint => 'Hledejte nebo dlouze stiskněte mapu';
+	@override String get location_permission_denied => 'Oprávnění k poloze zamítnuto';
+	@override String get location_permission_denied_forever => 'Oprávnění k poloze trvale zamítnuto. Povolte jej v nastavení.';
 }
 
 /// The flat map containing all translations for locale <cs-CZ>.
@@ -693,6 +697,10 @@ extension on TranslationsCsCz {
 			'notification_channel_forecast_sound_desc' => 'Upozornění na předpověď se zvukem',
 			'notification_channel_persistent' => 'Aktuální počasí',
 			'notification_channel_persistent_desc' => 'Aktuální počasí ve stavovém řádku',
+			'edit_details' => 'Upravit podrobnosti',
+			'drop_pin_hint' => 'Hledejte nebo dlouze stiskněte mapu',
+			'location_permission_denied' => 'Oprávnění k poloze zamítnuto',
+			'location_permission_denied_forever' => 'Oprávnění k poloze trvale zamítnuto. Povolte jej v nastavení.',
 			_ => null,
 		};
 	}

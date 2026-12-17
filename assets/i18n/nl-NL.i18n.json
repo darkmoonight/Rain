@@ -320,5 +320,9 @@
   "notificationChannelForecastSound": "Rain-voorspelling (geluid)",
   "notificationChannelForecastSoundDesc": "Weersvoorspellingsmeldingen met geluid",
   "notificationChannelPersistent": "Huidig weer",
-  "notificationChannelPersistentDesc": "Huidig weer in de statusbalk"
+  "notificationChannelPersistentDesc": "Huidig weer in de statusbalk",
+  "editDetails": "Details bewerken",
+  "dropPinHint": "Zoek of houd de kaart ingedrukt",
+  "location_permission_denied": "Locatietoestemming geweigerd",
+  "location_permission_denied_forever": "Locatietoestemming permanent geweigerd. Schakel in via instellingen."
 }

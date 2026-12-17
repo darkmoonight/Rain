@@ -7,6 +7,7 @@ import 'package:rain/core/di/provider_refs.dart';
 import 'package:rain/core/settings/clock_skew_persistence.dart';
 import 'package:rain/core/navigation/app_router.dart';
 import 'package:rain/core/services/connectivity_service.dart';
+import 'package:rain/core/services/location_permission_failure.dart';
 import 'package:rain/core/services/network_cache_handler.dart';
 import 'package:rain/core/settings/app_settings_notifier.dart';
 import 'package:rain/core/utils/async_queue.dart';
@@ -25,6 +26,8 @@ import 'package:rain/domain/entities/entities.dart';
 export 'package:rain/features/weather/application/main_weather_state.dart';
 part 'main_weather_location.dart';
 part 'main_weather_refresh.dart';
+part 'main_weather_cache.dart';
+part 'main_weather_notifications.dart';
 
 /// Riverpod provider for [MainWeatherNotifier].
 final mainWeatherNotifierProvider =
@@ -32,7 +35,7 @@ final mainWeatherNotifierProvider =
       MainWeatherNotifier.new,
     );
 
-/// Shared queue, state helpers, and cache accessors for main-weather mixins.
+/// Shared queue, state helpers, and cross-mixin hooks for main-weather mixins.
 abstract class _MainWeatherNotifierCore extends Notifier<MainWeatherState> {
   final _queue = AsyncQueue();
 
@@ -67,39 +70,6 @@ abstract class _MainWeatherNotifierCore extends Notifier<MainWeatherState> {
     state = next;
   }
 
-  /// One background AQ fetch per lat/lon when the main cache has no AQI series.
-  void _scheduleAqiBackfillIfNeeded(
-    WeatherForecast weather,
-    GeoPlace location,
-  ) {
-    final lat = location.lat;
-    final lon = location.lon;
-    if (lat == null || lon == null) return;
-    if (AqiSeries.hasForecastSeries(weather)) return;
-
-    final key = '$lat,$lon';
-    if (_aqiBackfillKey == key) return;
-    _aqiBackfillKey = key;
-    unawaited(_backfillMainAirQuality(lat, lon));
-  }
-
-  Future<void> _backfillMainAirQuality(double lat, double lon) async {
-    try {
-      final updated = await ref
-          .read(weatherRepositoryProvider)
-          .backfillMainAirQuality(lat, lon);
-      if (updated == null || !ref.mounted || _queue.isCancelled) return;
-      if (!AqiSeries.hasForecastSeries(updated)) return;
-
-      final loc = state.location;
-      if (!GeoCoordinates.same(loc.lat, loc.lon, lat, lon)) return;
-
-      _setState(state.copyWith(mainWeather: updated));
-    } catch (e, st) {
-      debugLogError('MainWeatherNotifier._backfillMainAirQuality', e, st);
-    }
-  }
-
   /// Queues a snackbar message for the main weather screen to display.
   void _emitUserMessage(String key, {bool isError = false}) {
     if (!ref.mounted) return;
@@ -125,8 +95,6 @@ abstract class _MainWeatherNotifierCore extends Notifier<MainWeatherState> {
   }
 
   // Cross-mixin hooks implemented by [_MainWeatherLocationOps].
-  // Concrete GPS sync flags (createCitiesCard / syncCities) live only on the
-  // location mixin implementations; other mixins call these without those args.
   Future<void> setLocation();
   Future<void> _getCurrentLocationImpl({
     bool showLoading = true,
@@ -147,13 +115,46 @@ abstract class _MainWeatherNotifierCore extends Notifier<MainWeatherState> {
     String city,
   );
 
+  // Implemented by [_MainWeatherCacheOps].
+  Future<void> _readCacheImpl({bool rescheduleNotifications = false});
+
+  // Implemented by [_MainWeatherNotificationOps].
+  Future<void> refreshPersistentNotification({bool force = false});
+  Future<void> _syncForecastNotifications({
+    WeatherForecast? cache,
+    String? cityLabel,
+    bool reschedulePending = false,
+  });
+  Future<void> replenishForecastNotificationsIfEnabled();
+
   /// Initializes default state and schedules location resolution.
   @override
   MainWeatherState build() {
     ref.onDispose(_queue.cancel);
-    Future.microtask(_init);
+    unawaited(
+      Future.microtask(() async {
+        try {
+          await _init();
+        } catch (e, st) {
+          debugLogError('MainWeatherNotifier._init', e, st);
+        }
+      }),
+    );
     return MainWeatherState();
   }
+
+  /// Whether a primary location cache row exists.
+  Future<bool> hasLocationCache() =>
+      ref.read(weatherRepositoryProvider).hasLocationCache();
+
+  /// Reverse-geocodes coordinates to city/district labels.
+  Future<({String city, String district})?> reverseGeocode(
+    double lat,
+    double lon, {
+    String? languageCode,
+  }) => ref
+      .read(weatherRepositoryProvider)
+      .reverseGeocode(lat, lon, languageCode: languageCode);
 
   /// Cancels notifications when online and the main weather cache is empty, then resolves location.
   Future<void> _init() async {
@@ -173,198 +174,6 @@ abstract class _MainWeatherNotifierCore extends Notifier<MainWeatherState> {
         cache,
         settingsClockSkewSeconds: ref.read(settingsProvider).clockSkewSeconds,
       );
-
-  /// Loads cached forecast into state, refreshes widgets/notifications, and may re-fetch when cache values look like Fahrenheit.
-  ///
-  /// Pass [rescheduleNotifications] after a network fetch so pending alarms pick up
-  /// new forecast text; routine loads top up missing slots only.
-  Future<void> readCache({bool rescheduleNotifications = false}) => _enqueue(
-    () => _readCacheImpl(rescheduleNotifications: rescheduleNotifications),
-  );
-
-  Future<void> _readCacheImpl({bool rescheduleNotifications = false}) async {
-    if (!ref.mounted || _queue.isCancelled) return;
-    final cached = await ref.read(weatherRepositoryProvider).readCache();
-    if (!ref.mounted || _queue.isCancelled) return;
-    if (cached.weather == null || cached.location == null) {
-      _setState(state.copyWith(isLoading: false));
-      return;
-    }
-
-    var weather = cached.weather!;
-    final location = cached.location!;
-    final repairedTimezone = LocationTimezoneHelper.resolve(
-      cached: weather.timezone,
-      lat: location.lat,
-      lon: location.lon,
-    );
-    if (weather.timezone != repairedTimezone) {
-      weather = weather.copyWith(timezone: repairedTimezone);
-      await ref.read(weatherRepositoryProvider).writeCache(weather, location);
-      if (!ref.mounted || _queue.isCancelled) return;
-    }
-
-    if (WeatherCacheValidator.isLikelyFahrenheit(weather) &&
-        await ConnectivityService.hasInternet()) {
-      if (!ref.mounted || _queue.isCancelled) return;
-      if (location.lat != null && location.lon != null) {
-        try {
-          await _fetchAndSave(
-            location.lat!,
-            location.lon!,
-            location.district ?? '',
-            location.city ?? '',
-          );
-          return;
-        } catch (_) {
-          // Keep showing the legacy cache when the migration fetch fails.
-        }
-      }
-    }
-
-    if (!ref.mounted || _queue.isCancelled) return;
-    final clock = _mainClock(weather);
-    final indices = TimeIndexHelper.currentIndices(
-      hourly: weather.time!,
-      daily: weather.timeDaily!,
-      clock: clock,
-    );
-    if (Platform.isAndroid) {
-      unawaited(ensureWidgetBackgroundTaskScheduled());
-    }
-    _followCurrentTime = true;
-    _shouldScrollToCurrentHour = true;
-    _setState(
-      state.copyWith(
-        isLoading: false,
-        mainWeather: weather,
-        location: location,
-        hourOfDay: indices.hour,
-        dayOfNow: indices.day,
-      ),
-    );
-    if (!ref.mounted) return;
-    _scheduleAqiBackfillIfNeeded(weather, location);
-    syncBootstrapLocationCache(ref, location);
-    // Widget and notification sync can load many assets; keep off the UI thread.
-    unawaited(_sideEffects.updateHomeWidgets());
-    final settings = ref.read(settingsProvider);
-    if (settings.notifications) {
-      final bootstrap = ref.read(bootstrapProvider);
-      final migrateReschedule =
-          bootstrap.rescheduleForecastNotifications &&
-          !_channelMigrationRescheduleDone;
-      if (migrateReschedule) _channelMigrationRescheduleDone = true;
-
-      unawaited(
-        _syncForecastNotifications(
-          cache: weather,
-          cityLabel: location.displayLabel,
-          reschedulePending: rescheduleNotifications || migrateReschedule,
-        ),
-      );
-    }
-    if (Platform.isAndroid) {
-      unawaited(refreshPersistentNotification(force: true));
-    }
-  }
-
-  /// Updates the ongoing notification when the hourly slot changes or [force] is set.
-  Future<void> refreshPersistentNotification({bool force = false}) async {
-    if (!Platform.isAndroid) return;
-
-    final settings = ref.read(settingsProvider);
-    if (!settings.persistentNotification) {
-      _lastPersistentHourIndex = null;
-      _lastPersistentDayIndex = null;
-      return;
-    }
-
-    final cache = state.mainWeather;
-    final time = cache.time;
-    final timeDaily = cache.timeDaily;
-    if (time == null ||
-        time.isEmpty ||
-        timeDaily == null ||
-        timeDaily.isEmpty ||
-        cache.timezone == null) {
-      return;
-    }
-
-    final clock = _mainClock(cache);
-    final hour = TimeIndexHelper.getTime(time, clock);
-    final day = TimeIndexHelper.getDay(timeDaily, clock);
-    if (!force &&
-        hour == _lastPersistentHourIndex &&
-        day == _lastPersistentDayIndex) {
-      return;
-    }
-
-    _lastPersistentHourIndex = hour;
-    _lastPersistentDayIndex = day;
-
-    await _sideEffects.updatePersistentNotification(
-      cache: cache,
-      cityLabel: state.locationLabel,
-      enabled: true,
-    );
-  }
-
-  Future<void> rebuildNotificationContentFromCache() async {
-    if (!Platform.isAndroid) return;
-    await rescheduleNotificationsIfEnabled();
-    await refreshPersistentNotification(force: true);
-  }
-
-  Future<void> rescheduleNotificationsIfEnabled() async {
-    if (!Platform.isAndroid) return;
-
-    final inMemory = state.mainWeather;
-    final hasInMemoryCache = inMemory.time != null && inMemory.time!.isNotEmpty;
-    final cached = hasInMemoryCache
-        ? (weather: inMemory, location: state.location)
-        : await ref.read(weatherRepositoryProvider).readCache();
-
-    await _syncForecastNotifications(
-      cache: cached.weather,
-      cityLabel: cached.location?.displayLabel,
-      reschedulePending: true,
-    );
-  }
-
-  /// Schedules or replans forecast alarms from cache.
-  ///
-  /// [reschedulePending] is false on routine [readCache] (top-up missing slots);
-  /// true when notification settings change ([rescheduleForWeather]).
-  Future<void> _syncForecastNotifications({
-    WeatherForecast? cache,
-    String? cityLabel,
-    bool reschedulePending = false,
-  }) async {
-    final settings = ref.read(settingsProvider);
-    await _sideEffects.syncForecastNotifications(
-      cache: cache ?? state.mainWeather,
-      cityLabel: cityLabel ?? state.locationLabel,
-      notificationsEnabled: settings.notifications,
-      reschedulePending: reschedulePending,
-    );
-  }
-
-  Future<void> replenishForecastNotificationsIfEnabled() async {
-    if (!Platform.isAndroid) return;
-
-    final inMemory = state.mainWeather;
-    final hasInMemoryCache = inMemory.time != null && inMemory.time!.isNotEmpty;
-    final cached = hasInMemoryCache
-        ? (weather: inMemory, location: state.location)
-        : await ref.read(weatherRepositoryProvider).readCache();
-
-    await _syncForecastNotifications(
-      cache: cached.weather,
-      cityLabel: cached.location?.displayLabel,
-      reschedulePending: false,
-    );
-  }
 
   /// Updates the selected hourly and daily indices for the detail view.
   void setHourAndDay(int hour, int day) {
@@ -441,4 +250,8 @@ abstract class _MainWeatherNotifierCore extends Notifier<MainWeatherState> {
 
 /// Main weather with stale-while-revalidate (no shimmer while cache is displayable).
 class MainWeatherNotifier extends _MainWeatherNotifierCore
-    with _MainWeatherLocationOps, _MainWeatherRefreshOps {}
+    with
+        _MainWeatherNotificationOps,
+        _MainWeatherCacheOps,
+        _MainWeatherLocationOps,
+        _MainWeatherRefreshOps {}

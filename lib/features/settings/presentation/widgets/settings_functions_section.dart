@@ -7,7 +7,6 @@ import 'package:iconsax_plus/iconsax_plus.dart';
 import 'package:rain/core/bootstrap/background_bootstrap.dart';
 import 'package:rain/core/constants/app_constants.dart';
 import 'package:rain/core/di/providers.dart';
-import 'package:rain/core/di/settings_revision.dart';
 import 'package:rain/core/settings/app_settings_state.dart';
 import 'package:rain/core/utils/app_time_picker.dart';
 import 'package:rain/core/weather/time_index_helper.dart';
@@ -39,8 +38,6 @@ class _SettingsFunctionsSectionState
 
   String _safeFormatTime(String? timeStr) {
     if (timeStr == null || timeStr.isEmpty) return 'timeUnavailable'.tr;
-    // Rebuild when settings are persisted so formatted labels stay in sync.
-    ref.watch(settingsRevisionProvider);
     return TimeIndexHelper.formatTime(
       timeStr,
       ref.watch(settingsProvider),

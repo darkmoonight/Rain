@@ -18,10 +18,10 @@ class WeatherCardTile extends ConsumerWidget {
 
   final SavedPlace card;
 
-  /// Whether this tile is the list-top / home location (house icon).
+  /// Whether this is the default/home city card.
   final bool isDefault;
 
-  /// Forwarded to [PlaceCard] / [InvalidWeatherCard].
+  /// Outer card margin.
   final EdgeInsetsGeometry margin;
 
   /// Builds a [PlaceCard] or [InvalidWeatherCard] for the given [card].
@@ -47,7 +47,7 @@ class InvalidWeatherCard extends ConsumerWidget {
 
   final SavedPlace card;
 
-  /// Outer card margin (match [PlaceCard] in list vs grid).
+  /// Outer card margin.
   final EdgeInsetsGeometry margin;
 
   /// Builds an error tile with location label and a refresh action.

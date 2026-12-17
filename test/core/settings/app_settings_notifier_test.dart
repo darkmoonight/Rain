@@ -12,7 +12,7 @@ void main() {
     await initTestEnvironment();
   });
 
-  group('AppSettingsNotifier', () {
+  group('appSettingsProvider', () {
     late TestBootstrapContext ctx;
 
     setUp(() async {
@@ -25,7 +25,7 @@ void main() {
       await ctx.dispose();
     });
 
-    test('build derives state from persisted settings', () {
+    test('derives state from settingsProvider', () {
       final container = createTestContainer(bootstrap: ctx.bootstrap);
       addTearDown(container.dispose);
 
@@ -34,12 +34,12 @@ void main() {
       expect(state.locale.languageCode, 'en');
     });
 
-    test('update persists locale and syncs slang settings', () async {
+    test('settings update persists locale and syncs slang', () async {
       final container = createTestContainer(bootstrap: ctx.bootstrap);
       addTearDown(container.dispose);
 
       await container
-          .read(appSettingsProvider.notifier)
+          .read(settingsProvider.notifier)
           .update(locale: const Locale('ru', 'RU'));
 
       final state = container.read(appSettingsProvider);

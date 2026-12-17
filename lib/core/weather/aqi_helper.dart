@@ -160,8 +160,7 @@ class AqiHelper {
 
     final start = (hourIndex - maxDistance).clamp(0, values.length - 1);
     final end = (hourIndex + maxDistance).clamp(0, values.length - 1);
-    return nearestInRange(start, end) ??
-        nearestInRange(0, values.length - 1);
+    return nearestInRange(start, end) ?? nearestInRange(0, values.length - 1);
   }
 
   /// Zero-based severity band index for [aqi] under [standard].

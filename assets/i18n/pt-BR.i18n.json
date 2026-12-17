@@ -320,5 +320,9 @@
   "notificationChannelForecastSound": "Previsão Rain (som)",
   "notificationChannelForecastSoundDesc": "Alertas de previsão com som",
   "notificationChannelPersistent": "Clima atual",
-  "notificationChannelPersistentDesc": "Clima atual na barra de status"
+  "notificationChannelPersistentDesc": "Clima atual na barra de status",
+  "editDetails": "Editar detalhes",
+  "dropPinHint": "Pesquise ou pressione o mapa",
+  "location_permission_denied": "Permissão de localização negada",
+  "location_permission_denied_forever": "Permissão de localização negada permanentemente. Ative nas configurações."
 }

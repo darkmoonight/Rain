@@ -361,6 +361,10 @@ class TranslationsKaGe extends Translations with BaseTranslations<AppLocale, Tra
 	@override String get notification_channel_forecast_sound_desc => 'ამინდის შეტყობინებები ხმით';
 	@override String get notification_channel_persistent => 'მიმდინარე ამინდი';
 	@override String get notification_channel_persistent_desc => 'მიმდინარე ამინდი სტატუსის ზოლში';
+	@override String get edit_details => 'დეტალების რედაქტირება';
+	@override String get drop_pin_hint => 'მოძებნეთ ან ხანგრძლივად დააჭირეთ რუკას';
+	@override String get location_permission_denied => 'მდებარეობის ნებართვა უარყოფილია';
+	@override String get location_permission_denied_forever => 'მდებარეობის ნებართვა სამუდამოდ უარყოფილია. ჩართეთ პარამეტრებში.';
 }
 
 /// The flat map containing all translations for locale <ka-GE>.
@@ -693,6 +697,10 @@ extension on TranslationsKaGe {
 			'notification_channel_forecast_sound_desc' => 'ამინდის შეტყობინებები ხმით',
 			'notification_channel_persistent' => 'მიმდინარე ამინდი',
 			'notification_channel_persistent_desc' => 'მიმდინარე ამინდი სტატუსის ზოლში',
+			'edit_details' => 'დეტალების რედაქტირება',
+			'drop_pin_hint' => 'მოძებნეთ ან ხანგრძლივად დააჭირეთ რუკას',
+			'location_permission_denied' => 'მდებარეობის ნებართვა უარყოფილია',
+			'location_permission_denied_forever' => 'მდებარეობის ნებართვა სამუდამოდ უარყოფილია. ჩართეთ პარამეტრებში.',
 			_ => null,
 		};
 	}

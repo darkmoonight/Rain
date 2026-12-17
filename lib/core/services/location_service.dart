@@ -1,6 +1,7 @@
 import 'package:flutter/foundation.dart';
 import 'package:geocoding/geocoding.dart';
 import 'package:geolocator/geolocator.dart';
+import 'package:rain/core/services/location_permission_failure.dart';
 import 'package:rain/core/utils/location_label.dart';
 
 /// Wraps Geolocator and geocoding — the only layer that talks to platform GPS APIs.
@@ -19,16 +20,18 @@ class LocationService {
   Geocoding get _geocoding => _geocodingOrNull ??= Geocoding();
 
   /// Returns the current GPS position after requesting permissions if needed.
+  ///
+  /// Throws [LocationPermissionFailure] when access is denied.
   Future<Position> determinePosition() async {
     var permission = await Geolocator.checkPermission();
     if (permission == LocationPermission.denied) {
       permission = await Geolocator.requestPermission();
       if (permission == LocationPermission.denied) {
-        throw Exception('Location permissions are denied');
+        throw const LocationPermissionFailure(deniedForever: false);
       }
     }
     if (permission == LocationPermission.deniedForever) {
-      throw Exception('Location permissions are permanently denied');
+      throw const LocationPermissionFailure(deniedForever: true);
     }
     return Geolocator.getCurrentPosition();
   }

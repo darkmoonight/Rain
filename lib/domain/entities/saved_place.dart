@@ -1,4 +1,5 @@
 import 'package:freezed_annotation/freezed_annotation.dart';
+import 'package:rain/domain/aqi_series.dart';
 import 'package:rain/domain/entities/geo_place.dart';
 import 'package:rain/domain/entities/weather_forecast.dart';
 
@@ -135,6 +136,70 @@ abstract class SavedPlace with _$SavedPlace {
     city: location.city,
     district: location.district,
   );
+
+  /// Forecast fields only (drops card identity / location labels).
+  WeatherForecast toForecast() => WeatherForecast(
+    time: time,
+    weathercode: weathercode,
+    temperature2M: temperature2M,
+    apparentTemperature: apparentTemperature,
+    relativehumidity2M: relativehumidity2M,
+    precipitation: precipitation,
+    rain: rain,
+    surfacePressure: surfacePressure,
+    visibility: visibility,
+    evapotranspiration: evapotranspiration,
+    windspeed10M: windspeed10M,
+    winddirection10M: winddirection10M,
+    windgusts10M: windgusts10M,
+    cloudcover: cloudcover,
+    uvIndex: uvIndex,
+    dewpoint2M: dewpoint2M,
+    precipitationProbability: precipitationProbability,
+    shortwaveRadiation: shortwaveRadiation,
+    europeanAqi: europeanAqi,
+    usAqi: usAqi,
+    pm25: pm25,
+    pm10: pm10,
+    ozone: ozone,
+    co: co,
+    no2: no2,
+    so2: so2,
+    timeDaily: timeDaily,
+    weathercodeDaily: weathercodeDaily,
+    temperature2MMax: temperature2MMax,
+    temperature2MMin: temperature2MMin,
+    apparentTemperatureMax: apparentTemperatureMax,
+    apparentTemperatureMin: apparentTemperatureMin,
+    sunrise: sunrise,
+    sunset: sunset,
+    precipitationSum: precipitationSum,
+    precipitationProbabilityMax: precipitationProbabilityMax,
+    windspeed10MMax: windspeed10MMax,
+    windgusts10MMax: windgusts10MMax,
+    uvIndexMax: uvIndexMax,
+    rainSum: rainSum,
+    winddirection10MDominant: winddirection10MDominant,
+    timezone: timezone,
+    utcOffsetSeconds: utcOffsetSeconds,
+    clockSkewSeconds: clockSkewSeconds,
+    timestamp: timestamp,
+  );
+
+  /// Returns [source] forecast fields with this card's identity/location.
+  ///
+  /// When [source] soft-failed air quality, keeps AQI/pollutant series from
+  /// this card so a refresh does not wipe a previously good AQ cache.
+  SavedPlace mergeForecast(SavedPlace source) {
+    final merged = SavedPlace.fromForecast(
+      source.toForecast(),
+      lat: lat,
+      lon: lon,
+      city: city,
+      district: district,
+    ).copyWith(id: id, index: index);
+    return AqiSeries.preservePlace(merged, this);
+  }
 
   /// City label for tiles, falling back to district.
   String get displayLabel {

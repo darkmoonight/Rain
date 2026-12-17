@@ -10,7 +10,6 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:iconsax_plus/iconsax_plus.dart';
 import 'package:rain/core/di/providers.dart';
-import 'package:rain/core/di/settings_revision.dart';
 import 'package:rain/features/cities/presentation/view/place_list.dart';
 import 'package:rain/features/map/presentation/map_screen.dart';
 import 'package:rain/features/settings/presentation/view/settings.dart';
@@ -43,7 +42,7 @@ void main() {
     await tester.pump();
   }
 
-  void _usePhoneViewport(WidgetTester tester) {
+  void usePhoneViewport(WidgetTester tester) {
     tester.view.physicalSize = const Size(390, 844);
     tester.view.devicePixelRatio = 1.0;
     addTearDown(tester.view.resetPhysicalSize);
@@ -52,7 +51,7 @@ void main() {
 
   group('HomeScreen tabs', () {
     testWidgets('uses NavigationBar on phone width', (tester) async {
-      _usePhoneViewport(tester);
+      usePhoneViewport(tester);
       await pumpHome(tester);
 
       expect(find.byType(NavigationBar), findsOneWidget);
@@ -72,7 +71,7 @@ void main() {
     });
 
     testWidgets('switches to cities tab', (tester) async {
-      _usePhoneViewport(tester);
+      usePhoneViewport(tester);
       await pumpHome(tester);
 
       await tester.tap(find.text('Cities'));
@@ -83,7 +82,7 @@ void main() {
     });
 
     testWidgets('switches to settings tab', (tester) async {
-      _usePhoneViewport(tester);
+      usePhoneViewport(tester);
       await pumpHome(tester);
 
       await tester.tap(find.text('Settings'));
@@ -93,7 +92,7 @@ void main() {
     });
 
     testWidgets('toggles inline search on weather tab', (tester) async {
-      _usePhoneViewport(tester);
+      usePhoneViewport(tester);
       await pumpHome(tester);
 
       expect(find.byType(TextField), findsNothing);
@@ -110,7 +109,7 @@ void main() {
     });
 
     testWidgets('shows seeded cities on cities tab', (tester) async {
-      _usePhoneViewport(tester);
+      usePhoneViewport(tester);
       final card = completeSavedPlace();
 
       await pumpRainWidget(
@@ -141,7 +140,7 @@ void main() {
     });
 
     testWidgets('switches to map tab when map is enabled', (tester) async {
-      _usePhoneViewport(tester);
+      usePhoneViewport(tester);
       ctx.bootstrap.settings.hideMap = false;
 
       await pumpRainWidget(
@@ -173,7 +172,7 @@ void main() {
 
   group('HomeScreen lifecycle and tab sync', () {
     testWidgets('refreshes cities when app resumes', (tester) async {
-      _usePhoneViewport(tester);
+      usePhoneViewport(tester);
       final trackingNotifier = _RefreshTrackingCitiesNotifier();
 
       await pumpRainWidget(
@@ -207,18 +206,19 @@ void main() {
     testWidgets('keeps settings tab selected when map tab is enabled', (
       tester,
     ) async {
-      _usePhoneViewport(tester);
+      usePhoneViewport(tester);
       await pumpHome(tester);
 
       await tester.tap(find.text('Settings'));
       await tester.pumpAndSettle();
       expect(find.byType(SettingsPage), findsOneWidget);
 
-      ctx.bootstrap.settings.hideMap = false;
       final container = ProviderScope.containerOf(
         tester.element(find.byType(HomeScreen)),
       );
-      container.read(settingsRevisionProvider.notifier).bump();
+      // Sync notifier after in-place bootstrap mutate (avoids Isar write mid-UI).
+      ctx.bootstrap.settings.hideMap = false;
+      container.read(settingsProvider.notifier).syncFromBootstrap();
       await tester.pump();
       await tester.pump(const Duration(milliseconds: 100));
 

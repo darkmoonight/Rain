@@ -91,10 +91,7 @@ class _MainWeatherScreenState extends ConsumerState<MainWeatherScreen> {
     return RefreshIndicator(
       onRefresh: notifier.refresh,
       child: ResponsiveCenter(
-        maxWidth: ResponsiveUtils.isDesktop(context) ||
-                ResponsiveUtils.preferLandscapeSplit(context)
-            ? ResponsiveUtils.desktopMaxContentWidth
-            : null,
+        maxWidth: ResponsiveUtils.getWeatherContentMaxWidth(context),
         child: Padding(
           padding: EdgeInsets.symmetric(horizontal: inset),
           child: _buildBody(

@@ -1013,6 +1013,12 @@ class Translations with BaseTranslations<AppLocale, Translations> {
 
 	/// en-US: 'Search or long-press the map'
 	String get drop_pin_hint => 'Search or long-press the map';
+
+	/// en-US: 'Location permission denied'
+	String get location_permission_denied => 'Location permission denied';
+
+	/// en-US: 'Location permission permanently denied. Open settings to allow access.'
+	String get location_permission_denied_forever => 'Location permission permanently denied. Open settings to allow access.';
 }
 
 /// The flat map containing all translations for locale <en-US>.
@@ -1347,6 +1353,8 @@ extension on Translations {
 			'notification_channel_persistent_desc' => 'Current weather in the status bar',
 			'edit_details' => 'Edit details',
 			'drop_pin_hint' => 'Search or long-press the map',
+			'location_permission_denied' => 'Location permission denied',
+			'location_permission_denied_forever' => 'Location permission permanently denied. Open settings to allow access.',
 			_ => null,
 		};
 	}

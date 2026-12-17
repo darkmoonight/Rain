@@ -361,6 +361,10 @@ class TranslationsPtBr extends Translations with BaseTranslations<AppLocale, Tra
 	@override String get notification_channel_forecast_sound_desc => 'Alertas de previsão com som';
 	@override String get notification_channel_persistent => 'Clima atual';
 	@override String get notification_channel_persistent_desc => 'Clima atual na barra de status';
+	@override String get edit_details => 'Editar detalhes';
+	@override String get drop_pin_hint => 'Pesquise ou pressione o mapa';
+	@override String get location_permission_denied => 'Permissão de localização negada';
+	@override String get location_permission_denied_forever => 'Permissão de localização negada permanentemente. Ative nas configurações.';
 }
 
 /// The flat map containing all translations for locale <pt-BR>.
@@ -693,6 +697,10 @@ extension on TranslationsPtBr {
 			'notification_channel_forecast_sound_desc' => 'Alertas de previsão com som',
 			'notification_channel_persistent' => 'Clima atual',
 			'notification_channel_persistent_desc' => 'Clima atual na barra de status',
+			'edit_details' => 'Editar detalhes',
+			'drop_pin_hint' => 'Pesquise ou pressione o mapa',
+			'location_permission_denied' => 'Permissão de localização negada',
+			'location_permission_denied_forever' => 'Permissão de localização negada permanentemente. Ative nas configurações.',
 			_ => null,
 		};
 	}

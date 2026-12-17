@@ -320,5 +320,9 @@
   "notificationChannelForecastSound": "Previsioni Rain (suono)",
   "notificationChannelForecastSoundDesc": "Avvisi meteo con suono",
   "notificationChannelPersistent": "Meteo attuale",
-  "notificationChannelPersistentDesc": "Meteo attuale nella barra di stato"
+  "notificationChannelPersistentDesc": "Meteo attuale nella barra di stato",
+  "editDetails": "Modifica dettagli",
+  "dropPinHint": "Cerca o tieni premuto sulla mappa",
+  "location_permission_denied": "Autorizzazione posizione negata",
+  "location_permission_denied_forever": "Autorizzazione posizione negata in modo permanente. Abilitala nelle impostazioni."
 }

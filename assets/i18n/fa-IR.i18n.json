@@ -320,5 +320,9 @@
   "notificationChannelForecastSound": "پیش‌بینی Rain (صدا)",
   "notificationChannelForecastSoundDesc": "هشدارهای پیش‌بینی با صدا",
   "notificationChannelPersistent": "آب‌وهوای فعلی",
-  "notificationChannelPersistentDesc": "آب‌وهوای فعلی در نوار وضعیت"
+  "notificationChannelPersistentDesc": "آب‌وهوای فعلی در نوار وضعیت",
+  "editDetails": "ویرایش جزئیات",
+  "dropPinHint": "جستجو کنید یا نقشه را لمس طولانی کنید",
+  "location_permission_denied": "مجوز موقعیت رد شد",
+  "location_permission_denied_forever": "مجوز موقعیت برای همیشه رد شده است. در تنظیمات فعال کنید."
 }

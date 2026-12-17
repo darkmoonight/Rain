@@ -6,7 +6,6 @@ class ResponsiveUtils {
 
   static const double mobileBreakpoint = 600;
   static const double tabletBreakpoint = 1024;
-  static const double desktopBreakpoint = 1440;
 
   /// Max content width on tablet / phone landscape.
   static const double tabletMaxContentWidth = 840;
@@ -23,7 +22,7 @@ class ResponsiveUtils {
       MediaQuery.of(context).size.width >= mobileBreakpoint &&
       MediaQuery.of(context).size.width < tabletBreakpoint;
 
-  /// Whether the current width is at or above the desktop layout threshold (1024px).
+  /// Whether the current width is at or above the tablet breakpoint (desktop layouts).
   static bool isDesktop(BuildContext context) =>
       MediaQuery.of(context).size.width >= tabletBreakpoint;
 
@@ -78,7 +77,7 @@ class ResponsiveUtils {
     return size.width >= mobileBreakpoint && size.width > size.height;
   }
 
-  /// Left docked geolocation sidebar on tablet+ (Apple Maps–style).
+  /// Left docked geolocation form chrome on tablet+.
   static bool preferGeolocationSidebar(BuildContext context) =>
       MediaQuery.sizeOf(context).width >= mobileBreakpoint;
 
@@ -100,11 +99,18 @@ class ResponsiveUtils {
   static int weatherDailyPreviewCount(BuildContext context) =>
       isMobile(context) ? 5 : 7;
 
-  /// Horizontal page padding for the weather detail screen.
+  /// Horizontal page padding for weather detail screens.
   static double getWeatherPagePadding(BuildContext context) {
-    if (isMobile(context)) return 16;
-    if (isTablet(context)) return 16;
+    if (isMobile(context) || isTablet(context)) return 16;
     return 24;
+  }
+
+  /// Optional max width for weather detail shells; null uses [getMaxContentWidth].
+  static double? getWeatherContentMaxWidth(BuildContext context) {
+    if (isDesktop(context) || preferLandscapeSplit(context)) {
+      return desktopMaxContentWidth;
+    }
+    return null;
   }
 
   /// Hourly variables grid columns for the given content width.
@@ -188,7 +194,8 @@ class ResponsiveCenter extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final effectiveMax = maxWidth ?? ResponsiveUtils.getMaxContentWidth(context);
+    final effectiveMax =
+        maxWidth ?? ResponsiveUtils.getMaxContentWidth(context);
 
     if (effectiveMax == double.infinity) {
       return child;

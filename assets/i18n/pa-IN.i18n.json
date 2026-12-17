@@ -320,5 +320,9 @@
   "notificationChannelForecastSound": "Rain ਪੂਰਵ-ਅਨੁਮਾਨ (ਆਵਾਜ਼)",
   "notificationChannelForecastSoundDesc": "ਆਵਾਜ਼ ਨਾਲ ਮੌਸਮ ਚੇਤਾਵਨੀਆਂ",
   "notificationChannelPersistent": "ਮੌਜੂਦਾ ਮੌਸਮ",
-  "notificationChannelPersistentDesc": "ਸਟੇਟਸ ਬਾਰ ਵਿੱਚ ਮੌਜੂਦਾ ਮੌਸਮ"
+  "notificationChannelPersistentDesc": "ਸਟੇਟਸ ਬਾਰ ਵਿੱਚ ਮੌਜੂਦਾ ਮੌਸਮ",
+  "editDetails": "ਵੇਰਵੇ ਸੰਪਾਦਿਤ ਕਰੋ",
+  "dropPinHint": "ਖੋਜੋ ਜਾਂ ਨਕਸ਼ੇ ਨੂੰ ਦੇਰ ਤੱਕ ਦਬਾਓ",
+  "location_permission_denied": "ਟਿਕਾਣਾ ਇਜਾਜ਼ਤ ਅਸਵੀਕਾਰ",
+  "location_permission_denied_forever": "ਟਿਕਾਣਾ ਇਜਾਜ਼ਤ ਪੱਕੀ ਤਰ੍ਹਾਂ ਅਸਵੀਕਾਰ। ਸੈਟਿੰਗਾਂ ਵਿੱਚ ਆਗਿਆ ਦਿਓ।"
 }

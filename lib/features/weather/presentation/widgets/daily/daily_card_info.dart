@@ -178,11 +178,7 @@ class _DailyCardInfoState extends ConsumerState<DailyCardInfo> {
           );
 
     return ResponsiveCenter(
-      maxWidth:
-          ResponsiveUtils.isDesktop(context) ||
-              ResponsiveUtils.preferLandscapeSplit(context)
-          ? ResponsiveUtils.desktopMaxContentWidth
-          : null,
+      maxWidth: ResponsiveUtils.getWeatherContentMaxWidth(context),
       child: Padding(
         padding: EdgeInsets.symmetric(
           horizontal: ResponsiveUtils.getWeatherPagePadding(context),

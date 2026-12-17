@@ -102,10 +102,7 @@ void main() {
               expect(ResponsiveUtils.preferWeatherSplit(context), isTrue);
               expect(ResponsiveUtils.weatherDailyPreviewCount(context), 7);
               expect(ResponsiveUtils.getWeatherPagePadding(context), 24);
-              expect(
-                ResponsiveUtils.weatherVariablesCrossAxisCount(500),
-                4,
-              );
+              expect(ResponsiveUtils.weatherVariablesCrossAxisCount(500), 4);
               return const SizedBox();
             },
           ),

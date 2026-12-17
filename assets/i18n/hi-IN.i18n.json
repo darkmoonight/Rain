@@ -320,5 +320,9 @@
   "notificationChannelForecastSound": "Rain पूर्वानुमान (ध्वनि)",
   "notificationChannelForecastSoundDesc": "ध्वनि के साथ मौसम अलर्ट",
   "notificationChannelPersistent": "वर्तमान मौसम",
-  "notificationChannelPersistentDesc": "स्टेटस बार में वर्तमान मौसम"
+  "notificationChannelPersistentDesc": "स्टेटस बार में वर्तमान मौसम",
+  "editDetails": "विवरण संपादित करें",
+  "dropPinHint": "खोजें या मानचित्र को देर तक दबाएँ",
+  "location_permission_denied": "स्थान अनुमति अस्वीकृत",
+  "location_permission_denied_forever": "स्थान अनुमति स्थायी रूप से अस्वीकृत। सेटिंग्स में अनुमति दें।"
 }

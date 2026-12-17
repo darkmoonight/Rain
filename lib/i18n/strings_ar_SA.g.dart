@@ -361,6 +361,10 @@ class TranslationsArSa extends Translations with BaseTranslations<AppLocale, Tra
 	@override String get notification_channel_forecast_sound_desc => 'تنبيهات الطقس مع صوت';
 	@override String get notification_channel_persistent => 'الطقس الحالي';
 	@override String get notification_channel_persistent_desc => 'الطقس الحالي في شريط الحالة';
+	@override String get edit_details => 'تعديل التفاصيل';
+	@override String get drop_pin_hint => 'ابحث أو اضغط مطولاً على الخريطة';
+	@override String get location_permission_denied => 'تم رفض إذن الموقع';
+	@override String get location_permission_denied_forever => 'تم رفض إذن الموقع نهائياً. فعّله من الإعدادات.';
 }
 
 /// The flat map containing all translations for locale <ar-SA>.
@@ -693,6 +697,10 @@ extension on TranslationsArSa {
 			'notification_channel_forecast_sound_desc' => 'تنبيهات الطقس مع صوت',
 			'notification_channel_persistent' => 'الطقس الحالي',
 			'notification_channel_persistent_desc' => 'الطقس الحالي في شريط الحالة',
+			'edit_details' => 'تعديل التفاصيل',
+			'drop_pin_hint' => 'ابحث أو اضغط مطولاً على الخريطة',
+			'location_permission_denied' => 'تم رفض إذن الموقع',
+			'location_permission_denied_forever' => 'تم رفض إذن الموقع نهائياً. فعّله من الإعدادات.',
 			_ => null,
 		};
 	}

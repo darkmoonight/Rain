@@ -10,7 +10,6 @@ import 'package:rain/core/utils/debug_log.dart';
 import 'package:rain/core/utils/geo_coordinates.dart';
 import 'package:rain/core/utils/parallel_runner.dart';
 import 'package:rain/core/weather/location_timezone_helper.dart';
-import 'package:rain/data/mappers/domain_mapper.dart';
 import 'package:rain/features/cities/domain/cities_load_resolver.dart';
 import 'package:rain/features/cities/domain/weather_card_validator.dart';
 import 'package:rain/features/weather/application/main_cities_sync.dart';
@@ -255,6 +254,12 @@ class CitiesNotifier extends Notifier<CitiesState> {
       await NetworkCacheHandler.fetchOrKeepCache(
         onNetworkFetch: () => _fetchRemoteUpdates(all: false),
         onUseCache: _loadImpl,
+        onOffline: () {
+          if (ref.mounted) _emitUserMessage('no_inter', isError: true);
+        },
+        onError: () {
+          if (ref.mounted) _emitUserMessage('error_occurred', isError: true);
+        },
       );
     } finally {
       _setState(state.copyWith(isRefreshing: false));
@@ -457,11 +462,9 @@ class CitiesNotifier extends Notifier<CitiesState> {
     final match = _matchByCoordinates(state.cards, place.lat!, place.lon!);
     late final SavedPlace toSave;
     if (match != null) {
-      toSave =
-          DomainMapper.mergeSavedPlaceForecast(
-            match,
-            SavedPlace.fromForecastAndPlace(weather, place),
-          ).copyWith(
+      toSave = match
+          .mergeForecast(SavedPlace.fromForecastAndPlace(weather, place))
+          .copyWith(
             lat: place.lat,
             lon: place.lon,
             city: place.city,
@@ -472,11 +475,9 @@ class CitiesNotifier extends Notifier<CitiesState> {
     } else if (state.cards.isNotEmpty) {
       // GPS background refresh: keep a single top "current location" card.
       final top = state.cards.first;
-      toSave =
-          DomainMapper.mergeSavedPlaceForecast(
-            top,
-            SavedPlace.fromForecastAndPlace(weather, place),
-          ).copyWith(
+      toSave = top
+          .mergeForecast(SavedPlace.fromForecastAndPlace(weather, place))
+          .copyWith(
             lat: place.lat,
             lon: place.lon,
             city: place.city,

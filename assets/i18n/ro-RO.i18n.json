@@ -320,5 +320,9 @@
   "notificationChannelForecastSound": "Prognoza Rain (sunet)",
   "notificationChannelForecastSoundDesc": "Alerte meteo cu sunet",
   "notificationChannelPersistent": "Vremea actuală",
-  "notificationChannelPersistentDesc": "Vremea actuală în bara de stare"
+  "notificationChannelPersistentDesc": "Vremea actuală în bara de stare",
+  "editDetails": "Editează detaliile",
+  "dropPinHint": "Caută sau apasă lung pe hartă",
+  "location_permission_denied": "Permisiune locație refuzată",
+  "location_permission_denied_forever": "Permisiune locație refuzată permanent. Activați din setări."
 }

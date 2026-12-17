@@ -106,7 +106,23 @@ void main() {
 
     test('displayHour falls back beyond maxDistance across the series', () {
       const card = SavedPlace(
-        europeanAqi: [26, null, null, null, null, null, null, null, null, null, null, null, null, null, 40],
+        europeanAqi: [
+          26,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          40,
+        ],
       );
       // Index 14 is 14 hours from 0; default window is 12, then full-series search.
       expect(AqiHelper.displayHour(card, 0, AqiHelper.european), 0);

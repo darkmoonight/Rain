@@ -320,5 +320,9 @@
   "notificationChannelForecastSound": "Rain കാലാവസ്ഥാ പ്രവചനം (ശബ്ദം)",
   "notificationChannelForecastSoundDesc": "ശബ്ദത്തോടെയുള്ള കാലാവസ്ഥാ അലേർട്ടുകൾ",
   "notificationChannelPersistent": "നിലവിലെ കാലാവസ്ഥ",
-  "notificationChannelPersistentDesc": "സ്റ്റാറ്റസ് ബാറിലെ നിലവിലെ കാലാവസ്ഥ"
+  "notificationChannelPersistentDesc": "സ്റ്റാറ്റസ് ബാറിലെ നിലവിലെ കാലാവസ്ഥ",
+  "editDetails": "വിശദാംശങ്ങൾ എഡിറ്റ് ചെയ്യുക",
+  "dropPinHint": "തിരയുക അല്ലെങ്കിൽ മാപ്പിൽ ദീർഘനേരം അമർത്തുക",
+  "location_permission_denied": "ലൊക്കേഷൻ അനുമതി നിരസിച്ചു",
+  "location_permission_denied_forever": "ലൊക്കേഷൻ അനുമതി ശാശ്വതമായി നിരസിച്ചു. ക്രമീകരണങ്ങളിൽ അനുവദിക്കുക."
 }

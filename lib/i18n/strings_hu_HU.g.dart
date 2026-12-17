@@ -361,6 +361,10 @@ class TranslationsHuHu extends Translations with BaseTranslations<AppLocale, Tra
 	@override String get notification_channel_forecast_sound_desc => 'Időjárás-előrejelzési értesítések hanggal';
 	@override String get notification_channel_persistent => 'Aktuális időjárás';
 	@override String get notification_channel_persistent_desc => 'Aktuális időjárás az állapotsávon';
+	@override String get edit_details => 'Részletek szerkesztése';
+	@override String get drop_pin_hint => 'Keressen vagy tartsa lenyomva a térképet';
+	@override String get location_permission_denied => 'Helymeghatározási engedély megtagadva';
+	@override String get location_permission_denied_forever => 'Helymeghatározás véglegesen megtagadva. Engedélyezze a beállításokban.';
 }
 
 /// The flat map containing all translations for locale <hu-HU>.
@@ -693,6 +697,10 @@ extension on TranslationsHuHu {
 			'notification_channel_forecast_sound_desc' => 'Időjárás-előrejelzési értesítések hanggal',
 			'notification_channel_persistent' => 'Aktuális időjárás',
 			'notification_channel_persistent_desc' => 'Aktuális időjárás az állapotsávon',
+			'edit_details' => 'Részletek szerkesztése',
+			'drop_pin_hint' => 'Keressen vagy tartsa lenyomva a térképet',
+			'location_permission_denied' => 'Helymeghatározási engedély megtagadva',
+			'location_permission_denied_forever' => 'Helymeghatározás véglegesen megtagadva. Engedélyezze a beállításokban.',
 			_ => null,
 		};
 	}

@@ -320,5 +320,9 @@
   "notificationChannelForecastSound": "תחזית Rain (צליל)",
   "notificationChannelForecastSoundDesc": "התראות תחזית עם צליל",
   "notificationChannelPersistent": "מזג אוויר נוכחי",
-  "notificationChannelPersistentDesc": "מזג אוויר נוכחי בשורת המצב"
+  "notificationChannelPersistentDesc": "מזג אוויר נוכחי בשורת המצב",
+  "editDetails": "עריכת פרטים",
+  "dropPinHint": "חפש או לחץ לחיצה ארוכה על המפה",
+  "location_permission_denied": "הרשאת מיקום נדחתה",
+  "location_permission_denied_forever": "הרשאת מיקום נדחתה לצמיתות. אפשר בהגדרות."
 }

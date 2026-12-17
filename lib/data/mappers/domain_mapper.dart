@@ -1,5 +1,4 @@
 import 'package:isar_community/isar.dart';
-import 'package:rain/core/weather/aqi_series.dart';
 import 'package:rain/data/models/db.dart';
 import 'package:rain/domain/entities/entities.dart';
 
@@ -338,69 +337,5 @@ class DomainMapper {
 
   /// Builds a [WeatherForecast] from forecast fields on a [SavedPlace].
   static WeatherForecast forecastFromSavedPlace(SavedPlace place) =>
-      WeatherForecast(
-        time: place.time,
-        weathercode: place.weathercode,
-        temperature2M: place.temperature2M,
-        apparentTemperature: place.apparentTemperature,
-        relativehumidity2M: place.relativehumidity2M,
-        precipitation: place.precipitation,
-        rain: place.rain,
-        surfacePressure: place.surfacePressure,
-        visibility: place.visibility,
-        evapotranspiration: place.evapotranspiration,
-        windspeed10M: place.windspeed10M,
-        winddirection10M: place.winddirection10M,
-        windgusts10M: place.windgusts10M,
-        cloudcover: place.cloudcover,
-        uvIndex: place.uvIndex,
-        dewpoint2M: place.dewpoint2M,
-        precipitationProbability: place.precipitationProbability,
-        shortwaveRadiation: place.shortwaveRadiation,
-        europeanAqi: place.europeanAqi,
-        usAqi: place.usAqi,
-        pm25: place.pm25,
-        pm10: place.pm10,
-        ozone: place.ozone,
-        co: place.co,
-        no2: place.no2,
-        so2: place.so2,
-        timeDaily: place.timeDaily,
-        weathercodeDaily: place.weathercodeDaily,
-        temperature2MMax: place.temperature2MMax,
-        temperature2MMin: place.temperature2MMin,
-        apparentTemperatureMax: place.apparentTemperatureMax,
-        apparentTemperatureMin: place.apparentTemperatureMin,
-        sunrise: place.sunrise,
-        sunset: place.sunset,
-        precipitationSum: place.precipitationSum,
-        precipitationProbabilityMax: place.precipitationProbabilityMax,
-        windspeed10MMax: place.windspeed10MMax,
-        windgusts10MMax: place.windgusts10MMax,
-        uvIndexMax: place.uvIndexMax,
-        rainSum: place.rainSum,
-        winddirection10MDominant: place.winddirection10MDominant,
-        timezone: place.timezone,
-        utcOffsetSeconds: place.utcOffsetSeconds,
-        clockSkewSeconds: place.clockSkewSeconds,
-        timestamp: place.timestamp,
-      );
-
-  /// Returns [source] forecast fields with identity/location from [target].
-  ///
-  /// When [source] soft-failed air quality, keeps AQI/pollutant series from
-  /// [target] so a refresh does not wipe a previously good AQ cache.
-  static SavedPlace mergeSavedPlaceForecast(
-    SavedPlace target,
-    SavedPlace source,
-  ) {
-    final merged = SavedPlace.fromForecast(
-      forecastFromSavedPlace(source),
-      lat: target.lat,
-      lon: target.lon,
-      city: target.city,
-      district: target.district,
-    ).copyWith(id: target.id, index: target.index);
-    return AqiSeries.preservePlace(merged, target);
-  }
+      place.toForecast();
 }

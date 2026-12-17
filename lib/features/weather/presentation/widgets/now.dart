@@ -39,7 +39,12 @@ class Now extends ConsumerWidget {
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
-    final settings = ref.watch(settingsProvider);
+    ref.watch(
+      settingsProvider.select(
+        (s) => (s.largeElement, s.degrees, s.roundDegree, s.timeformat),
+      ),
+    );
+    final settings = ref.read(settingsProvider);
     final statusWeather = ref.watch(statusWeatherProvider);
     final statusData = StatusData(settings: settings);
 

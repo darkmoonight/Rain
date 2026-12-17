@@ -147,23 +147,28 @@ mixin _MainWeatherLocationOps on _MainWeatherNotifierCore {
   @override
   Future<void> _fetchFromGps({bool createCitiesCard = false}) async {
     if (!ref.mounted || _queue.isCancelled) return;
-    final place = await ref
-        .read(locationServiceProvider)
-        .getCurrentPlace(resolveLabels: _reverseGeocodeLabels);
-    if (!ref.mounted || _queue.isCancelled) return;
-    if (place == null) {
-      _emitUserMessage('location_not_found');
+    try {
+      final place = await ref
+          .read(locationServiceProvider)
+          .getCurrentPlace(resolveLabels: _reverseGeocodeLabels);
+      if (!ref.mounted || _queue.isCancelled) return;
+      if (place == null) {
+        _emitUserMessage('location_not_found');
+        await _readCacheImpl();
+        return;
+      }
+      await _fetchAndSave(
+        place.lat,
+        place.lon,
+        place.district,
+        place.city,
+        syncCities: true,
+        createCitiesCard: createCitiesCard,
+      );
+    } on LocationPermissionFailure catch (e) {
+      if (ref.mounted) _emitUserMessage(e.messageKey, isError: true);
       await _readCacheImpl();
-      return;
     }
-    await _fetchAndSave(
-      place.lat,
-      place.lon,
-      place.district,
-      place.city,
-      syncCities: true,
-      createCitiesCard: createCitiesCard,
-    );
   }
 
   Future<({String city, String district})?> _reverseGeocodeLabels(

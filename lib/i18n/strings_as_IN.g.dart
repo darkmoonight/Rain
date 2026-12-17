@@ -361,6 +361,10 @@ class TranslationsAsIn extends Translations with BaseTranslations<AppLocale, Tra
 	@override String get notification_channel_forecast_sound_desc => 'শব্দসহ বতৰৰ সতৰ্কবাণী';
 	@override String get notification_channel_persistent => 'বৰ্তমানৰ বতৰ';
 	@override String get notification_channel_persistent_desc => 'ষ্টেটাছ বাৰত বৰ্তমানৰ বতৰ';
+	@override String get edit_details => 'বিৱৰণ সম্পাদনা কৰক';
+	@override String get drop_pin_hint => 'বিচাৰক বা মানচিত্ৰত দীঘলকৈ টিপক';
+	@override String get location_permission_denied => 'অৱস্থানৰ অনুমতি প্ৰত্যাখ্যান';
+	@override String get location_permission_denied_forever => 'অৱস্থানৰ অনুমতি স্থায়ীভাৱে প্ৰত্যাখ্যান। ছেটিংছত সক্ষম কৰক।';
 }
 
 /// The flat map containing all translations for locale <as-IN>.
@@ -693,6 +697,10 @@ extension on TranslationsAsIn {
 			'notification_channel_forecast_sound_desc' => 'শব্দসহ বতৰৰ সতৰ্কবাণী',
 			'notification_channel_persistent' => 'বৰ্তমানৰ বতৰ',
 			'notification_channel_persistent_desc' => 'ষ্টেটাছ বাৰত বৰ্তমানৰ বতৰ',
+			'edit_details' => 'বিৱৰণ সম্পাদনা কৰক',
+			'drop_pin_hint' => 'বিচাৰক বা মানচিত্ৰত দীঘলকৈ টিপক',
+			'location_permission_denied' => 'অৱস্থানৰ অনুমতি প্ৰত্যাখ্যান',
+			'location_permission_denied_forever' => 'অৱস্থানৰ অনুমতি স্থায়ীভাৱে প্ৰত্যাখ্যান। ছেটিংছত সক্ষম কৰক।',
 			_ => null,
 		};
 	}

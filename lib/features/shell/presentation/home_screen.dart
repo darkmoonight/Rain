@@ -76,16 +76,18 @@ class _HomeScreenState extends ConsumerState<HomeScreen>
     ) {
       if (!mounted) return;
       if (!ref.read(settingsProvider).persistentNotification) return;
-      ref
-          .read(mainWeatherNotifierProvider.notifier)
-          .refreshPersistentNotification();
+      unawaited(
+        ref
+            .read(mainWeatherNotifierProvider.notifier)
+            .refreshPersistentNotification(),
+      );
     });
   }
 
   @override
   void didChangeAppLifecycleState(AppLifecycleState state) {
     if (state == AppLifecycleState.resumed) {
-      ref.read(citiesNotifierProvider.notifier).refreshIfStale();
+      unawaited(ref.read(citiesNotifierProvider.notifier).refreshIfStale());
       unawaited(ref.read(mainWeatherNotifierProvider.notifier).onAppResumed());
     }
   }
@@ -122,7 +124,7 @@ class _HomeScreenState extends ConsumerState<HomeScreen>
 
   Future<void> _checkGeoPlace() async {
     final hasCache = await ref
-        .read(weatherRepositoryProvider)
+        .read(mainWeatherNotifierProvider.notifier)
         .hasLocationCache();
     if (mounted) setState(() => _hasGeoPlace = hasCache);
   }
@@ -215,9 +217,6 @@ class _HomeScreenState extends ConsumerState<HomeScreen>
                       setState(() => tabIndex = index);
                       tabController.animateTo(index);
                     },
-                    // Compact rail width cannot fit selected labels ("Cities"
-                    // wraps to Cit/ies). Icons-only; destination labels still
-                    // provide semantics / tooltips.
                     labelType: NavigationRailLabelType.none,
                     destinations: _railDestinations(shellSettings.hideMap),
                   ),

@@ -49,11 +49,7 @@ void main() {
     tester,
   ) async {
     const card = SavedPlace(
-      time: [
-        '2026-06-05T12:00',
-        '2026-06-05T13:00',
-        '2026-06-05T14:00',
-      ],
+      time: ['2026-06-05T12:00', '2026-06-05T13:00', '2026-06-05T14:00'],
       europeanAqi: [26, null, null],
       usAqi: [45, null, null],
       pm25: [11, null, null],
@@ -84,10 +80,7 @@ void main() {
   });
 
   testWidgets('AirQualityCard shrinks when AQI is missing', (tester) async {
-    const card = SavedPlace(
-      time: ['2026-06-05T12:00'],
-      europeanAqi: null,
-    );
+    const card = SavedPlace(time: ['2026-06-05T12:00'], europeanAqi: null);
 
     await tester.pumpWidget(
       const MaterialApp(
@@ -115,7 +108,10 @@ void main() {
     final europeanAqi = List<double?>.filled(20, null);
     europeanAqi[0] = 26;
     final card = SavedPlace(
-      time: List.generate(20, (i) => '2026-06-05T${i.toString().padLeft(2, '0')}:00'),
+      time: List.generate(
+        20,
+        (i) => '2026-06-05T${i.toString().padLeft(2, '0')}:00',
+      ),
       europeanAqi: europeanAqi,
       usAqi: List<double?>.filled(20, null),
       pm25: List<double?>.filled(20, null)..[0] = 11,

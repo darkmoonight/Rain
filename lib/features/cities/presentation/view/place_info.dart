@@ -53,6 +53,11 @@ class _PlaceInfoState extends ConsumerState<PlaceInfo> {
       final card = _resolveCard(ref.read(citiesNotifierProvider));
       if (card != null) _refreshTimeIndices(card, scrollToHour: false);
     });
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      if (!mounted) return;
+      final card = _resolveCard(ref.read(citiesNotifierProvider));
+      if (card != null) _syncTimeFor(card);
+    });
   }
 
   @override
@@ -201,14 +206,28 @@ class _PlaceInfoState extends ConsumerState<PlaceInfo> {
   /// Builds the weather detail scaffold with refresh and edit actions.
   @override
   Widget build(BuildContext context) {
-    final cities = ref.watch(citiesNotifierProvider);
+    final cities = ref.watch(
+      citiesNotifierProvider.select(
+        (s) => (cards: s.cards, isLoading: s.isLoading, loadError: s.loadError),
+      ),
+    );
     // Rebuild when main cache identity changes (used by _resolveCard fallback).
     ref.watch(
       mainWeatherNotifierProvider.select(
         (s) => (s.isLoading, s.location.lat, s.location.lon, s.hourOfDay),
       ),
     );
-    final card = _resolveCard(cities);
+    final citiesState = CitiesState(
+      cards: cities.cards,
+      isLoading: cities.isLoading,
+      loadError: cities.loadError,
+    );
+    final card = _resolveCard(citiesState);
+
+    ref.listen(citiesNotifierProvider.select((s) => s.cards), (_, _) {
+      final next = _resolveCard(ref.read(citiesNotifierProvider));
+      if (next != null) _syncTimeFor(next);
+    });
 
     // Missing id: spinner while loading, load error on failure, not-found otherwise.
     if (card == null) {
@@ -224,9 +243,7 @@ class _PlaceInfoState extends ConsumerState<PlaceInfo> {
       );
     }
 
-    _syncTimeFor(card);
-
-    final persisted = _isPersistedCity(cities, card);
+    final persisted = _isPersistedCity(citiesState, card);
 
     return RefreshIndicator(
       onRefresh: () async {
@@ -267,10 +284,7 @@ class _PlaceInfoState extends ConsumerState<PlaceInfo> {
         ),
         body: SafeArea(
           child: ResponsiveCenter(
-            maxWidth: ResponsiveUtils.isDesktop(context) ||
-                    ResponsiveUtils.preferLandscapeSplit(context)
-                ? ResponsiveUtils.desktopMaxContentWidth
-                : null,
+            maxWidth: ResponsiveUtils.getWeatherContentMaxWidth(context),
             child: Padding(
               padding: EdgeInsets.symmetric(
                 horizontal: ResponsiveUtils.getWeatherPagePadding(context),

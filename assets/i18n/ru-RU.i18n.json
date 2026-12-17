@@ -322,5 +322,7 @@
   "notificationChannelPersistent": "Погода сейчас",
   "notificationChannelPersistentDesc": "Текущая погода в строке состояния",
   "editDetails": "Изменить данные",
-  "dropPinHint": "Найдите город или зажмите карту"
+  "dropPinHint": "Найдите город или зажмите карту",
+  "location_permission_denied": "Нет доступа к геолокации",
+  "location_permission_denied_forever": "Геолокация запрещена навсегда. Разрешите доступ в настройках."
 }

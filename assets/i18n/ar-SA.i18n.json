@@ -320,5 +320,9 @@
   "notificationChannelForecastSound": "توقعات Rain (صوت)",
   "notificationChannelForecastSoundDesc": "تنبيهات الطقس مع صوت",
   "notificationChannelPersistent": "الطقس الحالي",
-  "notificationChannelPersistentDesc": "الطقس الحالي في شريط الحالة"
+  "notificationChannelPersistentDesc": "الطقس الحالي في شريط الحالة",
+  "editDetails": "تعديل التفاصيل",
+  "dropPinHint": "ابحث أو اضغط مطولاً على الخريطة",
+  "location_permission_denied": "تم رفض إذن الموقع",
+  "location_permission_denied_forever": "تم رفض إذن الموقع نهائياً. فعّله من الإعدادات."
 }

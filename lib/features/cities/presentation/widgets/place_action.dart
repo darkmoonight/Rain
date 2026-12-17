@@ -245,7 +245,7 @@ class _PlaceActionState extends ConsumerState<PlaceAction>
       height: 4,
       decoration: BoxDecoration(
         color: colorScheme.onSurfaceVariant.withValues(alpha: 0.4),
-        borderRadius: BorderRadius.circular(2),
+        borderRadius: const BorderRadius.all(Radius.circular(2)),
       ),
     );
   }
@@ -345,9 +345,7 @@ class _PlaceActionState extends ConsumerState<PlaceAction>
                         height: 16,
                         child: CircularProgressIndicator(
                           strokeWidth: 2,
-                          valueColor: AlwaysStoppedAnimation<Color>(
-                            colorScheme.onPrimary,
-                          ),
+                          color: colorScheme.onPrimary,
                         ),
                       )
                     : Row(

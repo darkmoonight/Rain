@@ -320,5 +320,9 @@
   "notificationChannelForecastSound": "Rain முன்னறிவிப்பு (ஒலி)",
   "notificationChannelForecastSoundDesc": "ஒலியுடன் வானிலை எச்சரிக்கைகள்",
   "notificationChannelPersistent": "தற்போதைய வானிலை",
-  "notificationChannelPersistentDesc": "நிலைப்பட்டியில் தற்போதைய வானிலை"
+  "notificationChannelPersistentDesc": "நிலைப்பட்டியில் தற்போதைய வானிலை",
+  "editDetails": "விவரங்களைத் திருத்து",
+  "dropPinHint": "தேடுங்கள் அல்லது வரைபடத்தை நீண்ட நேரம் அழுத்துங்கள்",
+  "location_permission_denied": "இட அனுமதி மறுக்கப்பட்டது",
+  "location_permission_denied_forever": "இட அனுமதி நிரந்தரமாக மறுக்கப்பட்டது. அமைப்புகளில் அனுமதிக்கவும்."
 }

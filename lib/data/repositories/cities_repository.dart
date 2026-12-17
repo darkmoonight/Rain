@@ -122,7 +122,7 @@ class IsarCitiesRepository implements CitiesRepository {
     SavedPlace oldPlace,
     SavedPlace updated,
   ) async {
-    final merged = DomainMapper.mergeSavedPlaceForecast(oldPlace, updated);
+    final merged = oldPlace.mergeForecast(updated);
     return updateCard(merged);
   }
 

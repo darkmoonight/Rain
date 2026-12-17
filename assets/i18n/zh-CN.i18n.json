@@ -320,5 +320,9 @@
   "notificationChannelForecastSound": "Rain 预报（声音）",
   "notificationChannelForecastSoundDesc": "带声音的天气预报提醒",
   "notificationChannelPersistent": "当前天气",
-  "notificationChannelPersistentDesc": "状态栏中的当前天气"
+  "notificationChannelPersistentDesc": "状态栏中的当前天气",
+  "editDetails": "编辑详情",
+  "dropPinHint": "搜索或长按地图",
+  "location_permission_denied": "已拒绝位置权限",
+  "location_permission_denied_forever": "位置权限已被永久拒绝。请在设置中开启。"
 }

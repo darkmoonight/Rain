@@ -57,9 +57,7 @@ class WeatherRemoteDatasource {
     final aqFuture = _airQuality.fetchAirQuality(lat, lon);
     final weatherResponse = await weatherFuture;
     var aqData = await aqFuture;
-    if (aqData == null) {
-      aqData = await _airQuality.fetchAirQuality(lat, lon);
-    }
+    aqData ??= await _airQuality.fetchAirQuality(lat, lon);
     final serverUtc = parseHttpDate(weatherResponse.headers.value('date'));
     final skew = serverUtc == null ? 0 : clockSkewSeconds(serverUtc);
     final weatherJson = asJsonMap(weatherResponse.data);

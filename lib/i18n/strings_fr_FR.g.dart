@@ -361,6 +361,10 @@ class TranslationsFrFr extends Translations with BaseTranslations<AppLocale, Tra
 	@override String get notification_channel_forecast_sound_desc => 'Alertes météo avec son';
 	@override String get notification_channel_persistent => 'Météo actuelle';
 	@override String get notification_channel_persistent_desc => 'Météo actuelle dans la barre d’état';
+	@override String get edit_details => 'Modifier les détails';
+	@override String get drop_pin_hint => 'Cherchez ou appuyez longuement sur la carte';
+	@override String get location_permission_denied => 'Autorisation de localisation refusée';
+	@override String get location_permission_denied_forever => 'Autorisation de localisation refusée définitivement. Activez-la dans les réglages.';
 }
 
 /// The flat map containing all translations for locale <fr-FR>.
@@ -693,6 +697,10 @@ extension on TranslationsFrFr {
 			'notification_channel_forecast_sound_desc' => 'Alertes météo avec son',
 			'notification_channel_persistent' => 'Météo actuelle',
 			'notification_channel_persistent_desc' => 'Météo actuelle dans la barre d’état',
+			'edit_details' => 'Modifier les détails',
+			'drop_pin_hint' => 'Cherchez ou appuyez longuement sur la carte',
+			'location_permission_denied' => 'Autorisation de localisation refusée',
+			'location_permission_denied_forever' => 'Autorisation de localisation refusée définitivement. Activez-la dans les réglages.',
 			_ => null,
 		};
 	}

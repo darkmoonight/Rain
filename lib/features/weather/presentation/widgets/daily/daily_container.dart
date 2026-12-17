@@ -41,7 +41,8 @@ class _DailyContainerState extends ConsumerState<DailyContainer> {
   @override
   Widget build(BuildContext context) {
     final locale = ref.watch(localeProvider);
-    final statusData = StatusData(settings: ref.watch(settingsProvider));
+    ref.watch(settingsProvider.select((s) => (s.degrees, s.roundDegree)));
+    final statusData = StatusData(settings: ref.read(settingsProvider));
     final labelLarge = Theme.of(context).textTheme.labelLarge;
     final weatherData = widget.weatherData;
     final previewDays =
@@ -114,14 +115,8 @@ class _DailyContainerState extends ConsumerState<DailyContainer> {
             flex: 3,
             child: _buildWeatherInfo(weatherData, index, labelLarge),
           ),
-          Flexible(
-            child: _buildTemperatureRange(
-              weatherData,
-              index,
-              statusData,
-              labelLarge,
-            ),
-          ),
+          const Gap(AppConstants.spacingS),
+          _buildTemperatureRange(weatherData, index, statusData, labelLarge),
         ],
       ),
     ),
@@ -183,7 +178,7 @@ class _DailyContainerState extends ConsumerState<DailyContainer> {
       text,
       style: labelLarge,
       maxLines: 1,
-      overflow: TextOverflow.ellipsis,
+      softWrap: false,
       textAlign: TextAlign.end,
     );
   }

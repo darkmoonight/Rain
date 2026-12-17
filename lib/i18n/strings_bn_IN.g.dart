@@ -361,6 +361,10 @@ class TranslationsBnIn extends Translations with BaseTranslations<AppLocale, Tra
 	@override String get notification_channel_forecast_sound_desc => 'শব্দসহ আবহাওয়ার সতর্কতা';
 	@override String get notification_channel_persistent => 'বর্তমান আবহাওয়া';
 	@override String get notification_channel_persistent_desc => 'স্ট্যাটাস বারে বর্তমান আবহাওয়া';
+	@override String get edit_details => 'বিস্তারিত সম্পাদনা';
+	@override String get drop_pin_hint => 'অনুসন্ধান করুন বা মানচিত্রে দীর্ঘক্ষণ চাপুন';
+	@override String get location_permission_denied => 'অবস্থানের অনুমতি প্রত্যাখ্যান';
+	@override String get location_permission_denied_forever => 'অবস্থানের অনুমতি স্থায়ীভাবে প্রত্যাখ্যান। সেটিংসে চালু করুন।';
 }
 
 /// The flat map containing all translations for locale <bn-IN>.
@@ -693,6 +697,10 @@ extension on TranslationsBnIn {
 			'notification_channel_forecast_sound_desc' => 'শব্দসহ আবহাওয়ার সতর্কতা',
 			'notification_channel_persistent' => 'বর্তমান আবহাওয়া',
 			'notification_channel_persistent_desc' => 'স্ট্যাটাস বারে বর্তমান আবহাওয়া',
+			'edit_details' => 'বিস্তারিত সম্পাদনা',
+			'drop_pin_hint' => 'অনুসন্ধান করুন বা মানচিত্রে দীর্ঘক্ষণ চাপুন',
+			'location_permission_denied' => 'অবস্থানের অনুমতি প্রত্যাখ্যান',
+			'location_permission_denied_forever' => 'অবস্থানের অনুমতি স্থায়ীভাবে প্রত্যাখ্যান। সেটিংসে চালু করুন।',
 			_ => null,
 		};
 	}

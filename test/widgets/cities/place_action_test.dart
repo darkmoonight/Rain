@@ -168,9 +168,7 @@ void main() {
 
       await pumpRainWidget(
         tester,
-        Scaffold(
-          body: PlaceAction(edit: true, card: completeSavedPlace()),
-        ),
+        Scaffold(body: PlaceAction(edit: true, card: completeSavedPlace())),
         bootstrap: ctx.bootstrap,
         overrides: [
           weatherRemoteDatasourceProvider.overrideWithValue(

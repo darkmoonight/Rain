@@ -320,5 +320,9 @@
   "notificationChannelForecastSound": "Pronóstico Rain (sonido)",
   "notificationChannelForecastSoundDesc": "Alertas del pronóstico con sonido",
   "notificationChannelPersistent": "Tiempo actual",
-  "notificationChannelPersistentDesc": "Tiempo actual en la barra de estado"
+  "notificationChannelPersistentDesc": "Tiempo actual en la barra de estado",
+  "editDetails": "Editar detalles",
+  "dropPinHint": "Busca o mantén pulsado el mapa",
+  "location_permission_denied": "Permiso de ubicación denegado",
+  "location_permission_denied_forever": "Permiso de ubicación denegado permanentemente. Actívalo en ajustes."
 }

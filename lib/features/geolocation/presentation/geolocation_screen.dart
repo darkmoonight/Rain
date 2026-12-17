@@ -2,7 +2,6 @@ import 'dart:ui';
 
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter_map/flutter_map.dart';
-import 'package:gap/gap.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:iconsax_plus/iconsax_plus.dart';
 import 'package:latlong2/latlong.dart';
@@ -10,18 +9,19 @@ import 'package:rain/core/utils/place_form_helpers.dart';
 import 'package:rain/core/utils/responsive_utils.dart';
 import 'package:rain/core/utils/url_launcher_util.dart';
 import 'package:rain/core/widgets/city_search_field.dart';
-import 'package:rain/core/widgets/map_tiles.dart';
 import 'package:rain/core/widgets/place_form_fields.dart';
 import 'package:rain/domain/entities/city_search_result.dart';
 import 'package:rain/core/constants/app_constants.dart';
 import 'package:rain/core/di/providers.dart';
+import 'package:rain/core/services/location_permission_failure.dart';
 import 'package:rain/core/utils/debug_log.dart';
 import 'package:rain/core/navigation/app_routes.dart';
+import 'package:rain/features/geolocation/presentation/widgets/geolocation_confirm_sheet.dart';
+import 'package:rain/features/geolocation/presentation/widgets/geolocation_map_pane.dart';
 import 'package:rain/i18n/tr.dart';
 import 'package:go_router/go_router.dart';
 import 'package:rain/core/theme/theme_text.dart';
 import 'package:rain/core/widgets/app_back_button.dart';
-import 'package:rain/core/widgets/button.dart';
 import 'package:rain/core/widgets/confirmation_dialog.dart';
 import 'package:rain/core/utils/navigation_helper.dart';
 import 'package:rain/core/utils/show_snack_bar.dart';
@@ -174,54 +174,6 @@ class _SelectGeolocationState extends ConsumerState<SelectGeolocation> {
     _moveCameraTo(point, zoom: AppConstants.mapDefaultZoom);
   }
 
-  Widget _buildMap() {
-    final isDark = Theme.of(context).brightness == Brightness.dark;
-    final point = _selectedPoint;
-    return FlutterMap(
-      mapController: mapController,
-      options: MapOptions(
-        backgroundColor: Theme.of(context).colorScheme.surface,
-        initialCenter: const LatLng(
-          AppConstants.mapInitialCenterLat,
-          AppConstants.mapInitialCenterLon,
-        ),
-        initialZoom: AppConstants.mapInitialZoom,
-        interactionOptions: const InteractionOptions(
-          flags: InteractiveFlag.all & ~InteractiveFlag.rotate,
-        ),
-        cameraConstraint: CameraConstraint.contain(
-          bounds: LatLngBounds(
-            const LatLng(-90, -180),
-            const LatLng(90, 180),
-          ),
-        ),
-        onLongPress: (tapPosition, point) =>
-            fillMap(point.latitude, point.longitude),
-      ),
-      children: [
-        buildRainMapDarkModeFilter(
-          isDark: isDark,
-          child: buildRainMapTileLayer(),
-        ),
-        if (point != null)
-          MarkerLayer(
-            markers: [
-              Marker(
-                point: point,
-                width: 40,
-                height: 40,
-                child: Icon(
-                  IconsaxPlusBold.location,
-                  color: Theme.of(context).colorScheme.primary,
-                  size: 36,
-                ),
-              ),
-            ],
-          ),
-      ],
-    );
-  }
-
   Widget _buildSearchBar() {
     return Material(
       elevation: AppConstants.elevationMedium,
@@ -300,7 +252,7 @@ class _SelectGeolocationState extends ConsumerState<SelectGeolocation> {
           .read(locationServiceProvider)
           .getCurrentPlace(
             resolveLabels: (lat, lon) => ref
-                .read(weatherRepositoryProvider)
+                .read(mainWeatherNotifierProvider.notifier)
                 .reverseGeocode(
                   lat,
                   lon,
@@ -317,6 +269,8 @@ class _SelectGeolocationState extends ConsumerState<SelectGeolocation> {
         'city': place.city,
         'district': place.district,
       });
+    } on LocationPermissionFailure catch (e) {
+      if (mounted) showSnackBar(e.messageKey.tr, isError: true);
     } catch (e, st) {
       debugLogError('SelectGeolocation._handleLocationButtonPress', e, st);
       if (mounted) showSnackBar('no_location'.tr, isError: true);
@@ -335,15 +289,6 @@ class _SelectGeolocationState extends ConsumerState<SelectGeolocation> {
       onConfirm: () => ref.read(locationServiceProvider).openLocationSettings(),
     );
   }
-
-  Widget _buildSubmitButton() => Padding(
-    padding: const EdgeInsets.fromLTRB(_pad, 0, _pad, 12),
-    child: MyTextButton(
-      text: 'done'.tr,
-      isLoading: _isSubmitting,
-      onPressed: _handleSubmit,
-    ),
-  );
 
   String get _confirmTitle {
     final city = _controllerCity.text.trim();
@@ -367,140 +312,6 @@ class _SelectGeolocationState extends ConsumerState<SelectGeolocation> {
     return parts.join(' · ');
   }
 
-  Widget _buildPlaceSection() {
-    final fields = PlaceFormFields(
-      latitudeController: _controllerLat,
-      longitudeController: _controllerLon,
-      cityController: _controllerCity,
-      districtController: _controllerDistrict,
-      fieldMargin: const EdgeInsets.only(top: 4),
-      fieldSpacing: 4,
-      horizontalPadding: 0,
-    );
-
-    if (!_isShortHeight) {
-      return Padding(
-        padding: const EdgeInsets.fromLTRB(_pad, 4, _pad, 4),
-        child: fields,
-      );
-    }
-
-    return Theme(
-      data: Theme.of(context).copyWith(dividerColor: Colors.transparent),
-      child: ExpansionTile(
-        key: ValueKey(_editDetailsExpanded),
-        maintainState: true,
-        initiallyExpanded: _editDetailsExpanded,
-        onExpansionChanged: (expanded) {
-          if (expanded == _editDetailsExpanded) return;
-          setState(() => _editDetailsExpanded = expanded);
-        },
-        tilePadding: const EdgeInsets.symmetric(horizontal: _pad),
-        childrenPadding: const EdgeInsets.fromLTRB(_pad, 0, _pad, 4),
-        title: Text(
-          'editDetails'.tr,
-          style: Theme.of(context).textTheme.labelLarge,
-        ),
-        children: [fields],
-      ),
-    );
-  }
-
-  List<Widget> _confirmSheetChildren(ColorScheme scheme) {
-    final titleStyle = Theme.of(context).textTheme.titleLarge?.copyWith(
-      fontWeight: FontWeight.w600,
-    );
-    final subtitleStyle = Theme.of(context).textTheme.bodyMedium?.copyWith(
-      color: scheme.onSurfaceVariant,
-    );
-
-    return [
-      const Gap(6),
-      Center(
-        child: Container(
-          width: 32,
-          height: 4,
-          decoration: BoxDecoration(
-            color: scheme.onSurfaceVariant.withValues(alpha: 0.35),
-            borderRadius: BorderRadius.circular(2),
-          ),
-        ),
-      ),
-      Padding(
-        padding: const EdgeInsets.fromLTRB(_pad, 10, _pad, 0),
-        child: Center(
-          child: Text(
-            _confirmTitle,
-            style: titleStyle,
-            textAlign: TextAlign.center,
-          ),
-        ),
-      ),
-      if (_confirmSubtitle.isNotEmpty)
-        Padding(
-          padding: const EdgeInsets.fromLTRB(_pad, 2, _pad, 0),
-          child: Center(
-            child: Text(
-              _confirmSubtitle,
-              style: subtitleStyle,
-              textAlign: TextAlign.center,
-            ),
-          ),
-        ),
-      _buildPlaceSection(),
-    ];
-  }
-
-  Widget _buildConfirmCard({required double maxHeight}) {
-    final scheme = Theme.of(context).colorScheme;
-    final short = _isShortHeight;
-    final children = _confirmSheetChildren(scheme);
-    final done = _buildSubmitButton();
-
-    final Widget body;
-    if (short) {
-      final scrollMax = (maxHeight - _submitReserve).clamp(0.0, maxHeight);
-      body = Column(
-        mainAxisSize: MainAxisSize.min,
-        crossAxisAlignment: CrossAxisAlignment.stretch,
-        children: [
-          ClipRect(
-            child: ConstrainedBox(
-              constraints: BoxConstraints(maxHeight: scrollMax),
-              child: ListView(
-                shrinkWrap: true,
-                padding: EdgeInsets.zero,
-                children: children,
-              ),
-            ),
-          ),
-          done,
-        ],
-      );
-    } else {
-      body = ListView(
-        shrinkWrap: true,
-        padding: EdgeInsets.zero,
-        children: [...children, done],
-      );
-    }
-
-    return Material(
-      elevation: AppConstants.elevationMedium,
-      color: scheme.surface,
-      borderRadius: _isWideChrome
-          ? BorderRadius.circular(AppConstants.borderRadiusLarge)
-          : const BorderRadius.vertical(
-              top: Radius.circular(AppConstants.borderRadiusLarge),
-            ),
-      clipBehavior: Clip.antiAlias,
-      child: ConstrainedBox(
-        constraints: BoxConstraints(maxHeight: maxHeight),
-        child: body,
-      ),
-    );
-  }
-
   Widget _constrainChrome(Widget child, {required Alignment alignment}) {
     if (!_isWideChrome) return child;
     return Align(
@@ -519,11 +330,13 @@ class _SelectGeolocationState extends ConsumerState<SelectGeolocation> {
     final fraction = !_isShortHeight
         ? _sheetTallFraction
         : _editDetailsExpanded
-            ? _sheetShortExpandedFraction
-            : _sheetShortCollapsedFraction;
+        ? _sheetShortExpandedFraction
+        : _sheetShortCollapsedFraction;
     final fractionCap = constraints.maxHeight * fraction;
-    return (available < fractionCap ? available : fractionCap)
-        .clamp(0.0, double.infinity);
+    return (available < fractionCap ? available : fractionCap).clamp(
+      0.0,
+      double.infinity,
+    );
   }
 
   Widget _buildBody() {
@@ -533,7 +346,13 @@ class _SelectGeolocationState extends ConsumerState<SelectGeolocation> {
         final maxConfirmHeight = _confirmMaxHeight(constraints, wide: wide);
         return Stack(
           children: [
-            Positioned.fill(child: _buildMap()),
+            Positioned.fill(
+              child: GeolocationMapPane(
+                mapController: mapController,
+                selectedPoint: _selectedPoint,
+                onLongPress: fillMap,
+              ),
+            ),
             Positioned(
               left: _pad,
               bottom: _attributionBottomClearance,
@@ -553,7 +372,25 @@ class _SelectGeolocationState extends ConsumerState<SelectGeolocation> {
               right: wide ? _pad : 0,
               bottom: wide ? _pad : 0,
               child: _constrainChrome(
-                _buildConfirmCard(maxHeight: maxConfirmHeight),
+                GeolocationConfirmSheet(
+                  maxHeight: maxConfirmHeight,
+                  pad: _pad,
+                  submitReserve: _submitReserve,
+                  isWideChrome: wide,
+                  isShortHeight: _isShortHeight,
+                  editDetailsExpanded: _editDetailsExpanded,
+                  onEditDetailsExpandedChanged: (expanded) {
+                    setState(() => _editDetailsExpanded = expanded);
+                  },
+                  title: _confirmTitle,
+                  subtitle: _confirmSubtitle,
+                  latitudeController: _controllerLat,
+                  longitudeController: _controllerLon,
+                  cityController: _controllerCity,
+                  districtController: _controllerDistrict,
+                  isSubmitting: _isSubmitting,
+                  onSubmit: _handleSubmit,
+                ),
                 alignment: Alignment.bottomCenter,
               ),
             ),

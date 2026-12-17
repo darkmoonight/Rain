@@ -28,7 +28,10 @@ class Hourly extends ConsumerWidget {
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final statusWeather = ref.watch(statusWeatherProvider);
-    final statusData = StatusData(settings: ref.watch(settingsProvider));
+    ref.watch(
+      settingsProvider.select((s) => (s.degrees, s.roundDegree, s.timeformat)),
+    );
+    final statusData = StatusData(settings: ref.read(settingsProvider));
     final locale = ref.watch(localeProvider);
     final textTheme = Theme.of(context).textTheme;
 

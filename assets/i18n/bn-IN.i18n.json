@@ -320,5 +320,9 @@
   "notificationChannelForecastSound": "Rain পূর্বাভাস (শব্দ)",
   "notificationChannelForecastSoundDesc": "শব্দসহ আবহাওয়ার সতর্কতা",
   "notificationChannelPersistent": "বর্তমান আবহাওয়া",
-  "notificationChannelPersistentDesc": "স্ট্যাটাস বারে বর্তমান আবহাওয়া"
+  "notificationChannelPersistentDesc": "স্ট্যাটাস বারে বর্তমান আবহাওয়া",
+  "editDetails": "বিস্তারিত সম্পাদনা",
+  "dropPinHint": "অনুসন্ধান করুন বা মানচিত্রে দীর্ঘক্ষণ চাপুন",
+  "location_permission_denied": "অবস্থানের অনুমতি প্রত্যাখ্যান",
+  "location_permission_denied_forever": "অবস্থানের অনুমতি স্থায়ীভাবে প্রত্যাখ্যান। সেটিংসে চালু করুন।"
 }

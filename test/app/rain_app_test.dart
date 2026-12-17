@@ -11,13 +11,13 @@ void main() {
     ctx = await createTestBootstrap();
   });
 
-  group('AppSettingsNotifier.update', () {
+  group('SettingsNotifier.update', () {
     test('persists settings through provider', () async {
       final container = createTestContainer(bootstrap: ctx.bootstrap);
       addTearDown(container.dispose);
 
       await container
-          .read(appSettingsProvider.notifier)
+          .read(settingsProvider.notifier)
           .update(roundDegree: true, largeElement: true);
 
       final state = container.read(appSettingsProvider);
@@ -30,9 +30,12 @@ void main() {
 
   group('themeModeProvider', () {
     test('applies dark theme from settings', () async {
-      ctx.bootstrap.settings.theme = 'dark';
       final container = createTestContainer(bootstrap: ctx.bootstrap);
       addTearDown(container.dispose);
+
+      await container
+          .read(settingsProvider.notifier)
+          .apply((s) => s.copyWith(theme: 'dark'));
 
       expect(container.read(themeModeProvider), ThemeMode.dark);
     });

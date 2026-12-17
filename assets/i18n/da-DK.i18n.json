@@ -320,5 +320,9 @@
   "notificationChannelForecastSound": "Rain-vejrudsigt (lyd)",
   "notificationChannelForecastSoundDesc": "Vejrudsigtsalarmer med lyd",
   "notificationChannelPersistent": "Aktuelt vejr",
-  "notificationChannelPersistentDesc": "Aktuelt vejr i statuslinjen"
+  "notificationChannelPersistentDesc": "Aktuelt vejr i statuslinjen",
+  "editDetails": "Rediger detaljer",
+  "dropPinHint": "Søg eller tryk længe på kortet",
+  "location_permission_denied": "Placeringstilladelse nægtet",
+  "location_permission_denied_forever": "Placeringstilladelse permanent nægtet. Tillad i indstillinger."
 }

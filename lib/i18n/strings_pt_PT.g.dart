@@ -361,6 +361,10 @@ class TranslationsPtPt extends Translations with BaseTranslations<AppLocale, Tra
 	@override String get notification_channel_forecast_sound_desc => 'Alertas de previsão com som';
 	@override String get notification_channel_persistent => 'Tempo atual';
 	@override String get notification_channel_persistent_desc => 'Tempo atual na barra de estado';
+	@override String get edit_details => 'Editar detalhes';
+	@override String get drop_pin_hint => 'Pesquise ou prima longamente o mapa';
+	@override String get location_permission_denied => 'Permissão de localização negada';
+	@override String get location_permission_denied_forever => 'Permissão de localização negada permanentemente. Ative nas definições.';
 }
 
 /// The flat map containing all translations for locale <pt-PT>.
@@ -693,6 +697,10 @@ extension on TranslationsPtPt {
 			'notification_channel_forecast_sound_desc' => 'Alertas de previsão com som',
 			'notification_channel_persistent' => 'Tempo atual',
 			'notification_channel_persistent_desc' => 'Tempo atual na barra de estado',
+			'edit_details' => 'Editar detalhes',
+			'drop_pin_hint' => 'Pesquise ou prima longamente o mapa',
+			'location_permission_denied' => 'Permissão de localização negada',
+			'location_permission_denied_forever' => 'Permissão de localização negada permanentemente. Ative nas definições.',
 			_ => null,
 		};
 	}

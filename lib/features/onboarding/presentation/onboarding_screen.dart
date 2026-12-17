@@ -196,9 +196,9 @@ class _OnBoardingState extends ConsumerState<OnBoarding> {
             onPressed: _isLastPage ? _completeOnboarding : _goToNextPage,
             style: FilledButton.styleFrom(
               minimumSize: const Size.fromHeight(56),
-              shape: RoundedRectangleBorder(
-                borderRadius: BorderRadius.circular(
-                  AppConstants.borderRadiusLarge,
+              shape: const RoundedRectangleBorder(
+                borderRadius: BorderRadius.all(
+                  Radius.circular(AppConstants.borderRadiusLarge),
                 ),
               ),
             ),
@@ -239,7 +239,7 @@ class DotIndicator extends StatelessWidget {
       width: isActive ? 24.0 : 8.0,
       decoration: BoxDecoration(
         color: _getDotColor(colorScheme),
-        borderRadius: BorderRadius.circular(4.0),
+        borderRadius: const BorderRadius.all(Radius.circular(4)),
       ),
     );
   }
@@ -341,7 +341,9 @@ class _OnboardingCopy extends StatelessWidget {
         ),
         SizedBox(height: padding * 1.6),
         ConstrainedBox(
-          constraints: BoxConstraints(maxWidth: isMobile ? 320.0 : 400.0),
+          constraints: isMobile
+              ? const BoxConstraints(maxWidth: 320)
+              : const BoxConstraints(maxWidth: 400),
           child: Text(
             data.description,
             style: textTheme.bodyLarge?.copyWith(

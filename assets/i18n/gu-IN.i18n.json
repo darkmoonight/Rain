@@ -320,5 +320,9 @@
   "notificationChannelForecastSound": "Rain આગાહી (અવાજ)",
   "notificationChannelForecastSoundDesc": "અવાજ સાથે હવામાન ચેતવણીઓ",
   "notificationChannelPersistent": "વર્તમાન હવામાન",
-  "notificationChannelPersistentDesc": "સ્ટેટસ બારમાં વર્તમાન હવામાન"
+  "notificationChannelPersistentDesc": "સ્ટેટસ બારમાં વર્તમાન હવામાન",
+  "editDetails": "વિગતો સંપાદિત કરો",
+  "dropPinHint": "શોધો અથવા નકશા પર લાંબા સમય સુધી દબાવો",
+  "location_permission_denied": "સ્થાન પરવાનગી નકારી",
+  "location_permission_denied_forever": "સ્થાન પરવાનગી કાયમી રીતે નકારી. સેટિંગ્સમાં મંજૂરી આપો."
 }

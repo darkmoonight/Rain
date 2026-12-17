@@ -137,7 +137,20 @@ class DescContainer extends ConsumerWidget {
   /// Builds the expandable grid of available hourly or daily weather metrics.
   @override
   Widget build(BuildContext context, WidgetRef ref) {
-    final settings = ref.watch(settingsProvider);
+    ref.watch(
+      settingsProvider.select(
+        (s) => (
+          s.degrees,
+          s.roundDegree,
+          s.measurements,
+          s.wind,
+          s.pressure,
+          s.weatherIconTheme,
+          s.hideWeatherCharts,
+        ),
+      ),
+    );
+    final settings = ref.read(settingsProvider);
     final statusData = StatusData(settings: settings);
     final metrics = DescMetricsCatalog.build(
       input: DescMetricsInput(
@@ -183,9 +196,10 @@ class DescContainer extends ConsumerWidget {
           child: LayoutBuilder(
             builder: (context, constraints) {
               final spacing = AppConstants.descGridSpacing;
-              final crossAxisCount = ResponsiveUtils.weatherVariablesCrossAxisCount(
-                constraints.maxWidth,
-              );
+              final crossAxisCount =
+                  ResponsiveUtils.weatherVariablesCrossAxisCount(
+                    constraints.maxWidth,
+                  );
 
               return GridView.builder(
                 shrinkWrap: true,

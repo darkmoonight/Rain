@@ -361,6 +361,10 @@ class TranslationsZhTw extends Translations with BaseTranslations<AppLocale, Tra
 	@override String get notification_channel_forecast_sound_desc => '有聲音的天氣預報提醒';
 	@override String get notification_channel_persistent => '目前天氣';
 	@override String get notification_channel_persistent_desc => '狀態列中的目前天氣';
+	@override String get edit_details => '編輯詳細資料';
+	@override String get drop_pin_hint => '搜尋或長按地圖';
+	@override String get location_permission_denied => '已拒絕位置權限';
+	@override String get location_permission_denied_forever => '位置權限已被永久拒絕。請在設定中開啟。';
 }
 
 /// The flat map containing all translations for locale <zh-TW>.
@@ -693,6 +697,10 @@ extension on TranslationsZhTw {
 			'notification_channel_forecast_sound_desc' => '有聲音的天氣預報提醒',
 			'notification_channel_persistent' => '目前天氣',
 			'notification_channel_persistent_desc' => '狀態列中的目前天氣',
+			'edit_details' => '編輯詳細資料',
+			'drop_pin_hint' => '搜尋或長按地圖',
+			'location_permission_denied' => '已拒絕位置權限',
+			'location_permission_denied_forever' => '位置權限已被永久拒絕。請在設定中開啟。',
 			_ => null,
 		};
 	}

@@ -361,6 +361,10 @@ class TranslationsJaJp extends Translations with BaseTranslations<AppLocale, Tra
 	@override String get notification_channel_forecast_sound_desc => '音声付き天気予報アラート';
 	@override String get notification_channel_persistent => '現在の天気';
 	@override String get notification_channel_persistent_desc => 'ステータスバーの現在の天気';
+	@override String get edit_details => '詳細を編集';
+	@override String get drop_pin_hint => '検索するか地図を長押し';
+	@override String get location_permission_denied => '位置情報の許可が拒否されました';
+	@override String get location_permission_denied_forever => '位置情報が永久に拒否されています。設定で許可してください。';
 }
 
 /// The flat map containing all translations for locale <ja-JP>.
@@ -693,6 +697,10 @@ extension on TranslationsJaJp {
 			'notification_channel_forecast_sound_desc' => '音声付き天気予報アラート',
 			'notification_channel_persistent' => '現在の天気',
 			'notification_channel_persistent_desc' => 'ステータスバーの現在の天気',
+			'edit_details' => '詳細を編集',
+			'drop_pin_hint' => '検索するか地図を長押し',
+			'location_permission_denied' => '位置情報の許可が拒否されました',
+			'location_permission_denied_forever' => '位置情報が永久に拒否されています。設定で許可してください。',
 			_ => null,
 		};
 	}

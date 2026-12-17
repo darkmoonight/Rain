@@ -42,7 +42,6 @@ class _DailyCardListState extends State<DailyCardList> {
       body: SafeArea(
         child: ResponsiveCenter(
           child: Padding(
-            // Phone: DailyCard already has horizontal margin 10 — don't double-pad.
             padding: EdgeInsets.symmetric(
               horizontal: ResponsiveUtils.isMobile(context)
                   ? 0
@@ -88,6 +87,7 @@ class _DailyCardListState extends State<DailyCardList> {
       return const SizedBox.shrink();
     }
 
+    final wide = !ResponsiveUtils.isMobile(context);
     return GestureDetector(
       onTap: () => _anchor.openDetail(context, weatherData, index),
       child: DailyCard(
@@ -95,6 +95,9 @@ class _DailyCardListState extends State<DailyCardList> {
         weathercodeDaily: weathercodeDaily,
         temperature2MMax: temperature2MMax,
         temperature2MMin: temperature2MMin,
+        margin: wide
+            ? const EdgeInsets.symmetric(vertical: 8)
+            : const EdgeInsets.symmetric(horizontal: 10, vertical: 8),
       ),
     );
   }

@@ -225,7 +225,9 @@ class _WidgetSettingsPageState extends ConsumerState<WidgetSettingsPage> {
 
   @override
   Widget build(BuildContext context) {
-    final inset = ResponsiveUtils.getResponsivePadding(context);
+    final inset = ResponsiveUtils.isMobile(context)
+        ? AppConstants.spacingL
+        : ResponsiveUtils.getResponsivePadding(context);
     return Scaffold(
       appBar: _buildAppBar(context),
       body: ResponsiveCenter(

@@ -190,7 +190,9 @@ void main() {
       ];
       await pumpRainWidget(
         tester,
-        Scaffold(body: PlaceCardList(cards: cards, searchCity: '')),
+        Scaffold(
+          body: PlaceCardList(cards: cards, searchCity: ''),
+        ),
         bootstrap: ctx.bootstrap,
         overrides: [
           citiesNotifierProvider.overrideWith(
@@ -218,7 +220,9 @@ void main() {
       ];
       await pumpRainWidget(
         tester,
-        Scaffold(body: PlaceCardList(cards: cards, searchCity: '')),
+        Scaffold(
+          body: PlaceCardList(cards: cards, searchCity: ''),
+        ),
         bootstrap: ctx.bootstrap,
         overrides: [
           citiesNotifierProvider.overrideWith(
@@ -254,7 +258,9 @@ void main() {
       ];
       await pumpRainWidget(
         tester,
-        Scaffold(body: PlaceCardList(cards: cards, searchCity: '')),
+        Scaffold(
+          body: PlaceCardList(cards: cards, searchCity: ''),
+        ),
         bootstrap: ctx.bootstrap,
         overrides: [
           citiesNotifierProvider.overrideWith(

@@ -61,8 +61,6 @@ class PlaceCardList extends ConsumerWidget {
       );
     }
 
-    // Same horizontal inset as PlaceList search; zero card horizontal margin
-    // so outer edges align. Column gap via wrap spacing.
     const gridGap = 12.0;
     const gridCardMargin = EdgeInsets.symmetric(vertical: 8);
 
@@ -150,11 +148,7 @@ class _DismissibleCard extends ConsumerWidget {
         context,
         () => PlaceInfo(cardId: card.id),
       ),
-      child: WeatherCardTile(
-        card: card,
-        isDefault: isDefault,
-        margin: margin,
-      ),
+      child: WeatherCardTile(card: card, isDefault: isDefault, margin: margin),
     ),
   );
 }

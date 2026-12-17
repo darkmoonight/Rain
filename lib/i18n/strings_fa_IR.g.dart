@@ -361,6 +361,10 @@ class TranslationsFaIr extends Translations with BaseTranslations<AppLocale, Tra
 	@override String get notification_channel_forecast_sound_desc => 'هشدارهای پیش‌بینی با صدا';
 	@override String get notification_channel_persistent => 'آب‌وهوای فعلی';
 	@override String get notification_channel_persistent_desc => 'آب‌وهوای فعلی در نوار وضعیت';
+	@override String get edit_details => 'ویرایش جزئیات';
+	@override String get drop_pin_hint => 'جستجو کنید یا نقشه را لمس طولانی کنید';
+	@override String get location_permission_denied => 'مجوز موقعیت رد شد';
+	@override String get location_permission_denied_forever => 'مجوز موقعیت برای همیشه رد شده است. در تنظیمات فعال کنید.';
 }
 
 /// The flat map containing all translations for locale <fa-IR>.
@@ -693,6 +697,10 @@ extension on TranslationsFaIr {
 			'notification_channel_forecast_sound_desc' => 'هشدارهای پیش‌بینی با صدا',
 			'notification_channel_persistent' => 'آب‌وهوای فعلی',
 			'notification_channel_persistent_desc' => 'آب‌وهوای فعلی در نوار وضعیت',
+			'edit_details' => 'ویرایش جزئیات',
+			'drop_pin_hint' => 'جستجو کنید یا نقشه را لمس طولانی کنید',
+			'location_permission_denied' => 'مجوز موقعیت رد شد',
+			'location_permission_denied_forever' => 'مجوز موقعیت برای همیشه رد شده است. در تنظیمات فعال کنید.',
 			_ => null,
 		};
 	}

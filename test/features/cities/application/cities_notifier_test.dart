@@ -97,6 +97,23 @@ void main() {
       expect(state.isRefreshing, isFalse);
     });
 
+    test('refreshIfStale emits no_inter when offline', () async {
+      final card = completeSavedPlace(
+        timestamp: DateTime.now().subtract(const Duration(hours: 24)),
+      );
+      await seedSavedPlace(ctx.isarContext.isar, card);
+      setTestConnectivity(false);
+
+      final container = createContainer();
+
+      await container.read(citiesNotifierProvider.notifier).refreshIfStale();
+
+      final state = container.read(citiesNotifierProvider);
+      expect(state.isRefreshing, isFalse);
+      expect(state.userMessage?.key, 'no_inter');
+      expect(state.userMessage?.isError, isTrue);
+    });
+
     test('refresh loads cards from database', () async {
       await seedSavedPlace(ctx.isarContext.isar, completeSavedPlace());
 

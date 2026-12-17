@@ -361,6 +361,10 @@ class TranslationsKnIn extends Translations with BaseTranslations<AppLocale, Tra
 	@override String get notification_channel_forecast_sound_desc => 'ಧ್ವನಿಯೊಂದಿಗೆ ಹವಾಮಾನ ಎಚ್ಚರಿಕೆಗಳು';
 	@override String get notification_channel_persistent => 'ಪ್ರಸ್ತುತ ಹವಾಮಾನ';
 	@override String get notification_channel_persistent_desc => 'ಸ್ಥಿತಿ ಪಟ್ಟಿಯಲ್ಲಿ ಪ್ರಸ್ತುತ ಹವಾಮಾನ';
+	@override String get edit_details => 'ವಿವರಗಳನ್ನು ಸಂಪಾದಿಸಿ';
+	@override String get drop_pin_hint => 'ಹುಡುಕಿ ಅಥವಾ ನಕ್ಷೆಯನ್ನು ದೀರ್ಘವಾಗಿ ಒತ್ತಿ';
+	@override String get location_permission_denied => 'ಸ್ಥಳ ಅನುಮತಿ ನಿರಾಕರಿಸಲಾಗಿದೆ';
+	@override String get location_permission_denied_forever => 'ಸ್ಥಳ ಅನುಮತಿ ಶಾಶ್ವತವಾಗಿ ನಿರಾಕರಿಸಲಾಗಿದೆ. ಸೆಟ್ಟಿಂಗ್‌ಗಳಲ್ಲಿ ಅನುಮತಿಸಿ.';
 }
 
 /// The flat map containing all translations for locale <kn-IN>.
@@ -693,6 +697,10 @@ extension on TranslationsKnIn {
 			'notification_channel_forecast_sound_desc' => 'ಧ್ವನಿಯೊಂದಿಗೆ ಹವಾಮಾನ ಎಚ್ಚರಿಕೆಗಳು',
 			'notification_channel_persistent' => 'ಪ್ರಸ್ತುತ ಹವಾಮಾನ',
 			'notification_channel_persistent_desc' => 'ಸ್ಥಿತಿ ಪಟ್ಟಿಯಲ್ಲಿ ಪ್ರಸ್ತುತ ಹವಾಮಾನ',
+			'edit_details' => 'ವಿವರಗಳನ್ನು ಸಂಪಾದಿಸಿ',
+			'drop_pin_hint' => 'ಹುಡುಕಿ ಅಥವಾ ನಕ್ಷೆಯನ್ನು ದೀರ್ಘವಾಗಿ ಒತ್ತಿ',
+			'location_permission_denied' => 'ಸ್ಥಳ ಅನುಮತಿ ನಿರಾಕರಿಸಲಾಗಿದೆ',
+			'location_permission_denied_forever' => 'ಸ್ಥಳ ಅನುಮತಿ ಶಾಶ್ವತವಾಗಿ ನಿರಾಕರಿಸಲಾಗಿದೆ. ಸೆಟ್ಟಿಂಗ್‌ಗಳಲ್ಲಿ ಅನುಮತಿಸಿ.',
 			_ => null,
 		};
 	}

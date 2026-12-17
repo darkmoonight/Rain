@@ -320,5 +320,9 @@
   "notificationChannelForecastSound": "Rain პროგნოზი (ხმა)",
   "notificationChannelForecastSoundDesc": "ამინდის შეტყობინებები ხმით",
   "notificationChannelPersistent": "მიმდინარე ამინდი",
-  "notificationChannelPersistentDesc": "მიმდინარე ამინდი სტატუსის ზოლში"
+  "notificationChannelPersistentDesc": "მიმდინარე ამინდი სტატუსის ზოლში",
+  "editDetails": "დეტალების რედაქტირება",
+  "dropPinHint": "მოძებნეთ ან ხანგრძლივად დააჭირეთ რუკას",
+  "location_permission_denied": "მდებარეობის ნებართვა უარყოფილია",
+  "location_permission_denied_forever": "მდებარეობის ნებართვა სამუდამოდ უარყოფილია. ჩართეთ პარამეტრებში."
 }

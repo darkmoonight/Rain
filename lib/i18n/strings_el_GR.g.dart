@@ -361,6 +361,10 @@ class TranslationsElGr extends Translations with BaseTranslations<AppLocale, Tra
 	@override String get notification_channel_forecast_sound_desc => 'Ειδοποιήσεις πρόγνωσης με ήχο';
 	@override String get notification_channel_persistent => 'Τρέχων καιρός';
 	@override String get notification_channel_persistent_desc => 'Τρέχων καιρός στη γραμμή κατάστασης';
+	@override String get edit_details => 'Επεξεργασία λεπτομερειών';
+	@override String get drop_pin_hint => 'Αναζήτηση ή παρατεταμένο πάτημα στον χάρτη';
+	@override String get location_permission_denied => 'Άρνηση άδειας τοποθεσίας';
+	@override String get location_permission_denied_forever => 'Μόνιμη άρνηση άδειας τοποθεσίας. Ενεργοποιήστε από τις ρυθμίσεις.';
 }
 
 /// The flat map containing all translations for locale <el-GR>.
@@ -693,6 +697,10 @@ extension on TranslationsElGr {
 			'notification_channel_forecast_sound_desc' => 'Ειδοποιήσεις πρόγνωσης με ήχο',
 			'notification_channel_persistent' => 'Τρέχων καιρός',
 			'notification_channel_persistent_desc' => 'Τρέχων καιρός στη γραμμή κατάστασης',
+			'edit_details' => 'Επεξεργασία λεπτομερειών',
+			'drop_pin_hint' => 'Αναζήτηση ή παρατεταμένο πάτημα στον χάρτη',
+			'location_permission_denied' => 'Άρνηση άδειας τοποθεσίας',
+			'location_permission_denied_forever' => 'Μόνιμη άρνηση άδειας τοποθεσίας. Ενεργοποιήστε από τις ρυθμίσεις.',
 			_ => null,
 		};
 	}

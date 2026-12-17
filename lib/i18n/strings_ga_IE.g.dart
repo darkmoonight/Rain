@@ -361,6 +361,10 @@ class TranslationsGaIe extends Translations with BaseTranslations<AppLocale, Tra
 	@override String get notification_channel_forecast_sound_desc => 'Foláirimh aimsire le fuaim';
 	@override String get notification_channel_persistent => 'Aimsir reatha';
 	@override String get notification_channel_persistent_desc => 'Aimsir reatha sa bharra stádais';
+	@override String get edit_details => 'Cuir sonraí in eagar';
+	@override String get drop_pin_hint => 'Cuardaigh nó brúigh an léarscáil go fada';
+	@override String get location_permission_denied => 'Cead suímh diúltaithe';
+	@override String get location_permission_denied_forever => 'Cead suímh diúltaithe go buan. Cumasaigh sna socruithe.';
 }
 
 /// The flat map containing all translations for locale <ga-IE>.
@@ -693,6 +697,10 @@ extension on TranslationsGaIe {
 			'notification_channel_forecast_sound_desc' => 'Foláirimh aimsire le fuaim',
 			'notification_channel_persistent' => 'Aimsir reatha',
 			'notification_channel_persistent_desc' => 'Aimsir reatha sa bharra stádais',
+			'edit_details' => 'Cuir sonraí in eagar',
+			'drop_pin_hint' => 'Cuardaigh nó brúigh an léarscáil go fada',
+			'location_permission_denied' => 'Cead suímh diúltaithe',
+			'location_permission_denied_forever' => 'Cead suímh diúltaithe go buan. Cumasaigh sna socruithe.',
 			_ => null,
 		};
 	}

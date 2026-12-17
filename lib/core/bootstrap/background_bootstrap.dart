@@ -1,11 +1,11 @@
 import 'dart:io';
 import 'dart:ui';
 
-import 'package:flutter/foundation.dart';
 import 'package:flutter/widgets.dart';
 import 'package:flutter_local_notifications/flutter_local_notifications.dart';
 import 'package:rain/core/bootstrap/timezone_bootstrap.dart';
 import 'package:rain/core/services/notification_service.dart';
+import 'package:rain/core/utils/debug_log.dart';
 import 'package:timezone/timezone.dart' as tz;
 
 /// Shared local notifications plugin for main and background isolates.
@@ -204,9 +204,5 @@ void logBackgroundError(
   Object error, [
   StackTrace? stackTrace,
 ]) {
-  if (!kDebugMode) return;
-  debugPrint('RainBackground[$context]: $error');
-  if (stackTrace != null) {
-    debugPrint(stackTrace.toString());
-  }
+  debugLogError('RainBackground[$context]', error, stackTrace);
 }

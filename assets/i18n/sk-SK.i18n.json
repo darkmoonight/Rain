@@ -320,5 +320,9 @@
   "notificationChannelForecastSound": "Predpoveď Rain (zvuk)",
   "notificationChannelForecastSoundDesc": "Upozornenia na predpoveď so zvukom",
   "notificationChannelPersistent": "Aktuálne počasie",
-  "notificationChannelPersistentDesc": "Aktuálne počasie v stavovom riadku"
+  "notificationChannelPersistentDesc": "Aktuálne počasie v stavovom riadku",
+  "editDetails": "Upraviť podrobnosti",
+  "dropPinHint": "Hľadajte alebo dlho stlačte mapu",
+  "location_permission_denied": "Povolenie polohy zamietnuté",
+  "location_permission_denied_forever": "Povolenie polohy trvalo zamietnuté. Povoľte ho v nastaveniach."
 }

@@ -361,6 +361,10 @@ class TranslationsMlIn extends Translations with BaseTranslations<AppLocale, Tra
 	@override String get notification_channel_forecast_sound_desc => 'ശബ്ദത്തോടെയുള്ള കാലാവസ്ഥാ അലേർട്ടുകൾ';
 	@override String get notification_channel_persistent => 'നിലവിലെ കാലാവസ്ഥ';
 	@override String get notification_channel_persistent_desc => 'സ്റ്റാറ്റസ് ബാറിലെ നിലവിലെ കാലാവസ്ഥ';
+	@override String get edit_details => 'വിശദാംശങ്ങൾ എഡിറ്റ് ചെയ്യുക';
+	@override String get drop_pin_hint => 'തിരയുക അല്ലെങ്കിൽ മാപ്പിൽ ദീർഘനേരം അമർത്തുക';
+	@override String get location_permission_denied => 'ലൊക്കേഷൻ അനുമതി നിരസിച്ചു';
+	@override String get location_permission_denied_forever => 'ലൊക്കേഷൻ അനുമതി ശാശ്വതമായി നിരസിച്ചു. ക്രമീകരണങ്ങളിൽ അനുവദിക്കുക.';
 }
 
 /// The flat map containing all translations for locale <ml-IN>.
@@ -693,6 +697,10 @@ extension on TranslationsMlIn {
 			'notification_channel_forecast_sound_desc' => 'ശബ്ദത്തോടെയുള്ള കാലാവസ്ഥാ അലേർട്ടുകൾ',
 			'notification_channel_persistent' => 'നിലവിലെ കാലാവസ്ഥ',
 			'notification_channel_persistent_desc' => 'സ്റ്റാറ്റസ് ബാറിലെ നിലവിലെ കാലാവസ്ഥ',
+			'edit_details' => 'വിശദാംശങ്ങൾ എഡിറ്റ് ചെയ്യുക',
+			'drop_pin_hint' => 'തിരയുക അല്ലെങ്കിൽ മാപ്പിൽ ദീർഘനേരം അമർത്തുക',
+			'location_permission_denied' => 'ലൊക്കേഷൻ അനുമതി നിരസിച്ചു',
+			'location_permission_denied_forever' => 'ലൊക്കേഷൻ അനുമതി ശാശ്വതമായി നിരസിച്ചു. ക്രമീകരണങ്ങളിൽ അനുവദിക്കുക.',
 			_ => null,
 		};
 	}

@@ -17,7 +17,9 @@ const _allowedDbImportPrefixes = <String>[
 const _allowedDataRepositoryImportPrefixes = <String>[
   'lib/data/',
   'lib/core/di/provider_refs.dart',
+  'lib/core/di/core_providers.dart',
   'lib/core/settings/clock_skew_persistence.dart',
+  'lib/core/settings/settings_notifier.dart',
   'lib/core/services/widget_background_service.dart',
 ];
 
@@ -83,6 +85,28 @@ void main() {
       violations,
       isEmpty,
       reason: 'Unexpected data/repositories imports:\n${violations.join('\n')}',
+    );
+  });
+
+  test('presentation must not call weatherRepositoryProvider directly', () {
+    expect(Directory('lib').existsSync(), isTrue);
+
+    final violations = <String>[];
+    for (final relative in _dartFilesUnderLib()) {
+      if (!relative.contains('/presentation/')) continue;
+
+      final content = File(relative).readAsStringSync();
+      if (content.contains('weatherRepositoryProvider')) {
+        violations.add(relative);
+      }
+    }
+
+    expect(
+      violations,
+      isEmpty,
+      reason:
+          'Presentation must use application notifiers, not '
+          'weatherRepositoryProvider:\n${violations.join('\n')}',
     );
   });
 }

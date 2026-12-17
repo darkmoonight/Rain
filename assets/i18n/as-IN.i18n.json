@@ -320,5 +320,9 @@
   "notificationChannelForecastSound": "Rain পূৰ্বানুমান (শব্দ)",
   "notificationChannelForecastSoundDesc": "শব্দসহ বতৰৰ সতৰ্কবাণী",
   "notificationChannelPersistent": "বৰ্তমানৰ বতৰ",
-  "notificationChannelPersistentDesc": "ষ্টেটাছ বাৰত বৰ্তমানৰ বতৰ"
+  "notificationChannelPersistentDesc": "ষ্টেটাছ বাৰত বৰ্তমানৰ বতৰ",
+  "editDetails": "বিৱৰণ সম্পাদনা কৰক",
+  "dropPinHint": "বিচাৰক বা মানচিত্ৰত দীঘলকৈ টিপক",
+  "location_permission_denied": "অৱস্থানৰ অনুমতি প্ৰত্যাখ্যান",
+  "location_permission_denied_forever": "অৱস্থানৰ অনুমতি স্থায়ীভাৱে প্ৰত্যাখ্যান। ছেটিংছত সক্ষম কৰক।"
 }

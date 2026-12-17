@@ -320,5 +320,9 @@
   "notificationChannelForecastSound": "Prévisions Rain (son)",
   "notificationChannelForecastSoundDesc": "Alertes météo avec son",
   "notificationChannelPersistent": "Météo actuelle",
-  "notificationChannelPersistentDesc": "Météo actuelle dans la barre d’état"
+  "notificationChannelPersistentDesc": "Météo actuelle dans la barre d’état",
+  "editDetails": "Modifier les détails",
+  "dropPinHint": "Cherchez ou appuyez longuement sur la carte",
+  "location_permission_denied": "Autorisation de localisation refusée",
+  "location_permission_denied_forever": "Autorisation de localisation refusée définitivement. Activez-la dans les réglages."
 }

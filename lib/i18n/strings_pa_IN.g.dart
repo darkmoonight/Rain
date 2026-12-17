@@ -361,6 +361,10 @@ class TranslationsPaIn extends Translations with BaseTranslations<AppLocale, Tra
 	@override String get notification_channel_forecast_sound_desc => 'ਆਵਾਜ਼ ਨਾਲ ਮੌਸਮ ਚੇਤਾਵਨੀਆਂ';
 	@override String get notification_channel_persistent => 'ਮੌਜੂਦਾ ਮੌਸਮ';
 	@override String get notification_channel_persistent_desc => 'ਸਟੇਟਸ ਬਾਰ ਵਿੱਚ ਮੌਜੂਦਾ ਮੌਸਮ';
+	@override String get edit_details => 'ਵੇਰਵੇ ਸੰਪਾਦਿਤ ਕਰੋ';
+	@override String get drop_pin_hint => 'ਖੋਜੋ ਜਾਂ ਨਕਸ਼ੇ ਨੂੰ ਦੇਰ ਤੱਕ ਦਬਾਓ';
+	@override String get location_permission_denied => 'ਟਿਕਾਣਾ ਇਜਾਜ਼ਤ ਅਸਵੀਕਾਰ';
+	@override String get location_permission_denied_forever => 'ਟਿਕਾਣਾ ਇਜਾਜ਼ਤ ਪੱਕੀ ਤਰ੍ਹਾਂ ਅਸਵੀਕਾਰ। ਸੈਟਿੰਗਾਂ ਵਿੱਚ ਆਗਿਆ ਦਿਓ।';
 }
 
 /// The flat map containing all translations for locale <pa-IN>.
@@ -693,6 +697,10 @@ extension on TranslationsPaIn {
 			'notification_channel_forecast_sound_desc' => 'ਆਵਾਜ਼ ਨਾਲ ਮੌਸਮ ਚੇਤਾਵਨੀਆਂ',
 			'notification_channel_persistent' => 'ਮੌਜੂਦਾ ਮੌਸਮ',
 			'notification_channel_persistent_desc' => 'ਸਟੇਟਸ ਬਾਰ ਵਿੱਚ ਮੌਜੂਦਾ ਮੌਸਮ',
+			'edit_details' => 'ਵੇਰਵੇ ਸੰਪਾਦਿਤ ਕਰੋ',
+			'drop_pin_hint' => 'ਖੋਜੋ ਜਾਂ ਨਕਸ਼ੇ ਨੂੰ ਦੇਰ ਤੱਕ ਦਬਾਓ',
+			'location_permission_denied' => 'ਟਿਕਾਣਾ ਇਜਾਜ਼ਤ ਅਸਵੀਕਾਰ',
+			'location_permission_denied_forever' => 'ਟਿਕਾਣਾ ਇਜਾਜ਼ਤ ਪੱਕੀ ਤਰ੍ਹਾਂ ਅਸਵੀਕਾਰ। ਸੈਟਿੰਗਾਂ ਵਿੱਚ ਆਗਿਆ ਦਿਓ।',
 			_ => null,
 		};
 	}

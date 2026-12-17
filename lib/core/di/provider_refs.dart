@@ -1,42 +1,28 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:isar_community/isar.dart';
 import 'package:package_info_plus/package_info_plus.dart';
-import 'package:rain/core/bootstrap/app_bootstrap.dart';
+import 'package:rain/core/di/core_providers.dart';
 import 'package:rain/core/services/asset_cache_service.dart';
 import 'package:rain/core/services/home_widget_service.dart';
 import 'package:rain/core/services/location_service.dart';
 import 'package:rain/core/services/notification_service.dart';
 import 'package:rain/core/services/widget_settings_service.dart';
+import 'package:rain/core/settings/settings_notifier.dart';
+import 'package:rain/core/weather/status_weather.dart';
+import 'package:rain/core/weather/weather_icon_theme.dart';
 import 'package:rain/data/datasources/weather_local_datasource.dart';
 import 'package:rain/data/datasources/weather_remote_datasource.dart';
 import 'package:rain/data/mappers/domain_mapper.dart';
 import 'package:rain/data/repositories/cities_repository.dart';
-import 'package:rain/core/di/settings_revision.dart';
-import 'package:rain/data/repositories/settings_repository.dart';
-import 'package:rain/core/weather/status_weather.dart';
-import 'package:rain/core/weather/weather_icon_theme.dart';
 import 'package:rain/data/repositories/weather_repository.dart';
-import 'package:rain/domain/entities/app_settings.dart';
 import 'package:rain/domain/entities/geo_place.dart';
 import 'package:rain/domain/repositories/cities_repository.dart';
-import 'package:rain/domain/repositories/settings_repository.dart';
 import 'package:rain/domain/repositories/weather_repository.dart';
 
+export 'package:rain/core/di/core_providers.dart';
+export 'package:rain/core/settings/settings_notifier.dart'
+    show SettingsNotifier, settingsProvider;
+
 /// Riverpod providers for bootstrap state, services, and repositories.
-
-/// Provides the app bootstrap container; must be overridden at startup.
-final bootstrapProvider = Provider<AppBootstrap>((ref) {
-  throw UnimplementedError('bootstrapProvider must be overridden');
-});
-
-/// Provides the shared [Isar] database from [bootstrapProvider].
-final isarProvider = Provider<Isar>((ref) => ref.watch(bootstrapProvider).isar);
-
-/// Provides domain [AppSettings], refreshing when [settingsRevisionProvider] changes.
-final settingsProvider = Provider<AppSettings>((ref) {
-  ref.watch(settingsRevisionProvider);
-  return DomainMapper.settingsToDomain(ref.watch(bootstrapProvider).settings);
-});
 
 /// Installed app version from the platform package info.
 final appVersionProvider = FutureProvider<String>((ref) async {
@@ -46,9 +32,8 @@ final appVersionProvider = FutureProvider<String>((ref) async {
 
 /// Asset root for the selected weather icon theme.
 final weatherIconAssetRootProvider = Provider<String>((ref) {
-  ref.watch(settingsRevisionProvider);
   return WeatherIconTheme.assetRoot(
-    ref.watch(settingsProvider).weatherIconTheme,
+    ref.watch(settingsProvider.select((s) => s.weatherIconTheme)),
   );
 });
 
@@ -124,11 +109,3 @@ final citiesRepositoryProvider = Provider<CitiesRepository>((ref) {
     ref.watch(weatherRemoteDatasourceProvider),
   );
 });
-
-/// Provides the settings repository and notifies on save.
-final settingsRepositoryProvider = Provider<SettingsRepository>(
-  (ref) => IsarSettingsRepository(
-    ref.watch(isarProvider),
-    onSaved: () => notifySettingsChanged(ref),
-  ),
-);

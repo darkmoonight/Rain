@@ -361,6 +361,10 @@ class TranslationsTaIn extends Translations with BaseTranslations<AppLocale, Tra
 	@override String get notification_channel_forecast_sound_desc => 'ஒலியுடன் வானிலை எச்சரிக்கைகள்';
 	@override String get notification_channel_persistent => 'தற்போதைய வானிலை';
 	@override String get notification_channel_persistent_desc => 'நிலைப்பட்டியில் தற்போதைய வானிலை';
+	@override String get edit_details => 'விவரங்களைத் திருத்து';
+	@override String get drop_pin_hint => 'தேடுங்கள் அல்லது வரைபடத்தை நீண்ட நேரம் அழுத்துங்கள்';
+	@override String get location_permission_denied => 'இட அனுமதி மறுக்கப்பட்டது';
+	@override String get location_permission_denied_forever => 'இட அனுமதி நிரந்தரமாக மறுக்கப்பட்டது. அமைப்புகளில் அனுமதிக்கவும்.';
 }
 
 /// The flat map containing all translations for locale <ta-IN>.
@@ -693,6 +697,10 @@ extension on TranslationsTaIn {
 			'notification_channel_forecast_sound_desc' => 'ஒலியுடன் வானிலை எச்சரிக்கைகள்',
 			'notification_channel_persistent' => 'தற்போதைய வானிலை',
 			'notification_channel_persistent_desc' => 'நிலைப்பட்டியில் தற்போதைய வானிலை',
+			'edit_details' => 'விவரங்களைத் திருத்து',
+			'drop_pin_hint' => 'தேடுங்கள் அல்லது வரைபடத்தை நீண்ட நேரம் அழுத்துங்கள்',
+			'location_permission_denied' => 'இட அனுமதி மறுக்கப்பட்டது',
+			'location_permission_denied_forever' => 'இட அனுமதி நிரந்தரமாக மறுக்கப்பட்டது. அமைப்புகளில் அனுமதிக்கவும்.',
 			_ => null,
 		};
 	}

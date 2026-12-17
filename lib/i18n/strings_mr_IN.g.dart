@@ -361,6 +361,10 @@ class TranslationsMrIn extends Translations with BaseTranslations<AppLocale, Tra
 	@override String get notification_channel_forecast_sound_desc => 'आवाजासह हवामान सूचना';
 	@override String get notification_channel_persistent => 'सध्याचे हवामान';
 	@override String get notification_channel_persistent_desc => 'स्टेटस बारमधील सध्याचे हवामान';
+	@override String get edit_details => 'तपशील संपादित करा';
+	@override String get drop_pin_hint => 'शोधा किंवा नकाशावर दीर्घकाळ दाबा';
+	@override String get location_permission_denied => 'स्थान परवानगी नाकारली';
+	@override String get location_permission_denied_forever => 'स्थान परवानगी कायमची नाकारली. सेटिंग्जमध्ये परवानगी द्या.';
 }
 
 /// The flat map containing all translations for locale <mr-IN>.
@@ -693,6 +697,10 @@ extension on TranslationsMrIn {
 			'notification_channel_forecast_sound_desc' => 'आवाजासह हवामान सूचना',
 			'notification_channel_persistent' => 'सध्याचे हवामान',
 			'notification_channel_persistent_desc' => 'स्टेटस बारमधील सध्याचे हवामान',
+			'edit_details' => 'तपशील संपादित करा',
+			'drop_pin_hint' => 'शोधा किंवा नकाशावर दीर्घकाळ दाबा',
+			'location_permission_denied' => 'स्थान परवानगी नाकारली',
+			'location_permission_denied_forever' => 'स्थान परवानगी कायमची नाकारली. सेटिंग्जमध्ये परवानगी द्या.',
 			_ => null,
 		};
 	}

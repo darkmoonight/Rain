@@ -320,5 +320,9 @@
   "notificationChannelForecastSound": "Rain వాతావరణ సూచన (ధ్వని)",
   "notificationChannelForecastSoundDesc": "ధ్వనితో వాతావరణ హెచ్చరికలు",
   "notificationChannelPersistent": "ప్రస్తుత వాతావరణం",
-  "notificationChannelPersistentDesc": "స్థితి పట్టీలో ప్రస్తుత వాతావరణం"
+  "notificationChannelPersistentDesc": "స్థితి పట్టీలో ప్రస్తుత వాతావరణం",
+  "editDetails": "వివరాలను సవరించండి",
+  "dropPinHint": "వెతకండి లేదా మ్యాప్‌ను ఎక్కువసేపు నొక్కండి",
+  "location_permission_denied": "స్థాన అనుమతి నిరాకరించబడింది",
+  "location_permission_denied_forever": "స్థాన అనుమతి శాశ్వతంగా నిరాకరించబడింది. సెట్టింగ్‌లలో అనుమతించండి."
 }

@@ -320,5 +320,9 @@
   "notificationChannelForecastSound": "Rain-Vorhersage (Ton)",
   "notificationChannelForecastSoundDesc": "Wettervorhersage-Benachrichtigungen mit Ton",
   "notificationChannelPersistent": "Rain Aktuell",
-  "notificationChannelPersistentDesc": "Aktuelles Wetter in der Statusleiste"
+  "notificationChannelPersistentDesc": "Aktuelles Wetter in der Statusleiste",
+  "editDetails": "Details bearbeiten",
+  "dropPinHint": "Suchen oder lange auf die Karte tippen",
+  "location_permission_denied": "Standortberechtigung verweigert",
+  "location_permission_denied_forever": "Standortberechtigung dauerhaft verweigert. Bitte in den Einstellungen erlauben."
 }

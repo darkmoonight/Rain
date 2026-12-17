@@ -6,8 +6,9 @@ import 'package:rain/core/services/connectivity_service.dart';
 
 void main() {
   group('ConnectivityService', () {
-    tearDown(() {
+    tearDown(() async {
       ConnectivityService.isOnline.value = Future.value(true);
+      await ConnectivityService.dispose();
       ConnectivityService.resetTestDependencies();
     });
 

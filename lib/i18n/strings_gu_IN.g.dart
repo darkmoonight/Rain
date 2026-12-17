@@ -361,6 +361,10 @@ class TranslationsGuIn extends Translations with BaseTranslations<AppLocale, Tra
 	@override String get notification_channel_forecast_sound_desc => 'અવાજ સાથે હવામાન ચેતવણીઓ';
 	@override String get notification_channel_persistent => 'વર્તમાન હવામાન';
 	@override String get notification_channel_persistent_desc => 'સ્ટેટસ બારમાં વર્તમાન હવામાન';
+	@override String get edit_details => 'વિગતો સંપાદિત કરો';
+	@override String get drop_pin_hint => 'શોધો અથવા નકશા પર લાંબા સમય સુધી દબાવો';
+	@override String get location_permission_denied => 'સ્થાન પરવાનગી નકારી';
+	@override String get location_permission_denied_forever => 'સ્થાન પરવાનગી કાયમી રીતે નકારી. સેટિંગ્સમાં મંજૂરી આપો.';
 }
 
 /// The flat map containing all translations for locale <gu-IN>.
@@ -693,6 +697,10 @@ extension on TranslationsGuIn {
 			'notification_channel_forecast_sound_desc' => 'અવાજ સાથે હવામાન ચેતવણીઓ',
 			'notification_channel_persistent' => 'વર્તમાન હવામાન',
 			'notification_channel_persistent_desc' => 'સ્ટેટસ બારમાં વર્તમાન હવામાન',
+			'edit_details' => 'વિગતો સંપાદિત કરો',
+			'drop_pin_hint' => 'શોધો અથવા નકશા પર લાંબા સમય સુધી દબાવો',
+			'location_permission_denied' => 'સ્થાન પરવાનગી નકારી',
+			'location_permission_denied_forever' => 'સ્થાન પરવાનગી કાયમી રીતે નકારી. સેટિંગ્સમાં મંજૂરી આપો.',
 			_ => null,
 		};
 	}

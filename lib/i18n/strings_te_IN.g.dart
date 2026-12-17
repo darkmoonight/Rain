@@ -361,6 +361,10 @@ class TranslationsTeIn extends Translations with BaseTranslations<AppLocale, Tra
 	@override String get notification_channel_forecast_sound_desc => 'ధ్వనితో వాతావరణ హెచ్చరికలు';
 	@override String get notification_channel_persistent => 'ప్రస్తుత వాతావరణం';
 	@override String get notification_channel_persistent_desc => 'స్థితి పట్టీలో ప్రస్తుత వాతావరణం';
+	@override String get edit_details => 'వివరాలను సవరించండి';
+	@override String get drop_pin_hint => 'వెతకండి లేదా మ్యాప్‌ను ఎక్కువసేపు నొక్కండి';
+	@override String get location_permission_denied => 'స్థాన అనుమతి నిరాకరించబడింది';
+	@override String get location_permission_denied_forever => 'స్థాన అనుమతి శాశ్వతంగా నిరాకరించబడింది. సెట్టింగ్‌లలో అనుమతించండి.';
 }
 
 /// The flat map containing all translations for locale <te-IN>.
@@ -693,6 +697,10 @@ extension on TranslationsTeIn {
 			'notification_channel_forecast_sound_desc' => 'ధ్వనితో వాతావరణ హెచ్చరికలు',
 			'notification_channel_persistent' => 'ప్రస్తుత వాతావరణం',
 			'notification_channel_persistent_desc' => 'స్థితి పట్టీలో ప్రస్తుత వాతావరణం',
+			'edit_details' => 'వివరాలను సవరించండి',
+			'drop_pin_hint' => 'వెతకండి లేదా మ్యాప్‌ను ఎక్కువసేపు నొక్కండి',
+			'location_permission_denied' => 'స్థాన అనుమతి నిరాకరించబడింది',
+			'location_permission_denied_forever' => 'స్థాన అనుమతి శాశ్వతంగా నిరాకరించబడింది. సెట్టింగ్‌లలో అనుమతించండి.',
 			_ => null,
 		};
 	}

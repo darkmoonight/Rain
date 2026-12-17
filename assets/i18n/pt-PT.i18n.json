@@ -320,5 +320,9 @@
   "notificationChannelForecastSound": "Previsão Rain (som)",
   "notificationChannelForecastSoundDesc": "Alertas de previsão com som",
   "notificationChannelPersistent": "Tempo atual",
-  "notificationChannelPersistentDesc": "Tempo atual na barra de estado"
+  "notificationChannelPersistentDesc": "Tempo atual na barra de estado",
+  "editDetails": "Editar detalhes",
+  "dropPinHint": "Pesquise ou prima longamente o mapa",
+  "location_permission_denied": "Permissão de localização negada",
+  "location_permission_denied_forever": "Permissão de localização negada permanentemente. Ative nas definições."
 }

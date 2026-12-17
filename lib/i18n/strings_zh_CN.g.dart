@@ -361,6 +361,10 @@ class TranslationsZhCn extends Translations with BaseTranslations<AppLocale, Tra
 	@override String get notification_channel_forecast_sound_desc => '带声音的天气预报提醒';
 	@override String get notification_channel_persistent => '当前天气';
 	@override String get notification_channel_persistent_desc => '状态栏中的当前天气';
+	@override String get edit_details => '编辑详情';
+	@override String get drop_pin_hint => '搜索或长按地图';
+	@override String get location_permission_denied => '已拒绝位置权限';
+	@override String get location_permission_denied_forever => '位置权限已被永久拒绝。请在设置中开启。';
 }
 
 /// The flat map containing all translations for locale <zh-CN>.
@@ -693,6 +697,10 @@ extension on TranslationsZhCn {
 			'notification_channel_forecast_sound_desc' => '带声音的天气预报提醒',
 			'notification_channel_persistent' => '当前天气',
 			'notification_channel_persistent_desc' => '状态栏中的当前天气',
+			'edit_details' => '编辑详情',
+			'drop_pin_hint' => '搜索或长按地图',
+			'location_permission_denied' => '已拒绝位置权限',
+			'location_permission_denied_forever' => '位置权限已被永久拒绝。请在设置中开启。',
 			_ => null,
 		};
 	}

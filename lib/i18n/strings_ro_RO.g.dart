@@ -361,6 +361,10 @@ class TranslationsRoRo extends Translations with BaseTranslations<AppLocale, Tra
 	@override String get notification_channel_forecast_sound_desc => 'Alerte meteo cu sunet';
 	@override String get notification_channel_persistent => 'Vremea actuală';
 	@override String get notification_channel_persistent_desc => 'Vremea actuală în bara de stare';
+	@override String get edit_details => 'Editează detaliile';
+	@override String get drop_pin_hint => 'Caută sau apasă lung pe hartă';
+	@override String get location_permission_denied => 'Permisiune locație refuzată';
+	@override String get location_permission_denied_forever => 'Permisiune locație refuzată permanent. Activați din setări.';
 }
 
 /// The flat map containing all translations for locale <ro-RO>.
@@ -693,6 +697,10 @@ extension on TranslationsRoRo {
 			'notification_channel_forecast_sound_desc' => 'Alerte meteo cu sunet',
 			'notification_channel_persistent' => 'Vremea actuală',
 			'notification_channel_persistent_desc' => 'Vremea actuală în bara de stare',
+			'edit_details' => 'Editează detaliile',
+			'drop_pin_hint' => 'Caută sau apasă lung pe hartă',
+			'location_permission_denied' => 'Permisiune locație refuzată',
+			'location_permission_denied_forever' => 'Permisiune locație refuzată permanent. Activați din setări.',
 			_ => null,
 		};
 	}
