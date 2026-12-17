@@ -111,12 +111,17 @@ class MyTextForm extends StatelessWidget {
   ) {
     if (variant == TextFieldVariant.card ||
         (elevation != null && elevation! > 0)) {
+      final hasLabel = labelText.isNotEmpty;
       return InputDecoration(
         prefixIcon: icon,
         suffixIcon: iconButton,
-        labelText: labelText,
+        labelText: hasLabel ? labelText : null,
         hintText: hintText,
         helperText: helperText,
+        isDense: true,
+        floatingLabelBehavior: hasLabel
+            ? FloatingLabelBehavior.auto
+            : FloatingLabelBehavior.never,
         border: InputBorder.none,
         focusedBorder: InputBorder.none,
         enabledBorder: InputBorder.none,
@@ -142,7 +147,9 @@ class MyTextForm extends StatelessWidget {
           fontSize: ResponsiveUtils.getResponsiveFontSize(context, 11),
           color: colorScheme.error,
         ),
-        contentPadding: contentPadding,
+        contentPadding:
+            contentPadding ??
+            const EdgeInsets.symmetric(horizontal: 12, vertical: 10),
       );
     }
 

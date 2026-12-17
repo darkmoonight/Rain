@@ -1,11 +1,16 @@
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:iconsax_plus/iconsax_plus.dart';
+import 'package:rain/core/constants/app_constants.dart';
 import 'package:rain/core/di/providers.dart';
+import 'package:rain/core/utils/responsive_utils.dart';
 import 'package:rain/core/widgets/city_search_field.dart';
+import 'package:rain/domain/entities/city_search_result.dart';
+import 'package:rain/features/cities/domain/weather_card_validator.dart';
 import 'package:rain/i18n/tr.dart';
 
 /// Inline city search field shown in the weather tab app bar.
-class HomeWeatherTabSearchField extends ConsumerWidget {
+class HomeWeatherTabSearchField extends ConsumerStatefulWidget {
   const HomeWeatherTabSearchField({
     super.key,
     required this.controller,
@@ -18,12 +23,61 @@ class HomeWeatherTabSearchField extends ConsumerWidget {
   final VoidCallback onClose;
 
   @override
-  Widget build(BuildContext context, WidgetRef ref) {
+  ConsumerState<HomeWeatherTabSearchField> createState() =>
+      _HomeWeatherTabSearchFieldState();
+}
+
+class _HomeWeatherTabSearchFieldState
+    extends ConsumerState<HomeWeatherTabSearchField> {
+  @override
+  void initState() {
+    super.initState();
+    widget.controller.addListener(_onTextChanged);
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      if (mounted) widget.focusNode.requestFocus();
+    });
+  }
+
+  @override
+  void dispose() {
+    widget.controller.removeListener(_onTextChanged);
+    super.dispose();
+  }
+
+  void _onTextChanged() {
+    if (mounted) setState(() {});
+  }
+
+  Iterable<CitySearchResult> _savedCityOptions() {
+    final cards = WeatherCardValidator.filterComplete(
+      ref.read(citiesNotifierProvider).cards,
+    );
+    return [
+      for (final card in cards)
+        if (card.lat != null && card.lon != null)
+          CitySearchResult(
+            name: card.city,
+            admin1: card.district,
+            latitude: card.lat,
+            longitude: card.lon,
+          ),
+    ];
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final scheme = Theme.of(context).colorScheme;
+    final wide = ResponsiveUtils.preferWeatherSplit(context);
+    final optionsWidth = wide ? 360.0 : 280.0;
+    final hasText = widget.controller.text.trim().isNotEmpty;
+
     return CitySearchAutocomplete(
-      controller: controller,
-      focusNode: focusNode,
+      controller: widget.controller,
+      focusNode: widget.focusNode,
       optionsStyle: CitySearchOptionsStyle.fixedWidth,
-      optionsWidth: 250,
+      optionsWidth: optionsWidth,
+      optionsMaxHeight: wide ? 320 : 240,
+      emptyQueryOptions: _savedCityOptions,
       onSelected: (selection) async {
         if (!selection.hasCoordinates) return;
         await ref
@@ -34,23 +88,61 @@ class HomeWeatherTabSearchField extends ConsumerWidget {
               district: selection.admin1 ?? '',
               city: selection.name ?? '',
             );
-        onClose();
+        widget.onClose();
       },
-      fieldViewBuilder: (context, _, _, _) => TextField(
-        controller: controller,
-        focusNode: focusNode,
-        style: Theme.of(context).textTheme.titleMedium
-            ?.copyWith(fontWeight: FontWeight.w600, fontSize: 18),
-        decoration: InputDecoration(
-          isDense: true,
-          contentPadding: EdgeInsets.zero,
-          hintText: 'search'.tr,
-          border: InputBorder.none,
-          enabledBorder: InputBorder.none,
-          focusedBorder: InputBorder.none,
-          disabledBorder: InputBorder.none,
-          errorBorder: InputBorder.none,
-          focusedErrorBorder: InputBorder.none,
+      fieldViewBuilder: (context, _, _, _) => Material(
+        color: scheme.surfaceContainerHighest.withValues(alpha: 0.55),
+        borderRadius: BorderRadius.circular(AppConstants.borderRadiusXLarge),
+        child: Padding(
+          padding: const EdgeInsets.symmetric(horizontal: 10),
+          child: Row(
+            children: [
+              Icon(
+                IconsaxPlusLinear.search_normal_1,
+                size: 18,
+                color: scheme.onSurfaceVariant,
+              ),
+              const SizedBox(width: 8),
+              Expanded(
+                child: TextField(
+                  controller: widget.controller,
+                  focusNode: widget.focusNode,
+                  textInputAction: TextInputAction.search,
+                  style: Theme.of(context).textTheme.titleMedium
+                      ?.copyWith(fontWeight: FontWeight.w600, fontSize: 16),
+                  decoration: InputDecoration(
+                    isDense: true,
+                    contentPadding: const EdgeInsets.symmetric(vertical: 10),
+                    hintText: 'searchCity'.tr,
+                    border: InputBorder.none,
+                    enabledBorder: InputBorder.none,
+                    focusedBorder: InputBorder.none,
+                    disabledBorder: InputBorder.none,
+                    errorBorder: InputBorder.none,
+                    focusedErrorBorder: InputBorder.none,
+                  ),
+                ),
+              ),
+              if (hasText)
+                IconButton(
+                  onPressed: () {
+                    widget.controller.clear();
+                    widget.focusNode.requestFocus();
+                  },
+                  visualDensity: VisualDensity.compact,
+                  padding: EdgeInsets.zero,
+                  constraints: const BoxConstraints(
+                    minWidth: 36,
+                    minHeight: 36,
+                  ),
+                  icon: Icon(
+                    IconsaxPlusLinear.close_circle,
+                    size: 18,
+                    color: scheme.onSurfaceVariant,
+                  ),
+                ),
+            ],
+          ),
         ),
       ),
     );

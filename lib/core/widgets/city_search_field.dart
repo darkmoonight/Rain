@@ -41,6 +41,7 @@ class CitySearchAutocomplete extends ConsumerStatefulWidget {
     this.optionsWidth,
     this.optionsMaxHeight,
     this.optionsTextStyle,
+    this.emptyQueryOptions,
   });
 
   final TextEditingController controller;
@@ -65,6 +66,9 @@ class CitySearchAutocomplete extends ConsumerStatefulWidget {
   final double? optionsMaxHeight;
   final TextStyle? optionsTextStyle;
 
+  /// Options shown while the query is empty (e.g. saved cities).
+  final Iterable<CitySearchResult> Function()? emptyQueryOptions;
+
   @override
   ConsumerState<CitySearchAutocomplete> createState() =>
       _CitySearchAutocompleteState();
@@ -79,13 +83,14 @@ class _CitySearchAutocompleteState
     Future<Iterable<CitySearchResult>> searchCities(
       TextEditingValue value,
     ) async {
-      final query = value.text;
+      final query = value.text.trim();
       if (query.isEmpty) {
-        return const Iterable<CitySearchResult>.empty();
+        return widget.emptyQueryOptions?.call() ??
+            const Iterable<CitySearchResult>.empty();
       }
 
       await Future<void>.delayed(AppConstants.debounceDelay);
-      if (!mounted || widget.controller.text != query) {
+      if (!mounted || widget.controller.text.trim() != query) {
         return const Iterable<CitySearchResult>.empty();
       }
 

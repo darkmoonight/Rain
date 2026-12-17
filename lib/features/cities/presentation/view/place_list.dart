@@ -88,16 +88,27 @@ class _PlaceListState extends ConsumerState<PlaceList> {
               ],
             ),
           MyTextForm(
-            labelText: 'search'.tr,
+            labelText: '',
+            hintText: 'search'.tr,
             type: TextInputType.text,
             icon: const Icon(IconsaxPlusLinear.search_normal_1, size: 20),
             variant: TextFieldVariant.card,
             controller: searchTasks,
             margin: EdgeInsets.symmetric(horizontal: inset, vertical: 5),
+            contentPadding: const EdgeInsets.symmetric(
+              horizontal: 12,
+              vertical: 10,
+            ),
             onChanged: applyFilter,
             iconButton: filter.isNotEmpty
                 ? IconButton(
                     onPressed: clearSearch,
+                    visualDensity: VisualDensity.compact,
+                    padding: EdgeInsets.zero,
+                    constraints: const BoxConstraints(
+                      minWidth: 40,
+                      minHeight: 40,
+                    ),
                     icon: Icon(
                       IconsaxPlusLinear.close_circle,
                       color: Theme.of(context).colorScheme.onSurfaceVariant,
