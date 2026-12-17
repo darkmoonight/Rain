@@ -31,6 +31,12 @@ class PlaceCardList extends ConsumerWidget {
     final defaultId = cards.isEmpty ? null : cards.first.id;
     final columns = ResponsiveUtils.getGridCrossAxisCount(context);
     final inset = ResponsiveUtils.getResponsivePadding(context);
+    final canReorder = searchCity.isEmpty;
+
+    bool isDefaultAt(int index) {
+      final card = filtered[index];
+      return searchCity.isEmpty ? index == 0 : card.id == defaultId;
+    }
 
     if (columns == 1) {
       return CustomScrollView(
@@ -39,13 +45,13 @@ class PlaceCardList extends ConsumerWidget {
           ReorderableSliverList(
             delegate: ReorderableSliverChildBuilderDelegate((context, index) {
               final card = filtered[index];
-              // Home = index 0 unfiltered; else real list-top id.
-              final isDefault = searchCity.isEmpty
-                  ? index == 0
-                  : card.id == defaultId;
-              return _DismissibleCard(card: card, isDefault: isDefault);
+              return _DismissibleCard(
+                card: card,
+                isDefault: isDefaultAt(index),
+                margin: const EdgeInsets.symmetric(horizontal: 10, vertical: 8),
+              );
             }, childCount: filtered.length),
-            onReorder: searchCity.isEmpty
+            onReorder: canReorder
                 ? (oldIndex, newIndex) => ref
                       .read(citiesNotifierProvider.notifier)
                       .reorder(oldIndex, newIndex)
@@ -55,32 +61,48 @@ class PlaceCardList extends ConsumerWidget {
       );
     }
 
-    final rowCount = (filtered.length / columns).ceil();
+    // Same horizontal inset as PlaceList search; zero card horizontal margin
+    // so outer edges align. Column gap via wrap spacing.
+    const gridGap = 12.0;
+    const gridCardMargin = EdgeInsets.symmetric(vertical: 8);
+
     return CustomScrollView(
       physics: const AlwaysScrollableScrollPhysics(),
       slivers: [
         SliverPadding(
           padding: EdgeInsets.symmetric(horizontal: inset),
-          sliver: SliverList(
-            delegate: SliverChildBuilderDelegate((context, rowIndex) {
-              final start = rowIndex * columns;
-              return Row(
-                crossAxisAlignment: CrossAxisAlignment.start,
-                children: [
-                  for (var col = 0; col < columns; col++)
-                    Expanded(
-                      child: start + col < filtered.length
-                          ? _DismissibleCard(
-                              card: filtered[start + col],
-                              isDefault: searchCity.isEmpty
-                                  ? start + col == 0
-                                  : filtered[start + col].id == defaultId,
-                            )
-                          : const SizedBox.shrink(),
-                    ),
-                ],
-              );
-            }, childCount: rowCount),
+          sliver: SliverToBoxAdapter(
+            child: LayoutBuilder(
+              builder: (context, constraints) {
+                final cellWidth =
+                    (constraints.maxWidth - gridGap * (columns - 1)) / columns;
+                return ReorderableWrap(
+                  enableReorder: canReorder,
+                  needsLongPressDraggable: true,
+                  maxMainAxisCount: columns,
+                  spacing: gridGap,
+                  runSpacing: 0,
+                  scrollPhysics: const NeverScrollableScrollPhysics(),
+                  onReorder: canReorder
+                      ? (oldIndex, newIndex) => ref
+                            .read(citiesNotifierProvider.notifier)
+                            .reorder(oldIndex, newIndex)
+                      : (_, _) {},
+                  children: [
+                    for (var i = 0; i < filtered.length; i++)
+                      SizedBox(
+                        key: ValueKey('grid-${filtered[i].id}'),
+                        width: cellWidth,
+                        child: _DismissibleCard(
+                          card: filtered[i],
+                          isDefault: isDefaultAt(i),
+                          margin: gridCardMargin,
+                        ),
+                      ),
+                  ],
+                );
+              },
+            ),
           ),
         ),
       ],
@@ -89,9 +111,14 @@ class PlaceCardList extends ConsumerWidget {
 }
 
 class _DismissibleCard extends ConsumerWidget {
-  const _DismissibleCard({required this.card, required this.isDefault});
+  const _DismissibleCard({
+    required this.card,
+    required this.isDefault,
+    required this.margin,
+  });
   final SavedPlace card;
   final bool isDefault;
+  final EdgeInsetsGeometry margin;
 
   @override
   Widget build(BuildContext context, WidgetRef ref) => Dismissible(
@@ -123,7 +150,11 @@ class _DismissibleCard extends ConsumerWidget {
         context,
         () => PlaceInfo(cardId: card.id),
       ),
-      child: WeatherCardTile(card: card, isDefault: isDefault),
+      child: WeatherCardTile(
+        card: card,
+        isDefault: isDefault,
+        margin: margin,
+      ),
     ),
   );
 }

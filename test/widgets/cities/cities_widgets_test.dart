@@ -7,6 +7,8 @@ import 'package:material_ui/material_ui.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:iconsax_plus/iconsax_plus.dart';
+import 'package:rain/core/utils/responsive_utils.dart';
+import 'package:rain/core/widgets/text_form.dart';
 import 'package:rain/domain/entities/entities.dart';
 import 'package:rain/features/cities/application/cities_notifier.dart';
 import 'package:rain/features/cities/presentation/view/place_list.dart';
@@ -14,6 +16,7 @@ import 'package:rain/features/cities/presentation/widgets/place_card.dart';
 import 'package:rain/features/cities/presentation/widgets/place_card_list.dart';
 import 'package:rain/features/cities/presentation/widgets/place_card_shimmer.dart';
 import 'package:rain/features/cities/presentation/widgets/weather_card_tile.dart';
+import 'package:reorderables/reorderables.dart';
 import 'package:shimmer/shimmer.dart';
 
 void main() {
@@ -174,9 +177,158 @@ void main() {
 
       expect(find.byType(WeatherCardTile), findsOneWidget);
     });
+
+    testWidgets('uses reorderable list on phone width', (tester) async {
+      tester.view.physicalSize = const Size(390, 844);
+      tester.view.devicePixelRatio = 1.0;
+      addTearDown(tester.view.resetPhysicalSize);
+      addTearDown(tester.view.resetDevicePixelRatio);
+
+      final cards = [
+        completeSavedPlace().copyWith(id: 1, city: 'A'),
+        completeSavedPlace().copyWith(id: 2, city: 'B', district: 'B'),
+      ];
+      await pumpRainWidget(
+        tester,
+        Scaffold(body: PlaceCardList(cards: cards, searchCity: '')),
+        bootstrap: ctx.bootstrap,
+        overrides: [
+          citiesNotifierProvider.overrideWith(
+            () => CitiesWithCardsNotifier(cards),
+          ),
+        ],
+      );
+      await tester.pump();
+
+      expect(find.byType(ReorderableSliverList), findsOneWidget);
+      expect(find.byType(ReorderableWrap), findsNothing);
+      expect(find.byType(WeatherCardTile), findsNWidgets(2));
+    });
+
+    testWidgets('uses two-column reorderable wrap on tablet', (tester) async {
+      tester.view.physicalSize = const Size(768, 1024);
+      tester.view.devicePixelRatio = 1.0;
+      addTearDown(tester.view.resetPhysicalSize);
+      addTearDown(tester.view.resetDevicePixelRatio);
+
+      final cards = [
+        completeSavedPlace().copyWith(id: 1, city: 'A'),
+        completeSavedPlace().copyWith(id: 2, city: 'B', district: 'B'),
+        completeSavedPlace().copyWith(id: 3, city: 'C', district: 'C'),
+      ];
+      await pumpRainWidget(
+        tester,
+        Scaffold(body: PlaceCardList(cards: cards, searchCity: '')),
+        bootstrap: ctx.bootstrap,
+        overrides: [
+          citiesNotifierProvider.overrideWith(
+            () => CitiesWithCardsNotifier(cards),
+          ),
+        ],
+      );
+      await tester.pump();
+
+      expect(find.byType(ReorderableWrap), findsOneWidget);
+      expect(find.byType(ReorderableSliverList), findsNothing);
+      expect(find.byType(WeatherCardTile), findsNWidgets(3));
+
+      final first = tester.getTopLeft(find.byType(WeatherCardTile).at(0));
+      final second = tester.getTopLeft(find.byType(WeatherCardTile).at(1));
+      expect(second.dx, greaterThan(first.dx + 100));
+      expect((second.dy - first.dy).abs(), lessThan(40));
+    });
+
+    testWidgets('uses three columns on desktop width', (tester) async {
+      tester.view.physicalSize = const Size(1200, 800);
+      tester.view.devicePixelRatio = 1.0;
+      addTearDown(tester.view.resetPhysicalSize);
+      addTearDown(tester.view.resetDevicePixelRatio);
+
+      final cards = [
+        for (var i = 0; i < 3; i++)
+          completeSavedPlace().copyWith(
+            id: i + 1,
+            city: 'City$i',
+            district: 'D$i',
+          ),
+      ];
+      await pumpRainWidget(
+        tester,
+        Scaffold(body: PlaceCardList(cards: cards, searchCity: '')),
+        bootstrap: ctx.bootstrap,
+        overrides: [
+          citiesNotifierProvider.overrideWith(
+            () => CitiesWithCardsNotifier(cards),
+          ),
+        ],
+      );
+      await tester.pump();
+
+      expect(find.byType(ReorderableWrap), findsOneWidget);
+      final left = tester.getTopLeft(find.byType(WeatherCardTile).at(0));
+      final mid = tester.getTopLeft(find.byType(WeatherCardTile).at(1));
+      final right = tester.getTopLeft(find.byType(WeatherCardTile).at(2));
+      expect(mid.dx, greaterThan(left.dx + 50));
+      expect(right.dx, greaterThan(mid.dx + 50));
+      expect((mid.dy - left.dy).abs(), lessThan(40));
+      expect((right.dy - left.dy).abs(), lessThan(40));
+    });
+  });
+
+  group('PlaceCardsLoadingView', () {
+    testWidgets('renders multi-column skeleton on tablet', (tester) async {
+      tester.view.physicalSize = const Size(768, 1024);
+      tester.view.devicePixelRatio = 1.0;
+      addTearDown(tester.view.resetPhysicalSize);
+      addTearDown(tester.view.resetDevicePixelRatio);
+
+      await pumpRainWidget(
+        tester,
+        const Scaffold(body: PlaceCardsLoadingView(count: 4)),
+        bootstrap: ctx.bootstrap,
+      );
+      await tester.pump();
+
+      expect(find.byType(PlaceCardShimmer), findsNWidgets(4));
+      final first = tester.getTopLeft(find.byType(PlaceCardShimmer).at(0));
+      final second = tester.getTopLeft(find.byType(PlaceCardShimmer).at(1));
+      expect(second.dx, greaterThan(first.dx + 100));
+    });
   });
 
   group('PlaceList', () {
+    testWidgets('search and cards share outer inset on tablet', (tester) async {
+      tester.view.physicalSize = const Size(768, 1024);
+      tester.view.devicePixelRatio = 1.0;
+      addTearDown(tester.view.resetPhysicalSize);
+      addTearDown(tester.view.resetDevicePixelRatio);
+
+      final cards = [
+        completeSavedPlace().copyWith(id: 1, city: 'A'),
+        completeSavedPlace().copyWith(id: 2, city: 'B', district: 'B'),
+        completeSavedPlace().copyWith(id: 3, city: 'C', district: 'C'),
+      ];
+      await pumpRainWidget(
+        tester,
+        const Scaffold(body: PlaceList()),
+        bootstrap: ctx.bootstrap,
+        overrides: [
+          citiesNotifierProvider.overrideWith(
+            () => CitiesWithCardsNotifier(cards),
+          ),
+        ],
+      );
+      await tester.pump();
+
+      // MyTextForm/Card margin is inward; PlaceCard grid margin is vertical-only.
+      final inset = ResponsiveUtils.getResponsivePadding(
+        tester.element(find.byType(PlaceList)),
+      );
+      final searchLeft = tester.getTopLeft(find.byType(MyTextForm)).dx + inset;
+      final cardLeft = tester.getTopLeft(find.byType(PlaceCard).first).dx;
+      expect((searchLeft - cardLeft).abs(), lessThan(2));
+    });
+
     testWidgets('shows shimmer placeholders while loading', (tester) async {
       await pumpRainWidget(
         tester,

@@ -159,5 +159,43 @@ void main() {
 
       expect(tester.widget<InkWell>(doneButton).onTap, isNotNull);
     });
+
+    testWidgets('pairs lat/lon fields on tablet width', (tester) async {
+      tester.view.physicalSize = const Size(768, 1024);
+      tester.view.devicePixelRatio = 1.0;
+      addTearDown(tester.view.resetPhysicalSize);
+      addTearDown(tester.view.resetDevicePixelRatio);
+
+      await pumpRainWidget(
+        tester,
+        Scaffold(
+          body: PlaceAction(edit: true, card: completeSavedPlace()),
+        ),
+        bootstrap: ctx.bootstrap,
+        overrides: [
+          weatherRemoteDatasourceProvider.overrideWithValue(
+            createFakeWeatherRemoteDatasource(),
+          ),
+        ],
+      );
+      await tester.pump();
+      await tester.pump(const Duration(milliseconds: 200));
+
+      Offset fieldTopLeft(String label) {
+        final field = find.descendant(
+          of: find.ancestor(
+            of: find.text(label),
+            matching: find.byType(MyTextForm),
+          ),
+          matching: find.byType(TextFormField),
+        );
+        return tester.getTopLeft(field);
+      }
+
+      final lat = fieldTopLeft('Latitude');
+      final lon = fieldTopLeft('Longitude');
+      expect(lon.dx, greaterThan(lat.dx + 80));
+      expect((lon.dy - lat.dy).abs(), lessThan(24));
+    });
   });
 }

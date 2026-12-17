@@ -17,8 +17,8 @@ import 'package:rain/features/cities/presentation/widgets/place_action.dart';
 import 'package:rain/features/cities/presentation/widgets/weather_card_tile.dart';
 import 'package:rain/core/weather/status_data.dart';
 import 'package:rain/core/utils/navigation_helper.dart';
-import 'package:rain/i18n/tr.dart';
 import 'package:rain/domain/entities/entities.dart';
+import 'package:rain/i18n/tr.dart';
 
 /// Interactive map showing the main location and saved city markers.
 class MapPage extends ConsumerStatefulWidget {
@@ -214,7 +214,7 @@ class _MapPageState extends ConsumerState<MapPage>
     );
   }
 
-  Widget _buildMapTileLayer(CacheStore cacheStore) =>
+  Widget _buildMapTileLayer(CacheStore? cacheStore) =>
       buildRainMapTileLayer(cacheStore: cacheStore);
 
   Widget _buildSavedPlace() {
@@ -232,84 +232,118 @@ class _MapPageState extends ConsumerState<MapPage>
   Widget _buildMapFab({required double lat, required double lon}) =>
       AnimatedBuilder(
         animation: _fabClearanceAnimation,
-        builder: (context, _) => ExpandableFab(
-          key: _fabKey,
-          pos: ExpandableFabPos.right,
-          type: ExpandableFabType.up,
-          distance: 70,
-          margin: EdgeInsets.only(bottom: _fabClearanceAnimation.value),
-          openButtonBuilder: RotateFloatingActionButtonBuilder(
-            child: const Icon(IconsaxPlusLinear.menu),
-            fabSize: ExpandableFabSize.regular,
-          ),
-          closeButtonBuilder: DefaultFloatingActionButtonBuilder(
-            child: const Icon(Icons.close),
-            fabSize: ExpandableFabSize.regular,
-          ),
-          children: [
-            FloatingActionButton(
-              heroTag: null,
-              child: const Icon(IconsaxPlusLinear.home_2),
-              onPressed: () => _resetMapOrientation(
-                center: LatLng(lat, lon),
-                zoom: AppConstants.mapDefaultZoom,
-              ),
+        builder: (context, _) {
+          // Wide chrome leaves room beside the centered card; raise only on phone.
+          final clearance = ResponsiveUtils.isMobile(context)
+              ? _fabClearanceAnimation.value
+              : 0.0;
+          return ExpandableFab(
+            key: _fabKey,
+            pos: ExpandableFabPos.right,
+            type: ExpandableFabType.up,
+            distance: 70,
+            margin: EdgeInsets.only(bottom: clearance),
+            openButtonBuilder: RotateFloatingActionButtonBuilder(
+              child: const Icon(IconsaxPlusLinear.menu),
+              fabSize: ExpandableFabSize.regular,
             ),
-            FloatingActionButton(
-              heroTag: null,
-              child: const Icon(IconsaxPlusLinear.search_zoom_out_1),
-              onPressed: () => _animatedMapController.animatedZoomOut(
-                customId: _useTransformerId,
-              ),
+            closeButtonBuilder: DefaultFloatingActionButtonBuilder(
+              child: const Icon(Icons.close),
+              fabSize: ExpandableFabSize.regular,
             ),
-            FloatingActionButton(
-              heroTag: null,
-              child: const Icon(IconsaxPlusLinear.search_zoom_in),
-              onPressed: () => _animatedMapController.animatedZoomIn(
-                customId: _useTransformerId,
+            children: [
+              FloatingActionButton(
+                heroTag: null,
+                child: const Icon(IconsaxPlusLinear.home_2),
+                onPressed: () => _resetMapOrientation(
+                  center: LatLng(lat, lon),
+                  zoom: AppConstants.mapDefaultZoom,
+                ),
               ),
-            ),
-          ],
-        ),
+              FloatingActionButton(
+                heroTag: null,
+                child: const Icon(IconsaxPlusLinear.search_zoom_out_1),
+                onPressed: () => _animatedMapController.animatedZoomOut(
+                  customId: _useTransformerId,
+                ),
+              ),
+              FloatingActionButton(
+                heroTag: null,
+                child: const Icon(IconsaxPlusLinear.search_zoom_in),
+                onPressed: () => _animatedMapController.animatedZoomIn(
+                  customId: _useTransformerId,
+                ),
+              ),
+            ],
+          );
+        },
       );
 
-  Widget _buildSearchField() {
-    final searchTextStyle = Theme.of(context).textTheme.bodyMedium?.copyWith(
-      fontSize: ResponsiveUtils.getResponsiveFontSize(context, 13),
-    );
-
-    return CitySearchField(
-      controller: _controllerSearch,
-      focusNode: _focusNode,
-      margin: const EdgeInsets.only(
-        left: AppConstants.cardPaddingHorizontal,
-        right: AppConstants.cardPaddingHorizontal,
-        top: AppConstants.cardPaddingHorizontal,
+  /// Centers and caps overlay chrome on tablet+; phone keeps full width.
+  Widget _constrainMapChrome(Widget child, {required Alignment alignment}) {
+    final maxWidth = ResponsiveUtils.getFormMaxWidth(context);
+    if (maxWidth == double.infinity) return child;
+    return Align(
+      alignment: alignment,
+      child: ConstrainedBox(
+        constraints: BoxConstraints(maxWidth: maxWidth),
+        child: child,
       ),
-      style: searchTextStyle,
-      contentPadding: const EdgeInsets.symmetric(horizontal: 12, vertical: 10),
-      optionsStyle: CitySearchOptionsStyle.compact,
-      optionsPadding: const EdgeInsets.symmetric(horizontal: 10, vertical: 5),
-      onChanged: (_) => setState(() {}),
-      iconButton: _controllerSearch.text.isNotEmpty
-          ? IconButton(
-              onPressed: () => _controllerSearch.clear(),
-              icon: Icon(
-                IconsaxPlusLinear.close_circle,
-                color: Theme.of(context).colorScheme.onSurfaceVariant,
-                size: 20,
+    );
+  }
+
+  Widget _buildSearchField({required double lat, required double lon}) {
+    final inset = ResponsiveUtils.getResponsivePadding(context);
+
+    return Positioned(
+      top: inset,
+      left: inset,
+      right: inset,
+      child: _constrainMapChrome(
+        Material(
+          elevation: AppConstants.elevationMedium,
+          color: Theme.of(context).colorScheme.surface,
+          borderRadius: BorderRadius.circular(AppConstants.borderRadiusXLarge),
+          clipBehavior: Clip.antiAlias,
+          child: SizedBox(
+            height: 52,
+            child: CitySearchField(
+              controller: _controllerSearch,
+              focusNode: _focusNode,
+              elevation: 0,
+              icon: const Icon(IconsaxPlusLinear.global_search),
+              margin: EdgeInsets.zero,
+              contentPadding: const EdgeInsets.symmetric(
+                horizontal: 12,
+                vertical: 14,
               ),
-            )
-          : null,
-      onSelected: (selection) {
-        if (!selection.hasCoordinates) return;
-        _animatedMapController.mapController.move(
-          LatLng(selection.latitude!, selection.longitude!),
-          AppConstants.mapSearchZoom,
-        );
-        _controllerSearch.clear();
-        _focusNode.unfocus();
-      },
+              optionsStyle: CitySearchOptionsStyle.paddedCard,
+              optionsPadding: const EdgeInsets.symmetric(
+                horizontal: AppConstants.cardPaddingHorizontal,
+                vertical: AppConstants.cardPaddingVertical,
+              ),
+              iconButton: IconButton(
+                tooltip: 'location'.tr,
+                onPressed: () => _resetMapOrientation(
+                  center: LatLng(lat, lon),
+                  zoom: AppConstants.mapDefaultZoom,
+                ),
+                icon: const Icon(IconsaxPlusLinear.location),
+              ),
+              onSelected: (selection) {
+                if (!selection.hasCoordinates) return;
+                _animatedMapController.mapController.move(
+                  LatLng(selection.latitude!, selection.longitude!),
+                  AppConstants.mapSearchZoom,
+                );
+                _controllerSearch.clear();
+                _focusNode.unfocus();
+              },
+            ),
+          ),
+        ),
+        alignment: Alignment.topCenter,
+      ),
     );
   }
 
@@ -326,19 +360,18 @@ class _MapPageState extends ConsumerState<MapPage>
       return const Scaffold(body: Center(child: CircularProgressIndicator()));
     }
 
+    final wideChrome = !ResponsiveUtils.isMobile(context);
+    final cardInset = wideChrome
+        ? ResponsiveUtils.getResponsivePadding(context)
+        : 0.0;
+
     return Scaffold(
       body: FutureBuilder<CacheStore>(
         future: _cacheStoreFuture,
         builder: (context, snapshot) {
-          if (snapshot.connectionState == ConnectionState.waiting) {
-            return const Center(child: CircularProgressIndicator());
-          }
-
-          if (snapshot.hasError) {
-            return Center(child: Text('error_occurred'.tr));
-          }
-
-          final cacheStore = snapshot.data!;
+          // Show map immediately; enable disk cache when the store is ready
+          // (same fail-open pattern as geolocation — null store skips caching).
+          final cacheStore = snapshot.data;
 
           return Stack(
             children: [
@@ -417,12 +450,15 @@ class _MapPageState extends ConsumerState<MapPage>
                 ],
               ),
               Positioned(
-                left: 0,
-                right: 0,
-                bottom: 0,
-                child: _buildSavedPlace(),
+                left: cardInset,
+                right: cardInset,
+                bottom: cardInset,
+                child: _constrainMapChrome(
+                  _buildSavedPlace(),
+                  alignment: Alignment.bottomCenter,
+                ),
               ),
-              _buildSearchField(),
+              _buildSearchField(lat: lat, lon: lon),
             ],
           );
         },

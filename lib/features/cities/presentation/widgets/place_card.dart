@@ -14,21 +14,33 @@ import 'package:rain/domain/entities/entities.dart';
 
 /// Compact summary card for a complete saved city weather entry.
 class PlaceCard extends ConsumerWidget {
-  const PlaceCard({super.key, required this.card, this.isDefault = false});
+  const PlaceCard({
+    super.key,
+    required this.card,
+    this.isDefault = false,
+    this.margin = const EdgeInsets.symmetric(horizontal: 10, vertical: 8),
+  });
 
   /// Builds a [PlaceCard] from [card], or null when required data is missing.
   static PlaceCard? tryFromSavedPlace(
     SavedPlace card, {
     bool isDefault = false,
+    EdgeInsetsGeometry margin = const EdgeInsets.symmetric(
+      horizontal: 10,
+      vertical: 8,
+    ),
   }) {
     if (!WeatherCardValidator.isComplete(card)) return null;
-    return PlaceCard(card: card, isDefault: isDefault);
+    return PlaceCard(card: card, isDefault: isDefault, margin: margin);
   }
 
   final SavedPlace card;
 
   /// Whether this card is the list-top / home location (house icon).
   final bool isDefault;
+
+  /// Outer card margin; grid layouts use zero horizontal to match search inset.
+  final EdgeInsetsGeometry margin;
 
   /// Builds the card showing current temperature, conditions, location, and time.
   @override
@@ -46,7 +58,7 @@ class PlaceCard extends ConsumerWidget {
     final currentDayIndex = TimeIndexHelper.getDay(timeDaily, clock);
 
     return Card(
-      margin: const EdgeInsets.symmetric(horizontal: 10, vertical: 8),
+      margin: margin,
       clipBehavior: Clip.antiAlias,
       child: Stack(
         children: [

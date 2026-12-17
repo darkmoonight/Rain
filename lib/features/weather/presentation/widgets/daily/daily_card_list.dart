@@ -1,6 +1,7 @@
 import 'package:material_ui/material_ui.dart';
 import 'package:rain/i18n/tr.dart';
 import 'package:rain/core/theme/theme_text.dart';
+import 'package:rain/core/utils/responsive_utils.dart';
 import 'package:rain/core/weather/daily_display_helper.dart';
 import 'package:rain/core/widgets/app_back_button.dart';
 import 'package:rain/features/weather/presentation/widgets/daily/daily_card.dart';
@@ -39,10 +40,20 @@ class _DailyCardListState extends State<DailyCardList> {
     return Scaffold(
       appBar: _buildAppBar(context),
       body: SafeArea(
-        child: ListView.builder(
-          itemCount: timeDaily.length,
-          itemBuilder: (context, index) =>
-              _buildDailyCardItem(context, widget.weatherData, index),
+        child: ResponsiveCenter(
+          child: Padding(
+            // Phone: DailyCard already has horizontal margin 10 — don't double-pad.
+            padding: EdgeInsets.symmetric(
+              horizontal: ResponsiveUtils.isMobile(context)
+                  ? 0
+                  : ResponsiveUtils.getWeatherPagePadding(context),
+            ),
+            child: ListView.builder(
+              itemCount: timeDaily.length,
+              itemBuilder: (context, index) =>
+                  _buildDailyCardItem(context, widget.weatherData, index),
+            ),
+          ),
         ),
       ),
     );

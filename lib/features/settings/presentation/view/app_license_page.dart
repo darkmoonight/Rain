@@ -66,32 +66,36 @@ class _LicensePackageList extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return ListView(
-      padding: const EdgeInsets.symmetric(
-        horizontal: AppConstants.spacingL,
-        vertical: AppConstants.spacingM,
+    final inset = ResponsiveUtils.getResponsivePadding(context);
+    return ResponsiveCenter(
+      maxWidth: ResponsiveUtils.getFormMaxWidth(context),
+      child: ListView(
+        padding: EdgeInsets.symmetric(
+          horizontal: inset,
+          vertical: AppConstants.spacingM,
+        ),
+        children: [
+          _LicenseAppHeader(
+            appVersion: appVersion,
+            packageCount: licenses.length,
+          ),
+          SettingsSection(
+            title: 'licenseDependencies',
+            icon: IconsaxPlusBold.document_text,
+            children: [
+              for (final license in licenses)
+                SettingsTile(
+                  leading: const Icon(IconsaxPlusLinear.document),
+                  titleText: license.packageName,
+                  value: license.paragraphCount == 1
+                      ? '1'
+                      : '${license.paragraphCount}',
+                  onTap: () => onLicenseTap(license),
+                ),
+            ],
+          ),
+        ],
       ),
-      children: [
-        _LicenseAppHeader(
-          appVersion: appVersion,
-          packageCount: licenses.length,
-        ),
-        SettingsSection(
-          title: 'licenseDependencies',
-          icon: IconsaxPlusBold.document_text,
-          children: [
-            for (final license in licenses)
-              SettingsTile(
-                leading: const Icon(IconsaxPlusLinear.document),
-                titleText: license.packageName,
-                value: license.paragraphCount == 1
-                    ? '1'
-                    : '${license.paragraphCount}',
-                onTap: () => onLicenseTap(license),
-              ),
-          ],
-        ),
-      ],
     );
   }
 }

@@ -17,6 +17,7 @@ class SettingsPage extends ConsumerWidget {
   Widget build(BuildContext context, WidgetRef ref) {
     final inset = ResponsiveUtils.getResponsivePadding(context);
     return ResponsiveCenter(
+      maxWidth: ResponsiveUtils.getFormMaxWidth(context),
       child: SingleChildScrollView(
         child: Padding(
           padding: EdgeInsets.symmetric(

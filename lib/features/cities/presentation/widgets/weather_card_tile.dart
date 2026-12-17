@@ -13,6 +13,7 @@ class WeatherCardTile extends ConsumerWidget {
     super.key,
     required this.card,
     this.isDefault = false,
+    this.margin = const EdgeInsets.symmetric(horizontal: 10, vertical: 8),
   });
 
   final SavedPlace card;
@@ -20,20 +21,34 @@ class WeatherCardTile extends ConsumerWidget {
   /// Whether this tile is the list-top / home location (house icon).
   final bool isDefault;
 
+  /// Forwarded to [PlaceCard] / [InvalidWeatherCard].
+  final EdgeInsetsGeometry margin;
+
   /// Builds a [PlaceCard] or [InvalidWeatherCard] for the given [card].
   @override
   Widget build(BuildContext context, WidgetRef ref) {
-    final placeCard = PlaceCard.tryFromSavedPlace(card, isDefault: isDefault);
+    final placeCard = PlaceCard.tryFromSavedPlace(
+      card,
+      isDefault: isDefault,
+      margin: margin,
+    );
     if (placeCard != null) return placeCard;
-    return InvalidWeatherCard(card: card);
+    return InvalidWeatherCard(card: card, margin: margin);
   }
 }
 
 /// Fallback tile shown when a saved card lacks complete forecast data.
 class InvalidWeatherCard extends ConsumerWidget {
-  const InvalidWeatherCard({super.key, required this.card});
+  const InvalidWeatherCard({
+    super.key,
+    required this.card,
+    this.margin = const EdgeInsets.symmetric(horizontal: 10, vertical: 8),
+  });
 
   final SavedPlace card;
+
+  /// Outer card margin (match [PlaceCard] in list vs grid).
+  final EdgeInsetsGeometry margin;
 
   /// Builds an error tile with location label and a refresh action.
   @override
@@ -41,7 +56,7 @@ class InvalidWeatherCard extends ConsumerWidget {
     final label = formatLocationLabel(card.city, card.district);
 
     return Card(
-      margin: const EdgeInsets.symmetric(horizontal: 10, vertical: 8),
+      margin: margin,
       child: Padding(
         padding: const EdgeInsets.all(16),
         child: Row(

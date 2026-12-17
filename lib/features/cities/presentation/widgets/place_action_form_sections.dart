@@ -138,6 +138,7 @@ class _PlaceFieldsSection extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final colorScheme = Theme.of(context).colorScheme;
+    final pairRows = !ResponsiveUtils.isMobile(context);
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
@@ -156,6 +157,7 @@ class _PlaceFieldsSection extends StatelessWidget {
           fieldSpacing: padding,
           iconColor: colorScheme.primary,
           includeLabels: false,
+          usePairRows: pairRows,
           onLatitudeChanged: (value) => editingController.lat.value = value,
           onLongitudeChanged: (value) => editingController.lon.value = value,
         ),
@@ -170,6 +172,7 @@ class _PlaceFieldsSection extends StatelessWidget {
           fieldSpacing: padding,
           iconColor: colorScheme.primary,
           includeCoordinates: false,
+          usePairRows: pairRows,
           onCityChanged: (value) => editingController.city.value = value,
           onDistrictChanged: (value) =>
               editingController.district.value = value,

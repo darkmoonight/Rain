@@ -6,6 +6,7 @@ import '../helpers/widget_test_harness.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:rain/core/di/provider_refs.dart';
+import 'package:rain/core/utils/responsive_utils.dart';
 import 'package:rain/features/settings/presentation/view/settings.dart';
 import 'package:rain/features/settings/presentation/widgets/settings_section.dart';
 
@@ -95,6 +96,53 @@ void main() {
       await tester.pump(const Duration(milliseconds: 200));
 
       expect(ctx.bootstrap.settings.location, isTrue);
+    });
+
+    testWidgets('renders sections on phone width', (tester) async {
+      tester.view.physicalSize = const Size(390, 844);
+      tester.view.devicePixelRatio = 1.0;
+      addTearDown(tester.view.resetPhysicalSize);
+      addTearDown(tester.view.resetDevicePixelRatio);
+
+      await pumpRainWidget(
+        tester,
+        const SettingsPage(),
+        bootstrap: ctx.bootstrap,
+      );
+      await tester.pump();
+
+      expect(find.byType(ResponsiveCenter), findsOneWidget);
+      expect(find.text('Appearance'), findsOneWidget);
+      expect(find.byType(SettingsSection), findsNWidgets(7));
+    });
+
+    testWidgets('caps content width on tablet', (tester) async {
+      tester.view.physicalSize = const Size(768, 1024);
+      tester.view.devicePixelRatio = 1.0;
+      addTearDown(tester.view.resetPhysicalSize);
+      addTearDown(tester.view.resetDevicePixelRatio);
+
+      await pumpRainWidget(
+        tester,
+        const SettingsPage(),
+        bootstrap: ctx.bootstrap,
+      );
+      await tester.pump();
+
+      expect(find.byType(ResponsiveCenter), findsOneWidget);
+      expect(find.text('Appearance'), findsOneWidget);
+
+      final section = tester.getSize(find.byType(SettingsSection).first);
+      expect(section.width, lessThanOrEqualTo(520));
+
+      final amoledSwitch = find.descendant(
+        of: find.ancestor(
+          of: find.text('AMOLED-theme'),
+          matching: find.byType(ListTile),
+        ),
+        matching: find.byType(Switch),
+      );
+      expect(amoledSwitch, findsOneWidget);
     });
 
     // Notification weekdays UI: covered by notification_weekdays_test.dart

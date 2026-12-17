@@ -3,6 +3,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:rain/core/di/providers.dart';
 import 'package:rain/core/i18n/locale_format_helper.dart';
 import 'package:rain/core/theme/theme_text.dart';
+import 'package:rain/core/utils/responsive_utils.dart';
 import 'package:rain/core/weather/time_index_helper.dart';
 import 'package:rain/core/widgets/app_back_button.dart';
 import 'package:rain/features/weather/presentation/widgets/charts/hourly_charts_card.dart';
@@ -107,39 +108,86 @@ class _DailyCardInfoState extends ConsumerState<DailyCardInfo> {
       settingsProvider.select((s) => s.aqiStandard),
     );
 
-    return Container(
-      margin: const EdgeInsets.symmetric(horizontal: 10),
-      child: ListView(
-        children: [
-          _buildNowWidget(
-            weatherData,
-            dayIndex,
-            startIndex,
-            hourOfDay,
-            sunrise,
-            sunset,
-          ),
-          _buildHourlyList(weatherData, startIndex, sunrise, sunset),
-          SunsetSunrise(timeSunrise: sunrise, timeSunset: sunset),
-          WeatherHourlySections(
-            weatherCard: weatherData,
-            hourIndex: hourlyIndex,
-            aqiStandard: aqiStandard,
-            hourlyVariablesExpanded: true,
-          ),
-          HourlyChartsCard(
-            weatherCard: weatherData,
-            dayIndex: dayIndex,
-            hourIndex: hourlyIndex,
-            initiallyExpanded: true,
-          ),
-          DescContainer.fromDailySlot(
-            card: weatherData,
-            dayIndex: dayIndex,
-            initiallyExpanded: true,
-            title: 'dailyVariables'.tr,
-          ),
-        ],
+    final now = _buildNowWidget(
+      weatherData,
+      dayIndex,
+      startIndex,
+      hourOfDay,
+      sunrise,
+      sunset,
+    );
+    final hourlyStrip = _buildHourlyList(
+      weatherData,
+      startIndex,
+      sunrise,
+      sunset,
+    );
+    final sun = SunsetSunrise(timeSunrise: sunrise, timeSunset: sunset);
+    final hourlySections = WeatherHourlySections(
+      weatherCard: weatherData,
+      hourIndex: hourlyIndex,
+      aqiStandard: aqiStandard,
+      hourlyVariablesExpanded: true,
+    );
+    final charts = HourlyChartsCard(
+      weatherCard: weatherData,
+      dayIndex: dayIndex,
+      hourIndex: hourlyIndex,
+      initiallyExpanded: true,
+    );
+    final dailyVars = DescContainer.fromDailySlot(
+      card: weatherData,
+      dayIndex: dayIndex,
+      initiallyExpanded: true,
+      title: 'dailyVariables'.tr,
+    );
+
+    final body = !ResponsiveUtils.preferWeatherSplit(context)
+        ? ListView(
+            children: [
+              now,
+              hourlyStrip,
+              sun,
+              hourlySections,
+              charts,
+              dailyVars,
+            ],
+          )
+        : ListView(
+            children: [
+              Row(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  Expanded(
+                    child: Column(
+                      mainAxisSize: MainAxisSize.min,
+                      children: [now, hourlyStrip, sun, hourlySections],
+                    ),
+                  ),
+                  const SizedBox(width: 16),
+                  Expanded(
+                    child: Column(
+                      mainAxisSize: MainAxisSize.min,
+                      crossAxisAlignment: CrossAxisAlignment.stretch,
+                      children: [charts, dailyVars],
+                    ),
+                  ),
+                ],
+              ),
+            ],
+          );
+
+    return ResponsiveCenter(
+      maxWidth:
+          ResponsiveUtils.isDesktop(context) ||
+              ResponsiveUtils.preferLandscapeSplit(context)
+          ? ResponsiveUtils.desktopMaxContentWidth
+          : null,
+      child: Padding(
+        padding: EdgeInsets.symmetric(
+          horizontal: ResponsiveUtils.getWeatherPagePadding(context),
+        ),
+        child: body,
       ),
     );
   }

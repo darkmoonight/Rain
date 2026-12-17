@@ -86,9 +86,7 @@ class SettingsTile extends StatelessWidget {
         mainAxisSize: MainAxisSize.min,
         children: [
           ConstrainedBox(
-            constraints: BoxConstraints(
-              maxWidth: MediaQuery.sizeOf(context).width * 0.35,
-            ),
+            constraints: const BoxConstraints(maxWidth: 180),
             child: Text(
               value!,
               maxLines: 1,

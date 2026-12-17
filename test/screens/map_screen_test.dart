@@ -1,13 +1,27 @@
 import '../helpers/fake_notifiers.dart';
-
 import '../helpers/fixtures.dart';
 import '../helpers/test_bootstrap.dart';
 import '../helpers/widget_test_harness.dart';
 
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:iconsax_plus/iconsax_plus.dart';
 import 'package:rain/core/di/providers.dart';
+import 'package:rain/core/widgets/city_search_field.dart';
+import 'package:rain/domain/entities/entities.dart';
 import 'package:rain/features/map/presentation/map_screen.dart';
+
+List _mapOverrides({List<SavedPlace>? cards}) => [
+  mainWeatherNotifierProvider.overrideWith(LoadedMainWeatherNotifier.new),
+  citiesNotifierProvider.overrideWith(
+    cards == null
+        ? IdleCitiesNotifier.new
+        : () => CitiesWithCardsNotifier(cards),
+  ),
+  weatherRemoteDatasourceProvider.overrideWithValue(
+    createFakeWeatherRemoteDatasource(),
+  ),
+];
 
 void main() {
   late TestBootstrapContext ctx;
@@ -21,13 +35,7 @@ void main() {
       tester,
       const SizedBox(height: 500, width: 500, child: MapPage()),
       bootstrap: ctx.bootstrap,
-      overrides: [
-        mainWeatherNotifierProvider.overrideWith(LoadedMainWeatherNotifier.new),
-        citiesNotifierProvider.overrideWith(IdleCitiesNotifier.new),
-        weatherRemoteDatasourceProvider.overrideWithValue(
-          createFakeWeatherRemoteDatasource(),
-        ),
-      ],
+      overrides: _mapOverrides(),
     );
     await tester.pump();
 
@@ -39,15 +47,7 @@ void main() {
       tester,
       const SizedBox(height: 500, width: 500, child: MapPage()),
       bootstrap: ctx.bootstrap,
-      overrides: [
-        mainWeatherNotifierProvider.overrideWith(LoadedMainWeatherNotifier.new),
-        citiesNotifierProvider.overrideWith(
-          () => CitiesWithCardsNotifier([completeSavedPlace()]),
-        ),
-        weatherRemoteDatasourceProvider.overrideWithValue(
-          createFakeWeatherRemoteDatasource(),
-        ),
-      ],
+      overrides: _mapOverrides(cards: [completeSavedPlace()]),
     );
     await tester.pump();
 
@@ -61,19 +61,51 @@ void main() {
       tester,
       const SizedBox(height: 500, width: 500, child: MapPage()),
       bootstrap: ctx.bootstrap,
-      overrides: [
-        mainWeatherNotifierProvider.overrideWith(LoadedMainWeatherNotifier.new),
-        citiesNotifierProvider.overrideWith(
-          () => CitiesWithCardsNotifier([completeSavedPlace()]),
-        ),
-        weatherRemoteDatasourceProvider.overrideWithValue(
-          createFakeWeatherRemoteDatasource(),
-        ),
-      ],
+      overrides: _mapOverrides(cards: [completeSavedPlace()]),
     );
     await tester.pump();
-    await tester.pump(const Duration(milliseconds: 300));
 
     expect(tester.takeException(), isNull);
+  });
+
+  testWidgets('search chrome is nearly full width on phone', (tester) async {
+    tester.view.physicalSize = const Size(390, 844);
+    tester.view.devicePixelRatio = 1.0;
+    addTearDown(tester.view.resetPhysicalSize);
+    addTearDown(tester.view.resetDevicePixelRatio);
+
+    await pumpRainWidget(
+      tester,
+      const SizedBox(width: 390, height: 844, child: MapPage()),
+      bootstrap: ctx.bootstrap,
+      overrides: _mapOverrides(),
+    );
+    await tester.pump();
+
+    expect(find.byType(CitySearchField), findsOneWidget);
+    final searchWidth = tester.getSize(find.byType(CitySearchField)).width;
+    expect(searchWidth, greaterThan(300));
+    expect(searchWidth, lessThanOrEqualTo(390));
+    expect(find.byIcon(IconsaxPlusLinear.location), findsOneWidget);
+  });
+
+  testWidgets('search chrome is capped on tablet', (tester) async {
+    tester.view.physicalSize = const Size(768, 1024);
+    tester.view.devicePixelRatio = 1.0;
+    addTearDown(tester.view.resetPhysicalSize);
+    addTearDown(tester.view.resetDevicePixelRatio);
+
+    await pumpRainWidget(
+      tester,
+      const SizedBox(width: 768, height: 1024, child: MapPage()),
+      bootstrap: ctx.bootstrap,
+      overrides: _mapOverrides(),
+    );
+    await tester.pump();
+
+    expect(find.byType(CitySearchField), findsOneWidget);
+    final searchWidth = tester.getSize(find.byType(CitySearchField)).width;
+    expect(searchWidth, lessThanOrEqualTo(520));
+    expect(find.byIcon(IconsaxPlusLinear.location), findsOneWidget);
   });
 }

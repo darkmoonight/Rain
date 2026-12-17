@@ -12,6 +12,7 @@ import 'package:rain/core/services/background_platform_service.dart';
 import 'package:rain/core/services/background_refresh_log.dart';
 import 'package:rain/core/utils/color_converter.dart';
 import 'package:rain/core/utils/location_label.dart';
+import 'package:rain/core/utils/responsive_utils.dart';
 import 'package:rain/core/utils/show_snack_bar.dart';
 import 'package:rain/features/settings/presentation/widgets/selection_dialog.dart';
 import 'package:rain/features/settings/presentation/widgets/settings_secondary_app_bar.dart';
@@ -224,74 +225,79 @@ class _WidgetSettingsPageState extends ConsumerState<WidgetSettingsPage> {
 
   @override
   Widget build(BuildContext context) {
+    final inset = ResponsiveUtils.getResponsivePadding(context);
     return Scaffold(
       appBar: _buildAppBar(context),
-      body: SingleChildScrollView(
-        padding: const EdgeInsets.symmetric(
-          horizontal: AppConstants.spacingL,
-          vertical: AppConstants.spacingM,
-        ),
-        child: Column(
-          children: [
-            SettingsSection(
-              title: 'widget',
-              icon: IconsaxPlusBold.setting_3,
-              children: [
-                SettingsTile(
-                  leading: const Icon(IconsaxPlusLinear.location),
-                  title: 'widgetCity',
-                  subtitleText: _widgetCitySubtitle(),
-                  onTap: _pickWidgetCity,
-                ),
-                ...rainWidgetRegistry.map(
-                  (widget) => SettingsTile(
-                    leading: const Icon(IconsaxPlusLinear.add_square),
-                    title: widget.labelKey.tr,
-                    onTap: () => _requestPinWidget(widget),
+      body: ResponsiveCenter(
+        maxWidth: ResponsiveUtils.getFormMaxWidth(context),
+        child: SingleChildScrollView(
+          padding: EdgeInsets.symmetric(
+            horizontal: inset,
+            vertical: AppConstants.spacingM,
+          ),
+          child: Column(
+            children: [
+              SettingsSection(
+                title: 'widget',
+                icon: IconsaxPlusBold.setting_3,
+                children: [
+                  SettingsTile(
+                    leading: const Icon(IconsaxPlusLinear.location),
+                    title: 'widgetCity',
+                    subtitleText: _widgetCitySubtitle(),
+                    onTap: _pickWidgetCity,
                   ),
-                ),
-                SettingsTile(
-                  leading: const Icon(IconsaxPlusLinear.refresh),
-                  title: 'reloadWidget',
-                  onTap: () => _runWidgetAction(
-                    _service.refreshWidgets,
-                    successKey: 'reloadWidgetSuccess',
-                    failureKey: 'reloadWidgetFailed',
+                  ...rainWidgetRegistry.map(
+                    (widget) => SettingsTile(
+                      leading: const Icon(IconsaxPlusLinear.add_square),
+                      title: widget.labelKey.tr,
+                      onTap: () => _requestPinWidget(widget),
+                    ),
                   ),
-                ),
-                SettingsTile(
-                  leading: const Icon(IconsaxPlusLinear.battery_full),
-                  title: 'widgetBattery',
-                  subtitle: 'widgetBatteryHint',
-                  onTap: () => _runWidgetAction(
-                    openBatterySettings,
-                    successKey: 'widgetBattery',
-                    showSuccess: false,
+                  SettingsTile(
+                    leading: const Icon(IconsaxPlusLinear.refresh),
+                    title: 'reloadWidget',
+                    onTap: () => _runWidgetAction(
+                      _service.refreshWidgets,
+                      successKey: 'reloadWidgetSuccess',
+                      failureKey: 'reloadWidgetFailed',
+                    ),
                   ),
-                ),
-                ..._backgroundRefreshTiles(),
-              ],
-            ),
-            const SizedBox(height: AppConstants.spacingL),
-            for (final definition in WidgetColorSectionDefinition.sections) ...[
-              _buildColorSection(definition),
+                  SettingsTile(
+                    leading: const Icon(IconsaxPlusLinear.battery_full),
+                    title: 'widgetBattery',
+                    subtitle: 'widgetBatteryHint',
+                    onTap: () => _runWidgetAction(
+                      openBatterySettings,
+                      successKey: 'widgetBattery',
+                      showSuccess: false,
+                    ),
+                  ),
+                  ..._backgroundRefreshTiles(),
+                ],
+              ),
               const SizedBox(height: AppConstants.spacingL),
-            ],
-            SettingsSection(
-              title: 'resetColor',
-              icon: IconsaxPlusBold.rotate_left,
-              children: [
-                SettingsTile(
-                  leading: const Icon(IconsaxPlusLinear.rotate_left),
-                  title: 'resetAllWidgetColors',
-                  onTap: () => _runWidgetAction(
-                    _service.resetAllWidgetColors,
-                    successKey: 'resetAllWidgetColorsSuccess',
-                  ),
-                ),
+              for (final definition
+                  in WidgetColorSectionDefinition.sections) ...[
+                _buildColorSection(definition),
+                const SizedBox(height: AppConstants.spacingL),
               ],
-            ),
-          ],
+              SettingsSection(
+                title: 'resetColor',
+                icon: IconsaxPlusBold.rotate_left,
+                children: [
+                  SettingsTile(
+                    leading: const Icon(IconsaxPlusLinear.rotate_left),
+                    title: 'resetAllWidgetColors',
+                    onTap: () => _runWidgetAction(
+                      _service.resetAllWidgetColors,
+                      successKey: 'resetAllWidgetColorsSuccess',
+                    ),
+                  ),
+                ],
+              ),
+            ],
+          ),
         ),
       ),
     );

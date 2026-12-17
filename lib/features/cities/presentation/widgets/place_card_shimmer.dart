@@ -1,20 +1,33 @@
 import 'package:material_ui/material_ui.dart';
 import 'package:gap/gap.dart';
+import 'package:rain/core/utils/responsive_utils.dart';
 import 'package:rain/core/widgets/shimmer.dart';
 import 'package:rain/core/widgets/shimmer_bone.dart';
 
 /// Skeleton placeholder matching [PlaceCard] layout while city cards load.
 class PlaceCardShimmer extends StatelessWidget {
-  const PlaceCardShimmer({super.key});
+  const PlaceCardShimmer({
+    super.key,
+    this.margin,
+  });
+
+  /// Defaults to responsive horizontal card margin (phone list).
+  final EdgeInsetsGeometry? margin;
 
   @override
   Widget build(BuildContext context) {
     final bone = ShimmerBone.placeholderColor(context);
+    final resolvedMargin =
+        margin ??
+        EdgeInsets.symmetric(
+          horizontal: ResponsiveUtils.getResponsiveCardMargin(context),
+          vertical: 8,
+        );
 
     return MyShimmer.wrap(
       context,
       Card(
-        margin: const EdgeInsets.symmetric(horizontal: 10, vertical: 8),
+        margin: resolvedMargin,
         child: Padding(
           padding: const EdgeInsets.symmetric(vertical: 15, horizontal: 20),
           child: Row(
@@ -46,16 +59,43 @@ class PlaceCardShimmer extends StatelessWidget {
   }
 }
 
-/// Scrollable list of [PlaceCardShimmer] rows for the initial cities load.
+/// Scrollable skeleton matching [PlaceCardList] column count while cities load.
 class PlaceCardsLoadingView extends StatelessWidget {
   const PlaceCardsLoadingView({super.key, this.count = 4});
 
   final int count;
 
   @override
-  Widget build(BuildContext context) => ListView.builder(
-    padding: const EdgeInsets.only(top: 4),
-    itemCount: count,
-    itemBuilder: (_, _) => const PlaceCardShimmer(),
-  );
+  Widget build(BuildContext context) {
+    final columns = ResponsiveUtils.getGridCrossAxisCount(context);
+    if (columns == 1) {
+      return ListView.builder(
+        padding: const EdgeInsets.only(top: 4),
+        itemCount: count,
+        itemBuilder: (_, _) => const PlaceCardShimmer(),
+      );
+    }
+
+    final inset = ResponsiveUtils.getResponsivePadding(context);
+    final rowCount = (count / columns).ceil();
+    const gridCardMargin = EdgeInsets.symmetric(vertical: 8);
+    return ListView.builder(
+      padding: EdgeInsets.fromLTRB(inset, 4, inset, 0),
+      itemCount: rowCount,
+      itemBuilder: (_, rowIndex) {
+        final start = rowIndex * columns;
+        return Row(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            for (var col = 0; col < columns; col++)
+              Expanded(
+                child: start + col < count
+                    ? const PlaceCardShimmer(margin: gridCardMargin)
+                    : const SizedBox.shrink(),
+              ),
+          ],
+        );
+      },
+    );
+  }
 }

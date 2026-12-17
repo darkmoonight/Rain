@@ -8,7 +8,11 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:go_router/go_router.dart';
 import 'package:iconsax_plus/iconsax_plus.dart';
 import 'package:rain/core/utils/navigation_helper.dart';
+import 'package:rain/features/weather/presentation/widgets/air_quality/air_quality_card.dart';
+import 'package:rain/features/weather/presentation/widgets/charts/hourly_charts_card.dart';
 import 'package:rain/features/weather/presentation/widgets/daily/daily_card_info.dart';
+import 'package:rain/features/weather/presentation/widgets/now.dart';
+import 'package:rain/features/weather/presentation/widgets/sunset_sunrise.dart';
 
 void main() {
   late TestBootstrapContext ctx;
@@ -27,6 +31,58 @@ void main() {
 
     expect(find.byType(DailyCardInfo), findsOneWidget);
     expect(find.byType(Scaffold), findsOneWidget);
+  });
+
+  testWidgets('DailyCardInfo stays single column on phone', (tester) async {
+    tester.view.physicalSize = const Size(390, 844);
+    tester.view.devicePixelRatio = 1.0;
+    addTearDown(tester.view.resetPhysicalSize);
+    addTearDown(tester.view.resetDevicePixelRatio);
+
+    await pumpRainWidget(
+      tester,
+      DailyCardInfo(weatherData: dailyDetailSavedPlace(), index: 0),
+      bootstrap: ctx.bootstrap,
+    );
+    await tester.pump();
+
+    expect(find.byType(Now), findsOneWidget);
+    expect(find.byType(SunsetSunrise), findsOneWidget);
+
+    final now = tester.getTopLeft(find.byType(Now));
+    final sun = tester.getTopLeft(find.byType(SunsetSunrise));
+    expect(sun.dy, greaterThan(now.dy + 50));
+    expect((sun.dx - now.dx).abs(), lessThan(40));
+  });
+
+  testWidgets('DailyCardInfo splits columns on tablet', (tester) async {
+    tester.view.physicalSize = const Size(1024, 768);
+    tester.view.devicePixelRatio = 1.0;
+    addTearDown(tester.view.resetPhysicalSize);
+    addTearDown(tester.view.resetDevicePixelRatio);
+
+    await pumpRainWidget(
+      tester,
+      DailyCardInfo(weatherData: dailyDetailSavedPlace(), index: 0),
+      bootstrap: ctx.bootstrap,
+    );
+    await tester.pump();
+
+    expect(find.byType(Now), findsOneWidget);
+    expect(find.byType(SunsetSunrise), findsOneWidget);
+    expect(find.byType(HourlyChartsCard), findsOneWidget);
+
+    final now = tester.getTopLeft(find.byType(Now));
+    final charts = tester.getTopLeft(find.byType(HourlyChartsCard));
+    final sun = tester.getTopLeft(find.byType(SunsetSunrise));
+    expect(charts.dx, greaterThan(now.dx + 100));
+    expect(sun.dx, lessThan(charts.dx - 50));
+
+    if (find.byType(AirQualityCard).evaluate().isNotEmpty) {
+      final aqi = tester.getTopLeft(find.byType(AirQualityCard));
+      expect(aqi.dx, lessThan(charts.dx - 50));
+      expect(aqi.dy, greaterThan(sun.dy));
+    }
   });
 
   testWidgets('back button closes daily detail without error', (tester) async {

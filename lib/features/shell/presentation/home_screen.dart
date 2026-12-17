@@ -215,7 +215,10 @@ class _HomeScreenState extends ConsumerState<HomeScreen>
                       setState(() => tabIndex = index);
                       tabController.animateTo(index);
                     },
-                    labelType: NavigationRailLabelType.selected,
+                    // Compact rail width cannot fit selected labels ("Cities"
+                    // wraps to Cit/ies). Icons-only; destination labels still
+                    // provide semantics / tooltips.
+                    labelType: NavigationRailLabelType.none,
                     destinations: _railDestinations(shellSettings.hideMap),
                   ),
                 ),
