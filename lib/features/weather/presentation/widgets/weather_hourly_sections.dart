@@ -4,7 +4,7 @@ import 'package:rain/features/weather/presentation/widgets/desc/desc_container.d
 import 'package:rain/i18n/tr.dart';
 import 'package:rain/domain/entities/entities.dart';
 
-/// AQI card and hourly weather variables for one forecast hour.
+/// AQI card and/or hourly weather variables for one forecast hour.
 class WeatherHourlySections extends StatelessWidget {
   const WeatherHourlySections({
     super.key,
@@ -12,30 +12,36 @@ class WeatherHourlySections extends StatelessWidget {
     required this.hourIndex,
     required this.aqiStandard,
     this.hourlyVariablesExpanded = false,
+    this.showAirQuality = true,
+    this.showHourlyVariables = true,
   });
 
   final SavedPlace weatherCard;
   final int hourIndex;
   final String aqiStandard;
   final bool hourlyVariablesExpanded;
+  final bool showAirQuality;
+  final bool showHourlyVariables;
 
   @override
   Widget build(BuildContext context) => Column(
     mainAxisSize: MainAxisSize.min,
     children: [
-      AirQualityCard(
-        key: ValueKey('aqi-$hourIndex'),
-        weatherCard: weatherCard,
-        hourIndex: hourIndex,
-        aqiStandard: aqiStandard,
-      ),
-      DescContainer.fromHourlySlot(
-        key: ValueKey('hourly-vars-$hourIndex'),
-        card: weatherCard,
-        hourIndex: hourIndex,
-        initiallyExpanded: hourlyVariablesExpanded,
-        title: 'hourlyVariables'.tr,
-      ),
+      if (showAirQuality)
+        AirQualityCard(
+          key: ValueKey('aqi-$hourIndex'),
+          weatherCard: weatherCard,
+          hourIndex: hourIndex,
+          aqiStandard: aqiStandard,
+        ),
+      if (showHourlyVariables)
+        DescContainer.fromHourlySlot(
+          key: ValueKey('hourly-vars-$hourIndex'),
+          card: weatherCard,
+          hourIndex: hourIndex,
+          initiallyExpanded: hourlyVariablesExpanded,
+          title: 'hourlyVariables'.tr,
+        ),
     ],
   );
 }

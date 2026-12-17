@@ -10,8 +10,7 @@ void main() {
     late WeatherRemoteDatasource datasource;
 
     setUp(() {
-      final dio = createFakeWeatherDio();
-      datasource = WeatherRemoteDatasource(dio: dio, dioLocation: dio);
+      datasource = createFakeWeatherRemoteDatasource();
     });
 
     test('fetchWeather maps API response to WeatherForecast', () async {

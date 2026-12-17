@@ -97,6 +97,26 @@ void main() {
       expect(AqiHelper.aqiAt(card, 0, AqiHelper.american), 45);
     });
 
+    test('displayHour prefers exact hour then nearest with data', () {
+      const card = SavedPlace(europeanAqi: [26, null, null, 40]);
+      expect(AqiHelper.displayHour(card, 0, AqiHelper.european), 0);
+      expect(AqiHelper.displayHour(card, 2, AqiHelper.european), 3);
+      expect(AqiHelper.displayHour(card, 3, AqiHelper.european), 3);
+    });
+
+    test('displayHour falls back beyond maxDistance across the series', () {
+      const card = SavedPlace(
+        europeanAqi: [26, null, null, null, null, null, null, null, null, null, null, null, null, null, 40],
+      );
+      // Index 14 is 14 hours from 0; default window is 12, then full-series search.
+      expect(AqiHelper.displayHour(card, 0, AqiHelper.european), 0);
+      expect(AqiHelper.displayHour(card, 14, AqiHelper.european), 14);
+      expect(
+        AqiHelper.displayHour(card, 7, AqiHelper.european, maxDistance: 2),
+        0,
+      );
+    });
+
     test('buildHelpText includes index, pollutants, and advice', () {
       const card = SavedPlace(
         europeanAqi: [45],

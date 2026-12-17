@@ -3,6 +3,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:gap/gap.dart';
 import 'package:rain/core/constants/app_constants.dart';
 import 'package:rain/core/di/provider_refs.dart';
+import 'package:rain/core/utils/responsive_utils.dart';
 import 'package:rain/core/widgets/collapsible_section.dart';
 import 'package:rain/domain/entities/saved_place.dart';
 import 'package:rain/features/weather/presentation/widgets/charts/hourly_chart_day_strip.dart';
@@ -107,6 +108,7 @@ class _HourlyChartsCardState extends ConsumerState<HourlyChartsCard> {
                 dayIndex: _dayIndex,
                 metric: _metric,
                 hourIndex: widget.hourIndex,
+                height: ResponsiveUtils.preferWeatherSplit(context) ? 240 : 180,
               ),
             ],
           ),

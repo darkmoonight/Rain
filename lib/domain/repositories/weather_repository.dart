@@ -32,6 +32,12 @@ abstract class WeatherRepository {
   /// Persists main weather and location.
   Future<void> writeCache(WeatherForecast weather, GeoPlace location);
 
+  /// Fetches air quality for [lat]/[lon] and merges it into the main cache.
+  ///
+  /// Returns the updated forecast when AQ data was written; null when the
+  /// cache was missing, already had AQI, or the AQ request soft-failed.
+  Future<WeatherForecast?> backfillMainAirQuality(double lat, double lon);
+
   /// Returns true if a cache row exists and is expired before [expiry].
   Future<bool> isCacheExpired(DateTime expiry);
 

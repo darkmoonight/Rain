@@ -1,4 +1,5 @@
 import 'package:dio/dio.dart';
+import 'package:rain/data/datasources/air_quality_remote_datasource.dart';
 import 'package:rain/data/datasources/weather_remote_datasource.dart';
 import 'package:rain/data/mappers/domain_mapper.dart';
 import 'package:rain/data/models/db.dart';
@@ -116,6 +117,14 @@ SavedPlace completeSavedPlace({DateTime? timestamp, int? index, int id = 1}) =>
       dewpoint2M: [10.0, 11.0],
       precipitationProbability: [0, 10],
       shortwaveRadiation: [500.0, 520.0],
+      europeanAqi: [26.0, 28.0],
+      usAqi: [45.0, 48.0],
+      pm25: [11.0, 12.0],
+      pm10: [12.0, 13.0],
+      ozone: [48.0, 50.0],
+      co: [170.0, 175.0],
+      no2: [30.0, 32.0],
+      so2: [4.8, 5.0],
       weathercodeDaily: [0, 1],
       temperature2MMax: [25.0, 26.0],
       temperature2MMin: [15.0, 16.0],
@@ -174,6 +183,14 @@ WeatherForecast sampleWeatherForecast() => WeatherForecast(
   winddirection10MDominant: [180, 190],
   precipitationSum: [0.0, 0.0],
   precipitationProbabilityMax: [10, 20],
+  europeanAqi: [28.0, 32.0],
+  usAqi: [45.0, 55.0],
+  pm25: [8.4, 9.1],
+  pm10: [12.0, 13.5],
+  ozone: [45.0, 48.0],
+  co: [420.0, 510.0],
+  no2: [18.0, 22.0],
+  so2: [5.0, 6.5],
   timezone: 'Europe/Moscow',
   utcOffsetSeconds: 10800,
   clockSkewSeconds: 0,
@@ -277,6 +294,14 @@ SavedPlace dailyDetailSavedPlace() {
     dewpoint2M: repeat(base.dewpoint2M!, hours),
     precipitationProbability: repeat(base.precipitationProbability!, hours),
     shortwaveRadiation: repeat(base.shortwaveRadiation!, hours),
+    europeanAqi: repeat(base.europeanAqi!, hours),
+    usAqi: repeat(base.usAqi!, hours),
+    pm25: repeat(base.pm25!, hours),
+    pm10: repeat(base.pm10!, hours),
+    ozone: repeat(base.ozone!, hours),
+    co: repeat(base.co!, hours),
+    no2: repeat(base.no2!, hours),
+    so2: repeat(base.so2!, hours),
     weathercodeDaily: repeat(base.weathercodeDaily!, 7),
     temperature2MMax: repeat(base.temperature2MMax!, 7),
     temperature2MMin: repeat(base.temperature2MMin!, 7),
@@ -328,6 +353,14 @@ SavedPlace weeklySavedPlace() {
     dewpoint2M: repeat(base.dewpoint2M!, 7),
     precipitationProbability: repeat(base.precipitationProbability!, 7),
     shortwaveRadiation: repeat(base.shortwaveRadiation!, 7),
+    europeanAqi: repeat(base.europeanAqi!, 7),
+    usAqi: repeat(base.usAqi!, 7),
+    pm25: repeat(base.pm25!, 7),
+    pm10: repeat(base.pm10!, 7),
+    ozone: repeat(base.ozone!, 7),
+    co: repeat(base.co!, 7),
+    no2: repeat(base.no2!, 7),
+    so2: repeat(base.so2!, 7),
     weathercodeDaily: repeat(base.weathercodeDaily!, 7),
     temperature2MMax: repeat(base.temperature2MMax!, 7),
     temperature2MMin: repeat(base.temperature2MMin!, 7),
@@ -379,7 +412,11 @@ WeatherRemoteDatasource createFakeWeatherRemoteDatasource({
     cityJson: cityJson,
     airQualityJson: airQualityJson,
   );
-  return WeatherRemoteDatasource(dio: dio, dioLocation: dio);
+  return WeatherRemoteDatasource(
+    dio: dio,
+    dioLocation: dio,
+    airQuality: AirQualityRemoteDatasource(dio: dio),
+  );
 }
 
 /// Creates a [Dio] instance that returns fixture JSON for weather and geocoding.

@@ -1,3 +1,4 @@
+import 'package:rain/core/weather/aqi_series.dart';
 import 'package:rain/data/datasources/weather_local_datasource.dart';
 import 'package:rain/data/datasources/weather_remote_datasource.dart';
 import 'package:rain/data/mappers/domain_mapper.dart';
@@ -54,6 +55,22 @@ class IsarWeatherRepository implements WeatherRepository {
         DomainMapper.forecastToIsar(weather),
         DomainMapper.placeToIsar(location),
       );
+
+  @override
+  Future<WeatherForecast?> backfillMainAirQuality(double lat, double lon) async {
+    final weather = await _local.getMainWeather();
+    final location = await _local.getLocation();
+    if (weather == null || location == null) return null;
+
+    final domain = DomainMapper.forecastToDomain(weather);
+    if (AqiSeries.hasForecastSeries(domain)) return null;
+
+    final merged = await _remote.mergeAirQualityInto(weather, lat, lon);
+    if (!merged) return null;
+
+    await _local.saveMainWeather(weather, location);
+    return DomainMapper.forecastToDomain(weather);
+  }
 
   @override
   Future<bool> isCacheExpired(DateTime expiry) =>

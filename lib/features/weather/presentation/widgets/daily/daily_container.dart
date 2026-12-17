@@ -4,12 +4,13 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:rain/core/constants/app_constants.dart';
 import 'package:rain/core/di/provider_refs.dart';
 import 'package:rain/core/settings/app_settings_notifier.dart';
+import 'package:rain/core/utils/responsive_utils.dart';
 import 'package:rain/core/weather/daily_display_helper.dart';
 import 'package:rain/core/weather/status_data.dart';
 import 'package:rain/i18n/tr.dart';
 import 'package:rain/domain/entities/entities.dart';
 
-/// Seven-day forecast preview embedded in the main weather detail view.
+/// Daily forecast preview embedded in the main weather detail view.
 class DailyContainer extends ConsumerStatefulWidget {
   const DailyContainer({
     super.key,
@@ -28,9 +29,8 @@ class DailyContainer extends ConsumerStatefulWidget {
   ConsumerState<DailyContainer> createState() => _DailyContainerState();
 }
 
-/// Renders the seven-day preview list and more-info action for [DailyContainer].
+/// Renders the preview list and more-info action for [DailyContainer].
 class _DailyContainerState extends ConsumerState<DailyContainer> {
-  static const _previewDayCount = 7;
   static const _inkWellBorderRadius = BorderRadius.all(Radius.circular(16));
 
   late final DailyForecastAnchor _anchor = DailyForecastAnchor(
@@ -46,6 +46,7 @@ class _DailyContainerState extends ConsumerState<DailyContainer> {
     final weatherData = widget.weatherData;
     final previewDays =
         (weatherData.weathercodeDaily?.length ?? 0) - widget.dayIndex;
+    final previewLimit = ResponsiveUtils.weatherDailyPreviewCount(context);
 
     if (previewDays <= 0) return const SizedBox.shrink();
 
@@ -61,7 +62,7 @@ class _DailyContainerState extends ConsumerState<DailyContainer> {
             ListView.builder(
               shrinkWrap: true,
               physics: const NeverScrollableScrollPhysics(),
-              itemCount: previewDays.clamp(0, _previewDayCount),
+              itemCount: previewDays.clamp(0, previewLimit),
               itemBuilder: (_, offset) => _buildDailyItem(
                 weatherData,
                 widget.dayIndex + offset,
@@ -110,11 +111,17 @@ class _DailyContainerState extends ConsumerState<DailyContainer> {
             ),
           ),
           Expanded(
-            flex: 4,
+            flex: 3,
             child: _buildWeatherInfo(weatherData, index, labelLarge),
           ),
-          const Gap(AppConstants.spacingXS),
-          _buildTemperatureRange(weatherData, index, statusData, labelLarge),
+          Flexible(
+            child: _buildTemperatureRange(
+              weatherData,
+              index,
+              statusData,
+              labelLarge,
+            ),
+          ),
         ],
       ),
     ),
@@ -139,13 +146,21 @@ class _DailyContainerState extends ConsumerState<DailyContainer> {
 
     return Row(
       children: [
-        Image.asset(imagePath, scale: AppConstants.dailyPreviewIconScale),
+        SizedBox(
+          width: 28,
+          height: 28,
+          child: Image.asset(
+            imagePath,
+            fit: BoxFit.contain,
+            scale: AppConstants.dailyPreviewIconScale,
+          ),
+        ),
         const Gap(AppConstants.spacingS),
         Expanded(
           child: Text(
             statusWeather.getText(weatherCode),
             style: labelLarge,
-            maxLines: 2,
+            maxLines: 1,
             overflow: TextOverflow.ellipsis,
           ),
         ),
@@ -159,20 +174,19 @@ class _DailyContainerState extends ConsumerState<DailyContainer> {
     int index,
     StatusData statusData,
     TextStyle? labelLarge,
-  ) => Row(
-    mainAxisSize: MainAxisSize.min,
-    children: [
-      Text(
-        statusData.getDegree((weatherData.temperature2MMax ?? [])[index]),
-        style: labelLarge,
-      ),
-      Text(' / ', style: labelLarge),
-      Text(
-        statusData.getDegree((weatherData.temperature2MMin ?? [])[index]),
-        style: labelLarge,
-      ),
-    ],
-  );
+  ) {
+    final text =
+        '${statusData.getDegree((weatherData.temperature2MMax ?? [])[index])}'
+        ' / '
+        '${statusData.getDegree((weatherData.temperature2MMin ?? [])[index])}';
+    return Text(
+      text,
+      style: labelLarge,
+      maxLines: 1,
+      overflow: TextOverflow.ellipsis,
+      textAlign: TextAlign.end,
+    );
+  }
 
   /// Builds the tappable footer that opens the full daily forecast list.
   Widget _buildMoreInfoButton(BuildContext context) => InkWell(

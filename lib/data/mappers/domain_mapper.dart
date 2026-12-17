@@ -1,4 +1,5 @@
 import 'package:isar_community/isar.dart';
+import 'package:rain/core/weather/aqi_series.dart';
 import 'package:rain/data/models/db.dart';
 import 'package:rain/domain/entities/entities.dart';
 
@@ -386,14 +387,20 @@ class DomainMapper {
       );
 
   /// Returns [source] forecast fields with identity/location from [target].
+  ///
+  /// When [source] soft-failed air quality, keeps AQI/pollutant series from
+  /// [target] so a refresh does not wipe a previously good AQ cache.
   static SavedPlace mergeSavedPlaceForecast(
     SavedPlace target,
     SavedPlace source,
-  ) => SavedPlace.fromForecast(
-    forecastFromSavedPlace(source),
-    lat: target.lat,
-    lon: target.lon,
-    city: target.city,
-    district: target.district,
-  ).copyWith(id: target.id, index: target.index);
+  ) {
+    final merged = SavedPlace.fromForecast(
+      forecastFromSavedPlace(source),
+      lat: target.lat,
+      lon: target.lon,
+      city: target.city,
+      district: target.district,
+    ).copyWith(id: target.id, index: target.index);
+    return AqiSeries.preservePlace(merged, target);
+  }
 }

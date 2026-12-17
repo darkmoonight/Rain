@@ -87,10 +87,14 @@ class _MainWeatherScreenState extends ConsumerState<MainWeatherScreen> {
       }
     });
 
-    final inset = ResponsiveUtils.getResponsivePadding(context);
+    final inset = ResponsiveUtils.getWeatherPagePadding(context);
     return RefreshIndicator(
       onRefresh: notifier.refresh,
       child: ResponsiveCenter(
+        maxWidth: ResponsiveUtils.isDesktop(context) ||
+                ResponsiveUtils.preferLandscapeSplit(context)
+            ? ResponsiveUtils.desktopMaxContentWidth
+            : null,
         child: Padding(
           padding: EdgeInsets.symmetric(horizontal: inset),
           child: _buildBody(

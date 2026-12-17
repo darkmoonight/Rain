@@ -194,10 +194,14 @@ mixin _MainWeatherLocationOps on _MainWeatherNotifierCore {
       district,
     );
     if (!ref.mounted || _queue.isCancelled) return;
+    _aqiBackfillKey = null;
     var weather = await ref
         .read(weatherRepositoryProvider)
         .fetchWeather(lat, lon);
     if (!ref.mounted || _queue.isCancelled) return;
+    final previous = await ref.read(weatherRepositoryProvider).readCache();
+    if (!ref.mounted || _queue.isCancelled) return;
+    weather = AqiSeries.preserveForecast(weather, previous.weather);
     weather = weather.copyWith(
       timezone: LocationTimezoneHelper.resolve(
         cached: weather.timezone,
@@ -213,6 +217,13 @@ mixin _MainWeatherLocationOps on _MainWeatherNotifierCore {
     );
     await ref.read(weatherRepositoryProvider).writeCache(weather, location);
     if (!ref.mounted || _queue.isCancelled) return;
+    if (!AqiSeries.hasForecastSeries(weather)) {
+      final filled = await ref
+          .read(weatherRepositoryProvider)
+          .backfillMainAirQuality(lat, lon);
+      if (!ref.mounted || _queue.isCancelled) return;
+      if (filled != null) weather = filled;
+    }
     await persistClockSkew(ref, weather.clockSkewSeconds ?? 0);
     if (!ref.mounted || _queue.isCancelled) return;
     syncBootstrapLocationCache(ref, location);

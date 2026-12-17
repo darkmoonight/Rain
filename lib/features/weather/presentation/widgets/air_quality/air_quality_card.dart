@@ -28,15 +28,15 @@ class AirQualityCard extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final aqi = AqiHelper.aqiAt(weatherCard, hourIndex, aqiStandard);
-    if (aqi == null) return const SizedBox.shrink();
-    final severityColor = AqiHelper.severityColor(aqiStandard, aqi);
-    final helpText = AqiHelper.buildHelpText(
-      standard: aqiStandard,
-      card: weatherCard,
-      hourIndex: hourIndex,
-      aqi: aqi,
+    final displayHour = AqiHelper.displayHour(
+      weatherCard,
+      hourIndex,
+      aqiStandard,
     );
+    if (displayHour == null) return const SizedBox.shrink();
+    final aqi = AqiHelper.aqiAt(weatherCard, displayHour, aqiStandard);
+    if (aqi == null) return const SizedBox.shrink();
+
     final theme = Theme.of(context);
     final textTheme = theme.textTheme;
     final captionStyle = ThemeText.muted(theme, textTheme.bodySmall);
@@ -44,6 +44,13 @@ class AirQualityCard extends StatelessWidget {
       theme,
       textTheme.labelSmall,
       height: 1.05,
+    );
+    final severityColor = AqiHelper.severityColor(aqiStandard, aqi);
+    final helpText = AqiHelper.buildHelpText(
+      standard: aqiStandard,
+      card: weatherCard,
+      hourIndex: displayHour,
+      aqi: aqi,
     );
 
     return Card(
@@ -78,7 +85,7 @@ class AirQualityCard extends StatelessWidget {
                   const Gap(AppConstants.spacingS),
                   AqiPollutantList(
                     weatherCard: weatherCard,
-                    hourIndex: hourIndex,
+                    hourIndex: displayHour,
                     labelStyle: compactStyle,
                   ),
                 ],

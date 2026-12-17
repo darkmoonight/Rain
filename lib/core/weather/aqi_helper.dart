@@ -132,6 +132,38 @@ class AqiHelper {
     );
   }
 
+  /// Hour to render AQI for: [hourIndex] when it has data, else nearest
+  /// within [maxDistance] hours, else nearest anywhere in the series.
+  static int? displayHour(
+    SavedPlace card,
+    int hourIndex,
+    String standard, {
+    int maxDistance = 12,
+  }) {
+    if (hasData(card, hourIndex, standard)) return hourIndex;
+    final values = _isAmerican(standard) ? card.usAqi : card.europeanAqi;
+    if (values == null || values.isEmpty) return null;
+
+    int? nearestInRange(int from, int to) {
+      int? best;
+      var bestDist = 1 << 30;
+      for (var i = from; i <= to; i++) {
+        if (values[i] == null) continue;
+        final dist = (i - hourIndex).abs();
+        if (dist < bestDist) {
+          bestDist = dist;
+          best = i;
+        }
+      }
+      return best;
+    }
+
+    final start = (hourIndex - maxDistance).clamp(0, values.length - 1);
+    final end = (hourIndex + maxDistance).clamp(0, values.length - 1);
+    return nearestInRange(start, end) ??
+        nearestInRange(0, values.length - 1);
+  }
+
   /// Zero-based severity band index for [aqi] under [standard].
   static int severityIndex(String standard, double aqi) =>
       _bandIndex(_aqiThresholds(standard), aqi);

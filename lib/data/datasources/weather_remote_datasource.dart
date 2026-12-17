@@ -29,8 +29,9 @@ class WeatherRemoteDatasource {
   }) : _dio = dio ?? Dio()
          ..options.baseUrl = 'https://api.open-meteo.com/v1/forecast?',
        _dioLocation = dioLocation ?? dio ?? Dio(),
-       // When [dio] is omitted (prod), AQ uses its own client; tests may share [dio].
-       _airQuality = airQuality ?? AirQualityRemoteDatasource(dio: dio);
+       // Always use a dedicated AQ client by default so weather baseUrl cannot
+       // interfere. Tests may inject [airQuality] (optionally sharing a fake Dio).
+       _airQuality = airQuality ?? AirQualityRemoteDatasource();
 
   final Dio _dio;
   final Dio _dioLocation;
@@ -48,12 +49,17 @@ class WeatherRemoteDatasource {
   /// Fetches weather and air quality in parallel.
   ///
   /// Air quality failures are ignored so the main forecast still loads.
+  /// One immediate AQ retry covers transient soft-fails that would otherwise
+  /// leave the main cache without AQI until a later backfill.
   Future<(WeatherDataApi, AirQualityDataApi?, int clockSkewSeconds)>
   _fetchWeatherAndAq(double lat, double lon) async {
     final weatherFuture = _dio.get(_buildWeatherUrl(lat, lon));
     final aqFuture = _airQuality.fetchAirQuality(lat, lon);
     final weatherResponse = await weatherFuture;
-    final aqData = await aqFuture;
+    var aqData = await aqFuture;
+    if (aqData == null) {
+      aqData = await _airQuality.fetchAirQuality(lat, lon);
+    }
     final serverUtc = parseHttpDate(weatherResponse.headers.value('date'));
     final skew = serverUtc == null ? 0 : clockSkewSeconds(serverUtc);
     final weatherJson = asJsonMap(weatherResponse.data);
@@ -86,6 +92,20 @@ class WeatherRemoteDatasource {
       debugLogError('WeatherRemoteDatasource.fetchWeather', e, stackTrace);
       rethrow;
     }
+  }
+
+  /// Fetches air quality only and merges it into [cache].
+  ///
+  /// Returns false when the AQ request soft-fails so callers can keep UI as-is.
+  Future<bool> mergeAirQualityInto(
+    MainWeatherCache cache,
+    double lat,
+    double lon,
+  ) async {
+    final aqData = await _airQuality.fetchAirQuality(lat, lon);
+    if (aqData == null) return false;
+    AirQualityMapper.merge(cache, aqData);
+    return true;
   }
 
   /// Fetches a forecast and maps it to a city weather card with location metadata.

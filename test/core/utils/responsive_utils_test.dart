@@ -59,6 +59,60 @@ void main() {
       );
     });
 
+    testWidgets('preferWeatherSplit and daily preview counts', (tester) async {
+      tester.view.physicalSize = const Size(390, 844);
+      tester.view.devicePixelRatio = 1.0;
+      addTearDown(tester.view.resetPhysicalSize);
+      addTearDown(tester.view.resetDevicePixelRatio);
+
+      await tester.pumpWidget(
+        MaterialApp(
+          home: Builder(
+            builder: (context) {
+              expect(ResponsiveUtils.preferWeatherSplit(context), isFalse);
+              expect(ResponsiveUtils.preferNavigationRail(context), isFalse);
+              expect(ResponsiveUtils.weatherDailyPreviewCount(context), 5);
+              expect(ResponsiveUtils.getWeatherPagePadding(context), 16);
+              return const SizedBox();
+            },
+          ),
+        ),
+      );
+
+      tester.view.physicalSize = const Size(768, 1024);
+      await tester.pumpWidget(
+        MaterialApp(
+          home: Builder(
+            builder: (context) {
+              expect(ResponsiveUtils.preferWeatherSplit(context), isTrue);
+              expect(ResponsiveUtils.preferNavigationRail(context), isTrue);
+              expect(ResponsiveUtils.weatherDailyPreviewCount(context), 7);
+              expect(ResponsiveUtils.getWeatherPagePadding(context), 16);
+              return const SizedBox();
+            },
+          ),
+        ),
+      );
+
+      tester.view.physicalSize = const Size(1024, 768);
+      await tester.pumpWidget(
+        MaterialApp(
+          home: Builder(
+            builder: (context) {
+              expect(ResponsiveUtils.preferWeatherSplit(context), isTrue);
+              expect(ResponsiveUtils.weatherDailyPreviewCount(context), 7);
+              expect(ResponsiveUtils.getWeatherPagePadding(context), 24);
+              expect(
+                ResponsiveUtils.weatherVariablesCrossAxisCount(500),
+                4,
+              );
+              return const SizedBox();
+            },
+          ),
+        ),
+      );
+    });
+
     testWidgets('preferCompactNow for landscape and short height', (
       tester,
     ) async {

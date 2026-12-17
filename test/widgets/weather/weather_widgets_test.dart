@@ -12,6 +12,8 @@ import 'package:rain/features/weather/presentation/widgets/now.dart';
 import 'package:rain/features/weather/presentation/widgets/sunset_sunrise.dart';
 import 'package:rain/features/weather/presentation/widgets/daily/daily_card.dart';
 import 'package:rain/features/weather/presentation/widgets/daily/daily_card_list.dart';
+import 'package:rain/features/weather/presentation/widgets/air_quality/air_quality_card.dart';
+import 'package:rain/features/weather/presentation/widgets/charts/hourly_charts_card.dart';
 import 'package:rain/features/weather/presentation/widgets/daily/daily_container.dart';
 import 'package:scrollable_positioned_list/scrollable_positioned_list.dart';
 import 'package:rain/features/weather/presentation/widgets/weather_detail_view.dart';
@@ -178,6 +180,44 @@ void main() {
     expect(find.text('Tomorrow'), findsOneWidget);
   });
 
+  testWidgets('DailyContainer preview count follows viewport', (tester) async {
+    final weekly = weeklySavedPlace();
+
+    tester.view.physicalSize = const Size(390, 844);
+    tester.view.devicePixelRatio = 1.0;
+    addTearDown(tester.view.resetPhysicalSize);
+    addTearDown(tester.view.resetDevicePixelRatio);
+
+    await pumpRainWidget(
+      tester,
+      DailyContainer(
+        weatherData: weekly,
+        dayIndex: 0,
+        hourIndex: 0,
+        onTap: () {},
+      ),
+      bootstrap: ctx.bootstrap,
+    );
+
+    // 5 day rows + more-info footer.
+    expect(find.byType(InkWell), findsNWidgets(6));
+
+    tester.view.physicalSize = const Size(768, 1024);
+    await pumpRainWidget(
+      tester,
+      DailyContainer(
+        weatherData: weekly,
+        dayIndex: 0,
+        hourIndex: 0,
+        onTap: () {},
+      ),
+      bootstrap: ctx.bootstrap,
+    );
+
+    // 7 day rows + more-info footer.
+    expect(find.byType(InkWell), findsNWidgets(8));
+  });
+
   testWidgets('WeatherDetailView renders main sections', (tester) async {
     final weekly = weeklySavedPlace();
     final scrollController = ItemScrollController();
@@ -201,6 +241,85 @@ void main() {
       500,
       scrollable: find.byType(Scrollable).first,
     );
+    expect(find.byType(DailyContainer), findsOneWidget);
+  });
+
+  testWidgets('WeatherDetailView splits columns on tablet', (tester) async {
+    tester.view.physicalSize = const Size(1024, 768);
+    tester.view.devicePixelRatio = 1.0;
+    addTearDown(tester.view.resetPhysicalSize);
+    addTearDown(tester.view.resetDevicePixelRatio);
+
+    final weekly = weeklySavedPlace();
+    final scrollController = ItemScrollController();
+    await pumpRainWidget(
+      tester,
+      WeatherDetailView(
+        weatherCard: weekly,
+        hourIndex: 0,
+        dayIndex: 0,
+        aqiStandard: 'european',
+        itemScrollController: scrollController,
+        onHourSelected: (_, _) {},
+      ),
+      bootstrap: ctx.bootstrap,
+    );
+
+    expect(find.byType(Now), findsOneWidget);
+    expect(find.byType(DailyContainer), findsOneWidget);
+    expect(find.byType(AirQualityCard), findsOneWidget);
+    // Split: left Now…Sun→AQI→Variables | right Daily+Charts.
+    final now = tester.getTopLeft(find.byType(Now));
+    final daily = tester.getTopLeft(find.byType(DailyContainer));
+    final aqi = tester.getTopLeft(find.byType(AirQualityCard));
+    expect(daily.dx, greaterThan(now.dx + 100));
+    expect(aqi.dx, lessThan(daily.dx - 50));
+
+    expect(find.byType(DescContainer), findsOneWidget);
+    expect(find.byType(HourlyChartsCard), findsOneWidget);
+    expect(find.byType(SunsetSunrise), findsOneWidget);
+    final sun = tester.getTopLeft(find.byType(SunsetSunrise));
+    final variables = tester.getTopLeft(find.byType(DescContainer));
+    final charts = tester.getTopLeft(find.byType(HourlyChartsCard));
+    expect(variables.dx, lessThan(daily.dx - 50));
+    expect(aqi.dy, greaterThan(sun.dy));
+    expect(variables.dy, greaterThan(aqi.dy));
+    expect(variables.dy - sun.dy, lessThan(400));
+    expect(charts.dx, greaterThan(variables.dx + 100));
+  });
+
+  testWidgets('WeatherDetailView hides AQI card without data', (tester) async {
+    tester.view.physicalSize = const Size(1024, 768);
+    tester.view.devicePixelRatio = 1.0;
+    addTearDown(tester.view.resetPhysicalSize);
+    addTearDown(tester.view.resetDevicePixelRatio);
+
+    final weekly = weeklySavedPlace().copyWith(
+      europeanAqi: null,
+      usAqi: null,
+      pm25: null,
+      pm10: null,
+      ozone: null,
+      co: null,
+      no2: null,
+      so2: null,
+    );
+    final scrollController = ItemScrollController();
+    await pumpRainWidget(
+      tester,
+      WeatherDetailView(
+        weatherCard: weekly,
+        hourIndex: 0,
+        dayIndex: 0,
+        aqiStandard: 'european',
+        itemScrollController: scrollController,
+        onHourSelected: (_, _) {},
+      ),
+      bootstrap: ctx.bootstrap,
+    );
+
+    expect(find.textContaining('Air quality'), findsNothing);
+    expect(find.text('—'), findsNothing);
     expect(find.byType(DailyContainer), findsOneWidget);
   });
 }

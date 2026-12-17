@@ -6,6 +6,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:iconsax_plus/iconsax_plus.dart';
 import 'package:rain/core/di/providers.dart';
 import 'package:rain/core/utils/debug_log.dart';
+import 'package:rain/core/utils/responsive_utils.dart';
 import 'package:rain/i18n/tr.dart';
 import 'package:rain/core/navigation/app_router.dart';
 import 'package:rain/features/cities/presentation/view/place_list.dart';
@@ -169,6 +170,11 @@ class _HomeScreenState extends ConsumerState<HomeScreen>
       (previous, next) => _syncTabControllerLength(next ? 3 : 4),
     );
 
+    final useRail = ResponsiveUtils.preferNavigationRail(context);
+    final tabBody = SafeArea(
+      child: TabBarView(controller: tabController, children: pages),
+    );
+
     return Scaffold(
       appBar: AppBar(
         centerTitle: true,
@@ -198,39 +204,36 @@ class _HomeScreenState extends ConsumerState<HomeScreen>
         ),
         actions: tabIndex == 0 ? [_buildSearchButton()] : null,
       ),
-      body: SafeArea(
-        child: TabBarView(controller: tabController, children: pages),
-      ),
-      bottomNavigationBar: NavigationBar(
-        onDestinationSelected: (index) {
-          setState(() => tabIndex = index);
-          tabController.animateTo(index);
-        },
-        selectedIndex: tabIndex,
-        destinations: [
-          NavigationDestination(
-            icon: const Icon(IconsaxPlusLinear.cloud_sunny),
-            selectedIcon: const Icon(IconsaxPlusBold.cloud_sunny),
-            label: 'name'.tr,
-          ),
-          NavigationDestination(
-            icon: const Icon(IconsaxPlusLinear.buildings),
-            selectedIcon: const Icon(IconsaxPlusBold.buildings),
-            label: 'cities'.tr,
-          ),
-          if (!shellSettings.hideMap)
-            NavigationDestination(
-              icon: const Icon(IconsaxPlusLinear.map),
-              selectedIcon: const Icon(IconsaxPlusBold.map),
-              label: 'map'.tr,
+      body: useRail
+          ? Row(
+              children: [
+                SizedBox(
+                  width: ResponsiveUtils.navigationRailWidth,
+                  child: NavigationRail(
+                    selectedIndex: tabIndex,
+                    onDestinationSelected: (index) {
+                      setState(() => tabIndex = index);
+                      tabController.animateTo(index);
+                    },
+                    labelType: NavigationRailLabelType.selected,
+                    destinations: _railDestinations(shellSettings.hideMap),
+                  ),
+                ),
+                const VerticalDivider(width: 1, thickness: 1),
+                Expanded(child: tabBody),
+              ],
+            )
+          : tabBody,
+      bottomNavigationBar: useRail
+          ? null
+          : NavigationBar(
+              onDestinationSelected: (index) {
+                setState(() => tabIndex = index);
+                tabController.animateTo(index);
+              },
+              selectedIndex: tabIndex,
+              destinations: _barDestinations(shellSettings.hideMap),
             ),
-          NavigationDestination(
-            icon: const Icon(IconsaxPlusLinear.category),
-            selectedIcon: const Icon(IconsaxPlusBold.category),
-            label: 'settings_full'.tr,
-          ),
-        ],
-      ),
       floatingActionButton: tabIndex == 1
           ? FloatingActionButton(
               onPressed: () => showModalBottomSheet(
@@ -244,6 +247,54 @@ class _HomeScreenState extends ConsumerState<HomeScreen>
           : null,
     );
   }
+
+  List<NavigationDestination> _barDestinations(bool hideMap) => [
+    NavigationDestination(
+      icon: const Icon(IconsaxPlusLinear.cloud_sunny),
+      selectedIcon: const Icon(IconsaxPlusBold.cloud_sunny),
+      label: 'name'.tr,
+    ),
+    NavigationDestination(
+      icon: const Icon(IconsaxPlusLinear.buildings),
+      selectedIcon: const Icon(IconsaxPlusBold.buildings),
+      label: 'cities'.tr,
+    ),
+    if (!hideMap)
+      NavigationDestination(
+        icon: const Icon(IconsaxPlusLinear.map),
+        selectedIcon: const Icon(IconsaxPlusBold.map),
+        label: 'map'.tr,
+      ),
+    NavigationDestination(
+      icon: const Icon(IconsaxPlusLinear.category),
+      selectedIcon: const Icon(IconsaxPlusBold.category),
+      label: 'settings_full'.tr,
+    ),
+  ];
+
+  List<NavigationRailDestination> _railDestinations(bool hideMap) => [
+    NavigationRailDestination(
+      icon: const Icon(IconsaxPlusLinear.cloud_sunny),
+      selectedIcon: const Icon(IconsaxPlusBold.cloud_sunny),
+      label: Text('name'.tr),
+    ),
+    NavigationRailDestination(
+      icon: const Icon(IconsaxPlusLinear.buildings),
+      selectedIcon: const Icon(IconsaxPlusBold.buildings),
+      label: Text('cities'.tr),
+    ),
+    if (!hideMap)
+      NavigationRailDestination(
+        icon: const Icon(IconsaxPlusLinear.map),
+        selectedIcon: const Icon(IconsaxPlusBold.map),
+        label: Text('map'.tr),
+      ),
+    NavigationRailDestination(
+      icon: const Icon(IconsaxPlusLinear.category),
+      selectedIcon: const Icon(IconsaxPlusBold.category),
+      label: Text('settings_full'.tr),
+    ),
+  ];
 
   Widget _buildSearchButton() => IconButton(
     onPressed: () => setState(() {

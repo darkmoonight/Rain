@@ -2,7 +2,6 @@ import 'package:material_ui/material_ui.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:gap/gap.dart';
 import 'package:rain/core/di/provider_refs.dart';
-import 'package:rain/core/utils/responsive_utils.dart';
 import 'package:rain/core/weather/time_index_helper.dart';
 import 'package:rain/core/settings/app_settings_notifier.dart';
 import 'package:rain/core/weather/status_data.dart';
@@ -43,10 +42,8 @@ class Now extends ConsumerWidget {
     final settings = ref.watch(settingsProvider);
     final statusWeather = ref.watch(statusWeatherProvider);
     final statusData = StatusData(settings: settings);
-    final useLarge = settings.largeElement &&
-        !ResponsiveUtils.preferCompactNow(context);
 
-    return useLarge
+    return settings.largeElement
         ? _buildLargeElementLayout(context, ref, statusWeather, statusData)
         : _buildCompactElementLayout(context, ref, statusWeather, statusData);
   }

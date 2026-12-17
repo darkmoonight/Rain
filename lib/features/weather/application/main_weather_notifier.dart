@@ -12,6 +12,8 @@ import 'package:rain/core/settings/app_settings_notifier.dart';
 import 'package:rain/core/utils/async_queue.dart';
 import 'package:rain/core/utils/debug_log.dart';
 import 'package:rain/core/utils/location_label.dart';
+import 'package:rain/core/utils/geo_coordinates.dart';
+import 'package:rain/core/weather/aqi_series.dart';
 import 'package:rain/core/weather/location_timezone_helper.dart';
 import 'package:rain/core/weather/time_index_helper.dart';
 import 'package:rain/core/weather/weather_cache_validator.dart';
@@ -42,6 +44,9 @@ abstract class _MainWeatherNotifierCore extends Notifier<MainWeatherState> {
   bool _channelMigrationRescheduleDone = false;
   bool _shouldScrollToCurrentHour = false;
 
+  /// Lat/lon key for a one-shot AQ backfill when main cache lacks AQI series.
+  String? _aqiBackfillKey;
+
   /// Consumed by the main weather screen after a successful cache load.
   bool takeScrollToCurrentHourRequest() {
     final requested = _shouldScrollToCurrentHour;
@@ -60,6 +65,39 @@ abstract class _MainWeatherNotifierCore extends Notifier<MainWeatherState> {
   void _setState(MainWeatherState next) {
     if (!ref.mounted) return;
     state = next;
+  }
+
+  /// One background AQ fetch per lat/lon when the main cache has no AQI series.
+  void _scheduleAqiBackfillIfNeeded(
+    WeatherForecast weather,
+    GeoPlace location,
+  ) {
+    final lat = location.lat;
+    final lon = location.lon;
+    if (lat == null || lon == null) return;
+    if (AqiSeries.hasForecastSeries(weather)) return;
+
+    final key = '$lat,$lon';
+    if (_aqiBackfillKey == key) return;
+    _aqiBackfillKey = key;
+    unawaited(_backfillMainAirQuality(lat, lon));
+  }
+
+  Future<void> _backfillMainAirQuality(double lat, double lon) async {
+    try {
+      final updated = await ref
+          .read(weatherRepositoryProvider)
+          .backfillMainAirQuality(lat, lon);
+      if (updated == null || !ref.mounted || _queue.isCancelled) return;
+      if (!AqiSeries.hasForecastSeries(updated)) return;
+
+      final loc = state.location;
+      if (!GeoCoordinates.same(loc.lat, loc.lon, lat, lon)) return;
+
+      _setState(state.copyWith(mainWeather: updated));
+    } catch (e, st) {
+      debugLogError('MainWeatherNotifier._backfillMainAirQuality', e, st);
+    }
   }
 
   /// Queues a snackbar message for the main weather screen to display.
@@ -206,6 +244,7 @@ abstract class _MainWeatherNotifierCore extends Notifier<MainWeatherState> {
       ),
     );
     if (!ref.mounted) return;
+    _scheduleAqiBackfillIfNeeded(weather, location);
     syncBootstrapLocationCache(ref, location);
     // Widget and notification sync can load many assets; keep off the UI thread.
     unawaited(_sideEffects.updateHomeWidgets());

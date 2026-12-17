@@ -85,6 +85,36 @@ class ResponsiveUtils {
   /// Fixed width for the geolocation form sidebar on tablet+.
   static const double geolocationSidebarWidth = 360;
 
+  /// Two-column weather layout and side navigation rail on tablet+.
+  static bool preferWeatherSplit(BuildContext context) =>
+      MediaQuery.sizeOf(context).width >= mobileBreakpoint;
+
+  /// Side navigation rail instead of bottom bar on tablet+.
+  static bool preferNavigationRail(BuildContext context) =>
+      preferWeatherSplit(context);
+
+  /// Fixed width for the shell [NavigationRail] on tablet+.
+  static const double navigationRailWidth = 88;
+
+  /// Daily forecast preview rows: fewer on phone, a week on tablet+.
+  static int weatherDailyPreviewCount(BuildContext context) =>
+      isMobile(context) ? 5 : 7;
+
+  /// Horizontal page padding for the weather detail screen.
+  static double getWeatherPagePadding(BuildContext context) {
+    if (isMobile(context)) return 16;
+    if (isTablet(context)) return 16;
+    return 24;
+  }
+
+  /// Hourly variables grid columns for the given content width.
+  static int weatherVariablesCrossAxisCount(double maxWidth) {
+    if (maxWidth < 420) return 3;
+    if (maxWidth < 600) return 4;
+    if (maxWidth < 900) return 6;
+    return 8;
+  }
+
   /// Caps form / onboarding column width; wider when split for side-by-side panes.
   static double getFormMaxWidth(BuildContext context) {
     if (preferLandscapeSplit(context)) return tabletMaxContentWidth;

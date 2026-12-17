@@ -9,6 +9,7 @@ import 'package:rain/core/widgets/app_back_button.dart';
 import 'package:rain/core/widgets/confirmation_dialog.dart';
 import 'package:rain/core/utils/location_label.dart';
 import 'package:rain/core/utils/navigation_helper.dart';
+import 'package:rain/core/utils/responsive_utils.dart';
 import 'package:rain/core/weather/time_index_helper.dart';
 import 'package:rain/features/cities/domain/weather_card_validator.dart';
 import 'package:rain/features/cities/presentation/widgets/place_action.dart';
@@ -265,27 +266,35 @@ class _PlaceInfoState extends ConsumerState<PlaceInfo> {
           ],
         ),
         body: SafeArea(
-          child: Padding(
-            padding: const EdgeInsets.symmetric(horizontal: 10),
-            child: WeatherDetailView(
-              weatherCard: card,
-              hourIndex: timeNow,
-              dayIndex: dayNow,
-              aqiStandard: ref.watch(
-                settingsProvider.select((s) => s.aqiStandard),
+          child: ResponsiveCenter(
+            maxWidth: ResponsiveUtils.isDesktop(context) ||
+                    ResponsiveUtils.preferLandscapeSplit(context)
+                ? ResponsiveUtils.desktopMaxContentWidth
+                : null,
+            child: Padding(
+              padding: EdgeInsets.symmetric(
+                horizontal: ResponsiveUtils.getWeatherPagePadding(context),
               ),
-              itemScrollController: itemScrollController,
-              onHourSelected: (h, d) => setState(() {
-                timeNow = h;
-                dayNow = d;
-                _followCurrentTime = _isCurrentTimeSlot(card, h, d);
-              }),
-              showDailyTap: () => NavigationHelper.toDownToUp(
-                context,
-                () => DailyCardList(
-                  weatherData: card,
-                  dayIndex: dayNow,
-                  hourIndex: timeNow,
+              child: WeatherDetailView(
+                weatherCard: card,
+                hourIndex: timeNow,
+                dayIndex: dayNow,
+                aqiStandard: ref.watch(
+                  settingsProvider.select((s) => s.aqiStandard),
+                ),
+                itemScrollController: itemScrollController,
+                onHourSelected: (h, d) => setState(() {
+                  timeNow = h;
+                  dayNow = d;
+                  _followCurrentTime = _isCurrentTimeSlot(card, h, d);
+                }),
+                showDailyTap: () => NavigationHelper.toDownToUp(
+                  context,
+                  () => DailyCardList(
+                    weatherData: card,
+                    dayIndex: dayNow,
+                    hourIndex: timeNow,
+                  ),
                 ),
               ),
             ),

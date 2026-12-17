@@ -5,19 +5,44 @@ import 'package:rain/data/models/db.dart';
 class AirQualityMapper {
   AirQualityMapper._();
 
+  /// Normalizes Open-Meteo hourly stamps to `yyyy-MM-ddTHH:mm`.
+  static String _normalizeHourKey(String raw) {
+    final t = raw.indexOf('T');
+    if (t < 0 || raw.length < t + 6) return raw;
+    // Keep date + hour:minute; drop seconds / offset suffixes.
+    return raw.substring(0, t + 6);
+  }
+
   /// Reindexes [source] from air-quality timestamps onto [weatherTimes].
+  ///
+  /// Prefers normalized string match; if that yields no hits, zips by index for
+  /// the overlapping prefix (both APIs start at local midnight with timezone=auto).
   static List<T?>? _alignByTime<T>(
     List<String>? weatherTimes,
     List<String>? aqTimes,
     List<T?>? source,
   ) {
     if (weatherTimes == null || aqTimes == null || source == null) return null;
-    final indexByTime = {
-      for (var i = 0; i < aqTimes.length; i++) aqTimes[i]: i,
+
+    final indexByTime = <String, int>{
+      for (var i = 0; i < aqTimes.length; i++)
+        _normalizeHourKey(aqTimes[i]): i,
     };
-    return List<T?>.generate(weatherTimes.length, (i) {
-      final aqIndex = indexByTime[weatherTimes[i]];
+
+    final byTime = List<T?>.generate(weatherTimes.length, (i) {
+      final aqIndex = indexByTime[_normalizeHourKey(weatherTimes[i])];
       return aqIndex == null ? null : source[aqIndex];
+    });
+
+    final matched = byTime.where((v) => v != null).length;
+    if (matched > 0) return byTime;
+
+    final overlap = weatherTimes.length < source.length
+        ? weatherTimes.length
+        : source.length;
+    return List<T?>.generate(weatherTimes.length, (i) {
+      if (i >= overlap) return null;
+      return source[i];
     });
   }
 

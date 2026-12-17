@@ -2,6 +2,7 @@ import 'package:material_ui/material_ui.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:rain/core/constants/app_constants.dart';
 import 'package:rain/core/di/provider_refs.dart';
+import 'package:rain/core/utils/responsive_utils.dart';
 import 'package:rain/core/widgets/collapsible_section.dart';
 import 'package:rain/core/weather/desc_metrics_catalog.dart';
 import 'package:rain/core/weather/message.dart';
@@ -182,11 +183,9 @@ class DescContainer extends ConsumerWidget {
           child: LayoutBuilder(
             builder: (context, constraints) {
               final spacing = AppConstants.descGridSpacing;
-              final crossAxisCount =
-                  ((constraints.maxWidth + spacing) /
-                          (AppConstants.descGridItemWidth + spacing))
-                      .floor()
-                      .clamp(1, 8);
+              final crossAxisCount = ResponsiveUtils.weatherVariablesCrossAxisCount(
+                constraints.maxWidth,
+              );
 
               return GridView.builder(
                 shrinkWrap: true,

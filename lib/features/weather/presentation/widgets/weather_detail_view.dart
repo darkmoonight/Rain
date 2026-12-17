@@ -1,4 +1,5 @@
 import 'package:material_ui/material_ui.dart';
+import 'package:rain/core/utils/responsive_utils.dart';
 import 'package:rain/core/weather/time_index_helper.dart';
 import 'package:rain/features/weather/presentation/widgets/charts/hourly_charts_card.dart';
 import 'package:rain/features/weather/presentation/widgets/daily/daily_container.dart';
@@ -11,6 +12,9 @@ import 'package:scrollable_positioned_list/scrollable_positioned_list.dart';
 import 'package:rain/domain/entities/entities.dart';
 
 /// Scrollable weather detail layout shared by the main and city detail screens.
+///
+/// Phone: single column. Tablet+: one row with two stacks
+/// (conditions + AQI + variables | daily + charts).
 class WeatherDetailView extends StatelessWidget {
   const WeatherDetailView({
     super.key,
@@ -46,62 +50,109 @@ class WeatherDetailView extends StatelessWidget {
       dayIndex: dayIndex,
     );
 
+    final now = Now(
+      time: weatherCard.time![hourIndex],
+      weather: weatherCard.weathercode![hourIndex],
+      degree: weatherCard.temperature2M![hourIndex],
+      feels: weatherCard.apparentTemperature![hourIndex]!,
+      timeDay: sunrise,
+      timeNight: sunset,
+      tempMax: tempMax,
+      tempMin: tempMin,
+      updatedAt: weatherCard.timestamp,
+      dayNightTime: viewingCurrent
+          ? TimeIndexHelper.wallClockTimeString(clock)
+          : null,
+    );
+
+    final hourlyStrip = HourlyStripCard(
+      child: ScrollablePositionedList.separated(
+        key: const PageStorageKey('hourly'),
+        separatorBuilder: (_, _) => const HourlyStripSeparator(),
+        scrollDirection: Axis.horizontal,
+        itemScrollController: itemScrollController,
+        itemCount: weatherCard.time!.length,
+        itemBuilder: (ctx, i) {
+          final day = (i / 24).floor();
+          return HourlyStripTile(
+            key: ValueKey('hour-$i-$hourIndex'),
+            selected: i == hourIndex,
+            onTap: () => onHourSelected(i, day),
+            child: Hourly(
+              time: weatherCard.time![i],
+              weather: weatherCard.weathercode![i],
+              degree: weatherCard.temperature2M![i],
+              timeDay: weatherCard.sunrise![day],
+              timeNight: weatherCard.sunset![day],
+            ),
+          );
+        },
+      ),
+    );
+
+    final sun = SunsetSunrise(timeSunrise: sunrise, timeSunset: sunset);
+    final daily = DailyContainer(
+      weatherData: weatherCard,
+      dayIndex: dayIndex,
+      hourIndex: hourIndex,
+      onTap: showDailyTap ?? () {},
+    );
+
+    if (!ResponsiveUtils.preferWeatherSplit(context)) {
+      return ListView(
+        children: [
+          now,
+          hourlyStrip,
+          sun,
+          WeatherHourlySections(
+            weatherCard: weatherCard,
+            hourIndex: hourIndex,
+            aqiStandard: aqiStandard,
+          ),
+          HourlyChartsCard(
+            weatherCard: weatherCard,
+            dayIndex: dayIndex,
+            hourIndex: hourIndex,
+          ),
+          daily,
+        ],
+      );
+    }
+
+    // Phone parity for the left stack: AQI sits under sunrise, then variables.
+    final hourlySections = WeatherHourlySections(
+      weatherCard: weatherCard,
+      hourIndex: hourIndex,
+      aqiStandard: aqiStandard,
+      hourlyVariablesExpanded: true,
+    );
+    final charts = HourlyChartsCard(
+      weatherCard: weatherCard,
+      dayIndex: dayIndex,
+      hourIndex: hourIndex,
+      initiallyExpanded: true,
+    );
+
     return ListView(
       children: [
-        Now(
-          time: weatherCard.time![hourIndex],
-          weather: weatherCard.weathercode![hourIndex],
-          degree: weatherCard.temperature2M![hourIndex],
-          feels: weatherCard.apparentTemperature![hourIndex]!,
-          timeDay: sunrise,
-          timeNight: sunset,
-          tempMax: tempMax,
-          tempMin: tempMin,
-          updatedAt: weatherCard.timestamp,
-          dayNightTime: viewingCurrent
-              ? TimeIndexHelper.wallClockTimeString(clock)
-              : null,
-        ),
-        HourlyStripCard(
-          child: ScrollablePositionedList.separated(
-            key: const PageStorageKey('hourly'),
-            separatorBuilder: (_, _) => const HourlyStripSeparator(),
-            scrollDirection: Axis.horizontal,
-            itemScrollController: itemScrollController,
-            itemCount: weatherCard.time!.length,
-            itemBuilder: (ctx, i) {
-              final day = (i / 24).floor();
-              return HourlyStripTile(
-                key: ValueKey('hour-$i-$hourIndex'),
-                selected: i == hourIndex,
-                onTap: () => onHourSelected(i, day),
-                child: Hourly(
-                  time: weatherCard.time![i],
-                  weather: weatherCard.weathercode![i],
-                  degree: weatherCard.temperature2M![i],
-                  timeDay: weatherCard.sunrise![day],
-                  timeNight: weatherCard.sunset![day],
-                ),
-              );
-            },
-          ),
-        ),
-        SunsetSunrise(timeSunrise: sunrise, timeSunset: sunset),
-        WeatherHourlySections(
-          weatherCard: weatherCard,
-          hourIndex: hourIndex,
-          aqiStandard: aqiStandard,
-        ),
-        HourlyChartsCard(
-          weatherCard: weatherCard,
-          dayIndex: dayIndex,
-          hourIndex: hourIndex,
-        ),
-        DailyContainer(
-          weatherData: weatherCard,
-          dayIndex: dayIndex,
-          hourIndex: hourIndex,
-          onTap: showDailyTap ?? () {},
+        Row(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            Expanded(
+              child: Column(
+                mainAxisSize: MainAxisSize.min,
+                children: [now, hourlyStrip, sun, hourlySections],
+              ),
+            ),
+            const SizedBox(width: 16),
+            Expanded(
+              child: Column(
+                mainAxisSize: MainAxisSize.min,
+                crossAxisAlignment: CrossAxisAlignment.stretch,
+                children: [daily, charts],
+              ),
+            ),
+          ],
         ),
       ],
     );
