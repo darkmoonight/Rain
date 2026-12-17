@@ -51,6 +51,7 @@ const _languageEntries = <(AppLocale, String)>[
   (AppLocale.trTr, 'Türkçe'),
   (AppLocale.urPk, 'اردو'),
   (AppLocale.zhCn, '中文(简体)'),
+  (AppLocale.zhHk, '中文(香港)'),
   (AppLocale.zhTw, '中文(繁體)'),
 ];
 

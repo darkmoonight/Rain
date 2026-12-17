@@ -69,6 +69,21 @@ class _SelectGeolocationState extends ConsumerState<SelectGeolocation> {
 
   final mapController = MapController();
   LatLng? _selectedPoint;
+  double _confirmSheetHeight = 0;
+
+  Offset get _cameraCenterOffset {
+    final topChrome = _pad + _searchBarClearance;
+    final bottomCover = _confirmSheetHeight + (_isWideChrome ? _pad : 0.0);
+    return Offset(0, (topChrome - bottomCover) / 2);
+  }
+
+  void _onConfirmSheetHeight(double height) {
+    if ((height - _confirmSheetHeight).abs() < 0.5) return;
+    _confirmSheetHeight = height;
+    final point = _selectedPoint;
+    if (point == null) return;
+    _moveCameraTo(point, preserveZoom: true);
+  }
 
   @override
   void initState() {
@@ -111,9 +126,12 @@ class _SelectGeolocationState extends ConsumerState<SelectGeolocation> {
     });
   }
 
-  void _moveCameraTo(LatLng point, {double? zoom}) {
+  void _moveCameraTo(LatLng point, {double? zoom, bool preserveZoom = false}) {
     try {
-      mapController.move(point, zoom ?? AppConstants.mapSearchZoom);
+      final targetZoom = preserveZoom
+          ? mapController.camera.zoom
+          : (zoom ?? AppConstants.mapSearchZoom);
+      mapController.move(point, targetZoom, offset: _cameraCenterOffset);
     } catch (_) {
       // Map may not be ready on the first frame.
     }
@@ -171,7 +189,7 @@ class _SelectGeolocationState extends ConsumerState<SelectGeolocation> {
         _editDetailsExpanded = true;
       }
     });
-    _moveCameraTo(point, zoom: AppConstants.mapDefaultZoom);
+    _moveCameraTo(point, preserveZoom: true);
   }
 
   Widget _buildSearchBar() {
@@ -372,24 +390,27 @@ class _SelectGeolocationState extends ConsumerState<SelectGeolocation> {
               right: wide ? _pad : 0,
               bottom: wide ? _pad : 0,
               child: _constrainChrome(
-                GeolocationConfirmSheet(
-                  maxHeight: maxConfirmHeight,
-                  pad: _pad,
-                  submitReserve: _submitReserve,
-                  isWideChrome: wide,
-                  isShortHeight: _isShortHeight,
-                  editDetailsExpanded: _editDetailsExpanded,
-                  onEditDetailsExpandedChanged: (expanded) {
-                    setState(() => _editDetailsExpanded = expanded);
-                  },
-                  title: _confirmTitle,
-                  subtitle: _confirmSubtitle,
-                  latitudeController: _controllerLat,
-                  longitudeController: _controllerLon,
-                  cityController: _controllerCity,
-                  districtController: _controllerDistrict,
-                  isSubmitting: _isSubmitting,
-                  onSubmit: _handleSubmit,
+                _SizeReporter(
+                  onSize: (size) => _onConfirmSheetHeight(size.height),
+                  child: GeolocationConfirmSheet(
+                    maxHeight: maxConfirmHeight,
+                    pad: _pad,
+                    submitReserve: _submitReserve,
+                    isWideChrome: wide,
+                    isShortHeight: _isShortHeight,
+                    editDetailsExpanded: _editDetailsExpanded,
+                    onEditDetailsExpandedChanged: (expanded) {
+                      setState(() => _editDetailsExpanded = expanded);
+                    },
+                    title: _confirmTitle,
+                    subtitle: _confirmSubtitle,
+                    latitudeController: _controllerLat,
+                    longitudeController: _controllerLon,
+                    cityController: _controllerCity,
+                    districtController: _controllerDistrict,
+                    isSubmitting: _isSubmitting,
+                    onSubmit: _handleSubmit,
+                  ),
                 ),
                 alignment: Alignment.bottomCenter,
               ),
@@ -472,4 +493,31 @@ class _SelectGeolocationState extends ConsumerState<SelectGeolocation> {
       ),
     ),
   );
+}
+
+/// Reports [child] layout size after each frame when it changes.
+class _SizeReporter extends StatefulWidget {
+  const _SizeReporter({required this.onSize, required this.child});
+
+  final ValueChanged<Size> onSize;
+  final Widget child;
+
+  @override
+  State<_SizeReporter> createState() => _SizeReporterState();
+}
+
+class _SizeReporterState extends State<_SizeReporter> {
+  Size? _lastSize;
+
+  @override
+  Widget build(BuildContext context) {
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      if (!mounted) return;
+      final size = context.size;
+      if (size == null || size == _lastSize) return;
+      _lastSize = size;
+      widget.onSize(size);
+    });
+    return widget.child;
+  }
 }

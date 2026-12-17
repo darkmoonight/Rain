@@ -18,7 +18,7 @@
 </p>
 
 <p align='center'>
-    Accurate forecasts, air quality, interactive maps, and a polished Material You UI — in 38 languages.
+    Accurate forecasts, air quality, interactive maps, and a polished Material You UI — in 39 languages.
 </p>
 
 ---
@@ -32,7 +32,7 @@
 - **Notifications** — scheduled forecasts; optional persistent status tile on Android
 - **Widgets (Android)** — three Material You sizes, customizable colors, background refresh
 - **Design** — Material You, AMOLED theme, light/dark/system, configurable font and units
-- **Localization** — 38 languages, metric/imperial, 12h/24h time
+- **Localization** — 39 languages, metric/imperial, 12h/24h time
 
 ---
 

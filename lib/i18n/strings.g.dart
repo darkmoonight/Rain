@@ -49,6 +49,7 @@ import 'strings_te_IN.g.dart' deferred as l_te_IN;
 import 'strings_tr_TR.g.dart' deferred as l_tr_TR;
 import 'strings_ur_PK.g.dart' deferred as l_ur_PK;
 import 'strings_zh_CN.g.dart' deferred as l_zh_CN;
+import 'strings_zh_HK.g.dart' deferred as l_zh_HK;
 import 'strings_zh_TW.g.dart' deferred as l_zh_TW;
 part 'strings_en_US.g.dart';
 
@@ -96,6 +97,7 @@ enum AppLocale with BaseAppLocale<AppLocale, Translations> {
 	trTr(languageCode: 'tr', countryCode: 'TR'),
 	urPk(languageCode: 'ur', countryCode: 'PK'),
 	zhCn(languageCode: 'zh', countryCode: 'CN'),
+	zhHk(languageCode: 'zh', countryCode: 'HK'),
 	zhTw(languageCode: 'zh', countryCode: 'TW');
 
 	const AppLocale({
@@ -373,6 +375,13 @@ enum AppLocale with BaseAppLocale<AppLocale, Translations> {
 					cardinalResolver: cardinalResolver,
 					ordinalResolver: ordinalResolver,
 				);
+			case AppLocale.zhHk:
+				await l_zh_HK.loadLibrary();
+				return l_zh_HK.TranslationsZhHk(
+					overrides: overrides,
+					cardinalResolver: cardinalResolver,
+					ordinalResolver: ordinalResolver,
+				);
 			case AppLocale.zhTw:
 				await l_zh_TW.loadLibrary();
 				return l_zh_TW.TranslationsZhTw(
@@ -608,6 +617,12 @@ enum AppLocale with BaseAppLocale<AppLocale, Translations> {
 				);
 			case AppLocale.zhCn:
 				return l_zh_CN.TranslationsZhCn(
+					overrides: overrides,
+					cardinalResolver: cardinalResolver,
+					ordinalResolver: ordinalResolver,
+				);
+			case AppLocale.zhHk:
+				return l_zh_HK.TranslationsZhHk(
 					overrides: overrides,
 					cardinalResolver: cardinalResolver,
 					ordinalResolver: ordinalResolver,
