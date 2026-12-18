@@ -93,9 +93,8 @@ class _RadarAlertSheetState extends State<RadarAlertSheet> {
                           ),
                           IconButton(
                             visualDensity: VisualDensity.compact,
-                            tooltip: MaterialLocalizations.of(
-                              context,
-                            ).closeButtonTooltip,
+                            tooltip: MaterialLocalizations.of(context)
+                                .closeButtonTooltip,
                             onPressed: () => Navigator.of(context).maybePop(),
                             icon: Icon(
                               Icons.close_rounded,
@@ -171,51 +170,54 @@ class _RadarAlertSheetState extends State<RadarAlertSheet> {
                           ],
                         ),
                       ],
-                        if (_detailsExpanded && alert.description.isNotEmpty) ...[
-                          const Gap(AppConstants.spacingM),
-                          Container(
-                            width: double.infinity,
-                            padding: const EdgeInsets.all(AppConstants.spacingM),
-                            decoration: BoxDecoration(
-                              color: scheme.surfaceContainerHighest.withValues(
-                                alpha: 0.55,
-                              ),
-                              borderRadius: BorderRadius.circular(
-                                AppConstants.borderRadiusSmall,
-                              ),
+                      if (_detailsExpanded && alert.description.isNotEmpty) ...[
+                        const Gap(AppConstants.spacingM),
+                        Container(
+                          width: double.infinity,
+                          padding: const EdgeInsets.all(AppConstants.spacingM),
+                          decoration: BoxDecoration(
+                            color: scheme.surfaceContainerHighest.withValues(
+                              alpha: 0.55,
                             ),
-                            child: Text(
-                              alert.description,
-                              style: theme.textTheme.bodyMedium?.copyWith(
-                                color: scheme.onSurfaceVariant,
-                                height: 1.35,
-                              ),
+                            borderRadius: BorderRadius.circular(
+                              AppConstants.borderRadiusSmall,
                             ),
                           ),
-                          if (alert.hasOpenableUri) ...[
-                            const Gap(AppConstants.spacingS),
-                            Align(
-                              alignment: Alignment.centerLeft,
-                              child: TextButton.icon(
-                                onPressed: () => openUrl(alert.uri!),
-                                icon: const Icon(Icons.open_in_new_rounded, size: 18),
-                                label: Text('radarAlertOpenSource'.tr),
-                              ),
+                          child: Text(
+                            alert.description,
+                            style: theme.textTheme.bodyMedium?.copyWith(
+                              color: scheme.onSurfaceVariant,
+                              height: 1.35,
                             ),
-                          ],
-                        ],
-                        const Gap(AppConstants.spacingM),
-                        Text(
-                          'radarAlertDisclaimer'.tr,
-                          style: theme.textTheme.bodySmall?.copyWith(
-                            color: scheme.onSurfaceVariant,
-                            height: 1.3,
                           ),
                         ),
+                        if (alert.hasOpenableUri) ...[
+                          const Gap(AppConstants.spacingS),
+                          Align(
+                            alignment: Alignment.centerLeft,
+                            child: TextButton.icon(
+                              onPressed: () => openUrl(alert.uri!),
+                              icon: const Icon(
+                                Icons.open_in_new_rounded,
+                                size: 18,
+                              ),
+                              label: Text('radarAlertOpenSource'.tr),
+                            ),
+                          ),
+                        ],
                       ],
-                    ),
+                      const Gap(AppConstants.spacingM),
+                      Text(
+                        'radarAlertDisclaimer'.tr,
+                        style: theme.textTheme.bodySmall?.copyWith(
+                          color: scheme.onSurfaceVariant,
+                          height: 1.3,
+                        ),
+                      ),
+                    ],
                   ),
                 ),
+              ),
               const Gap(AppConstants.spacingL),
               MyTextButton(
                 text: 'radarAlertOpen'.tr,

@@ -5,6 +5,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:rain/core/constants/app_constants.dart';
 import 'package:rain/core/di/provider_refs.dart';
 import 'package:rain/core/utils/debug_log.dart';
+import 'package:rain/data/datasources/librewxr_alerts_bbox.dart';
 import 'package:rain/data/datasources/librewxr_remote_datasource.dart';
 import 'package:rain/data/datasources/librewxr_ws_client.dart';
 import 'package:rain/data/models/librewxr_weather_maps.dart';
@@ -14,8 +15,8 @@ import 'package:rain/features/map/application/radar_overlay_state.dart';
 class RadarOverlayNotifier extends Notifier<RadarOverlayState> {
   Timer? _refreshTimer;
   Timer? _autoplayTimer;
-  Timer? _alertsDebounce;
-  ({double west, double south, double east, double north})? _lastAlertsBbox;
+  Timer? _viewportDebounce;
+  LibreWxrAlertsBbox? _lastViewportBbox;
   CancelToken? _alertsCancelToken;
   CancelToken? _lightningCancelToken;
   CancelToken? _cellsCancelToken;
@@ -23,14 +24,14 @@ class RadarOverlayNotifier extends Notifier<RadarOverlayState> {
   int _lightningRequestId = 0;
   int _cellsRequestId = 0;
   LibreWxrWsClient? _ws;
-  bool _restoring = false;
+  bool _wsConnected = false;
 
   @override
   RadarOverlayState build() {
     ref.onDispose(() {
       _refreshTimer?.cancel();
       _autoplayTimer?.cancel();
-      _alertsDebounce?.cancel();
+      _viewportDebounce?.cancel();
       _alertsCancelToken?.cancel('disposed');
       _lightningCancelToken?.cancel('disposed');
       _cellsCancelToken?.cancel('disposed');
@@ -38,90 +39,80 @@ class RadarOverlayNotifier extends Notifier<RadarOverlayState> {
       _ws = null;
     });
 
+    // Cold start: never auto-enable the stack. Style prefs restore immediately;
+    // overlay prefs apply when the user turns radar on (see [setEnabled]).
     final settings = ref.read(settingsProvider);
     final colorId = settings.radarColorSchemeId <= 0
         ? AppConstants.libreWxrRadarColorSchemeId
         : settings.radarColorSchemeId;
-    final initial = RadarOverlayState(
-      enabled: settings.radarEnabled,
+    return RadarOverlayState(
       colorSchemeId: colorId,
       smooth: settings.radarSmooth,
       snow: settings.radarSnow,
-      showArrows: settings.radarArrows,
-      showCells: settings.radarCells,
-      showLightning: settings.radarLightning,
-      showAlerts: settings.radarAlerts,
-      showSatellite: settings.radarSatellite,
-      autoplay: settings.radarAutoplay,
     );
-
-    Future.microtask(() => _restoreAfterBuild(initial));
-    return initial;
   }
 
   LibreWxrRemoteDatasource get _remote =>
       ref.read(libreWxrRemoteDatasourceProvider);
 
-  Future<void> _restoreAfterBuild(RadarOverlayState initial) async {
-    if (!ref.mounted || _restoring) return;
-    _restoring = true;
-    try {
-      final needsCatalog = initial.enabled || initial.showSatellite;
-      if (needsCatalog) {
-        await refresh(force: true);
-        _ensureLiveUpdates();
-      }
-      if (initial.autoplay) {
-        setAutoplay(true);
-      }
-      if (_lastAlertsBbox != null) {
-        _scheduleViewportFetches();
-      }
-    } finally {
-      _restoring = false;
+  Future<void> _persistPrefs({required bool includeOverlays}) async {
+    if (!ref.mounted) return;
+    final current = state;
+    await ref
+        .read(settingsProvider.notifier)
+        .apply(
+          (s) => s.copyWith(
+            radarEnabled: false,
+            radarColorSchemeId: current.colorSchemeId,
+            radarSmooth: current.smooth,
+            radarSnow: current.snow,
+            radarArrows: includeOverlays ? current.showArrows : s.radarArrows,
+            radarCells: includeOverlays ? current.showCells : s.radarCells,
+            radarLightning: includeOverlays
+                ? current.showLightning
+                : s.radarLightning,
+            radarAlerts: includeOverlays ? current.showAlerts : s.radarAlerts,
+            radarSatellite: includeOverlays
+                ? current.showSatellite
+                : s.radarSatellite,
+            radarAutoplay: includeOverlays ? current.autoplay : s.radarAutoplay,
+          ),
+        );
+  }
+
+  void _syncLiveUpdates() {
+    if (state.needsLiveUpdates) {
+      _ensureLiveUpdates();
+    } else {
+      _stopLiveUpdates();
     }
   }
 
-  Future<void> _persistPrefs() async {
-    if (!ref.mounted) return;
-    final current = state;
-    await ref.read(settingsProvider.notifier).apply(
-      (s) => s.copyWith(
-        radarEnabled: current.enabled,
-        radarColorSchemeId: current.colorSchemeId,
-        radarSmooth: current.smooth,
-        radarSnow: current.snow,
-        radarArrows: current.showArrows,
-        radarCells: current.showCells,
-        radarLightning: current.showLightning,
-        radarAlerts: current.showAlerts,
-        radarSatellite: current.showSatellite,
-        radarAutoplay: current.autoplay,
-      ),
-    );
-  }
-
-  /// Toggles radar tiles; loads metadata when turning on.
   Future<void> setEnabled(bool enabled) async {
     if (!enabled) {
       _stopAutoplay();
-      state = state.copyWith(
-        enabled: false,
-        autoplay: false,
-        clearError: true,
-      );
-      await _persistPrefs();
-      if (!state.showSatellite && !state.showAlerts) {
-        _stopLiveUpdates();
-      } else {
-        _ensureLiveUpdates();
-      }
+      state = state.copyWith(enabled: false, autoplay: false, clearError: true);
+      await _persistPrefs(includeOverlays: true);
+      _syncLiveUpdates();
       return;
     }
-    state = state.copyWith(enabled: true, clearError: true);
-    await _persistPrefs();
+    final prefs = ref.read(settingsProvider);
+    final wasIdle = state.stackIdle;
+    state = state.copyWith(
+      enabled: true,
+      showArrows: wasIdle ? prefs.radarArrows : state.showArrows,
+      showCells: wasIdle ? prefs.radarCells : state.showCells,
+      showLightning: wasIdle ? prefs.radarLightning : state.showLightning,
+      showAlerts: wasIdle ? prefs.radarAlerts : state.showAlerts,
+      showSatellite: wasIdle ? prefs.radarSatellite : state.showSatellite,
+      clearError: true,
+    );
+    await _persistPrefs(includeOverlays: true);
     await refresh(force: true);
     _ensureLiveUpdates();
+    if (wasIdle && prefs.radarAutoplay) {
+      setAutoplay(true);
+    }
   }
 
   Future<void> toggle() => setEnabled(!state.enabled);
@@ -137,7 +128,7 @@ class RadarOverlayNotifier extends Notifier<RadarOverlayState> {
         ),
         autoplay: false,
       );
-      unawaited(_persistPrefs());
+      unawaited(_persistPrefs(includeOverlays: true));
       return;
     }
     if (state.frames.isEmpty) return;
@@ -146,51 +137,45 @@ class RadarOverlayNotifier extends Notifier<RadarOverlayState> {
       selectedIndex: index.clamp(0, state.frames.length - 1),
       autoplay: false,
     );
-    unawaited(_persistPrefs());
+    unawaited(_persistPrefs(includeOverlays: true));
   }
 
   void setColorSchemeId(int id) {
     state = state.copyWith(colorSchemeId: id);
-    unawaited(_persistPrefs());
+    unawaited(_persistPrefs(includeOverlays: false));
   }
 
   void setSmooth(bool value) {
     state = state.copyWith(smooth: value);
-    unawaited(_persistPrefs());
+    unawaited(_persistPrefs(includeOverlays: false));
   }
 
   void setSnow(bool value) {
     state = state.copyWith(snow: value);
-    unawaited(_persistPrefs());
+    unawaited(_persistPrefs(includeOverlays: false));
   }
 
   void setShowArrows(bool value) {
     state = state.copyWith(showArrows: value);
-    unawaited(_persistPrefs());
+    unawaited(_persistPrefs(includeOverlays: true));
   }
 
   void setShowCells(bool value) {
-    state = state.copyWith(
-      showCells: value,
-      clearStormCells: !value,
-    );
-    unawaited(_persistPrefs());
+    state = state.copyWith(showCells: value, clearStormCells: !value);
+    unawaited(_persistPrefs(includeOverlays: true));
     if (value) {
       _scheduleViewportFetches();
-      _ensureLiveUpdates();
     }
+    _syncLiveUpdates();
   }
 
   void setShowLightning(bool value) {
-    state = state.copyWith(
-      showLightning: value,
-      clearLightning: !value,
-    );
-    unawaited(_persistPrefs());
+    state = state.copyWith(showLightning: value, clearLightning: !value);
+    unawaited(_persistPrefs(includeOverlays: true));
     if (value) {
       _scheduleViewportFetches();
-      _ensureLiveUpdates();
     }
+    _syncLiveUpdates();
   }
 
   void setShowAlerts(bool value) {
@@ -203,15 +188,11 @@ class RadarOverlayNotifier extends Notifier<RadarOverlayState> {
       clearAlerts: !value,
       alertsLoading: false,
     );
-    unawaited(_persistPrefs());
-    if (value) {
-      _ensureLiveUpdates();
-      if (_lastAlertsBbox != null) {
-        unawaited(refreshAlerts(bbox: _lastAlertsBbox!));
-      }
-    } else if (!state.enabled && !state.showSatellite) {
-      _stopLiveUpdates();
+    unawaited(_persistPrefs(includeOverlays: true));
+    if (value && _lastViewportBbox != null) {
+      unawaited(refreshAlerts(bbox: _lastViewportBbox!));
     }
+    _syncLiveUpdates();
   }
 
   Future<void> setShowSatellite(bool value) async {
@@ -223,20 +204,18 @@ class RadarOverlayNotifier extends Notifier<RadarOverlayState> {
       showSatellite: value,
       selectedSatelliteIndex: satelliteIndex,
     );
-    await _persistPrefs();
+    await _persistPrefs(includeOverlays: true);
     if (value) {
       if (state.host.isEmpty) await refresh(force: true);
-      _ensureLiveUpdates();
-    } else if (!state.enabled && !state.showAlerts) {
-      _stopLiveUpdates();
     }
+    _syncLiveUpdates();
   }
 
   void setAutoplay(bool playing) {
     if (!playing) {
       _stopAutoplay();
       state = state.copyWith(autoplay: false);
-      unawaited(_persistPrefs());
+      unawaited(_persistPrefs(includeOverlays: true));
       return;
     }
     final length = state.usesSatelliteTimeline
@@ -244,7 +223,7 @@ class RadarOverlayNotifier extends Notifier<RadarOverlayState> {
         : state.frames.length;
     if (length < 2) return;
     state = state.copyWith(autoplay: true);
-    unawaited(_persistPrefs());
+    unawaited(_persistPrefs(includeOverlays: true));
     _autoplayTimer?.cancel();
     _autoplayTimer = Timer.periodic(AppConstants.libreWxrAutoplayInterval, (_) {
       if (!state.autoplay) return;
@@ -263,7 +242,6 @@ class RadarOverlayNotifier extends Notifier<RadarOverlayState> {
 
   void toggleAutoplay() => setAutoplay(!state.autoplay);
 
-  /// Reloads weather-maps metadata from LibreWXR (HTTP; used as WS fallback).
   Future<void> refresh({bool force = false}) async {
     if (!state.enabled && !force && !state.showSatellite) return;
     if (state.loading) return;
@@ -323,40 +301,33 @@ class RadarOverlayNotifier extends Notifier<RadarOverlayState> {
       colorSchemeId: colorId,
       clearError: true,
     );
-    if (state.showAlerts && _lastAlertsBbox != null) {
-      unawaited(refreshAlerts(bbox: _lastAlertsBbox!));
-    }
     _scheduleViewportFetches();
   }
 
-  /// Debounced alert / lightning / storm-cell reload for the current viewport.
-  void scheduleAlertsRefresh({
+  /// Debounced reload of alerts / lightning / storm-cells for the viewport.
+  void scheduleViewportRefresh({
     required double west,
     required double south,
     required double east,
     required double north,
   }) {
-    _lastAlertsBbox = (west: west, south: south, east: east, north: north);
-    if (!state.showAlerts && !state.showLightning && !state.showCells) {
-      return;
-    }
-    _alertsDebounce?.cancel();
-    _alertsDebounce = Timer(AppConstants.libreWxrAlertsDebounce, () {
+    _lastViewportBbox = (west: west, south: south, east: east, north: north);
+    if (!state.needsBboxLayers) return;
+    _viewportDebounce?.cancel();
+    _viewportDebounce = Timer(AppConstants.libreWxrAlertsDebounce, () {
       _scheduleViewportFetches();
     });
   }
 
   void _scheduleViewportFetches() {
-    final bbox = _lastAlertsBbox;
+    final bbox = _lastViewportBbox;
     if (bbox == null) return;
     if (state.showAlerts) unawaited(refreshAlerts(bbox: bbox));
     if (state.showLightning) unawaited(refreshLightning(bbox: bbox));
     if (state.showCells) unawaited(refreshStormCells(bbox: bbox));
   }
 
-  Future<void> refreshAlerts({
-    required ({double west, double south, double east, double north}) bbox,
-  }) async {
+  Future<void> refreshAlerts({required LibreWxrAlertsBbox bbox}) async {
     if (!state.showAlerts) return;
     _alertsCancelToken?.cancel('superseded');
     final cancelToken = CancelToken();
@@ -377,16 +348,13 @@ class RadarOverlayNotifier extends Notifier<RadarOverlayState> {
       if (requestId != _alertsRequestId) return;
       if (e is DioException && CancelToken.isCancel(e)) return;
       debugLogError('RadarOverlayNotifier.refreshAlerts', e, st);
-      // Keep last successful alerts in memory on transient failure.
       if (state.showAlerts) {
         state = state.copyWith(alertsLoading: false);
       }
     }
   }
 
-  Future<void> refreshLightning({
-    required ({double west, double south, double east, double north}) bbox,
-  }) async {
+  Future<void> refreshLightning({required LibreWxrAlertsBbox bbox}) async {
     if (!state.showLightning) return;
     _lightningCancelToken?.cancel('superseded');
     final cancelToken = CancelToken();
@@ -409,9 +377,7 @@ class RadarOverlayNotifier extends Notifier<RadarOverlayState> {
     }
   }
 
-  Future<void> refreshStormCells({
-    required ({double west, double south, double east, double north}) bbox,
-  }) async {
+  Future<void> refreshStormCells({required LibreWxrAlertsBbox bbox}) async {
     if (!state.showCells) return;
     _cellsCancelToken?.cancel('superseded');
     final cancelToken = CancelToken();
@@ -435,34 +401,27 @@ class RadarOverlayNotifier extends Notifier<RadarOverlayState> {
   }
 
   void _ensureLiveUpdates() {
-    final needsCatalog = state.enabled || state.showSatellite;
-    final needsBbox =
-        state.showAlerts || state.showLightning || state.showCells;
+    final needsCatalog = state.needsCatalog;
+    final needsBbox = state.needsBboxLayers;
 
     if (needsCatalog) {
       _ws ??= LibreWxrWsClient(
         onPayload: _onWsPayload,
         onConnectionChanged: (connected) {
           if (!ref.mounted) return;
-          state = state.copyWith(wsConnected: connected);
-          final stillNeedsCatalog = state.enabled || state.showSatellite;
-          final stillNeedsBbox =
-              state.showAlerts || state.showLightning || state.showCells;
-          if (!stillNeedsCatalog && !stillNeedsBbox) {
+          _wsConnected = connected;
+          if (!state.needsLiveUpdates) {
             _refreshTimer?.cancel();
             _refreshTimer = null;
             return;
           }
-          // WS covers weather-maps when connected; HTTP poll is the fallback.
-          _scheduleRefresh(catalog: stillNeedsCatalog && !connected);
+          _scheduleRefresh(catalog: state.needsCatalog && !connected);
         },
       );
       _ws!.start();
     } else {
       _ws?.stop();
-      if (ref.mounted) {
-        state = state.copyWith(wsConnected: false);
-      }
+      _wsConnected = false;
     }
 
     if (!needsCatalog && !needsBbox) {
@@ -470,23 +429,17 @@ class RadarOverlayNotifier extends Notifier<RadarOverlayState> {
       _refreshTimer = null;
       return;
     }
-    _scheduleRefresh(catalog: needsCatalog && !state.wsConnected);
+    _scheduleRefresh(catalog: needsCatalog && !_wsConnected);
   }
 
   void _stopLiveUpdates() {
     _refreshTimer?.cancel();
     _refreshTimer = null;
     _ws?.stop();
-    if (ref.mounted) {
-      state = state.copyWith(wsConnected: false);
-    }
+    _wsConnected = false;
   }
 
-  void _onWsPayload(
-    String topic,
-    Map<String, dynamic> data, {
-    required bool snapshot,
-  }) {
+  void _onWsPayload(String topic, Map<String, dynamic> data) {
     if (!ref.mounted) return;
     if (topic != 'weather-maps') return;
     try {
@@ -499,15 +452,14 @@ class RadarOverlayNotifier extends Notifier<RadarOverlayState> {
 
   void _scheduleRefresh({required bool catalog}) {
     _refreshTimer?.cancel();
-    _refreshTimer = Timer.periodic(
-      AppConstants.libreWxrRadarRefreshInterval,
-      (_) {
-        if (catalog && (state.enabled || state.showSatellite)) {
-          unawaited(refresh());
-        }
-        _scheduleViewportFetches();
-      },
-    );
+    _refreshTimer = Timer.periodic(AppConstants.libreWxrRadarRefreshInterval, (
+      _,
+    ) {
+      if (catalog && state.needsCatalog) {
+        unawaited(refresh());
+      }
+      _scheduleViewportFetches();
+    });
   }
 
   void _stopAutoplay() {

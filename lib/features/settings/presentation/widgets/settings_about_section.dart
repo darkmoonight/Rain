@@ -35,6 +35,11 @@ class SettingsAboutSection extends ConsumerWidget {
               onTap: () => context.pushRouteUp(const AppLicensePage()),
             ),
             SettingsTile(
+              leading: const Icon(IconsaxPlusLinear.cloud_drizzle),
+              title: 'radarDataSources',
+              onTap: () => openUrl(AppConstants.libreWxrDataSourcesUrl),
+            ),
+            SettingsTile(
               leading: const Icon(LineAwesomeIcons.github),
               title: '${'project'.tr} GitHub',
               onTap: () => openUrl('https://github.com/darkmoonight/Rain'),
@@ -68,36 +73,6 @@ class SettingsAboutSection extends ConsumerWidget {
               overflow: TextOverflow.visible,
               textAlign: TextAlign.center,
             ),
-          ),
-        ),
-        const Gap(AppConstants.spacingS),
-        GestureDetector(
-          onTap: () => openUrl(AppConstants.libreWxrDataSourcesUrl),
-          child: Center(
-            child: Text(
-              'radarDataSources'.tr,
-              style: Theme.of(context).textTheme.bodyMedium,
-              overflow: TextOverflow.visible,
-              textAlign: TextAlign.center,
-            ),
-          ),
-        ),
-        const Gap(AppConstants.spacingS),
-        Center(
-          child: Text(
-            'radarLightningAttribution'.tr,
-            style: Theme.of(context).textTheme.bodySmall,
-            overflow: TextOverflow.visible,
-            textAlign: TextAlign.center,
-          ),
-        ),
-        const Gap(AppConstants.spacingXS),
-        Center(
-          child: Text(
-            'radarDataSourcesNote'.tr,
-            style: Theme.of(context).textTheme.bodySmall,
-            overflow: TextOverflow.visible,
-            textAlign: TextAlign.center,
           ),
         ),
       ],

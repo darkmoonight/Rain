@@ -280,24 +280,28 @@ class _MapPageState extends ConsumerState<MapPage>
     );
   }
 
-  Widget? _buildLightningMarkersLayer() {
-    final radar = ref.watch(radarOverlayProvider);
-    if (!radar.showLightning || radar.lightning.isEmpty) return null;
-    final scheme = Theme.of(context).colorScheme;
+  Widget? _buildPointMarkersLayer({
+    required bool visible,
+    required List<({double lat, double lon, VoidCallback onTap})> points,
+    required Color fill,
+    required Color border,
+    double size = 18,
+  }) {
+    if (!visible || points.isEmpty) return null;
     return MarkerLayer(
       markers: [
-        for (final strike in radar.lightning)
+        for (final point in points)
           Marker(
-            point: LatLng(strike.lat, strike.lon),
-            width: 18,
-            height: 18,
+            point: LatLng(point.lat, point.lon),
+            width: size,
+            height: size,
             child: GestureDetector(
-              onTap: () => _showLightningTip(strike),
+              onTap: point.onTap,
               child: DecoratedBox(
                 decoration: BoxDecoration(
-                  color: scheme.tertiary,
+                  color: fill,
                   shape: BoxShape.circle,
-                  border: Border.all(color: scheme.onTertiary, width: 1),
+                  border: Border.all(color: border, width: size > 20 ? 1.5 : 1),
                 ),
               ),
             ),
@@ -306,29 +310,36 @@ class _MapPageState extends ConsumerState<MapPage>
     );
   }
 
-  Widget? _buildStormCellsMarkersLayer() {
+  Widget? _buildLightningMarkersLayer() {
     final radar = ref.watch(radarOverlayProvider);
-    if (!radar.showCells || radar.stormCells.isEmpty) return null;
     final scheme = Theme.of(context).colorScheme;
-    return MarkerLayer(
-      markers: [
-        for (final cell in radar.stormCells)
-          Marker(
-            point: LatLng(cell.lat, cell.lon),
-            width: 22,
-            height: 22,
-            child: GestureDetector(
-              onTap: () => _showStormCellTip(cell),
-              child: DecoratedBox(
-                decoration: BoxDecoration(
-                  color: scheme.secondary.withValues(alpha: 0.85),
-                  shape: BoxShape.circle,
-                  border: Border.all(color: scheme.onSecondary, width: 1.5),
-                ),
-              ),
-            ),
+    return _buildPointMarkersLayer(
+      visible: radar.showLightning,
+      points: [
+        for (final strike in radar.lightning)
+          (
+            lat: strike.lat,
+            lon: strike.lon,
+            onTap: () => _showLightningTip(strike),
           ),
       ],
+      fill: scheme.tertiary,
+      border: scheme.onTertiary,
+    );
+  }
+
+  Widget? _buildStormCellsMarkersLayer() {
+    final radar = ref.watch(radarOverlayProvider);
+    final scheme = Theme.of(context).colorScheme;
+    return _buildPointMarkersLayer(
+      visible: radar.showCells,
+      points: [
+        for (final cell in radar.stormCells)
+          (lat: cell.lat, lon: cell.lon, onTap: () => _showStormCellTip(cell)),
+      ],
+      fill: scheme.secondary.withValues(alpha: 0.85),
+      border: scheme.onSecondary,
+      size: 22,
     );
   }
 
@@ -339,9 +350,7 @@ class _MapPageState extends ConsumerState<MapPage>
       if (strike.satellite != null && strike.satellite!.isNotEmpty)
         strike.satellite!,
     ];
-    showSnackBar(
-      parts.isEmpty ? 'radarLightning'.tr : parts.join(' · '),
-    );
+    showSnackBar(parts.isEmpty ? 'radarLightning'.tr : parts.join(' · '));
   }
 
   void _showStormCellTip(LibreWxrStormCell cell) {
@@ -352,9 +361,7 @@ class _MapPageState extends ConsumerState<MapPage>
         '${'radarCellSpeed'.tr}: ${cell.motionSpeedKmh!.toStringAsFixed(0)} km/h',
       if (cell.region != null && cell.region!.isNotEmpty) cell.region!,
     ];
-    showSnackBar(
-      parts.isEmpty ? 'radarCells'.tr : parts.join(' · '),
-    );
+    showSnackBar(parts.isEmpty ? 'radarCells'.tr : parts.join(' · '));
   }
 
   void _onMapEvent(MapEvent event) {
@@ -373,7 +380,7 @@ class _MapPageState extends ConsumerState<MapPage>
     final bounds = _animatedMapController.mapController.camera.visibleBounds;
     ref
         .read(radarOverlayProvider.notifier)
-        .scheduleAlertsRefresh(
+        .scheduleViewportRefresh(
           west: bounds.west,
           south: bounds.south,
           east: bounds.east,
@@ -438,7 +445,7 @@ class _MapPageState extends ConsumerState<MapPage>
                   ? Theme.of(context).colorScheme.primaryContainer
                   : null,
               child: Icon(
-                IconsaxPlusLinear.cloud_drizzle,
+                IconsaxPlusLinear.radar_2,
                 color: radarEnabled
                     ? Theme.of(context).colorScheme.onPrimaryContainer
                     : null,
@@ -605,31 +612,28 @@ class _MapPageState extends ConsumerState<MapPage>
       showSnackBar(errorKey.tr, isError: true);
     });
 
-    void scheduleViewportRadarFetches() {
-      final bounds =
-          _animatedMapController.mapController.camera.visibleBounds;
-      ref
-          .read(radarOverlayProvider.notifier)
-          .scheduleAlertsRefresh(
-            west: bounds.west,
-            south: bounds.south,
-            east: bounds.east,
-            north: bounds.north,
-          );
-    }
-
-    ref.listen(radarOverlayProvider.select((s) => s.showAlerts), (_, show) {
-      if (!show) return;
-      scheduleViewportRadarFetches();
-    });
-    ref.listen(radarOverlayProvider.select((s) => s.showLightning), (_, show) {
-      if (!show) return;
-      scheduleViewportRadarFetches();
-    });
-    ref.listen(radarOverlayProvider.select((s) => s.showCells), (_, show) {
-      if (!show) return;
-      scheduleViewportRadarFetches();
-    });
+    ref.listen(
+      radarOverlayProvider.select(
+        (s) => (s.showAlerts, s.showLightning, s.showCells),
+      ),
+      (prev, next) {
+        final becameActive =
+            (next.$1 && prev?.$1 != true) ||
+            (next.$2 && prev?.$2 != true) ||
+            (next.$3 && prev?.$3 != true);
+        if (!becameActive) return;
+        final bounds =
+            _animatedMapController.mapController.camera.visibleBounds;
+        ref
+            .read(radarOverlayProvider.notifier)
+            .scheduleViewportRefresh(
+              west: bounds.west,
+              south: bounds.south,
+              east: bounds.east,
+              north: bounds.north,
+            );
+      },
+    );
 
     if (isLoading || lat == null || lon == null) {
       return const Scaffold(body: Center(child: CircularProgressIndicator()));

@@ -109,9 +109,7 @@ List<Polygon<LibreWxrAlertFeature>> buildLibreWxrAlertPolygons({
 }) => [
   for (final alert in alerts)
     Polygon<LibreWxrAlertFeature>(
-      points: [
-        for (final point in alert.ring) LatLng(point[1], point[0]),
-      ],
+      points: [for (final point in alert.ring) LatLng(point[1], point[0])],
       color: fill,
       borderColor: border,
       borderStrokeWidth: 1.5,

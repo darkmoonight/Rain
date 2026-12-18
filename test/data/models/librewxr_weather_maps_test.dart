@@ -40,7 +40,9 @@ void main() {
     });
 
     test('defaults to empty frames when radar is missing', () {
-      final maps = LibreWxrWeatherMaps.fromJson({'host': 'https://example.com'});
+      final maps = LibreWxrWeatherMaps.fromJson({
+        'host': 'https://example.com',
+      });
       expect(maps.past, isEmpty);
       expect(maps.nowcast, isEmpty);
       expect(maps.colorSchemes, isEmpty);
@@ -198,10 +200,8 @@ void main() {
           {
             'type': 'Feature',
             'properties': {
-              'area_km2': 50.0,
               'max_dbz': 55.5,
               'motion_speed_kmh': 40.0,
-              'motion_heading_deg': 90.0,
               'region': 'MRMS',
             },
             'geometry': {
@@ -219,10 +219,7 @@ void main() {
 
   group('LibreWxrRemoteDatasource URL helpers', () {
     test('builds RainViewer-compatible tile URL', () {
-      const frame = LibreWxrRadarFrame(
-        time: 2000,
-        path: '/v2/radar/2000',
-      );
+      const frame = LibreWxrRadarFrame(time: 2000, path: '/v2/radar/2000');
       final url = LibreWxrRemoteDatasource.tileUrlTemplate(
         host: 'https://tile.librewxr.net/',
         frame: frame,
@@ -256,10 +253,7 @@ void main() {
     });
 
     test('builds satellite tile URL', () {
-      const frame = LibreWxrRadarFrame(
-        time: 4000,
-        path: '/v2/satellite/4000',
-      );
+      const frame = LibreWxrRadarFrame(time: 4000, path: '/v2/satellite/4000');
       final url = LibreWxrRemoteDatasource.satelliteUrlTemplate(
         host: 'https://api.librewxr.net/',
         frame: frame,

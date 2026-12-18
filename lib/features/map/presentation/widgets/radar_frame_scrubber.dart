@@ -38,8 +38,10 @@ class RadarFrameScrubber extends StatelessWidget {
     final label = frame == null
         ? null
         : DateFormat.Hm().format(
-            DateTime.fromMillisecondsSinceEpoch(frame.time * 1000, isUtc: true)
-                .toLocal(),
+            DateTime.fromMillisecondsSinceEpoch(
+              frame.time * 1000,
+              isUtc: true,
+            ).toLocal(),
           );
     final kind = satelliteMode
         ? 'radarSatellite'.tr

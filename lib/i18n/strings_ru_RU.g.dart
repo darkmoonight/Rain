@@ -207,7 +207,6 @@ class TranslationsRuRu extends Translations with BaseTranslations<AppLocale, Tra
 	@override String get radar_palette => 'Палитра радара';
 	@override String get radar_smooth => 'Сглаживание';
 	@override String get radar_snow => 'Цвета снега';
-	@override String get radar_alert_severity => 'Серьёзность';
 	@override String get radar_alert_expires => 'Действует до';
 	@override String get radar_alert_hazards => 'Опасности';
 	@override String get radar_alert_status_expected => 'Ожидается';
@@ -218,7 +217,6 @@ class TranslationsRuRu extends Translations with BaseTranslations<AppLocale, Tra
 	@override String get radar_alert_disclaimer => 'Только для ориентира — не замена официальным предупреждениям национальной метеослужбы.';
 	@override String get radar_lightning_attribution => 'Молнии: NOAA GOES-R GLM / EUMETSAT MTG LI';
 	@override String get radar_data_sources => 'Источники данных LibreWXR';
-	@override String get radar_data_sources_note => 'В радаре есть сторонние источники (часть CC-BY-SA). См. список источников LibreWXR.';
 	@override String get radar_cell_dbz => 'Макс. dBZ';
 	@override String get radar_cell_speed => 'Движение';
 	@override String get radar_lightning_energy => 'Энергия';
@@ -572,7 +570,6 @@ extension on TranslationsRuRu {
 			'radar_palette' => 'Палитра радара',
 			'radar_smooth' => 'Сглаживание',
 			'radar_snow' => 'Цвета снега',
-			'radar_alert_severity' => 'Серьёзность',
 			'radar_alert_expires' => 'Действует до',
 			'radar_alert_hazards' => 'Опасности',
 			'radar_alert_status_expected' => 'Ожидается',
@@ -583,7 +580,6 @@ extension on TranslationsRuRu {
 			'radar_alert_disclaimer' => 'Только для ориентира — не замена официальным предупреждениям национальной метеослужбы.',
 			'radar_lightning_attribution' => 'Молнии: NOAA GOES-R GLM / EUMETSAT MTG LI',
 			'radar_data_sources' => 'Источники данных LibreWXR',
-			'radar_data_sources_note' => 'В радаре есть сторонние источники (часть CC-BY-SA). См. список источников LibreWXR.',
 			'radar_cell_dbz' => 'Макс. dBZ',
 			'radar_cell_speed' => 'Движение',
 			'radar_lightning_energy' => 'Энергия',

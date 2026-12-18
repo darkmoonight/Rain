@@ -1,7 +1,10 @@
+import 'dart:async';
+
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:gap/gap.dart';
 import 'package:rain/core/constants/app_constants.dart';
+import 'package:rain/core/di/provider_refs.dart';
 import 'package:rain/core/utils/url_launcher_util.dart';
 import 'package:rain/features/map/application/radar_overlay_notifier.dart';
 import 'package:rain/i18n/tr.dart';
@@ -22,9 +25,69 @@ class RadarLayersSheet extends ConsumerWidget {
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final radar = ref.watch(radarOverlayProvider);
+    final settings = ref.watch(settingsProvider);
     final notifier = ref.read(radarOverlayProvider.notifier);
     final theme = Theme.of(context);
     final scheme = theme.colorScheme;
+    final idle = radar.stackIdle;
+
+    final paletteId = radar.colorSchemes.any((s) => s.id == radar.colorSchemeId)
+        ? radar.colorSchemeId
+        : (radar.colorSchemes.isEmpty ? null : radar.colorSchemes.first.id);
+
+    final overlays =
+        <({String titleKey, bool value, void Function(bool) onChanged})>[
+          (
+            titleKey: 'radarArrows',
+            value: idle ? settings.radarArrows : radar.showArrows,
+            onChanged: (v) => _onOverlay(
+              idle: idle,
+              enable: v,
+              persistCold: () => _persistColdOverlay(ref, arrows: v),
+              activate: () => notifier.setShowArrows(v),
+            ),
+          ),
+          (
+            titleKey: 'radarCells',
+            value: idle ? settings.radarCells : radar.showCells,
+            onChanged: (v) => _onOverlay(
+              idle: idle,
+              enable: v,
+              persistCold: () => _persistColdOverlay(ref, cells: v),
+              activate: () => notifier.setShowCells(v),
+            ),
+          ),
+          (
+            titleKey: 'radarLightning',
+            value: idle ? settings.radarLightning : radar.showLightning,
+            onChanged: (v) => _onOverlay(
+              idle: idle,
+              enable: v,
+              persistCold: () => _persistColdOverlay(ref, lightning: v),
+              activate: () => notifier.setShowLightning(v),
+            ),
+          ),
+          (
+            titleKey: 'radarAlerts',
+            value: idle ? settings.radarAlerts : radar.showAlerts,
+            onChanged: (v) => _onOverlay(
+              idle: idle,
+              enable: v,
+              persistCold: () => _persistColdOverlay(ref, alerts: v),
+              activate: () => notifier.setShowAlerts(v),
+            ),
+          ),
+          (
+            titleKey: 'radarSatellite',
+            value: idle ? settings.radarSatellite : radar.showSatellite,
+            onChanged: (v) => _onOverlay(
+              idle: idle,
+              enable: v,
+              persistCold: () => _persistColdOverlay(ref, satellite: v),
+              activate: () => unawaited(notifier.setShowSatellite(v)),
+            ),
+          ),
+        ];
 
     return SafeArea(
       child: Padding(
@@ -39,59 +102,49 @@ class RadarLayersSheet extends ConsumerWidget {
             crossAxisAlignment: CrossAxisAlignment.stretch,
             mainAxisSize: MainAxisSize.min,
             children: [
-              Text('radarLayers'.tr, style: theme.textTheme.titleMedium),
-              const Gap(AppConstants.spacingM),
               SwitchListTile(
                 contentPadding: EdgeInsets.zero,
-                title: Text('radarArrows'.tr),
-                value: radar.showArrows,
-                onChanged: notifier.setShowArrows,
-              ),
-              SwitchListTile(
-                contentPadding: EdgeInsets.zero,
-                title: Text('radarCells'.tr),
-                value: radar.showCells,
-                onChanged: notifier.setShowCells,
-              ),
-              SwitchListTile(
-                contentPadding: EdgeInsets.zero,
-                title: Text('radarLightning'.tr),
-                value: radar.showLightning,
-                onChanged: notifier.setShowLightning,
-              ),
-              SwitchListTile(
-                contentPadding: EdgeInsets.zero,
-                title: Text('radarAlerts'.tr),
-                value: radar.showAlerts,
-                onChanged: notifier.setShowAlerts,
-              ),
-              SwitchListTile(
-                contentPadding: EdgeInsets.zero,
-                title: Text('radarSatellite'.tr),
-                value: radar.showSatellite,
-                onChanged: (v) => notifier.setShowSatellite(v),
+                title: Text('radar'.tr, style: theme.textTheme.titleMedium),
+                value: radar.enabled,
+                onChanged: (v) => unawaited(notifier.setEnabled(v)),
               ),
               const Gap(AppConstants.spacingS),
-              Text('radarPalette'.tr, style: theme.textTheme.titleSmall),
+              Divider(height: 1, color: scheme.outlineVariant),
+              const Gap(AppConstants.spacingM),
+              Text(
+                'radarLayers'.tr,
+                style: theme.textTheme.titleSmall?.copyWith(
+                  color: scheme.onSurfaceVariant,
+                ),
+              ),
+              for (final overlay in overlays)
+                SwitchListTile(
+                  contentPadding: EdgeInsets.zero,
+                  title: Text(overlay.titleKey.tr),
+                  value: overlay.value,
+                  onChanged: overlay.onChanged,
+                ),
+              const Gap(AppConstants.spacingS),
+              Divider(height: 1, color: scheme.outlineVariant),
+              const Gap(AppConstants.spacingM),
+              Text(
+                'radarPalette'.tr,
+                style: theme.textTheme.titleSmall?.copyWith(
+                  color: scheme.onSurfaceVariant,
+                ),
+              ),
               const Gap(AppConstants.spacingS),
               if (radar.colorSchemes.isEmpty)
-                Text(
-                  'Universal Blue',
-                  style: theme.textTheme.bodyMedium,
-                )
+                Text('Universal Blue', style: theme.textTheme.bodyMedium)
               else
                 DropdownButtonFormField<int>(
-                  initialValue: radar.colorSchemes.any(
-                    (s) => s.id == radar.colorSchemeId,
-                  )
-                      ? radar.colorSchemeId
-                      : radar.colorSchemes.first.id,
+                  initialValue: paletteId,
                   isExpanded: true,
                   items: [
-                    for (final scheme in radar.colorSchemes)
+                    for (final item in radar.colorSchemes)
                       DropdownMenuItem(
-                        value: scheme.id,
-                        child: Text(scheme.name, overflow: TextOverflow.ellipsis),
+                        value: item.id,
+                        child: Text(item.name, overflow: TextOverflow.ellipsis),
                       ),
                   ],
                   onChanged: (id) {
@@ -118,14 +171,6 @@ class RadarLayersSheet extends ConsumerWidget {
                   height: 1.3,
                 ),
               ),
-              const Gap(AppConstants.spacingS),
-              Text(
-                'radarDataSourcesNote'.tr,
-                style: theme.textTheme.bodySmall?.copyWith(
-                  color: scheme.onSurfaceVariant,
-                  height: 1.3,
-                ),
-              ),
               Align(
                 alignment: Alignment.centerLeft,
                 child: TextButton(
@@ -139,4 +184,43 @@ class RadarLayersSheet extends ConsumerWidget {
       ),
     );
   }
+}
+
+void _onOverlay({
+  required bool idle,
+  required bool enable,
+  required Future<void> Function() persistCold,
+  required void Function() activate,
+}) {
+  if (!idle) {
+    activate();
+    return;
+  }
+  if (enable) {
+    activate();
+  } else {
+    unawaited(persistCold());
+  }
+}
+
+Future<void> _persistColdOverlay(
+  WidgetRef ref, {
+  bool? arrows,
+  bool? cells,
+  bool? lightning,
+  bool? alerts,
+  bool? satellite,
+}) {
+  return ref
+      .read(settingsProvider.notifier)
+      .apply(
+        (s) => s.copyWith(
+          radarEnabled: false,
+          radarArrows: arrows ?? s.radarArrows,
+          radarCells: cells ?? s.radarCells,
+          radarLightning: lightning ?? s.radarLightning,
+          radarAlerts: alerts ?? s.radarAlerts,
+          radarSatellite: satellite ?? s.radarSatellite,
+        ),
+      );
 }

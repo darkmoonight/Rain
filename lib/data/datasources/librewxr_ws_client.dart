@@ -7,12 +7,14 @@ import 'package:rain/core/constants/app_constants.dart';
 import 'package:rain/core/utils/debug_log.dart';
 
 /// Callback for LibreWXR WebSocket topic payloads (`snapshot` / `update`).
-typedef LibreWxrWsPayloadHandler =
-    void Function(String topic, Map<String, dynamic> data, {required bool snapshot});
+typedef LibreWxrWsPayloadHandler = void Function(
+  String topic,
+  Map<String, dynamic> data,
+);
 
-/// Push client for `wss://…/v2/ws` with reconnect and polling-friendly lifecycle.
+/// Push client for `wss://…/v2/ws` with reconnect backoff.
 ///
-/// Subscribes to [topics] (default `weather-maps` only — bbox topics stay on HTTP).
+/// Default topic is `weather-maps`; bbox topics stay on HTTP.
 class LibreWxrWsClient {
   LibreWxrWsClient({
     this.url = AppConstants.libreWxrWsUrl,
@@ -34,9 +36,6 @@ class LibreWxrWsClient {
   int _attempt = 0;
   bool _connected = false;
 
-  bool get isConnected => _connected;
-
-  /// Starts (or restarts) the connection loop.
   void start() {
     if (_disposed) return;
     _wanted = true;
@@ -44,7 +43,6 @@ class LibreWxrWsClient {
     unawaited(_connect());
   }
 
-  /// Stops reconnecting and closes the socket.
   void stop() {
     _wanted = false;
     _reconnectTimer?.cancel();
@@ -61,9 +59,8 @@ class LibreWxrWsClient {
     if (_disposed || !_wanted) return;
     await _closeSocket();
     try {
-      final uri = Uri.parse(url).replace(
-        queryParameters: {'topics': topics.join(',')},
-      );
+      final uri = Uri.parse(url)
+          .replace(queryParameters: {'topics': topics.join(',')});
       final socket = await WebSocket.connect(uri.toString());
       if (_disposed || !_wanted) {
         await socket.close();
@@ -100,7 +97,7 @@ class LibreWxrWsClient {
           final topic = decoded['topic'] as String? ?? '';
           final data = decoded['data'];
           if (topic.isEmpty || data is! Map<String, dynamic>) return;
-          onPayload(topic, data, snapshot: type == 'snapshot');
+          onPayload(topic, data);
         case 'error':
           debugLogError(
             'LibreWxrWsClient.serverError',

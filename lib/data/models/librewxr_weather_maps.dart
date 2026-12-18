@@ -15,13 +15,10 @@ class LibreWxrRadarFrame {
     isNowcast: isNowcast,
   );
 
-  /// Unix timestamp of the frame.
   final int time;
 
   /// Tile path prefix, e.g. `/v2/radar/1773030600`.
   final String path;
-
-  /// True when the frame comes from `radar.nowcast`.
   final bool isNowcast;
 }
 
@@ -95,16 +92,48 @@ class LibreWxrWeatherMaps {
   final List<LibreWxrColorScheme> colorSchemes;
   final List<LibreWxrRadarFrame> satelliteInfrared;
 
-  /// Past frames followed by nowcast for the scrubber timeline.
   List<LibreWxrRadarFrame> get timeline => [...past, ...nowcast];
 
-  /// Index of the latest past frame in [timeline], or last frame if past is empty.
   int get defaultFrameIndex {
     if (past.isEmpty) {
       return timeline.isEmpty ? 0 : timeline.length - 1;
     }
     return past.length - 1;
   }
+}
+
+Map<String, dynamic> _propsMap(Map<String, dynamic> feature) {
+  final props = feature['properties'];
+  return props is Map<String, dynamic> ? props : const <String, dynamic>{};
+}
+
+/// GeoJSON Point coordinates as `(lon, lat)`, or `(0, 0)` if missing.
+({double lon, double lat}) _pointLonLat(Map<String, dynamic> feature) {
+  final geometry = feature['geometry'];
+  final geomMap = geometry is Map<String, dynamic>
+      ? geometry
+      : const <String, dynamic>{};
+  final coords = geomMap['coordinates'];
+  if (coords is List && coords.length >= 2) {
+    final lonRaw = coords[0];
+    final latRaw = coords[1];
+    if (lonRaw is num && latRaw is num) {
+      return (lon: lonRaw.toDouble(), lat: latRaw.toDouble());
+    }
+  }
+  return (lon: 0, lat: 0);
+}
+
+List<T> _featuresFromGeoJson<T>(
+  Map<String, dynamic> json,
+  T Function(Map<String, dynamic> feature) map,
+) {
+  final features = json['features'];
+  if (features is! List) return const [];
+  return [
+    for (final item in features)
+      if (item is Map<String, dynamic>) map(item),
+  ];
 }
 
 /// One WMO CAP / NWS alert polygon from LibreWXR `/v2/alerts`.
@@ -119,26 +148,12 @@ class LibreWxrAlertFeature {
     this.regions = const [],
   });
 
-  factory LibreWxrAlertFeature.fromGeoJson(Map<String, dynamic> feature) {
-    final rings = ringsFromGeoJsonFeature(feature);
-    final props = _propsFromFeature(feature);
-    return LibreWxrAlertFeature(
-      title: props.title,
-      severity: props.severity,
-      description: props.description,
-      expires: props.expires,
-      uri: props.uri,
-      regions: props.regions,
-      ring: rings.isEmpty ? const [] : rings.first,
-    );
-  }
-
-  /// Expands Polygon / MultiPolygon features into one alert per outer ring.
+  /// Expands Polygon / MultiPolygon into one alert per outer ring.
   static List<LibreWxrAlertFeature> manyFromGeoJsonFeature(
     Map<String, dynamic> feature,
   ) {
     final props = _propsFromFeature(feature);
-    final rings = ringsFromGeoJsonFeature(feature);
+    final rings = _ringsFromGeoJsonFeature(feature);
     if (rings.isEmpty) return const [];
     return [
       for (final ring in rings)
@@ -163,10 +178,7 @@ class LibreWxrAlertFeature {
     List<String> regions,
   })
   _propsFromFeature(Map<String, dynamic> feature) {
-    final props = feature['properties'];
-    final propsMap = props is Map<String, dynamic>
-        ? props
-        : const <String, dynamic>{};
+    final propsMap = _propsMap(feature);
     final expires = propsMap['expires'];
     final regionsRaw = propsMap['regions'];
     final regions = <String>[
@@ -186,8 +198,7 @@ class LibreWxrAlertFeature {
     );
   }
 
-  /// Outer rings as `[lon, lat]` pairs from Polygon or MultiPolygon geometry.
-  static List<List<List<double>>> ringsFromGeoJsonFeature(
+  static List<List<List<double>>> _ringsFromGeoJsonFeature(
     Map<String, dynamic> feature,
   ) {
     final geometry = feature['geometry'];
@@ -219,7 +230,6 @@ class LibreWxrAlertFeature {
           if (polygon is List && polygon.isNotEmpty) parseRing(polygon.first),
       ].where((r) => r.length >= 3).toList(growable: false);
     }
-    // Polygon (or legacy shape): first ring is exterior.
     final ring = parseRing(coords.first);
     return ring.length >= 3 ? [ring] : const [];
   }
@@ -245,13 +255,11 @@ class LibreWxrAlertFeature {
     return title.isEmpty ? '' : title;
   }
 
-  /// True when [uri] can be opened in a browser.
   bool get hasOpenableUri {
     final value = uri?.trim() ?? '';
     return value.startsWith('http://') || value.startsWith('https://');
   }
 
-  /// Lifecycle chip relative to [now] (defaults to current UTC time).
   LibreWxrAlertStatus statusAt([DateTime? now]) {
     final expiresAt = expires;
     if (expiresAt == null) return LibreWxrAlertStatus.expected;
@@ -261,7 +269,6 @@ class LibreWxrAlertFeature {
       isUtc: true,
     );
     if (instant.isAfter(expiry)) return LibreWxrAlertStatus.expired;
-    // Still valid but title uses "until"/"issued" future window → expected.
     if (title.toLowerCase().contains('until') ||
         shortTitle.toLowerCase().contains('advisory') ||
         shortTitle.toLowerCase().contains('watch')) {
@@ -270,32 +277,27 @@ class LibreWxrAlertFeature {
     return LibreWxrAlertStatus.active;
   }
 
-  /// Short hazard labels inferred from title/description (not region dump).
+  /// Hazard chips from title/description keywords (not region lists).
   List<String> get hazardTags {
     final haystack = '$title\n$description'.toLowerCase();
     const catalog = <(String, List<String>)>[
       ('Marine', ['marine', 'small craft', 'seas ', 'coastal waters', 'surf']),
       ('Flood', ['flood', 'flash flood']),
       ('Thunderstorm', ['thunderstorm', 'severe thunderstorm', 'tornado']),
-      ('Winter', [
-        'winter',
-        'blizzard',
-        'ice storm',
-        'icing',
-        'snow',
-        'freezing',
-      ]),
+      (
+        'Winter',
+        ['winter', 'blizzard', 'ice storm', 'icing', 'snow', 'freezing'],
+      ),
       ('Wind', ['high wind', 'wind advisory', 'gale']),
       ('Fire', ['red flag', 'fire weather', 'wildfire']),
       ('Heat', ['heat', 'excessive heat']),
       ('Fog', ['fog', 'dense fog']),
       ('Air quality', ['air quality', 'smoke']),
     ];
-    final tags = <String>[
+    return [
       for (final entry in catalog)
         if (entry.$2.any(haystack.contains)) entry.$1,
     ];
-    return tags;
   }
 
   static List<LibreWxrAlertFeature> listFromGeoJson(Map<String, dynamic> json) {
@@ -309,7 +311,6 @@ class LibreWxrAlertFeature {
   }
 }
 
-/// Compact status chip for alert cards.
 enum LibreWxrAlertStatus { expected, active, expired }
 
 /// One GOES GLM / MTG LI strike from LibreWXR `/v2/lightning`.
@@ -317,37 +318,17 @@ class LibreWxrLightningStrike {
   const LibreWxrLightningStrike({
     required this.lon,
     required this.lat,
-    this.utc,
     this.energy,
     this.satellite,
   });
 
   factory LibreWxrLightningStrike.fromGeoJson(Map<String, dynamic> feature) {
-    final props = feature['properties'];
-    final propsMap = props is Map<String, dynamic>
-        ? props
-        : const <String, dynamic>{};
-    final geometry = feature['geometry'];
-    final geomMap = geometry is Map<String, dynamic>
-        ? geometry
-        : const <String, dynamic>{};
-    final coords = geomMap['coordinates'];
-    double lon = 0;
-    double lat = 0;
-    if (coords is List && coords.length >= 2) {
-      final lonRaw = coords[0];
-      final latRaw = coords[1];
-      if (lonRaw is num && latRaw is num) {
-        lon = lonRaw.toDouble();
-        lat = latRaw.toDouble();
-      }
-    }
-    final utc = propsMap['utc'];
+    final propsMap = _propsMap(feature);
+    final point = _pointLonLat(feature);
     final energy = propsMap['energy'];
     return LibreWxrLightningStrike(
-      lon: lon,
-      lat: lat,
-      utc: utc is num ? utc.toInt() : null,
+      lon: point.lon,
+      lat: point.lat,
       energy: energy is num ? energy.toDouble() : null,
       satellite: propsMap['satellite'] as String?,
     );
@@ -355,21 +336,12 @@ class LibreWxrLightningStrike {
 
   final double lon;
   final double lat;
-  final int? utc;
   final double? energy;
   final String? satellite;
 
   static List<LibreWxrLightningStrike> listFromGeoJson(
     Map<String, dynamic> json,
-  ) {
-    final features = json['features'];
-    if (features is! List) return const [];
-    return [
-      for (final item in features)
-        if (item is Map<String, dynamic>)
-          LibreWxrLightningStrike.fromGeoJson(item),
-    ];
-  }
+  ) => _featuresFromGeoJson(json, LibreWxrLightningStrike.fromGeoJson);
 }
 
 /// One convective cell centroid from LibreWXR `/v2/storm-cells`.
@@ -377,62 +349,31 @@ class LibreWxrStormCell {
   const LibreWxrStormCell({
     required this.lon,
     required this.lat,
-    this.areaKm2,
     this.maxDbz,
     this.motionSpeedKmh,
-    this.motionHeadingDeg,
     this.region,
   });
 
   factory LibreWxrStormCell.fromGeoJson(Map<String, dynamic> feature) {
-    final props = feature['properties'];
-    final propsMap = props is Map<String, dynamic>
-        ? props
-        : const <String, dynamic>{};
-    final geometry = feature['geometry'];
-    final geomMap = geometry is Map<String, dynamic>
-        ? geometry
-        : const <String, dynamic>{};
-    final coords = geomMap['coordinates'];
-    double lon = 0;
-    double lat = 0;
-    if (coords is List && coords.length >= 2) {
-      final lonRaw = coords[0];
-      final latRaw = coords[1];
-      if (lonRaw is num && latRaw is num) {
-        lon = lonRaw.toDouble();
-        lat = latRaw.toDouble();
-      }
-    }
-    final area = propsMap['area_km2'];
+    final propsMap = _propsMap(feature);
+    final point = _pointLonLat(feature);
     final maxDbz = propsMap['max_dbz'];
     final speed = propsMap['motion_speed_kmh'];
-    final heading = propsMap['motion_heading_deg'];
     return LibreWxrStormCell(
-      lon: lon,
-      lat: lat,
-      areaKm2: area is num ? area.toDouble() : null,
+      lon: point.lon,
+      lat: point.lat,
       maxDbz: maxDbz is num ? maxDbz.toDouble() : null,
       motionSpeedKmh: speed is num ? speed.toDouble() : null,
-      motionHeadingDeg: heading is num ? heading.toDouble() : null,
       region: propsMap['region'] as String?,
     );
   }
 
   final double lon;
   final double lat;
-  final double? areaKm2;
   final double? maxDbz;
   final double? motionSpeedKmh;
-  final double? motionHeadingDeg;
   final String? region;
 
-  static List<LibreWxrStormCell> listFromGeoJson(Map<String, dynamic> json) {
-    final features = json['features'];
-    if (features is! List) return const [];
-    return [
-      for (final item in features)
-        if (item is Map<String, dynamic>) LibreWxrStormCell.fromGeoJson(item),
-    ];
-  }
+  static List<LibreWxrStormCell> listFromGeoJson(Map<String, dynamic> json) =>
+      _featuresFromGeoJson(json, LibreWxrStormCell.fromGeoJson);
 }

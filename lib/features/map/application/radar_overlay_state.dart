@@ -25,7 +25,6 @@ class RadarOverlayState {
     this.lightning = const [],
     this.stormCells = const [],
     this.autoplay = false,
-    this.wsConnected = false,
     this.errorKey,
   });
 
@@ -50,7 +49,6 @@ class RadarOverlayState {
   final List<LibreWxrLightningStrike> lightning;
   final List<LibreWxrStormCell> stormCells;
   final bool autoplay;
-  final bool wsConnected;
   final String? errorKey;
 
   LibreWxrRadarFrame? get selectedFrame {
@@ -65,17 +63,32 @@ class RadarOverlayState {
     return satelliteFrames[index];
   }
 
-  /// Scrubber uses satellite timeline when radar is off but satellite is on.
+  /// Satellite timeline when radar is off but satellite is on.
   bool get usesSatelliteTimeline =>
       !enabled && showSatellite && satelliteFrames.isNotEmpty;
 
+  /// No stack layer active this session (cold start / fully disabled).
+  bool get stackIdle =>
+      !enabled &&
+      !showArrows &&
+      !showCells &&
+      !showLightning &&
+      !showAlerts &&
+      !showSatellite;
+
+  /// Scrubber stays up for overlays so the layers button remains reachable.
   bool get showScrubber =>
       (enabled && frames.isNotEmpty) ||
-      usesSatelliteTimeline ||
       showSatellite ||
       showAlerts ||
       showLightning ||
       showCells;
+
+  bool get needsCatalog => enabled || showSatellite;
+
+  bool get needsBboxLayers => showAlerts || showLightning || showCells;
+
+  bool get needsLiveUpdates => needsCatalog || needsBboxLayers;
 
   RadarOverlayState copyWith({
     bool? enabled,
@@ -99,7 +112,6 @@ class RadarOverlayState {
     List<LibreWxrLightningStrike>? lightning,
     List<LibreWxrStormCell>? stormCells,
     bool? autoplay,
-    bool? wsConnected,
     String? errorKey,
     bool clearError = false,
     bool clearAlerts = false,
@@ -128,7 +140,6 @@ class RadarOverlayState {
     lightning: clearLightning ? const [] : (lightning ?? this.lightning),
     stormCells: clearStormCells ? const [] : (stormCells ?? this.stormCells),
     autoplay: autoplay ?? this.autoplay,
-    wsConnected: wsConnected ?? this.wsConnected,
     errorKey: clearError ? null : (errorKey ?? this.errorKey),
   );
 }

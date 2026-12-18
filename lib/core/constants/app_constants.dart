@@ -188,13 +188,11 @@ class AppConstants {
       'https://api.librewxr.net/v2/storm-cells';
   static const String libreWxrWsUrl = 'wss://api.librewxr.net/v2/ws';
   static const String libreWxrSiteUrl = 'https://librewxr.net/';
-  static const String libreWxrTermsUrl = 'https://librewxr.net/terms.html';
   static const String libreWxrDataSourcesUrl =
       'https://github.com/JoshuaKimsey/LibreWXR#data-sources';
   static const String libreWxrRadarCacheDir = 'LibreWxrRadarTiles';
   static const String libreWxrWeatherMapsCacheFile = 'LibreWxrWeatherMaps.json';
   static const Duration libreWxrRadarTileCacheTtl = Duration(minutes: 15);
-  static const Duration libreWxrWeatherMapsCacheTtl = Duration(minutes: 5);
   static const Duration libreWxrRadarRefreshInterval = Duration(minutes: 5);
   static const Duration libreWxrAutoplayInterval = Duration(milliseconds: 900);
   static const Duration libreWxrAlertsDebounce = Duration(milliseconds: 500);
@@ -207,6 +205,7 @@ class AppConstants {
   static const int libreWxrAlertsSimplifyLarge = 5000;
   static const int libreWxrLightningLimit = 400;
   static const int libreWxrStormCellsLimit = 200;
+
   /// Max lon/lat span for `/v2/alerts` queries (world bbox is too heavy).
   static const double libreWxrAlertsMaxLonSpan = 60;
   static const double libreWxrAlertsMaxLatSpan = 40;
