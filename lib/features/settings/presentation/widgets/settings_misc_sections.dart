@@ -152,8 +152,10 @@ class _SettingsMiscSectionsState
       confirmText: 'delete',
       isDestructive: true,
       onConfirm: () async {
-        final cacheStore = await openMapTilesCacheStore();
-        await cacheStore.clean();
+        final mapCache = await openMapTilesCacheStore();
+        final radarCache = await openRadarTilesCacheStore();
+        await mapCache.clean();
+        await radarCache.clean();
       },
     );
   }

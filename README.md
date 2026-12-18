@@ -27,7 +27,7 @@
 
 - **Weather** — current conditions, hourly and 12-day forecasts, detailed metrics, offline cache, per-location timezones
 - **Air quality** — European or US AQI, pollutant breakdown, cached with weather data ([Open-Meteo AQ](https://open-meteo.com/en/docs/air-quality-api))
-- **Map** — OpenStreetMap with weather markers for saved cities, GPS support
+- **Map** — OpenStreetMap with weather markers for saved cities, optional LibreWXR precipitation radar, GPS support
 - **Cities** — unlimited watchlist, search, drag-to-reorder, pull-to-refresh
 - **Notifications** — scheduled forecasts; optional persistent status tile on Android
 - **Widgets (Android)** — three Material You sizes, customizable colors, background refresh
@@ -78,6 +78,7 @@ Free APIs, no key required:
 
 - [Open-Meteo Weather](https://open-meteo.com/en/docs) · [Air Quality](https://open-meteo.com/en/docs/air-quality-api) · [Geocoding](https://open-meteo.com/en/docs/geocoding-api)
 - [OpenStreetMap](https://www.openstreetmap.org/) map tiles
+- [LibreWXR](https://librewxr.net/) precipitation radar, satellite, lightning overlays, and weather alerts ([CC-BY 4.0](https://librewxr.net/terms.html); [data sources](https://github.com/JoshuaKimsey/LibreWXR#data-sources)). Decision-support only — not a substitute for official warnings. At larger scale, [self-host](https://librewxr.net/docs/) or contact `jkimsey@proton.me` (§7).
 
 ---
 

@@ -1,0 +1,157 @@
+import 'dart:async';
+import 'dart:convert';
+import 'dart:io';
+import 'dart:math' as math;
+
+import 'package:rain/core/constants/app_constants.dart';
+import 'package:rain/core/utils/debug_log.dart';
+
+/// Callback for LibreWXR WebSocket topic payloads (`snapshot` / `update`).
+typedef LibreWxrWsPayloadHandler =
+    void Function(String topic, Map<String, dynamic> data, {required bool snapshot});
+
+/// Push client for `wss://…/v2/ws` with reconnect and polling-friendly lifecycle.
+///
+/// Subscribes to [topics] (default `weather-maps` only — bbox topics stay on HTTP).
+class LibreWxrWsClient {
+  LibreWxrWsClient({
+    this.url = AppConstants.libreWxrWsUrl,
+    this.topics = const ['weather-maps'],
+    required this.onPayload,
+    this.onConnectionChanged,
+  });
+
+  final String url;
+  final List<String> topics;
+  final LibreWxrWsPayloadHandler onPayload;
+  final void Function(bool connected)? onConnectionChanged;
+
+  WebSocket? _socket;
+  StreamSubscription<dynamic>? _subscription;
+  Timer? _reconnectTimer;
+  bool _disposed = false;
+  bool _wanted = false;
+  int _attempt = 0;
+  bool _connected = false;
+
+  bool get isConnected => _connected;
+
+  /// Starts (or restarts) the connection loop.
+  void start() {
+    if (_disposed) return;
+    _wanted = true;
+    _reconnectTimer?.cancel();
+    unawaited(_connect());
+  }
+
+  /// Stops reconnecting and closes the socket.
+  void stop() {
+    _wanted = false;
+    _reconnectTimer?.cancel();
+    _reconnectTimer = null;
+    unawaited(_closeSocket());
+  }
+
+  void dispose() {
+    _disposed = true;
+    stop();
+  }
+
+  Future<void> _connect() async {
+    if (_disposed || !_wanted) return;
+    await _closeSocket();
+    try {
+      final uri = Uri.parse(url).replace(
+        queryParameters: {'topics': topics.join(',')},
+      );
+      final socket = await WebSocket.connect(uri.toString());
+      if (_disposed || !_wanted) {
+        await socket.close();
+        return;
+      }
+      _socket = socket;
+      _attempt = 0;
+      _setConnected(true);
+      _subscription = socket.listen(
+        _onMessage,
+        onError: (Object e, StackTrace st) {
+          debugLogError('LibreWxrWsClient.onError', e, st);
+          _onDisconnected();
+        },
+        onDone: _onDisconnected,
+        cancelOnError: true,
+      );
+    } catch (e, st) {
+      debugLogError('LibreWxrWsClient._connect', e, st);
+      _setConnected(false);
+      _scheduleReconnect();
+    }
+  }
+
+  void _onMessage(dynamic raw) {
+    if (raw is! String) return;
+    try {
+      final decoded = jsonDecode(raw);
+      if (decoded is! Map<String, dynamic>) return;
+      final type = decoded['type'] as String? ?? '';
+      switch (type) {
+        case 'snapshot':
+        case 'update':
+          final topic = decoded['topic'] as String? ?? '';
+          final data = decoded['data'];
+          if (topic.isEmpty || data is! Map<String, dynamic>) return;
+          onPayload(topic, data, snapshot: type == 'snapshot');
+        case 'error':
+          debugLogError(
+            'LibreWxrWsClient.serverError',
+            decoded['message'] ?? 'unknown',
+            StackTrace.current,
+          );
+        default:
+          break;
+      }
+    } catch (e, st) {
+      debugLogError('LibreWxrWsClient._onMessage', e, st);
+    }
+  }
+
+  void _onDisconnected() {
+    _setConnected(false);
+    unawaited(_closeSocket());
+    _scheduleReconnect();
+  }
+
+  void _scheduleReconnect() {
+    if (_disposed || !_wanted) return;
+    _reconnectTimer?.cancel();
+    final exp = math.min(_attempt, 6);
+    final delayMs =
+        AppConstants.libreWxrWsReconnectMin.inMilliseconds * (1 << exp);
+    final capped = math.min(
+      delayMs,
+      AppConstants.libreWxrWsReconnectMax.inMilliseconds,
+    );
+    _attempt++;
+    _reconnectTimer = Timer(Duration(milliseconds: capped), () {
+      if (_wanted && !_disposed) unawaited(_connect());
+    });
+  }
+
+  Future<void> _closeSocket() async {
+    await _subscription?.cancel();
+    _subscription = null;
+    final socket = _socket;
+    _socket = null;
+    if (socket != null) {
+      try {
+        await socket.close();
+      } catch (_) {}
+    }
+  }
+
+  void _setConnected(bool value) {
+    if (_connected == value) return;
+    _connected = value;
+    onConnectionChanged?.call(value);
+  }
+}

@@ -20,6 +20,16 @@ class Settings {
   bool largeElement = false;
   bool hideMap = false;
   bool hideWeatherCharts = false;
+  bool radarEnabled = false;
+  int radarColorSchemeId = 2;
+  bool radarSmooth = true;
+  bool radarSnow = true;
+  bool radarArrows = false;
+  bool radarCells = false;
+  bool radarLightning = false;
+  bool radarAlerts = false;
+  bool radarSatellite = false;
+  bool radarAutoplay = false;
   int? widgetPlaceId;
   String? widgetBackgroundColor;
   String? widgetTextColor;

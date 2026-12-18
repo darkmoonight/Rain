@@ -58,6 +58,48 @@ class SettingsAboutSection extends ConsumerWidget {
             ),
           ),
         ),
+        const Gap(AppConstants.spacingS),
+        GestureDetector(
+          onTap: () => openUrl(AppConstants.libreWxrSiteUrl),
+          child: Center(
+            child: Text(
+              'radarAttribution'.tr,
+              style: Theme.of(context).textTheme.bodyMedium,
+              overflow: TextOverflow.visible,
+              textAlign: TextAlign.center,
+            ),
+          ),
+        ),
+        const Gap(AppConstants.spacingS),
+        GestureDetector(
+          onTap: () => openUrl(AppConstants.libreWxrDataSourcesUrl),
+          child: Center(
+            child: Text(
+              'radarDataSources'.tr,
+              style: Theme.of(context).textTheme.bodyMedium,
+              overflow: TextOverflow.visible,
+              textAlign: TextAlign.center,
+            ),
+          ),
+        ),
+        const Gap(AppConstants.spacingS),
+        Center(
+          child: Text(
+            'radarLightningAttribution'.tr,
+            style: Theme.of(context).textTheme.bodySmall,
+            overflow: TextOverflow.visible,
+            textAlign: TextAlign.center,
+          ),
+        ),
+        const Gap(AppConstants.spacingXS),
+        Center(
+          child: Text(
+            'radarDataSourcesNote'.tr,
+            style: Theme.of(context).textTheme.bodySmall,
+            overflow: TextOverflow.visible,
+            textAlign: TextAlign.center,
+          ),
+        ),
       ],
     );
   }

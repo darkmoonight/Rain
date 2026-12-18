@@ -8,14 +8,17 @@ Future<Response<T>> getWithDeadline<T>(
   String path, {
   Options? options,
   Duration timeout = const Duration(seconds: 15),
+  CancelToken? cancelToken,
 }) {
-  final cancelToken = CancelToken();
+  final token = cancelToken ?? CancelToken();
   return dio
-      .get<T>(path, options: options, cancelToken: cancelToken)
+      .get<T>(path, options: options, cancelToken: token)
       .timeout(
         timeout,
         onTimeout: () {
-          cancelToken.cancel('Request deadline exceeded');
+          if (!token.isCancelled) {
+            token.cancel('Request deadline exceeded');
+          }
           throw TimeoutException('Request deadline exceeded', timeout);
         },
       );

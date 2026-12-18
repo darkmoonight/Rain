@@ -507,6 +507,90 @@ class Translations with BaseTranslations<AppLocale, Translations> {
 	/// en-US: 'OpenStreetMap contributors'
 	String get open_street_map_contributors => 'OpenStreetMap contributors';
 
+	/// en-US: 'Radar'
+	String get radar => 'Radar';
+
+	/// en-US: 'Nowcast'
+	String get radar_nowcast => 'Nowcast';
+
+	/// en-US: 'Radar by LibreWXR (CC-BY 4.0)'
+	String get radar_attribution => 'Radar by LibreWXR (CC-BY 4.0)';
+
+	/// en-US: 'Layers'
+	String get radar_layers => 'Layers';
+
+	/// en-US: 'Play'
+	String get radar_play => 'Play';
+
+	/// en-US: 'Motion arrows'
+	String get radar_arrows => 'Motion arrows';
+
+	/// en-US: 'Storm cells'
+	String get radar_cells => 'Storm cells';
+
+	/// en-US: 'Lightning'
+	String get radar_lightning => 'Lightning';
+
+	/// en-US: 'Weather alerts'
+	String get radar_alerts => 'Weather alerts';
+
+	/// en-US: 'Satellite'
+	String get radar_satellite => 'Satellite';
+
+	/// en-US: 'Radar palette'
+	String get radar_palette => 'Radar palette';
+
+	/// en-US: 'Smooth radar'
+	String get radar_smooth => 'Smooth radar';
+
+	/// en-US: 'Snow colors'
+	String get radar_snow => 'Snow colors';
+
+	/// en-US: 'Severity'
+	String get radar_alert_severity => 'Severity';
+
+	/// en-US: 'Expires'
+	String get radar_alert_expires => 'Expires';
+
+	/// en-US: 'Hazards'
+	String get radar_alert_hazards => 'Hazards';
+
+	/// en-US: 'Expected'
+	String get radar_alert_status_expected => 'Expected';
+
+	/// en-US: 'Active'
+	String get radar_alert_status_active => 'Active';
+
+	/// en-US: 'Expired'
+	String get radar_alert_status_expired => 'Expired';
+
+	/// en-US: 'View full alert'
+	String get radar_alert_open => 'View full alert';
+
+	/// en-US: 'Open source alert'
+	String get radar_alert_open_source => 'Open source alert';
+
+	/// en-US: 'Decision-support only — not a substitute for official warnings from your national weather service.'
+	String get radar_alert_disclaimer => 'Decision-support only — not a substitute for official warnings from your national weather service.';
+
+	/// en-US: 'Lightning: NOAA GOES-R GLM / EUMETSAT MTG LI'
+	String get radar_lightning_attribution => 'Lightning: NOAA GOES-R GLM / EUMETSAT MTG LI';
+
+	/// en-US: 'LibreWXR data sources'
+	String get radar_data_sources => 'LibreWXR data sources';
+
+	/// en-US: 'Radar composites include third-party sources (some CC-BY-SA). See LibreWXR data sources.'
+	String get radar_data_sources_note => 'Radar composites include third-party sources (some CC-BY-SA). See LibreWXR data sources.';
+
+	/// en-US: 'Max dBZ'
+	String get radar_cell_dbz => 'Max dBZ';
+
+	/// en-US: 'Motion'
+	String get radar_cell_speed => 'Motion';
+
+	/// en-US: 'Energy'
+	String get radar_lightning_energy => 'Energy';
+
 	/// en-US: 'Rain'
 	String get rain => 'Rain';
 
@@ -1187,6 +1271,34 @@ extension on Translations {
 			'northwest' => 'Northwest',
 			'open_meteo' => 'Data by Open-Meteo (CC-BY 4.0)',
 			'open_street_map_contributors' => 'OpenStreetMap contributors',
+			'radar' => 'Radar',
+			'radar_nowcast' => 'Nowcast',
+			'radar_attribution' => 'Radar by LibreWXR (CC-BY 4.0)',
+			'radar_layers' => 'Layers',
+			'radar_play' => 'Play',
+			'radar_arrows' => 'Motion arrows',
+			'radar_cells' => 'Storm cells',
+			'radar_lightning' => 'Lightning',
+			'radar_alerts' => 'Weather alerts',
+			'radar_satellite' => 'Satellite',
+			'radar_palette' => 'Radar palette',
+			'radar_smooth' => 'Smooth radar',
+			'radar_snow' => 'Snow colors',
+			'radar_alert_severity' => 'Severity',
+			'radar_alert_expires' => 'Expires',
+			'radar_alert_hazards' => 'Hazards',
+			'radar_alert_status_expected' => 'Expected',
+			'radar_alert_status_active' => 'Active',
+			'radar_alert_status_expired' => 'Expired',
+			'radar_alert_open' => 'View full alert',
+			'radar_alert_open_source' => 'Open source alert',
+			'radar_alert_disclaimer' => 'Decision-support only — not a substitute for official warnings from your national weather service.',
+			'radar_lightning_attribution' => 'Lightning: NOAA GOES-R GLM / EUMETSAT MTG LI',
+			'radar_data_sources' => 'LibreWXR data sources',
+			'radar_data_sources_note' => 'Radar composites include third-party sources (some CC-BY-SA). See LibreWXR data sources.',
+			'radar_cell_dbz' => 'Max dBZ',
+			'radar_cell_speed' => 'Motion',
+			'radar_lightning_energy' => 'Energy',
 			'rain' => 'Rain',
 			'mm_hg' => 'mmHg',
 			'validate180' => 'Value must be between -180 and 180',

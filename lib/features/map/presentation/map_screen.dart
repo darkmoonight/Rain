@@ -15,8 +15,14 @@ import 'package:rain/core/widgets/map_tiles.dart';
 import 'package:rain/features/cities/presentation/view/place_info.dart';
 import 'package:rain/features/cities/presentation/widgets/place_action.dart';
 import 'package:rain/features/cities/presentation/widgets/weather_card_tile.dart';
+import 'package:rain/data/models/librewxr_weather_maps.dart';
+import 'package:rain/features/map/application/radar_overlay_notifier.dart';
+import 'package:rain/features/map/presentation/widgets/radar_alert_sheet.dart';
+import 'package:rain/features/map/presentation/widgets/radar_frame_scrubber.dart';
+import 'package:rain/features/map/presentation/widgets/radar_layers_sheet.dart';
 import 'package:rain/core/weather/status_data.dart';
 import 'package:rain/core/utils/navigation_helper.dart';
+import 'package:rain/core/utils/show_snack_bar.dart';
 import 'package:rain/domain/entities/entities.dart';
 import 'package:rain/i18n/tr.dart';
 
@@ -33,9 +39,12 @@ class _MapPageState extends ConsumerState<MapPage>
   late final AnimatedMapController _animatedMapController =
       AnimatedMapController(vsync: this);
 
-  late final Future<CacheStore> _cacheStoreFuture = openMapTilesCacheStore();
+  late final Future<({CacheStore map, CacheStore radar})> _cacheStoresFuture =
+      _openMapCaches();
 
   final GlobalKey<ExpandableFabState> _fabKey = GlobalKey<ExpandableFabState>();
+  final LayerHitNotifier<LibreWxrAlertFeature> _alertHitNotifier =
+      ValueNotifier(null);
 
   SavedPlace? _selectedSavedPlace;
   bool _isCardVisible = false;
@@ -45,6 +54,7 @@ class _MapPageState extends ConsumerState<MapPage>
   late final Animation<double> _fabClearanceAnimation;
   static const _useTransformerId = 'useTransformerId';
   static const _cardFabClearance = 128.0;
+  static const _scrubberFabClearance = 100.0;
 
   final _focusNode = FocusNode();
   late final TextEditingController _controllerSearch = TextEditingController();
@@ -93,6 +103,7 @@ class _MapPageState extends ConsumerState<MapPage>
 
   @override
   void dispose() {
+    _alertHitNotifier.dispose();
     _animatedMapController.dispose();
     _controllerSearch.dispose();
     _focusNode.dispose();
@@ -214,8 +225,171 @@ class _MapPageState extends ConsumerState<MapPage>
     );
   }
 
+  static Future<({CacheStore map, CacheStore radar})> _openMapCaches() async {
+    final map = await openMapTilesCacheStore();
+    final radar = await openRadarTilesCacheStore();
+    return (map: map, radar: radar);
+  }
+
   Widget _buildMapTileLayer(CacheStore? cacheStore) =>
       buildRainMapTileLayer(cacheStore: cacheStore);
+
+  Widget? _buildRadarTileLayer(CacheStore? cacheStore) {
+    final radar = ref.watch(radarOverlayProvider);
+    final frame = radar.selectedFrame;
+    if (!radar.enabled || radar.host.isEmpty || frame == null) return null;
+    final isDark = Theme.of(context).brightness == Brightness.dark;
+    final style = isDark ? 'light' : 'dark';
+    return buildLibreWxrRadarTileLayer(
+      host: radar.host,
+      frame: frame,
+      cacheStore: cacheStore,
+      colorSchemeId: radar.colorSchemeId,
+      smooth: radar.smooth,
+      snow: radar.snow,
+      arrows: radar.showArrows ? style : null,
+      cells: radar.showCells ? style : null,
+      lightning: radar.showLightning ? 'dots' : null,
+    );
+  }
+
+  Widget? _buildSatelliteTileLayer(CacheStore? cacheStore) {
+    final radar = ref.watch(radarOverlayProvider);
+    final frame = radar.selectedSatelliteFrame;
+    if (!radar.showSatellite || radar.host.isEmpty || frame == null) {
+      return null;
+    }
+    return buildLibreWxrSatelliteTileLayer(
+      host: radar.host,
+      frame: frame,
+      cacheStore: cacheStore,
+    );
+  }
+
+  Widget? _buildAlertsLayer() {
+    final radar = ref.watch(radarOverlayProvider);
+    if (!radar.showAlerts || radar.alerts.isEmpty) return null;
+    final scheme = Theme.of(context).colorScheme;
+    return PolygonLayer<LibreWxrAlertFeature>(
+      hitNotifier: _alertHitNotifier,
+      polygons: buildLibreWxrAlertPolygons(
+        alerts: radar.alerts,
+        fill: scheme.error.withValues(alpha: 0.22),
+        border: scheme.error.withValues(alpha: 0.85),
+      ),
+    );
+  }
+
+  Widget? _buildLightningMarkersLayer() {
+    final radar = ref.watch(radarOverlayProvider);
+    if (!radar.showLightning || radar.lightning.isEmpty) return null;
+    final scheme = Theme.of(context).colorScheme;
+    return MarkerLayer(
+      markers: [
+        for (final strike in radar.lightning)
+          Marker(
+            point: LatLng(strike.lat, strike.lon),
+            width: 18,
+            height: 18,
+            child: GestureDetector(
+              onTap: () => _showLightningTip(strike),
+              child: DecoratedBox(
+                decoration: BoxDecoration(
+                  color: scheme.tertiary,
+                  shape: BoxShape.circle,
+                  border: Border.all(color: scheme.onTertiary, width: 1),
+                ),
+              ),
+            ),
+          ),
+      ],
+    );
+  }
+
+  Widget? _buildStormCellsMarkersLayer() {
+    final radar = ref.watch(radarOverlayProvider);
+    if (!radar.showCells || radar.stormCells.isEmpty) return null;
+    final scheme = Theme.of(context).colorScheme;
+    return MarkerLayer(
+      markers: [
+        for (final cell in radar.stormCells)
+          Marker(
+            point: LatLng(cell.lat, cell.lon),
+            width: 22,
+            height: 22,
+            child: GestureDetector(
+              onTap: () => _showStormCellTip(cell),
+              child: DecoratedBox(
+                decoration: BoxDecoration(
+                  color: scheme.secondary.withValues(alpha: 0.85),
+                  shape: BoxShape.circle,
+                  border: Border.all(color: scheme.onSecondary, width: 1.5),
+                ),
+              ),
+            ),
+          ),
+      ],
+    );
+  }
+
+  void _showLightningTip(LibreWxrLightningStrike strike) {
+    final parts = <String>[
+      if (strike.energy != null)
+        '${'radarLightningEnergy'.tr}: ${strike.energy!.toStringAsFixed(0)}',
+      if (strike.satellite != null && strike.satellite!.isNotEmpty)
+        strike.satellite!,
+    ];
+    showSnackBar(
+      parts.isEmpty ? 'radarLightning'.tr : parts.join(' · '),
+    );
+  }
+
+  void _showStormCellTip(LibreWxrStormCell cell) {
+    final parts = <String>[
+      if (cell.maxDbz != null)
+        '${'radarCellDbz'.tr}: ${cell.maxDbz!.toStringAsFixed(0)}',
+      if (cell.motionSpeedKmh != null)
+        '${'radarCellSpeed'.tr}: ${cell.motionSpeedKmh!.toStringAsFixed(0)} km/h',
+      if (cell.region != null && cell.region!.isNotEmpty) cell.region!,
+    ];
+    showSnackBar(
+      parts.isEmpty ? 'radarCells'.tr : parts.join(' · '),
+    );
+  }
+
+  void _onMapEvent(MapEvent event) {
+    if (event is! MapEventMove &&
+        event is! MapEventMoveEnd &&
+        event is! MapEventFlingAnimationEnd &&
+        event is! MapEventDoubleTapZoomEnd &&
+        event is! MapEventScrollWheelZoom &&
+        event is! MapEventRotateEnd) {
+      return;
+    }
+    final radar = ref.read(radarOverlayProvider);
+    if (!radar.showAlerts && !radar.showLightning && !radar.showCells) {
+      return;
+    }
+    final bounds = _animatedMapController.mapController.camera.visibleBounds;
+    ref
+        .read(radarOverlayProvider.notifier)
+        .scheduleAlertsRefresh(
+          west: bounds.west,
+          south: bounds.south,
+          east: bounds.east,
+          north: bounds.north,
+        );
+  }
+
+  void _onMapTap(TapPosition tapPosition, LatLng point) {
+    final hit = _alertHitNotifier.value;
+    final alert = hit?.hitValues.firstOrNull;
+    if (alert != null) {
+      RadarAlertSheet.show(context, alert);
+      return;
+    }
+    _hideCard();
+  }
 
   Widget _buildSavedPlace() {
     final place = _selectedSavedPlace;
@@ -229,54 +403,112 @@ class _MapPageState extends ConsumerState<MapPage>
     );
   }
 
-  Widget _buildMapFab({required double lat, required double lon}) =>
-      AnimatedBuilder(
-        animation: _fabClearanceAnimation,
-        builder: (context, _) {
-          final clearance = ResponsiveUtils.isMobile(context)
-              ? _fabClearanceAnimation.value
-              : 0.0;
-          return ExpandableFab(
-            key: _fabKey,
-            pos: ExpandableFabPos.right,
-            type: ExpandableFabType.up,
-            distance: 70,
-            margin: EdgeInsets.only(bottom: clearance),
-            openButtonBuilder: RotateFloatingActionButtonBuilder(
-              child: const Icon(IconsaxPlusLinear.menu),
-              fabSize: ExpandableFabSize.regular,
+  Widget _buildMapFab({required double lat, required double lon}) {
+    final (:radarEnabled, :showScrubber) = ref.watch(
+      radarOverlayProvider.select(
+        (s) => (radarEnabled: s.enabled, showScrubber: s.showScrubber),
+      ),
+    );
+    return AnimatedBuilder(
+      animation: _fabClearanceAnimation,
+      builder: (context, _) {
+        final clearance = ResponsiveUtils.isMobile(context)
+            ? _fabClearanceAnimation.value
+            : 0.0;
+        final scrubberLift = showScrubber ? _scrubberFabClearance : 0.0;
+        return ExpandableFab(
+          key: _fabKey,
+          pos: ExpandableFabPos.right,
+          type: ExpandableFabType.up,
+          distance: 70,
+          margin: EdgeInsets.only(bottom: clearance + scrubberLift),
+          openButtonBuilder: RotateFloatingActionButtonBuilder(
+            child: const Icon(IconsaxPlusLinear.menu),
+            fabSize: ExpandableFabSize.regular,
+          ),
+          closeButtonBuilder: DefaultFloatingActionButtonBuilder(
+            child: const Icon(Icons.close),
+            fabSize: ExpandableFabSize.regular,
+          ),
+          children: [
+            FloatingActionButton(
+              heroTag: null,
+              tooltip: 'radar'.tr,
+              backgroundColor: radarEnabled
+                  ? Theme.of(context).colorScheme.primaryContainer
+                  : null,
+              child: Icon(
+                IconsaxPlusLinear.cloud_drizzle,
+                color: radarEnabled
+                    ? Theme.of(context).colorScheme.onPrimaryContainer
+                    : null,
+              ),
+              onPressed: () {
+                _fabKey.currentState?.toggle();
+                ref.read(radarOverlayProvider.notifier).toggle();
+              },
             ),
-            closeButtonBuilder: DefaultFloatingActionButtonBuilder(
-              child: const Icon(Icons.close),
-              fabSize: ExpandableFabSize.regular,
+            FloatingActionButton(
+              heroTag: null,
+              child: const Icon(IconsaxPlusLinear.home_2),
+              onPressed: () => _resetMapOrientation(
+                center: LatLng(lat, lon),
+                zoom: AppConstants.mapDefaultZoom,
+              ),
             ),
-            children: [
-              FloatingActionButton(
-                heroTag: null,
-                child: const Icon(IconsaxPlusLinear.home_2),
-                onPressed: () => _resetMapOrientation(
-                  center: LatLng(lat, lon),
-                  zoom: AppConstants.mapDefaultZoom,
-                ),
+            FloatingActionButton(
+              heroTag: null,
+              child: const Icon(IconsaxPlusLinear.search_zoom_out_1),
+              onPressed: () => _animatedMapController.animatedZoomOut(
+                customId: _useTransformerId,
               ),
-              FloatingActionButton(
-                heroTag: null,
-                child: const Icon(IconsaxPlusLinear.search_zoom_out_1),
-                onPressed: () => _animatedMapController.animatedZoomOut(
-                  customId: _useTransformerId,
-                ),
+            ),
+            FloatingActionButton(
+              heroTag: null,
+              child: const Icon(IconsaxPlusLinear.search_zoom_in),
+              onPressed: () => _animatedMapController.animatedZoomIn(
+                customId: _useTransformerId,
               ),
-              FloatingActionButton(
-                heroTag: null,
-                child: const Icon(IconsaxPlusLinear.search_zoom_in),
-                onPressed: () => _animatedMapController.animatedZoomIn(
-                  customId: _useTransformerId,
-                ),
-              ),
-            ],
-          );
-        },
-      );
+            ),
+          ],
+        );
+      },
+    );
+  }
+
+  Widget _buildRadarScrubber({required double bottomInset}) {
+    final radar = ref.watch(radarOverlayProvider);
+    if (!radar.showScrubber) return const SizedBox.shrink();
+    final satelliteMode = radar.usesSatelliteTimeline;
+    final frames = satelliteMode ? radar.satelliteFrames : radar.frames;
+    final selectedIndex = satelliteMode
+        ? radar.selectedSatelliteIndex
+        : radar.selectedIndex;
+    final inset = ResponsiveUtils.getResponsivePadding(context);
+    return AnimatedBuilder(
+      animation: _fabClearanceAnimation,
+      builder: (context, _) => Positioned(
+        left: inset,
+        right: inset,
+        bottom: bottomInset + _fabClearanceAnimation.value + inset,
+        child: _constrainMapChrome(
+          RadarFrameScrubber(
+            frames: frames,
+            selectedIndex: selectedIndex,
+            loading: radar.loading || radar.alertsLoading,
+            autoplay: radar.autoplay,
+            satelliteMode: satelliteMode,
+            onSelected: (index) =>
+                ref.read(radarOverlayProvider.notifier).selectFrame(index),
+            onToggleAutoplay: () =>
+                ref.read(radarOverlayProvider.notifier).toggleAutoplay(),
+            onOpenLayers: () => RadarLayersSheet.show(context),
+          ),
+          alignment: Alignment.bottomCenter,
+        ),
+      ),
+    );
+  }
 
   /// Caps overlay chrome width on tablet+.
   Widget _constrainMapChrome(Widget child, {required Alignment alignment}) {
@@ -368,6 +600,37 @@ class _MapPageState extends ConsumerState<MapPage>
       ),
     );
 
+    ref.listen(radarOverlayProvider.select((s) => s.errorKey), (_, errorKey) {
+      if (errorKey == null) return;
+      showSnackBar(errorKey.tr, isError: true);
+    });
+
+    void scheduleViewportRadarFetches() {
+      final bounds =
+          _animatedMapController.mapController.camera.visibleBounds;
+      ref
+          .read(radarOverlayProvider.notifier)
+          .scheduleAlertsRefresh(
+            west: bounds.west,
+            south: bounds.south,
+            east: bounds.east,
+            north: bounds.north,
+          );
+    }
+
+    ref.listen(radarOverlayProvider.select((s) => s.showAlerts), (_, show) {
+      if (!show) return;
+      scheduleViewportRadarFetches();
+    });
+    ref.listen(radarOverlayProvider.select((s) => s.showLightning), (_, show) {
+      if (!show) return;
+      scheduleViewportRadarFetches();
+    });
+    ref.listen(radarOverlayProvider.select((s) => s.showCells), (_, show) {
+      if (!show) return;
+      scheduleViewportRadarFetches();
+    });
+
     if (isLoading || lat == null || lon == null) {
       return const Scaffold(body: Center(child: CircularProgressIndicator()));
     }
@@ -376,12 +639,35 @@ class _MapPageState extends ConsumerState<MapPage>
     final cardInset = wideChrome
         ? ResponsiveUtils.getResponsivePadding(context)
         : 0.0;
+    final radarChrome = ref.watch(
+      radarOverlayProvider.select(
+        (s) => (
+          enabled: s.enabled,
+          showSatellite: s.showSatellite,
+          showLightning: s.showLightning,
+          showAlerts: s.showAlerts,
+          showCells: s.showCells,
+        ),
+      ),
+    );
+    final includeLibreWxr =
+        radarChrome.enabled ||
+        radarChrome.showSatellite ||
+        radarChrome.showAlerts ||
+        radarChrome.showLightning ||
+        radarChrome.showCells;
 
     return Scaffold(
-      body: FutureBuilder<CacheStore>(
-        future: _cacheStoreFuture,
+      body: FutureBuilder<({CacheStore map, CacheStore radar})>(
+        future: _cacheStoresFuture,
         builder: (context, snapshot) {
-          final cacheStore = snapshot.data;
+          final mapCache = snapshot.data?.map;
+          final radarCache = snapshot.data?.radar;
+          final satelliteLayer = _buildSatelliteTileLayer(radarCache);
+          final radarLayer = _buildRadarTileLayer(radarCache);
+          final alertsLayer = _buildAlertsLayer();
+          final lightningLayer = _buildLightningMarkersLayer();
+          final stormCellsLayer = _buildStormCellsMarkersLayer();
 
           return Stack(
             children: [
@@ -400,7 +686,8 @@ class _MapPageState extends ConsumerState<MapPage>
                       const LatLng(90, 180),
                     ),
                   ),
-                  onTap: (_, _) => _hideCard(),
+                  onMapEvent: _onMapEvent,
+                  onTap: _onMapTap,
                   onLongPress: (tapPosition, point) => showModalBottomSheet(
                     context: context,
                     isScrollControlled: true,
@@ -415,9 +702,17 @@ class _MapPageState extends ConsumerState<MapPage>
                 children: [
                   buildRainMapDarkModeFilter(
                     isDark: Theme.of(context).brightness == Brightness.dark,
-                    child: _buildMapTileLayer(cacheStore),
+                    child: _buildMapTileLayer(mapCache),
                   ),
-                  buildRainMapAttribution(),
+                  ?satelliteLayer,
+                  ?radarLayer,
+                  ?alertsLayer,
+                  ?stormCellsLayer,
+                  ?lightningLayer,
+                  buildRainMapAttribution(
+                    includeLibreWxr: includeLibreWxr,
+                    includeLightning: radarChrome.showLightning,
+                  ),
                   Consumer(
                     builder: (context, ref, _) {
                       ref.watch(
@@ -473,6 +768,7 @@ class _MapPageState extends ConsumerState<MapPage>
                   alignment: Alignment.bottomCenter,
                 ),
               ),
+              _buildRadarScrubber(bottomInset: cardInset),
               _buildSearchField(lat: lat, lon: lon),
             ],
           );

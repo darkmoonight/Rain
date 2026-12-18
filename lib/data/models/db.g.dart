@@ -97,74 +97,124 @@ const SettingsSchema = CollectionSchema(
       name: r'pressure',
       type: IsarType.string,
     ),
-    r'roundDegree': PropertySchema(
+    r'radarAlerts': PropertySchema(
       id: 20,
+      name: r'radarAlerts',
+      type: IsarType.bool,
+    ),
+    r'radarArrows': PropertySchema(
+      id: 21,
+      name: r'radarArrows',
+      type: IsarType.bool,
+    ),
+    r'radarAutoplay': PropertySchema(
+      id: 22,
+      name: r'radarAutoplay',
+      type: IsarType.bool,
+    ),
+    r'radarCells': PropertySchema(
+      id: 23,
+      name: r'radarCells',
+      type: IsarType.bool,
+    ),
+    r'radarColorSchemeId': PropertySchema(
+      id: 24,
+      name: r'radarColorSchemeId',
+      type: IsarType.long,
+    ),
+    r'radarEnabled': PropertySchema(
+      id: 25,
+      name: r'radarEnabled',
+      type: IsarType.bool,
+    ),
+    r'radarLightning': PropertySchema(
+      id: 26,
+      name: r'radarLightning',
+      type: IsarType.bool,
+    ),
+    r'radarSatellite': PropertySchema(
+      id: 27,
+      name: r'radarSatellite',
+      type: IsarType.bool,
+    ),
+    r'radarSmooth': PropertySchema(
+      id: 28,
+      name: r'radarSmooth',
+      type: IsarType.bool,
+    ),
+    r'radarSnow': PropertySchema(
+      id: 29,
+      name: r'radarSnow',
+      type: IsarType.bool,
+    ),
+    r'roundDegree': PropertySchema(
+      id: 30,
       name: r'roundDegree',
       type: IsarType.bool,
     ),
-    r'theme': PropertySchema(id: 21, name: r'theme', type: IsarType.string),
-    r'timeEnd': PropertySchema(id: 22, name: r'timeEnd', type: IsarType.string),
+    r'theme': PropertySchema(id: 31, name: r'theme', type: IsarType.string),
+    r'timeEnd': PropertySchema(id: 32, name: r'timeEnd', type: IsarType.string),
     r'timeRange': PropertySchema(
-      id: 23,
+      id: 33,
       name: r'timeRange',
       type: IsarType.long,
     ),
     r'timeStart': PropertySchema(
-      id: 24,
+      id: 34,
       name: r'timeStart',
       type: IsarType.string,
     ),
     r'timeformat': PropertySchema(
-      id: 25,
+      id: 35,
       name: r'timeformat',
       type: IsarType.string,
     ),
     r'weatherCacheVersion': PropertySchema(
-      id: 26,
+      id: 36,
       name: r'weatherCacheVersion',
       type: IsarType.long,
     ),
     r'weatherIconTheme': PropertySchema(
-      id: 27,
+      id: 37,
       name: r'weatherIconTheme',
       type: IsarType.string,
     ),
     r'widgetBackgroundColor': PropertySchema(
-      id: 28,
+      id: 38,
       name: r'widgetBackgroundColor',
       type: IsarType.string,
     ),
     r'widgetBackgroundColorDark': PropertySchema(
-      id: 29,
+      id: 39,
       name: r'widgetBackgroundColorDark',
       type: IsarType.string,
     ),
     r'widgetBackgroundColorLight': PropertySchema(
-      id: 30,
+      id: 40,
       name: r'widgetBackgroundColorLight',
       type: IsarType.string,
     ),
     r'widgetPlaceId': PropertySchema(
-      id: 31,
+      id: 41,
       name: r'widgetPlaceId',
       type: IsarType.long,
     ),
     r'widgetTextColor': PropertySchema(
-      id: 32,
+      id: 42,
       name: r'widgetTextColor',
       type: IsarType.string,
     ),
     r'widgetTextColorDark': PropertySchema(
-      id: 33,
+      id: 43,
       name: r'widgetTextColorDark',
       type: IsarType.string,
     ),
     r'widgetTextColorLight': PropertySchema(
-      id: 34,
+      id: 44,
       name: r'widgetTextColorLight',
       type: IsarType.string,
     ),
-    r'wind': PropertySchema(id: 35, name: r'wind', type: IsarType.string),
+    r'wind': PropertySchema(id: 45, name: r'wind', type: IsarType.string),
   },
 
   estimateSize: _settingsEstimateSize,
@@ -286,22 +336,32 @@ void _settingsSerialize(
   writer.writeBool(offsets[17], object.onboard);
   writer.writeBool(offsets[18], object.persistentNotification);
   writer.writeString(offsets[19], object.pressure);
-  writer.writeBool(offsets[20], object.roundDegree);
-  writer.writeString(offsets[21], object.theme);
-  writer.writeString(offsets[22], object.timeEnd);
-  writer.writeLong(offsets[23], object.timeRange);
-  writer.writeString(offsets[24], object.timeStart);
-  writer.writeString(offsets[25], object.timeformat);
-  writer.writeLong(offsets[26], object.weatherCacheVersion);
-  writer.writeString(offsets[27], object.weatherIconTheme);
-  writer.writeString(offsets[28], object.widgetBackgroundColor);
-  writer.writeString(offsets[29], object.widgetBackgroundColorDark);
-  writer.writeString(offsets[30], object.widgetBackgroundColorLight);
-  writer.writeLong(offsets[31], object.widgetPlaceId);
-  writer.writeString(offsets[32], object.widgetTextColor);
-  writer.writeString(offsets[33], object.widgetTextColorDark);
-  writer.writeString(offsets[34], object.widgetTextColorLight);
-  writer.writeString(offsets[35], object.wind);
+  writer.writeBool(offsets[20], object.radarAlerts);
+  writer.writeBool(offsets[21], object.radarArrows);
+  writer.writeBool(offsets[22], object.radarAutoplay);
+  writer.writeBool(offsets[23], object.radarCells);
+  writer.writeLong(offsets[24], object.radarColorSchemeId);
+  writer.writeBool(offsets[25], object.radarEnabled);
+  writer.writeBool(offsets[26], object.radarLightning);
+  writer.writeBool(offsets[27], object.radarSatellite);
+  writer.writeBool(offsets[28], object.radarSmooth);
+  writer.writeBool(offsets[29], object.radarSnow);
+  writer.writeBool(offsets[30], object.roundDegree);
+  writer.writeString(offsets[31], object.theme);
+  writer.writeString(offsets[32], object.timeEnd);
+  writer.writeLong(offsets[33], object.timeRange);
+  writer.writeString(offsets[34], object.timeStart);
+  writer.writeString(offsets[35], object.timeformat);
+  writer.writeLong(offsets[36], object.weatherCacheVersion);
+  writer.writeString(offsets[37], object.weatherIconTheme);
+  writer.writeString(offsets[38], object.widgetBackgroundColor);
+  writer.writeString(offsets[39], object.widgetBackgroundColorDark);
+  writer.writeString(offsets[40], object.widgetBackgroundColorLight);
+  writer.writeLong(offsets[41], object.widgetPlaceId);
+  writer.writeString(offsets[42], object.widgetTextColor);
+  writer.writeString(offsets[43], object.widgetTextColorDark);
+  writer.writeString(offsets[44], object.widgetTextColorLight);
+  writer.writeString(offsets[45], object.wind);
 }
 
 Settings _settingsDeserialize(
@@ -332,22 +392,32 @@ Settings _settingsDeserialize(
   object.onboard = reader.readBool(offsets[17]);
   object.persistentNotification = reader.readBool(offsets[18]);
   object.pressure = reader.readString(offsets[19]);
-  object.roundDegree = reader.readBool(offsets[20]);
-  object.theme = reader.readStringOrNull(offsets[21]);
-  object.timeEnd = reader.readStringOrNull(offsets[22]);
-  object.timeRange = reader.readLongOrNull(offsets[23]);
-  object.timeStart = reader.readStringOrNull(offsets[24]);
-  object.timeformat = reader.readString(offsets[25]);
-  object.weatherCacheVersion = reader.readLong(offsets[26]);
-  object.weatherIconTheme = reader.readString(offsets[27]);
-  object.widgetBackgroundColor = reader.readStringOrNull(offsets[28]);
-  object.widgetBackgroundColorDark = reader.readStringOrNull(offsets[29]);
-  object.widgetBackgroundColorLight = reader.readStringOrNull(offsets[30]);
-  object.widgetPlaceId = reader.readLongOrNull(offsets[31]);
-  object.widgetTextColor = reader.readStringOrNull(offsets[32]);
-  object.widgetTextColorDark = reader.readStringOrNull(offsets[33]);
-  object.widgetTextColorLight = reader.readStringOrNull(offsets[34]);
-  object.wind = reader.readString(offsets[35]);
+  object.radarAlerts = reader.readBool(offsets[20]);
+  object.radarArrows = reader.readBool(offsets[21]);
+  object.radarAutoplay = reader.readBool(offsets[22]);
+  object.radarCells = reader.readBool(offsets[23]);
+  object.radarColorSchemeId = reader.readLong(offsets[24]);
+  object.radarEnabled = reader.readBool(offsets[25]);
+  object.radarLightning = reader.readBool(offsets[26]);
+  object.radarSatellite = reader.readBool(offsets[27]);
+  object.radarSmooth = reader.readBool(offsets[28]);
+  object.radarSnow = reader.readBool(offsets[29]);
+  object.roundDegree = reader.readBool(offsets[30]);
+  object.theme = reader.readStringOrNull(offsets[31]);
+  object.timeEnd = reader.readStringOrNull(offsets[32]);
+  object.timeRange = reader.readLongOrNull(offsets[33]);
+  object.timeStart = reader.readStringOrNull(offsets[34]);
+  object.timeformat = reader.readString(offsets[35]);
+  object.weatherCacheVersion = reader.readLong(offsets[36]);
+  object.weatherIconTheme = reader.readString(offsets[37]);
+  object.widgetBackgroundColor = reader.readStringOrNull(offsets[38]);
+  object.widgetBackgroundColorDark = reader.readStringOrNull(offsets[39]);
+  object.widgetBackgroundColorLight = reader.readStringOrNull(offsets[40]);
+  object.widgetPlaceId = reader.readLongOrNull(offsets[41]);
+  object.widgetTextColor = reader.readStringOrNull(offsets[42]);
+  object.widgetTextColorDark = reader.readStringOrNull(offsets[43]);
+  object.widgetTextColorLight = reader.readStringOrNull(offsets[44]);
+  object.wind = reader.readString(offsets[45]);
   return object;
 }
 
@@ -401,34 +471,54 @@ P _settingsDeserializeProp<P>(
     case 20:
       return (reader.readBool(offset)) as P;
     case 21:
-      return (reader.readStringOrNull(offset)) as P;
+      return (reader.readBool(offset)) as P;
     case 22:
-      return (reader.readStringOrNull(offset)) as P;
+      return (reader.readBool(offset)) as P;
     case 23:
-      return (reader.readLongOrNull(offset)) as P;
+      return (reader.readBool(offset)) as P;
     case 24:
-      return (reader.readStringOrNull(offset)) as P;
-    case 25:
-      return (reader.readString(offset)) as P;
-    case 26:
       return (reader.readLong(offset)) as P;
+    case 25:
+      return (reader.readBool(offset)) as P;
+    case 26:
+      return (reader.readBool(offset)) as P;
     case 27:
-      return (reader.readString(offset)) as P;
+      return (reader.readBool(offset)) as P;
     case 28:
-      return (reader.readStringOrNull(offset)) as P;
+      return (reader.readBool(offset)) as P;
     case 29:
-      return (reader.readStringOrNull(offset)) as P;
+      return (reader.readBool(offset)) as P;
     case 30:
-      return (reader.readStringOrNull(offset)) as P;
+      return (reader.readBool(offset)) as P;
     case 31:
-      return (reader.readLongOrNull(offset)) as P;
+      return (reader.readStringOrNull(offset)) as P;
     case 32:
       return (reader.readStringOrNull(offset)) as P;
     case 33:
-      return (reader.readStringOrNull(offset)) as P;
+      return (reader.readLongOrNull(offset)) as P;
     case 34:
       return (reader.readStringOrNull(offset)) as P;
     case 35:
+      return (reader.readString(offset)) as P;
+    case 36:
+      return (reader.readLong(offset)) as P;
+    case 37:
+      return (reader.readString(offset)) as P;
+    case 38:
+      return (reader.readStringOrNull(offset)) as P;
+    case 39:
+      return (reader.readStringOrNull(offset)) as P;
+    case 40:
+      return (reader.readStringOrNull(offset)) as P;
+    case 41:
+      return (reader.readLongOrNull(offset)) as P;
+    case 42:
+      return (reader.readStringOrNull(offset)) as P;
+    case 43:
+      return (reader.readStringOrNull(offset)) as P;
+    case 44:
+      return (reader.readStringOrNull(offset)) as P;
+    case 45:
       return (reader.readString(offset)) as P;
     default:
       throw IsarError('Unknown property with id $propertyId');
@@ -1911,6 +2001,151 @@ extension SettingsQueryFilter
     return QueryBuilder.apply(this, (query) {
       return query.addFilterCondition(
         FilterCondition.greaterThan(property: r'pressure', value: ''),
+      );
+    });
+  }
+
+  QueryBuilder<Settings, Settings, QAfterFilterCondition> radarAlertsEqualTo(
+    bool value,
+  ) {
+    return QueryBuilder.apply(this, (query) {
+      return query.addFilterCondition(
+        FilterCondition.equalTo(property: r'radarAlerts', value: value),
+      );
+    });
+  }
+
+  QueryBuilder<Settings, Settings, QAfterFilterCondition> radarArrowsEqualTo(
+    bool value,
+  ) {
+    return QueryBuilder.apply(this, (query) {
+      return query.addFilterCondition(
+        FilterCondition.equalTo(property: r'radarArrows', value: value),
+      );
+    });
+  }
+
+  QueryBuilder<Settings, Settings, QAfterFilterCondition> radarAutoplayEqualTo(
+    bool value,
+  ) {
+    return QueryBuilder.apply(this, (query) {
+      return query.addFilterCondition(
+        FilterCondition.equalTo(property: r'radarAutoplay', value: value),
+      );
+    });
+  }
+
+  QueryBuilder<Settings, Settings, QAfterFilterCondition> radarCellsEqualTo(
+    bool value,
+  ) {
+    return QueryBuilder.apply(this, (query) {
+      return query.addFilterCondition(
+        FilterCondition.equalTo(property: r'radarCells', value: value),
+      );
+    });
+  }
+
+  QueryBuilder<Settings, Settings, QAfterFilterCondition>
+  radarColorSchemeIdEqualTo(int value) {
+    return QueryBuilder.apply(this, (query) {
+      return query.addFilterCondition(
+        FilterCondition.equalTo(property: r'radarColorSchemeId', value: value),
+      );
+    });
+  }
+
+  QueryBuilder<Settings, Settings, QAfterFilterCondition>
+  radarColorSchemeIdGreaterThan(int value, {bool include = false}) {
+    return QueryBuilder.apply(this, (query) {
+      return query.addFilterCondition(
+        FilterCondition.greaterThan(
+          include: include,
+          property: r'radarColorSchemeId',
+          value: value,
+        ),
+      );
+    });
+  }
+
+  QueryBuilder<Settings, Settings, QAfterFilterCondition>
+  radarColorSchemeIdLessThan(int value, {bool include = false}) {
+    return QueryBuilder.apply(this, (query) {
+      return query.addFilterCondition(
+        FilterCondition.lessThan(
+          include: include,
+          property: r'radarColorSchemeId',
+          value: value,
+        ),
+      );
+    });
+  }
+
+  QueryBuilder<Settings, Settings, QAfterFilterCondition>
+  radarColorSchemeIdBetween(
+    int lower,
+    int upper, {
+    bool includeLower = true,
+    bool includeUpper = true,
+  }) {
+    return QueryBuilder.apply(this, (query) {
+      return query.addFilterCondition(
+        FilterCondition.between(
+          property: r'radarColorSchemeId',
+          lower: lower,
+          includeLower: includeLower,
+          upper: upper,
+          includeUpper: includeUpper,
+        ),
+      );
+    });
+  }
+
+  QueryBuilder<Settings, Settings, QAfterFilterCondition> radarEnabledEqualTo(
+    bool value,
+  ) {
+    return QueryBuilder.apply(this, (query) {
+      return query.addFilterCondition(
+        FilterCondition.equalTo(property: r'radarEnabled', value: value),
+      );
+    });
+  }
+
+  QueryBuilder<Settings, Settings, QAfterFilterCondition> radarLightningEqualTo(
+    bool value,
+  ) {
+    return QueryBuilder.apply(this, (query) {
+      return query.addFilterCondition(
+        FilterCondition.equalTo(property: r'radarLightning', value: value),
+      );
+    });
+  }
+
+  QueryBuilder<Settings, Settings, QAfterFilterCondition> radarSatelliteEqualTo(
+    bool value,
+  ) {
+    return QueryBuilder.apply(this, (query) {
+      return query.addFilterCondition(
+        FilterCondition.equalTo(property: r'radarSatellite', value: value),
+      );
+    });
+  }
+
+  QueryBuilder<Settings, Settings, QAfterFilterCondition> radarSmoothEqualTo(
+    bool value,
+  ) {
+    return QueryBuilder.apply(this, (query) {
+      return query.addFilterCondition(
+        FilterCondition.equalTo(property: r'radarSmooth', value: value),
+      );
+    });
+  }
+
+  QueryBuilder<Settings, Settings, QAfterFilterCondition> radarSnowEqualTo(
+    bool value,
+  ) {
+    return QueryBuilder.apply(this, (query) {
+      return query.addFilterCondition(
+        FilterCondition.equalTo(property: r'radarSnow', value: value),
       );
     });
   }
@@ -4303,6 +4538,127 @@ extension SettingsQuerySortBy on QueryBuilder<Settings, Settings, QSortBy> {
     });
   }
 
+  QueryBuilder<Settings, Settings, QAfterSortBy> sortByRadarAlerts() {
+    return QueryBuilder.apply(this, (query) {
+      return query.addSortBy(r'radarAlerts', Sort.asc);
+    });
+  }
+
+  QueryBuilder<Settings, Settings, QAfterSortBy> sortByRadarAlertsDesc() {
+    return QueryBuilder.apply(this, (query) {
+      return query.addSortBy(r'radarAlerts', Sort.desc);
+    });
+  }
+
+  QueryBuilder<Settings, Settings, QAfterSortBy> sortByRadarArrows() {
+    return QueryBuilder.apply(this, (query) {
+      return query.addSortBy(r'radarArrows', Sort.asc);
+    });
+  }
+
+  QueryBuilder<Settings, Settings, QAfterSortBy> sortByRadarArrowsDesc() {
+    return QueryBuilder.apply(this, (query) {
+      return query.addSortBy(r'radarArrows', Sort.desc);
+    });
+  }
+
+  QueryBuilder<Settings, Settings, QAfterSortBy> sortByRadarAutoplay() {
+    return QueryBuilder.apply(this, (query) {
+      return query.addSortBy(r'radarAutoplay', Sort.asc);
+    });
+  }
+
+  QueryBuilder<Settings, Settings, QAfterSortBy> sortByRadarAutoplayDesc() {
+    return QueryBuilder.apply(this, (query) {
+      return query.addSortBy(r'radarAutoplay', Sort.desc);
+    });
+  }
+
+  QueryBuilder<Settings, Settings, QAfterSortBy> sortByRadarCells() {
+    return QueryBuilder.apply(this, (query) {
+      return query.addSortBy(r'radarCells', Sort.asc);
+    });
+  }
+
+  QueryBuilder<Settings, Settings, QAfterSortBy> sortByRadarCellsDesc() {
+    return QueryBuilder.apply(this, (query) {
+      return query.addSortBy(r'radarCells', Sort.desc);
+    });
+  }
+
+  QueryBuilder<Settings, Settings, QAfterSortBy> sortByRadarColorSchemeId() {
+    return QueryBuilder.apply(this, (query) {
+      return query.addSortBy(r'radarColorSchemeId', Sort.asc);
+    });
+  }
+
+  QueryBuilder<Settings, Settings, QAfterSortBy>
+  sortByRadarColorSchemeIdDesc() {
+    return QueryBuilder.apply(this, (query) {
+      return query.addSortBy(r'radarColorSchemeId', Sort.desc);
+    });
+  }
+
+  QueryBuilder<Settings, Settings, QAfterSortBy> sortByRadarEnabled() {
+    return QueryBuilder.apply(this, (query) {
+      return query.addSortBy(r'radarEnabled', Sort.asc);
+    });
+  }
+
+  QueryBuilder<Settings, Settings, QAfterSortBy> sortByRadarEnabledDesc() {
+    return QueryBuilder.apply(this, (query) {
+      return query.addSortBy(r'radarEnabled', Sort.desc);
+    });
+  }
+
+  QueryBuilder<Settings, Settings, QAfterSortBy> sortByRadarLightning() {
+    return QueryBuilder.apply(this, (query) {
+      return query.addSortBy(r'radarLightning', Sort.asc);
+    });
+  }
+
+  QueryBuilder<Settings, Settings, QAfterSortBy> sortByRadarLightningDesc() {
+    return QueryBuilder.apply(this, (query) {
+      return query.addSortBy(r'radarLightning', Sort.desc);
+    });
+  }
+
+  QueryBuilder<Settings, Settings, QAfterSortBy> sortByRadarSatellite() {
+    return QueryBuilder.apply(this, (query) {
+      return query.addSortBy(r'radarSatellite', Sort.asc);
+    });
+  }
+
+  QueryBuilder<Settings, Settings, QAfterSortBy> sortByRadarSatelliteDesc() {
+    return QueryBuilder.apply(this, (query) {
+      return query.addSortBy(r'radarSatellite', Sort.desc);
+    });
+  }
+
+  QueryBuilder<Settings, Settings, QAfterSortBy> sortByRadarSmooth() {
+    return QueryBuilder.apply(this, (query) {
+      return query.addSortBy(r'radarSmooth', Sort.asc);
+    });
+  }
+
+  QueryBuilder<Settings, Settings, QAfterSortBy> sortByRadarSmoothDesc() {
+    return QueryBuilder.apply(this, (query) {
+      return query.addSortBy(r'radarSmooth', Sort.desc);
+    });
+  }
+
+  QueryBuilder<Settings, Settings, QAfterSortBy> sortByRadarSnow() {
+    return QueryBuilder.apply(this, (query) {
+      return query.addSortBy(r'radarSnow', Sort.asc);
+    });
+  }
+
+  QueryBuilder<Settings, Settings, QAfterSortBy> sortByRadarSnowDesc() {
+    return QueryBuilder.apply(this, (query) {
+      return query.addSortBy(r'radarSnow', Sort.desc);
+    });
+  }
+
   QueryBuilder<Settings, Settings, QAfterSortBy> sortByRoundDegree() {
     return QueryBuilder.apply(this, (query) {
       return query.addSortBy(r'roundDegree', Sort.asc);
@@ -4764,6 +5120,127 @@ extension SettingsQuerySortThenBy
     });
   }
 
+  QueryBuilder<Settings, Settings, QAfterSortBy> thenByRadarAlerts() {
+    return QueryBuilder.apply(this, (query) {
+      return query.addSortBy(r'radarAlerts', Sort.asc);
+    });
+  }
+
+  QueryBuilder<Settings, Settings, QAfterSortBy> thenByRadarAlertsDesc() {
+    return QueryBuilder.apply(this, (query) {
+      return query.addSortBy(r'radarAlerts', Sort.desc);
+    });
+  }
+
+  QueryBuilder<Settings, Settings, QAfterSortBy> thenByRadarArrows() {
+    return QueryBuilder.apply(this, (query) {
+      return query.addSortBy(r'radarArrows', Sort.asc);
+    });
+  }
+
+  QueryBuilder<Settings, Settings, QAfterSortBy> thenByRadarArrowsDesc() {
+    return QueryBuilder.apply(this, (query) {
+      return query.addSortBy(r'radarArrows', Sort.desc);
+    });
+  }
+
+  QueryBuilder<Settings, Settings, QAfterSortBy> thenByRadarAutoplay() {
+    return QueryBuilder.apply(this, (query) {
+      return query.addSortBy(r'radarAutoplay', Sort.asc);
+    });
+  }
+
+  QueryBuilder<Settings, Settings, QAfterSortBy> thenByRadarAutoplayDesc() {
+    return QueryBuilder.apply(this, (query) {
+      return query.addSortBy(r'radarAutoplay', Sort.desc);
+    });
+  }
+
+  QueryBuilder<Settings, Settings, QAfterSortBy> thenByRadarCells() {
+    return QueryBuilder.apply(this, (query) {
+      return query.addSortBy(r'radarCells', Sort.asc);
+    });
+  }
+
+  QueryBuilder<Settings, Settings, QAfterSortBy> thenByRadarCellsDesc() {
+    return QueryBuilder.apply(this, (query) {
+      return query.addSortBy(r'radarCells', Sort.desc);
+    });
+  }
+
+  QueryBuilder<Settings, Settings, QAfterSortBy> thenByRadarColorSchemeId() {
+    return QueryBuilder.apply(this, (query) {
+      return query.addSortBy(r'radarColorSchemeId', Sort.asc);
+    });
+  }
+
+  QueryBuilder<Settings, Settings, QAfterSortBy>
+  thenByRadarColorSchemeIdDesc() {
+    return QueryBuilder.apply(this, (query) {
+      return query.addSortBy(r'radarColorSchemeId', Sort.desc);
+    });
+  }
+
+  QueryBuilder<Settings, Settings, QAfterSortBy> thenByRadarEnabled() {
+    return QueryBuilder.apply(this, (query) {
+      return query.addSortBy(r'radarEnabled', Sort.asc);
+    });
+  }
+
+  QueryBuilder<Settings, Settings, QAfterSortBy> thenByRadarEnabledDesc() {
+    return QueryBuilder.apply(this, (query) {
+      return query.addSortBy(r'radarEnabled', Sort.desc);
+    });
+  }
+
+  QueryBuilder<Settings, Settings, QAfterSortBy> thenByRadarLightning() {
+    return QueryBuilder.apply(this, (query) {
+      return query.addSortBy(r'radarLightning', Sort.asc);
+    });
+  }
+
+  QueryBuilder<Settings, Settings, QAfterSortBy> thenByRadarLightningDesc() {
+    return QueryBuilder.apply(this, (query) {
+      return query.addSortBy(r'radarLightning', Sort.desc);
+    });
+  }
+
+  QueryBuilder<Settings, Settings, QAfterSortBy> thenByRadarSatellite() {
+    return QueryBuilder.apply(this, (query) {
+      return query.addSortBy(r'radarSatellite', Sort.asc);
+    });
+  }
+
+  QueryBuilder<Settings, Settings, QAfterSortBy> thenByRadarSatelliteDesc() {
+    return QueryBuilder.apply(this, (query) {
+      return query.addSortBy(r'radarSatellite', Sort.desc);
+    });
+  }
+
+  QueryBuilder<Settings, Settings, QAfterSortBy> thenByRadarSmooth() {
+    return QueryBuilder.apply(this, (query) {
+      return query.addSortBy(r'radarSmooth', Sort.asc);
+    });
+  }
+
+  QueryBuilder<Settings, Settings, QAfterSortBy> thenByRadarSmoothDesc() {
+    return QueryBuilder.apply(this, (query) {
+      return query.addSortBy(r'radarSmooth', Sort.desc);
+    });
+  }
+
+  QueryBuilder<Settings, Settings, QAfterSortBy> thenByRadarSnow() {
+    return QueryBuilder.apply(this, (query) {
+      return query.addSortBy(r'radarSnow', Sort.asc);
+    });
+  }
+
+  QueryBuilder<Settings, Settings, QAfterSortBy> thenByRadarSnowDesc() {
+    return QueryBuilder.apply(this, (query) {
+      return query.addSortBy(r'radarSnow', Sort.desc);
+    });
+  }
+
   QueryBuilder<Settings, Settings, QAfterSortBy> thenByRoundDegree() {
     return QueryBuilder.apply(this, (query) {
       return query.addSortBy(r'roundDegree', Sort.asc);
@@ -5104,6 +5581,66 @@ extension SettingsQueryWhereDistinct
     });
   }
 
+  QueryBuilder<Settings, Settings, QDistinct> distinctByRadarAlerts() {
+    return QueryBuilder.apply(this, (query) {
+      return query.addDistinctBy(r'radarAlerts');
+    });
+  }
+
+  QueryBuilder<Settings, Settings, QDistinct> distinctByRadarArrows() {
+    return QueryBuilder.apply(this, (query) {
+      return query.addDistinctBy(r'radarArrows');
+    });
+  }
+
+  QueryBuilder<Settings, Settings, QDistinct> distinctByRadarAutoplay() {
+    return QueryBuilder.apply(this, (query) {
+      return query.addDistinctBy(r'radarAutoplay');
+    });
+  }
+
+  QueryBuilder<Settings, Settings, QDistinct> distinctByRadarCells() {
+    return QueryBuilder.apply(this, (query) {
+      return query.addDistinctBy(r'radarCells');
+    });
+  }
+
+  QueryBuilder<Settings, Settings, QDistinct> distinctByRadarColorSchemeId() {
+    return QueryBuilder.apply(this, (query) {
+      return query.addDistinctBy(r'radarColorSchemeId');
+    });
+  }
+
+  QueryBuilder<Settings, Settings, QDistinct> distinctByRadarEnabled() {
+    return QueryBuilder.apply(this, (query) {
+      return query.addDistinctBy(r'radarEnabled');
+    });
+  }
+
+  QueryBuilder<Settings, Settings, QDistinct> distinctByRadarLightning() {
+    return QueryBuilder.apply(this, (query) {
+      return query.addDistinctBy(r'radarLightning');
+    });
+  }
+
+  QueryBuilder<Settings, Settings, QDistinct> distinctByRadarSatellite() {
+    return QueryBuilder.apply(this, (query) {
+      return query.addDistinctBy(r'radarSatellite');
+    });
+  }
+
+  QueryBuilder<Settings, Settings, QDistinct> distinctByRadarSmooth() {
+    return QueryBuilder.apply(this, (query) {
+      return query.addDistinctBy(r'radarSmooth');
+    });
+  }
+
+  QueryBuilder<Settings, Settings, QDistinct> distinctByRadarSnow() {
+    return QueryBuilder.apply(this, (query) {
+      return query.addDistinctBy(r'radarSnow');
+    });
+  }
+
   QueryBuilder<Settings, Settings, QDistinct> distinctByRoundDegree() {
     return QueryBuilder.apply(this, (query) {
       return query.addDistinctBy(r'roundDegree');
@@ -5372,6 +5909,66 @@ extension SettingsQueryProperty
   QueryBuilder<Settings, String, QQueryOperations> pressureProperty() {
     return QueryBuilder.apply(this, (query) {
       return query.addPropertyName(r'pressure');
+    });
+  }
+
+  QueryBuilder<Settings, bool, QQueryOperations> radarAlertsProperty() {
+    return QueryBuilder.apply(this, (query) {
+      return query.addPropertyName(r'radarAlerts');
+    });
+  }
+
+  QueryBuilder<Settings, bool, QQueryOperations> radarArrowsProperty() {
+    return QueryBuilder.apply(this, (query) {
+      return query.addPropertyName(r'radarArrows');
+    });
+  }
+
+  QueryBuilder<Settings, bool, QQueryOperations> radarAutoplayProperty() {
+    return QueryBuilder.apply(this, (query) {
+      return query.addPropertyName(r'radarAutoplay');
+    });
+  }
+
+  QueryBuilder<Settings, bool, QQueryOperations> radarCellsProperty() {
+    return QueryBuilder.apply(this, (query) {
+      return query.addPropertyName(r'radarCells');
+    });
+  }
+
+  QueryBuilder<Settings, int, QQueryOperations> radarColorSchemeIdProperty() {
+    return QueryBuilder.apply(this, (query) {
+      return query.addPropertyName(r'radarColorSchemeId');
+    });
+  }
+
+  QueryBuilder<Settings, bool, QQueryOperations> radarEnabledProperty() {
+    return QueryBuilder.apply(this, (query) {
+      return query.addPropertyName(r'radarEnabled');
+    });
+  }
+
+  QueryBuilder<Settings, bool, QQueryOperations> radarLightningProperty() {
+    return QueryBuilder.apply(this, (query) {
+      return query.addPropertyName(r'radarLightning');
+    });
+  }
+
+  QueryBuilder<Settings, bool, QQueryOperations> radarSatelliteProperty() {
+    return QueryBuilder.apply(this, (query) {
+      return query.addPropertyName(r'radarSatellite');
+    });
+  }
+
+  QueryBuilder<Settings, bool, QQueryOperations> radarSmoothProperty() {
+    return QueryBuilder.apply(this, (query) {
+      return query.addPropertyName(r'radarSmooth');
+    });
+  }
+
+  QueryBuilder<Settings, bool, QQueryOperations> radarSnowProperty() {
+    return QueryBuilder.apply(this, (query) {
+      return query.addPropertyName(r'radarSnow');
     });
   }
 

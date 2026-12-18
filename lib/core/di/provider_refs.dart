@@ -9,6 +9,7 @@ import 'package:rain/core/services/widget_settings_service.dart';
 import 'package:rain/core/settings/settings_notifier.dart';
 import 'package:rain/core/weather/status_weather.dart';
 import 'package:rain/core/weather/weather_icon_theme.dart';
+import 'package:rain/data/datasources/librewxr_remote_datasource.dart';
 import 'package:rain/data/datasources/weather_local_datasource.dart';
 import 'package:rain/data/datasources/weather_remote_datasource.dart';
 import 'package:rain/data/mappers/domain_mapper.dart';
@@ -87,6 +88,11 @@ final locationServiceProvider = Provider<LocationService>(
 /// Provides the remote weather API datasource.
 final weatherRemoteDatasourceProvider = Provider<WeatherRemoteDatasource>(
   (ref) => WeatherRemoteDatasource(),
+);
+
+/// Provides the LibreWXR radar metadata datasource.
+final libreWxrRemoteDatasourceProvider = Provider<LibreWxrRemoteDatasource>(
+  (ref) => LibreWxrRemoteDatasource(),
 );
 
 /// Provides the local Isar-backed weather cache datasource.

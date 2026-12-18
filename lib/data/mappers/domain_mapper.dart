@@ -21,6 +21,16 @@ class DomainMapper {
     largeElement: s.largeElement,
     hideMap: s.hideMap,
     hideWeatherCharts: s.hideWeatherCharts,
+    radarEnabled: s.radarEnabled,
+    radarColorSchemeId: s.radarColorSchemeId,
+    radarSmooth: s.radarSmooth,
+    radarSnow: s.radarSnow,
+    radarArrows: s.radarArrows,
+    radarCells: s.radarCells,
+    radarLightning: s.radarLightning,
+    radarAlerts: s.radarAlerts,
+    radarSatellite: s.radarSatellite,
+    radarAutoplay: s.radarAutoplay,
     widgetPlaceId: s.widgetPlaceId,
     widgetBackgroundColor: s.widgetBackgroundColor,
     widgetTextColor: s.widgetTextColor,
@@ -60,6 +70,16 @@ class DomainMapper {
     s.largeElement = e.largeElement;
     s.hideMap = e.hideMap;
     s.hideWeatherCharts = e.hideWeatherCharts;
+    s.radarEnabled = e.radarEnabled;
+    s.radarColorSchemeId = e.radarColorSchemeId;
+    s.radarSmooth = e.radarSmooth;
+    s.radarSnow = e.radarSnow;
+    s.radarArrows = e.radarArrows;
+    s.radarCells = e.radarCells;
+    s.radarLightning = e.radarLightning;
+    s.radarAlerts = e.radarAlerts;
+    s.radarSatellite = e.radarSatellite;
+    s.radarAutoplay = e.radarAutoplay;
     s.widgetPlaceId = e.widgetPlaceId;
     s.widgetBackgroundColor = e.widgetBackgroundColor;
     s.widgetTextColor = e.widgetTextColor;

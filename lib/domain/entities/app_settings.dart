@@ -21,6 +21,18 @@ abstract class AppSettings with _$AppSettings {
     @Default(false) bool hideMap,
     @Default(false) bool hideWeatherCharts,
 
+    /// LibreWXR map overlay preferences (persisted across launches).
+    @Default(false) bool radarEnabled,
+    @Default(2) int radarColorSchemeId,
+    @Default(true) bool radarSmooth,
+    @Default(true) bool radarSnow,
+    @Default(false) bool radarArrows,
+    @Default(false) bool radarCells,
+    @Default(false) bool radarLightning,
+    @Default(false) bool radarAlerts,
+    @Default(false) bool radarSatellite,
+    @Default(false) bool radarAutoplay,
+
     /// Isar [WeatherCard] id for home widgets; null = main location.
     int? widgetPlaceId,
     String? widgetBackgroundColor,

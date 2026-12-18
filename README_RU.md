@@ -27,7 +27,7 @@
 
 - **Погода** — текущие условия, почасовой и 12-дневный прогноз, подробные метрики, офлайн-кэш, часовые пояса по месту
 - **Качество воздуха** — европейский или US AQI, загрязнители, кэш вместе с погодой ([Open-Meteo AQ](https://open-meteo.com/en/docs/air-quality-api))
-- **Карта** — OpenStreetMap с маркерами сохранённых городов, поддержка GPS
+- **Карта** — OpenStreetMap с маркерами сохранённых городов, опциональный радар осадков LibreWXR, поддержка GPS
 - **Города** — неограниченный список, поиск, сортировка перетаскиванием, pull-to-refresh
 - **Уведомления** — по расписанию; опциональная постоянная плитка в статус-баре (Android)
 - **Виджеты (Android)** — три размера Material You, свои цвета, фоновое обновление
@@ -78,6 +78,7 @@ flutter run --flavor floss     # FOSS без Play Services
 
 - [Open-Meteo Weather](https://open-meteo.com/en/docs) · [Air Quality](https://open-meteo.com/en/docs/air-quality-api) · [Geocoding](https://open-meteo.com/en/docs/geocoding-api)
 - Плитки [OpenStreetMap](https://www.openstreetmap.org/)
+- [LibreWXR](https://librewxr.net/) — радар осадков, спутник, молнии и предупреждения ([CC-BY 4.0](https://librewxr.net/terms.html); [источники](https://github.com/JoshuaKimsey/LibreWXR#data-sources)). Только ориентир, не замена официальным предупреждениям. При росте аудитории — [self-host](https://librewxr.net/docs/) или `jkimsey@proton.me` (§7).
 
 ---
 
