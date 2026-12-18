@@ -204,6 +204,7 @@ class TranslationsRuRu extends Translations with BaseTranslations<AppLocale, Tra
 	@override String get radar_lightning => 'Молнии';
 	@override String get radar_alerts => 'Погодные предупреждения';
 	@override String get radar_satellite => 'Спутник';
+	@override String get radar_coverage => 'Зона покрытия радара';
 	@override String get radar_palette => 'Палитра радара';
 	@override String get radar_smooth => 'Сглаживание';
 	@override String get radar_snow => 'Цвета снега';
@@ -217,6 +218,7 @@ class TranslationsRuRu extends Translations with BaseTranslations<AppLocale, Tra
 	@override String get radar_alert_disclaimer => 'Только для ориентира — не замена официальным предупреждениям национальной метеослужбы.';
 	@override String get radar_lightning_attribution => 'Молнии: NOAA GOES-R GLM / EUMETSAT MTG LI';
 	@override String get radar_data_sources => 'Источники данных LibreWXR';
+	@override String get radar_data_sources_note => 'Часть композитов CC-BY-SA — см. источники данных';
 	@override String get radar_cell_dbz => 'Макс. dBZ';
 	@override String get radar_cell_speed => 'Движение';
 	@override String get radar_lightning_energy => 'Энергия';
@@ -567,6 +569,7 @@ extension on TranslationsRuRu {
 			'radar_lightning' => 'Молнии',
 			'radar_alerts' => 'Погодные предупреждения',
 			'radar_satellite' => 'Спутник',
+			'radar_coverage' => 'Зона покрытия радара',
 			'radar_palette' => 'Палитра радара',
 			'radar_smooth' => 'Сглаживание',
 			'radar_snow' => 'Цвета снега',
@@ -580,6 +583,7 @@ extension on TranslationsRuRu {
 			'radar_alert_disclaimer' => 'Только для ориентира — не замена официальным предупреждениям национальной метеослужбы.',
 			'radar_lightning_attribution' => 'Молнии: NOAA GOES-R GLM / EUMETSAT MTG LI',
 			'radar_data_sources' => 'Источники данных LibreWXR',
+			'radar_data_sources_note' => 'Часть композитов CC-BY-SA — см. источники данных',
 			'radar_cell_dbz' => 'Макс. dBZ',
 			'radar_cell_speed' => 'Движение',
 			'radar_lightning_energy' => 'Энергия',

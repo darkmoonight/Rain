@@ -203,6 +203,7 @@ class TranslationsBnIn extends Translations with BaseTranslations<AppLocale, Tra
 	@override String get radar_lightning => 'বজ্রপাত';
 	@override String get radar_alerts => 'আবহাওয়ার সতর্কতা';
 	@override String get radar_satellite => 'উপগ্রহ';
+	@override String get radar_coverage => 'রাডার কভারেজ';
 	@override String get radar_palette => 'রাডার প্যালেট';
 	@override String get radar_smooth => 'মসৃণ রাডার';
 	@override String get radar_snow => 'বরফের রং';
@@ -216,6 +217,7 @@ class TranslationsBnIn extends Translations with BaseTranslations<AppLocale, Tra
 	@override String get radar_alert_disclaimer => 'শুধু সিদ্ধান্ত সহায়তা — জাতীয় আবহাওয়া পরিষেবার সরকারি সতর্কতার বিকল্প নয়।';
 	@override String get radar_lightning_attribution => 'বজ্রপাত: NOAA GOES-R GLM / EUMETSAT MTG LI';
 	@override String get radar_data_sources => 'LibreWXR তথ্য উৎস';
+	@override String get radar_data_sources_note => 'কিছু কম্পোজিট CC-BY-SA — ডেটা সূত্র দেখুন';
 	@override String get radar_cell_dbz => 'সর্বোচ্চ dBZ';
 	@override String get radar_cell_speed => 'গতি';
 	@override String get radar_lightning_energy => 'শক্তি';
@@ -566,6 +568,7 @@ extension on TranslationsBnIn {
 			'radar_lightning' => 'বজ্রপাত',
 			'radar_alerts' => 'আবহাওয়ার সতর্কতা',
 			'radar_satellite' => 'উপগ্রহ',
+			'radar_coverage' => 'রাডার কভারেজ',
 			'radar_palette' => 'রাডার প্যালেট',
 			'radar_smooth' => 'মসৃণ রাডার',
 			'radar_snow' => 'বরফের রং',
@@ -579,6 +582,7 @@ extension on TranslationsBnIn {
 			'radar_alert_disclaimer' => 'শুধু সিদ্ধান্ত সহায়তা — জাতীয় আবহাওয়া পরিষেবার সরকারি সতর্কতার বিকল্প নয়।',
 			'radar_lightning_attribution' => 'বজ্রপাত: NOAA GOES-R GLM / EUMETSAT MTG LI',
 			'radar_data_sources' => 'LibreWXR তথ্য উৎস',
+			'radar_data_sources_note' => 'কিছু কম্পোজিট CC-BY-SA — ডেটা সূত্র দেখুন',
 			'radar_cell_dbz' => 'সর্বোচ্চ dBZ',
 			'radar_cell_speed' => 'গতি',
 			'radar_lightning_energy' => 'শক্তি',

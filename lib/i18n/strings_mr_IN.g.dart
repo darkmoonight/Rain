@@ -203,6 +203,7 @@ class TranslationsMrIn extends Translations with BaseTranslations<AppLocale, Tra
 	@override String get radar_lightning => 'विजा';
 	@override String get radar_alerts => 'हवामान इशारे';
 	@override String get radar_satellite => 'उपग्रह';
+	@override String get radar_coverage => 'रडार कव्हरेज';
 	@override String get radar_palette => 'रडार पॅलेट';
 	@override String get radar_smooth => 'स्मूथ रडार';
 	@override String get radar_snow => 'बर्फाचे रंग';
@@ -216,6 +217,7 @@ class TranslationsMrIn extends Translations with BaseTranslations<AppLocale, Tra
 	@override String get radar_alert_disclaimer => 'केवळ निर्णय सहाय्य — राष्ट्रीय हवामान सेवेच्या अधिकृत इशार्यांची जागा घेत नाही.';
 	@override String get radar_lightning_attribution => 'विजा: NOAA GOES-R GLM / EUMETSAT MTG LI';
 	@override String get radar_data_sources => 'LibreWXR डेटा स्रोत';
+	@override String get radar_data_sources_note => 'काही कंपोझिट CC-BY-SA — डेटा स्रोत पहा';
 	@override String get radar_cell_dbz => 'कमाल dBZ';
 	@override String get radar_cell_speed => 'गती';
 	@override String get radar_lightning_energy => 'ऊर्जा';
@@ -566,6 +568,7 @@ extension on TranslationsMrIn {
 			'radar_lightning' => 'विजा',
 			'radar_alerts' => 'हवामान इशारे',
 			'radar_satellite' => 'उपग्रह',
+			'radar_coverage' => 'रडार कव्हरेज',
 			'radar_palette' => 'रडार पॅलेट',
 			'radar_smooth' => 'स्मूथ रडार',
 			'radar_snow' => 'बर्फाचे रंग',
@@ -579,6 +582,7 @@ extension on TranslationsMrIn {
 			'radar_alert_disclaimer' => 'केवळ निर्णय सहाय्य — राष्ट्रीय हवामान सेवेच्या अधिकृत इशार्यांची जागा घेत नाही.',
 			'radar_lightning_attribution' => 'विजा: NOAA GOES-R GLM / EUMETSAT MTG LI',
 			'radar_data_sources' => 'LibreWXR डेटा स्रोत',
+			'radar_data_sources_note' => 'काही कंपोझिट CC-BY-SA — डेटा स्रोत पहा',
 			'radar_cell_dbz' => 'कमाल dBZ',
 			'radar_cell_speed' => 'गती',
 			'radar_lightning_energy' => 'ऊर्जा',

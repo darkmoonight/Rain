@@ -203,6 +203,7 @@ class TranslationsKoKr extends Translations with BaseTranslations<AppLocale, Tra
 	@override String get radar_lightning => '번개';
 	@override String get radar_alerts => '기상 특보';
 	@override String get radar_satellite => '위성';
+	@override String get radar_coverage => '레이더 커버리지';
 	@override String get radar_palette => '레이더 팔레트';
 	@override String get radar_smooth => '부드러운 레이더';
 	@override String get radar_snow => '눈 색상';
@@ -216,6 +217,7 @@ class TranslationsKoKr extends Translations with BaseTranslations<AppLocale, Tra
 	@override String get radar_alert_disclaimer => '의사결정 참고용이며, 국가 기상 기관의 공식 특보를 대체하지 않습니다.';
 	@override String get radar_lightning_attribution => '번개: NOAA GOES-R GLM / EUMETSAT MTG LI';
 	@override String get radar_data_sources => 'LibreWXR 데이터 출처';
+	@override String get radar_data_sources_note => '일부 합성 자료는 CC-BY-SA — 데이터 출처 참고';
 	@override String get radar_cell_dbz => '최대 dBZ';
 	@override String get radar_cell_speed => '이동';
 	@override String get radar_lightning_energy => '에너지';
@@ -566,6 +568,7 @@ extension on TranslationsKoKr {
 			'radar_lightning' => '번개',
 			'radar_alerts' => '기상 특보',
 			'radar_satellite' => '위성',
+			'radar_coverage' => '레이더 커버리지',
 			'radar_palette' => '레이더 팔레트',
 			'radar_smooth' => '부드러운 레이더',
 			'radar_snow' => '눈 색상',
@@ -579,6 +582,7 @@ extension on TranslationsKoKr {
 			'radar_alert_disclaimer' => '의사결정 참고용이며, 국가 기상 기관의 공식 특보를 대체하지 않습니다.',
 			'radar_lightning_attribution' => '번개: NOAA GOES-R GLM / EUMETSAT MTG LI',
 			'radar_data_sources' => 'LibreWXR 데이터 출처',
+			'radar_data_sources_note' => '일부 합성 자료는 CC-BY-SA — 데이터 출처 참고',
 			'radar_cell_dbz' => '최대 dBZ',
 			'radar_cell_speed' => '이동',
 			'radar_lightning_energy' => '에너지',

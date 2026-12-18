@@ -203,6 +203,7 @@ class TranslationsKaGe extends Translations with BaseTranslations<AppLocale, Tra
 	@override String get radar_lightning => 'ელვა';
 	@override String get radar_alerts => 'ამინდის გაფრთხილებები';
 	@override String get radar_satellite => 'თანამგზავრი';
+	@override String get radar_coverage => 'რადარის დაფარვა';
 	@override String get radar_palette => 'რადარის პალიტრა';
 	@override String get radar_smooth => 'გლუვი რადარი';
 	@override String get radar_snow => 'თოვლის ფერები';
@@ -216,6 +217,7 @@ class TranslationsKaGe extends Translations with BaseTranslations<AppLocale, Tra
 	@override String get radar_alert_disclaimer => 'მხოლოდ გადაწყვეტილების მხარდაჭერა — არ ცვლის ეროვნული მეტეოსამსახურის ოფიციალურ გაფრთხილებებს.';
 	@override String get radar_lightning_attribution => 'ელვა: NOAA GOES-R GLM / EUMETSAT MTG LI';
 	@override String get radar_data_sources => 'LibreWXR მონაცემთა წყაროები';
+	@override String get radar_data_sources_note => 'ზოგი კომპოზიტი CC-BY-SA — იხილეთ მონაცემთა წყაროები';
 	@override String get radar_cell_dbz => 'მაქს. dBZ';
 	@override String get radar_cell_speed => 'მოძრაობა';
 	@override String get radar_lightning_energy => 'ენერგია';
@@ -566,6 +568,7 @@ extension on TranslationsKaGe {
 			'radar_lightning' => 'ელვა',
 			'radar_alerts' => 'ამინდის გაფრთხილებები',
 			'radar_satellite' => 'თანამგზავრი',
+			'radar_coverage' => 'რადარის დაფარვა',
 			'radar_palette' => 'რადარის პალიტრა',
 			'radar_smooth' => 'გლუვი რადარი',
 			'radar_snow' => 'თოვლის ფერები',
@@ -579,6 +582,7 @@ extension on TranslationsKaGe {
 			'radar_alert_disclaimer' => 'მხოლოდ გადაწყვეტილების მხარდაჭერა — არ ცვლის ეროვნული მეტეოსამსახურის ოფიციალურ გაფრთხილებებს.',
 			'radar_lightning_attribution' => 'ელვა: NOAA GOES-R GLM / EUMETSAT MTG LI',
 			'radar_data_sources' => 'LibreWXR მონაცემთა წყაროები',
+			'radar_data_sources_note' => 'ზოგი კომპოზიტი CC-BY-SA — იხილეთ მონაცემთა წყაროები',
 			'radar_cell_dbz' => 'მაქს. dBZ',
 			'radar_cell_speed' => 'მოძრაობა',
 			'radar_lightning_energy' => 'ენერგია',

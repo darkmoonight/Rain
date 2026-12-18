@@ -203,6 +203,7 @@ class TranslationsGuIn extends Translations with BaseTranslations<AppLocale, Tra
 	@override String get radar_lightning => 'વીજળી';
 	@override String get radar_alerts => 'હવામાન ચેતવણીઓ';
 	@override String get radar_satellite => 'ઉપગ્રહ';
+	@override String get radar_coverage => 'રડાર કવરેજ';
 	@override String get radar_palette => 'રડાર પેલેટ';
 	@override String get radar_smooth => 'સ્મૂથ રડાર';
 	@override String get radar_snow => 'બરફના રંગ';
@@ -216,6 +217,7 @@ class TranslationsGuIn extends Translations with BaseTranslations<AppLocale, Tra
 	@override String get radar_alert_disclaimer => 'માત્ર નિર્ણય સહાય — રાષ્ટ્રીય હવામાન સેવાની અધિકૃત ચેતવણીઓનો વિકલ્પ નથી.';
 	@override String get radar_lightning_attribution => 'વીજળી: NOAA GOES-R GLM / EUMETSAT MTG LI';
 	@override String get radar_data_sources => 'LibreWXR ડેટા સ્ત્રોત';
+	@override String get radar_data_sources_note => 'કેટલાક કમ્પોઝિટ CC-BY-SA — ડેટા સ્ત્રોત જુઓ';
 	@override String get radar_cell_dbz => 'મહત્તમ dBZ';
 	@override String get radar_cell_speed => 'ગતિ';
 	@override String get radar_lightning_energy => 'ઊર્જા';
@@ -566,6 +568,7 @@ extension on TranslationsGuIn {
 			'radar_lightning' => 'વીજળી',
 			'radar_alerts' => 'હવામાન ચેતવણીઓ',
 			'radar_satellite' => 'ઉપગ્રહ',
+			'radar_coverage' => 'રડાર કવરેજ',
 			'radar_palette' => 'રડાર પેલેટ',
 			'radar_smooth' => 'સ્મૂથ રડાર',
 			'radar_snow' => 'બરફના રંગ',
@@ -579,6 +582,7 @@ extension on TranslationsGuIn {
 			'radar_alert_disclaimer' => 'માત્ર નિર્ણય સહાય — રાષ્ટ્રીય હવામાન સેવાની અધિકૃત ચેતવણીઓનો વિકલ્પ નથી.',
 			'radar_lightning_attribution' => 'વીજળી: NOAA GOES-R GLM / EUMETSAT MTG LI',
 			'radar_data_sources' => 'LibreWXR ડેટા સ્ત્રોત',
+			'radar_data_sources_note' => 'કેટલાક કમ્પોઝિટ CC-BY-SA — ડેટા સ્ત્રોત જુઓ',
 			'radar_cell_dbz' => 'મહત્તમ dBZ',
 			'radar_cell_speed' => 'ગતિ',
 			'radar_lightning_energy' => 'ઊર્જા',

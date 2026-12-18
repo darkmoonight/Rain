@@ -203,6 +203,7 @@ class TranslationsItIt extends Translations with BaseTranslations<AppLocale, Tra
 	@override String get radar_lightning => 'Fulmini';
 	@override String get radar_alerts => 'Allerte meteo';
 	@override String get radar_satellite => 'Satellite';
+	@override String get radar_coverage => 'Copertura radar';
 	@override String get radar_palette => 'Palette radar';
 	@override String get radar_smooth => 'Radar uniformato';
 	@override String get radar_snow => 'Colori neve';
@@ -216,6 +217,7 @@ class TranslationsItIt extends Translations with BaseTranslations<AppLocale, Tra
 	@override String get radar_alert_disclaimer => 'Solo supporto decisionale: non sostituisce le allerte ufficiali del servizio meteo nazionale.';
 	@override String get radar_lightning_attribution => 'Fulmini: NOAA GOES-R GLM / EUMETSAT MTG LI';
 	@override String get radar_data_sources => 'Fonti dati LibreWXR';
+	@override String get radar_data_sources_note => 'Alcuni compositi CC-BY-SA — vedi fonti dati';
 	@override String get radar_cell_dbz => 'Max. dBZ';
 	@override String get radar_cell_speed => 'Movimento';
 	@override String get radar_lightning_energy => 'Energia';
@@ -566,6 +568,7 @@ extension on TranslationsItIt {
 			'radar_lightning' => 'Fulmini',
 			'radar_alerts' => 'Allerte meteo',
 			'radar_satellite' => 'Satellite',
+			'radar_coverage' => 'Copertura radar',
 			'radar_palette' => 'Palette radar',
 			'radar_smooth' => 'Radar uniformato',
 			'radar_snow' => 'Colori neve',
@@ -579,6 +582,7 @@ extension on TranslationsItIt {
 			'radar_alert_disclaimer' => 'Solo supporto decisionale: non sostituisce le allerte ufficiali del servizio meteo nazionale.',
 			'radar_lightning_attribution' => 'Fulmini: NOAA GOES-R GLM / EUMETSAT MTG LI',
 			'radar_data_sources' => 'Fonti dati LibreWXR',
+			'radar_data_sources_note' => 'Alcuni compositi CC-BY-SA — vedi fonti dati',
 			'radar_cell_dbz' => 'Max. dBZ',
 			'radar_cell_speed' => 'Movimento',
 			'radar_lightning_energy' => 'Energia',

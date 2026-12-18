@@ -31,6 +31,7 @@ abstract class AppSettings with _$AppSettings {
     @Default(false) bool radarLightning,
     @Default(false) bool radarAlerts,
     @Default(false) bool radarSatellite,
+    @Default(false) bool radarCoverage,
     @Default(false) bool radarAutoplay,
 
     /// Isar [WeatherCard] id for home widgets; null = main location.

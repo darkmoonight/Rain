@@ -203,6 +203,7 @@ class TranslationsHiIn extends Translations with BaseTranslations<AppLocale, Tra
 	@override String get radar_lightning => 'बिजली';
 	@override String get radar_alerts => 'मौसम चेतावनियाँ';
 	@override String get radar_satellite => 'उपग्रह';
+	@override String get radar_coverage => 'रडार कवरेज';
 	@override String get radar_palette => 'रडार पैलेट';
 	@override String get radar_smooth => 'स्मूद रडार';
 	@override String get radar_snow => 'बर्फ़ के रंग';
@@ -216,6 +217,7 @@ class TranslationsHiIn extends Translations with BaseTranslations<AppLocale, Tra
 	@override String get radar_alert_disclaimer => 'केवल निर्णय सहायता — राष्ट्रीय मौसम सेवा की आधिकारिक चेतावनियों का विकल्प नहीं।';
 	@override String get radar_lightning_attribution => 'बिजली: NOAA GOES-R GLM / EUMETSAT MTG LI';
 	@override String get radar_data_sources => 'LibreWXR डेटा स्रोत';
+	@override String get radar_data_sources_note => 'कुछ कंपोजिट CC-BY-SA — डेटा स्रोत देखें';
 	@override String get radar_cell_dbz => 'अधिकतम dBZ';
 	@override String get radar_cell_speed => 'गति';
 	@override String get radar_lightning_energy => 'ऊर्जा';
@@ -566,6 +568,7 @@ extension on TranslationsHiIn {
 			'radar_lightning' => 'बिजली',
 			'radar_alerts' => 'मौसम चेतावनियाँ',
 			'radar_satellite' => 'उपग्रह',
+			'radar_coverage' => 'रडार कवरेज',
 			'radar_palette' => 'रडार पैलेट',
 			'radar_smooth' => 'स्मूद रडार',
 			'radar_snow' => 'बर्फ़ के रंग',
@@ -579,6 +582,7 @@ extension on TranslationsHiIn {
 			'radar_alert_disclaimer' => 'केवल निर्णय सहायता — राष्ट्रीय मौसम सेवा की आधिकारिक चेतावनियों का विकल्प नहीं।',
 			'radar_lightning_attribution' => 'बिजली: NOAA GOES-R GLM / EUMETSAT MTG LI',
 			'radar_data_sources' => 'LibreWXR डेटा स्रोत',
+			'radar_data_sources_note' => 'कुछ कंपोजिट CC-BY-SA — डेटा स्रोत देखें',
 			'radar_cell_dbz' => 'अधिकतम dBZ',
 			'radar_cell_speed' => 'गति',
 			'radar_lightning_energy' => 'ऊर्जा',

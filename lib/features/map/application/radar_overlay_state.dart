@@ -1,7 +1,7 @@
 import 'package:rain/core/constants/app_constants.dart';
 import 'package:rain/data/models/librewxr_weather_maps.dart';
 
-/// Session state for the LibreWXR radar overlay on the map tab.
+/// Session state for the LibreWXR map overlay stack.
 class RadarOverlayState {
   const RadarOverlayState({
     this.enabled = false,
@@ -18,6 +18,7 @@ class RadarOverlayState {
     this.showLightning = false,
     this.showAlerts = false,
     this.showSatellite = false,
+    this.showCoverage = false,
     this.satelliteFrames = const [],
     this.selectedSatelliteIndex = 0,
     this.alerts = const [],
@@ -42,6 +43,7 @@ class RadarOverlayState {
   final bool showLightning;
   final bool showAlerts;
   final bool showSatellite;
+  final bool showCoverage;
   final List<LibreWxrRadarFrame> satelliteFrames;
   final int selectedSatelliteIndex;
   final List<LibreWxrAlertFeature> alerts;
@@ -63,26 +65,28 @@ class RadarOverlayState {
     return satelliteFrames[index];
   }
 
-  /// Satellite timeline when radar is off but satellite is on.
+  /// True when scrubbing satellite frames instead of radar.
   bool get usesSatelliteTimeline =>
       !enabled && showSatellite && satelliteFrames.isNotEmpty;
 
-  /// No stack layer active this session (cold start / fully disabled).
+  /// True when no LibreWXR layer is active this session.
   bool get stackIdle =>
       !enabled &&
       !showArrows &&
       !showCells &&
       !showLightning &&
       !showAlerts &&
-      !showSatellite;
+      !showSatellite &&
+      !showCoverage;
 
-  /// Scrubber stays up for overlays so the layers button remains reachable.
+  /// Whether the frame scrubber (and layers affordance) should show.
   bool get showScrubber =>
       (enabled && frames.isNotEmpty) ||
       showSatellite ||
       showAlerts ||
       showLightning ||
-      showCells;
+      showCells ||
+      showCoverage;
 
   bool get needsCatalog => enabled || showSatellite;
 
@@ -105,6 +109,7 @@ class RadarOverlayState {
     bool? showLightning,
     bool? showAlerts,
     bool? showSatellite,
+    bool? showCoverage,
     List<LibreWxrRadarFrame>? satelliteFrames,
     int? selectedSatelliteIndex,
     List<LibreWxrAlertFeature>? alerts,
@@ -132,6 +137,7 @@ class RadarOverlayState {
     showLightning: showLightning ?? this.showLightning,
     showAlerts: showAlerts ?? this.showAlerts,
     showSatellite: showSatellite ?? this.showSatellite,
+    showCoverage: showCoverage ?? this.showCoverage,
     satelliteFrames: satelliteFrames ?? this.satelliteFrames,
     selectedSatelliteIndex:
         selectedSatelliteIndex ?? this.selectedSatelliteIndex,

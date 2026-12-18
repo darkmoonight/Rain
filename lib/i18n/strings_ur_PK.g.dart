@@ -203,6 +203,7 @@ class TranslationsUrPk extends Translations with BaseTranslations<AppLocale, Tra
 	@override String get radar_lightning => 'بجلی';
 	@override String get radar_alerts => 'موسمی انتباہات';
 	@override String get radar_satellite => 'سیٹلائٹ';
+	@override String get radar_coverage => 'ریڈار کوریج';
 	@override String get radar_palette => 'ریڈار پیلیٹ';
 	@override String get radar_smooth => 'ہموار ریڈار';
 	@override String get radar_snow => 'برف کے رنگ';
@@ -216,6 +217,7 @@ class TranslationsUrPk extends Translations with BaseTranslations<AppLocale, Tra
 	@override String get radar_alert_disclaimer => 'صرف فیصلہ سازی کی معاونت — قومی موسمیاتی خدمت کے سرکاری انتباہات کا متبادل نہیں۔';
 	@override String get radar_lightning_attribution => 'بجلی: NOAA GOES-R GLM / EUMETSAT MTG LI';
 	@override String get radar_data_sources => 'LibreWXR ڈیٹا ذرائع';
+	@override String get radar_data_sources_note => 'کچھ کمپوزٹس CC-BY-SA — ڈیٹا ذرائع دیکھیں';
 	@override String get radar_cell_dbz => 'زیادہ سے زیادہ dBZ';
 	@override String get radar_cell_speed => 'حرکت';
 	@override String get radar_lightning_energy => 'توانائی';
@@ -566,6 +568,7 @@ extension on TranslationsUrPk {
 			'radar_lightning' => 'بجلی',
 			'radar_alerts' => 'موسمی انتباہات',
 			'radar_satellite' => 'سیٹلائٹ',
+			'radar_coverage' => 'ریڈار کوریج',
 			'radar_palette' => 'ریڈار پیلیٹ',
 			'radar_smooth' => 'ہموار ریڈار',
 			'radar_snow' => 'برف کے رنگ',
@@ -579,6 +582,7 @@ extension on TranslationsUrPk {
 			'radar_alert_disclaimer' => 'صرف فیصلہ سازی کی معاونت — قومی موسمیاتی خدمت کے سرکاری انتباہات کا متبادل نہیں۔',
 			'radar_lightning_attribution' => 'بجلی: NOAA GOES-R GLM / EUMETSAT MTG LI',
 			'radar_data_sources' => 'LibreWXR ڈیٹا ذرائع',
+			'radar_data_sources_note' => 'کچھ کمپوزٹس CC-BY-SA — ڈیٹا ذرائع دیکھیں',
 			'radar_cell_dbz' => 'زیادہ سے زیادہ dBZ',
 			'radar_cell_speed' => 'حرکت',
 			'radar_lightning_energy' => 'توانائی',

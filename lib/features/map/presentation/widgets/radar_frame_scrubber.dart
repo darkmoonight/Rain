@@ -5,7 +5,7 @@ import 'package:rain/core/constants/app_constants.dart';
 import 'package:rain/data/models/librewxr_weather_maps.dart';
 import 'package:rain/i18n/tr.dart';
 
-/// Compact timeline control for LibreWXR past + nowcast (or satellite) frames.
+/// LibreWXR frame timeline scrubber (radar or satellite).
 class RadarFrameScrubber extends StatelessWidget {
   const RadarFrameScrubber({
     super.key,

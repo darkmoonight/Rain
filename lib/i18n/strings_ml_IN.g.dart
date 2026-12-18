@@ -203,6 +203,7 @@ class TranslationsMlIn extends Translations with BaseTranslations<AppLocale, Tra
 	@override String get radar_lightning => 'മിന്നൽ';
 	@override String get radar_alerts => 'കാലാവസ്ഥാ മുന്നറിയിപ്പുകൾ';
 	@override String get radar_satellite => 'ഉപഗ്രഹം';
+	@override String get radar_coverage => 'റഡാർ കവറേജ്';
 	@override String get radar_palette => 'റഡാർ പാലറ്റ്';
 	@override String get radar_smooth => 'സ്മൂത്ത് റഡാർ';
 	@override String get radar_snow => 'മഞ്ഞ് നിറങ്ങൾ';
@@ -216,6 +217,7 @@ class TranslationsMlIn extends Translations with BaseTranslations<AppLocale, Tra
 	@override String get radar_alert_disclaimer => 'തീരുമാന സഹായത്തിന് മാത്രം — ദേശീയ കാലാവസ്ഥാ സേവനത്തിന്റെ ഔദ്യോഗിക മുന്നറിയിപ്പുകൾക്ക് പകരമല്ല.';
 	@override String get radar_lightning_attribution => 'മിന്നൽ: NOAA GOES-R GLM / EUMETSAT MTG LI';
 	@override String get radar_data_sources => 'LibreWXR ഡാറ്റാ ഉറവിടങ്ങൾ';
+	@override String get radar_data_sources_note => 'ചില കോമ്പോസിറ്റുകൾ CC-BY-SA — ഡാറ്റാ ഉറവിടങ്ങൾ കാണുക';
 	@override String get radar_cell_dbz => 'പരമാവധി dBZ';
 	@override String get radar_cell_speed => 'ചലനം';
 	@override String get radar_lightning_energy => 'ഊർജ്ജം';
@@ -566,6 +568,7 @@ extension on TranslationsMlIn {
 			'radar_lightning' => 'മിന്നൽ',
 			'radar_alerts' => 'കാലാവസ്ഥാ മുന്നറിയിപ്പുകൾ',
 			'radar_satellite' => 'ഉപഗ്രഹം',
+			'radar_coverage' => 'റഡാർ കവറേജ്',
 			'radar_palette' => 'റഡാർ പാലറ്റ്',
 			'radar_smooth' => 'സ്മൂത്ത് റഡാർ',
 			'radar_snow' => 'മഞ്ഞ് നിറങ്ങൾ',
@@ -579,6 +582,7 @@ extension on TranslationsMlIn {
 			'radar_alert_disclaimer' => 'തീരുമാന സഹായത്തിന് മാത്രം — ദേശീയ കാലാവസ്ഥാ സേവനത്തിന്റെ ഔദ്യോഗിക മുന്നറിയിപ്പുകൾക്ക് പകരമല്ല.',
 			'radar_lightning_attribution' => 'മിന്നൽ: NOAA GOES-R GLM / EUMETSAT MTG LI',
 			'radar_data_sources' => 'LibreWXR ഡാറ്റാ ഉറവിടങ്ങൾ',
+			'radar_data_sources_note' => 'ചില കോമ്പോസിറ്റുകൾ CC-BY-SA — ഡാറ്റാ ഉറവിടങ്ങൾ കാണുക',
 			'radar_cell_dbz' => 'പരമാവധി dBZ',
 			'radar_cell_speed' => 'ചലനം',
 			'radar_lightning_energy' => 'ഊർജ്ജം',

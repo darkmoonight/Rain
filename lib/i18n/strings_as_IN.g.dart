@@ -203,6 +203,7 @@ class TranslationsAsIn extends Translations with BaseTranslations<AppLocale, Tra
 	@override String get radar_lightning => 'বজ্ৰপাত';
 	@override String get radar_alerts => 'বতৰৰ সতৰ্কবাণী';
 	@override String get radar_satellite => 'উপগ্ৰহ';
+	@override String get radar_coverage => 'ৰাডাৰ কভাৰেজ';
 	@override String get radar_palette => 'ৰাডাৰ পেলেট';
 	@override String get radar_smooth => 'মসৃণ ৰাডাৰ';
 	@override String get radar_snow => 'হিমৰ ৰং';
@@ -216,6 +217,7 @@ class TranslationsAsIn extends Translations with BaseTranslations<AppLocale, Tra
 	@override String get radar_alert_disclaimer => 'কেৱল সিদ্ধান্ত সহায় — ৰাষ্ট্ৰীয় বতৰ সেৱাৰ আনুষ্ঠানিক সতৰ্কবাণীৰ বিকল্প নহয়।';
 	@override String get radar_lightning_attribution => 'বজ্ৰপাত: NOAA GOES-R GLM / EUMETSAT MTG LI';
 	@override String get radar_data_sources => 'LibreWXR তথ্য উৎস';
+	@override String get radar_data_sources_note => 'কিছুমান কম্পোজিট CC-BY-SA — তথ্য উৎস চাওক';
 	@override String get radar_cell_dbz => 'সৰ্বোচ্চ dBZ';
 	@override String get radar_cell_speed => 'গতি';
 	@override String get radar_lightning_energy => 'শক্তি';
@@ -566,6 +568,7 @@ extension on TranslationsAsIn {
 			'radar_lightning' => 'বজ্ৰপাত',
 			'radar_alerts' => 'বতৰৰ সতৰ্কবাণী',
 			'radar_satellite' => 'উপগ্ৰহ',
+			'radar_coverage' => 'ৰাডাৰ কভাৰেজ',
 			'radar_palette' => 'ৰাডাৰ পেলেট',
 			'radar_smooth' => 'মসৃণ ৰাডাৰ',
 			'radar_snow' => 'হিমৰ ৰং',
@@ -579,6 +582,7 @@ extension on TranslationsAsIn {
 			'radar_alert_disclaimer' => 'কেৱল সিদ্ধান্ত সহায় — ৰাষ্ট্ৰীয় বতৰ সেৱাৰ আনুষ্ঠানিক সতৰ্কবাণীৰ বিকল্প নহয়।',
 			'radar_lightning_attribution' => 'বজ্ৰপাত: NOAA GOES-R GLM / EUMETSAT MTG LI',
 			'radar_data_sources' => 'LibreWXR তথ্য উৎস',
+			'radar_data_sources_note' => 'কিছুমান কম্পোজিট CC-BY-SA — তথ্য উৎস চাওক',
 			'radar_cell_dbz' => 'সৰ্বোচ্চ dBZ',
 			'radar_cell_speed' => 'গতি',
 			'radar_lightning_energy' => 'শক্তি',

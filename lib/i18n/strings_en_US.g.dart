@@ -537,6 +537,9 @@ class Translations with BaseTranslations<AppLocale, Translations> {
 	/// en-US: 'Satellite'
 	String get radar_satellite => 'Satellite';
 
+	/// en-US: 'Radar coverage'
+	String get radar_coverage => 'Radar coverage';
+
 	/// en-US: 'Radar palette'
 	String get radar_palette => 'Radar palette';
 
@@ -575,6 +578,9 @@ class Translations with BaseTranslations<AppLocale, Translations> {
 
 	/// en-US: 'LibreWXR data sources'
 	String get radar_data_sources => 'LibreWXR data sources';
+
+	/// en-US: 'Some composites CC-BY-SA — see data sources'
+	String get radar_data_sources_note => 'Some composites CC-BY-SA — see data sources';
 
 	/// en-US: 'Max dBZ'
 	String get radar_cell_dbz => 'Max dBZ';
@@ -1275,6 +1281,7 @@ extension on Translations {
 			'radar_lightning' => 'Lightning',
 			'radar_alerts' => 'Weather alerts',
 			'radar_satellite' => 'Satellite',
+			'radar_coverage' => 'Radar coverage',
 			'radar_palette' => 'Radar palette',
 			'radar_smooth' => 'Smooth radar',
 			'radar_snow' => 'Snow colors',
@@ -1288,6 +1295,7 @@ extension on Translations {
 			'radar_alert_disclaimer' => 'Decision-support only — not a substitute for official warnings from your national weather service.',
 			'radar_lightning_attribution' => 'Lightning: NOAA GOES-R GLM / EUMETSAT MTG LI',
 			'radar_data_sources' => 'LibreWXR data sources',
+			'radar_data_sources_note' => 'Some composites CC-BY-SA — see data sources',
 			'radar_cell_dbz' => 'Max dBZ',
 			'radar_cell_speed' => 'Motion',
 			'radar_lightning_energy' => 'Energy',

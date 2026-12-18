@@ -190,6 +190,7 @@ class AppConstants {
   static const String libreWxrSiteUrl = 'https://librewxr.net/';
   static const String libreWxrDataSourcesUrl =
       'https://github.com/JoshuaKimsey/LibreWXR#data-sources';
+  static const String libreWxrDefaultTileHost = 'https://tile.librewxr.net';
   static const String libreWxrRadarCacheDir = 'LibreWxrRadarTiles';
   static const String libreWxrWeatherMapsCacheFile = 'LibreWxrWeatherMaps.json';
   static const Duration libreWxrRadarTileCacheTtl = Duration(minutes: 15);
@@ -201,6 +202,10 @@ class AppConstants {
   static const Duration libreWxrWsReconnectMax = Duration(minutes: 2);
   static const int libreWxrRadarColorSchemeId = 2; // Universal Blue
   static const int libreWxrRadarTileSize = 256;
+  static const int libreWxrRadarTileSizeHiDpi = 512;
+  static const String libreWxrRadarTileExt = 'webp';
+  static const String libreWxrCoverageTileExt = 'png';
+  static const String libreWxrLightningTileStyle = 'bolts';
   static const int libreWxrAlertsSimplify = 2000;
   static const int libreWxrAlertsSimplifyLarge = 5000;
   static const int libreWxrLightningLimit = 400;
@@ -211,6 +216,13 @@ class AppConstants {
   static const double libreWxrAlertsMaxLatSpan = 40;
   static const double libreWxrRadarOpacity = 0.7;
   static const double libreWxrSatelliteOpacity = 0.55;
+  static const double libreWxrCoverageOpacity = 0.35;
+
+  /// RainViewer-compatible tile pixel size: 512 on HiDPI, else 256.
+  static int libreWxrTileSizeForDpr(double devicePixelRatio) =>
+      devicePixelRatio >= 2
+      ? libreWxrRadarTileSizeHiDpi
+      : libreWxrRadarTileSize;
 
   // --- Map dark-mode color matrix ---
 

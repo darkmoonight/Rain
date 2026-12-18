@@ -203,6 +203,7 @@ class TranslationsTeIn extends Translations with BaseTranslations<AppLocale, Tra
 	@override String get radar_lightning => 'మెరుపు';
 	@override String get radar_alerts => 'వాతావరణ హెచ్చరికలు';
 	@override String get radar_satellite => 'ఉపగ్రహం';
+	@override String get radar_coverage => 'రాడార్ కవరేజ్';
 	@override String get radar_palette => 'రాడార్ పాలెట్';
 	@override String get radar_smooth => 'స్మూత్ రాడార్';
 	@override String get radar_snow => 'మంచు రంగులు';
@@ -216,6 +217,7 @@ class TranslationsTeIn extends Translations with BaseTranslations<AppLocale, Tra
 	@override String get radar_alert_disclaimer => 'నిర్ణయ మద్దతు మాత్రమే — జాతీయ వాతావరణ సేవ అధికారిక హెచ్చరికలకు ప్రత్యామ్నాయం కాదు.';
 	@override String get radar_lightning_attribution => 'మెరుపు: NOAA GOES-R GLM / EUMETSAT MTG LI';
 	@override String get radar_data_sources => 'LibreWXR డేటా మూలాలు';
+	@override String get radar_data_sources_note => 'కొన్ని కాంపోజిట్‌లు CC-BY-SA — డేటా మూలాలు చూడండి';
 	@override String get radar_cell_dbz => 'గరిష్ఠ dBZ';
 	@override String get radar_cell_speed => 'కదలిక';
 	@override String get radar_lightning_energy => 'శక్తి';
@@ -566,6 +568,7 @@ extension on TranslationsTeIn {
 			'radar_lightning' => 'మెరుపు',
 			'radar_alerts' => 'వాతావరణ హెచ్చరికలు',
 			'radar_satellite' => 'ఉపగ్రహం',
+			'radar_coverage' => 'రాడార్ కవరేజ్',
 			'radar_palette' => 'రాడార్ పాలెట్',
 			'radar_smooth' => 'స్మూత్ రాడార్',
 			'radar_snow' => 'మంచు రంగులు',
@@ -579,6 +582,7 @@ extension on TranslationsTeIn {
 			'radar_alert_disclaimer' => 'నిర్ణయ మద్దతు మాత్రమే — జాతీయ వాతావరణ సేవ అధికారిక హెచ్చరికలకు ప్రత్యామ్నాయం కాదు.',
 			'radar_lightning_attribution' => 'మెరుపు: NOAA GOES-R GLM / EUMETSAT MTG LI',
 			'radar_data_sources' => 'LibreWXR డేటా మూలాలు',
+			'radar_data_sources_note' => 'కొన్ని కాంపోజిట్‌లు CC-BY-SA — డేటా మూలాలు చూడండి',
 			'radar_cell_dbz' => 'గరిష్ఠ dBZ',
 			'radar_cell_speed' => 'కదలిక',
 			'radar_lightning_energy' => 'శక్తి',

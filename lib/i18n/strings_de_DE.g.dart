@@ -203,6 +203,7 @@ class TranslationsDeDe extends Translations with BaseTranslations<AppLocale, Tra
 	@override String get radar_lightning => 'Blitze';
 	@override String get radar_alerts => 'Wetterwarnungen';
 	@override String get radar_satellite => 'Satellit';
+	@override String get radar_coverage => 'Radarabdeckung';
 	@override String get radar_palette => 'Radar-Palette';
 	@override String get radar_smooth => 'Geglättet';
 	@override String get radar_snow => 'Schneefarben';
@@ -216,6 +217,7 @@ class TranslationsDeDe extends Translations with BaseTranslations<AppLocale, Tra
 	@override String get radar_alert_disclaimer => 'Nur Entscheidungshilfe — kein Ersatz für offizielle Warnungen Ihres nationalen Wetterdienstes.';
 	@override String get radar_lightning_attribution => 'Blitze: NOAA GOES-R GLM / EUMETSAT MTG LI';
 	@override String get radar_data_sources => 'LibreWXR-Datenquellen';
+	@override String get radar_data_sources_note => 'Einige Komposite CC-BY-SA — siehe Datenquellen';
 	@override String get radar_cell_dbz => 'Max. dBZ';
 	@override String get radar_cell_speed => 'Bewegung';
 	@override String get radar_lightning_energy => 'Energie';
@@ -566,6 +568,7 @@ extension on TranslationsDeDe {
 			'radar_lightning' => 'Blitze',
 			'radar_alerts' => 'Wetterwarnungen',
 			'radar_satellite' => 'Satellit',
+			'radar_coverage' => 'Radarabdeckung',
 			'radar_palette' => 'Radar-Palette',
 			'radar_smooth' => 'Geglättet',
 			'radar_snow' => 'Schneefarben',
@@ -579,6 +582,7 @@ extension on TranslationsDeDe {
 			'radar_alert_disclaimer' => 'Nur Entscheidungshilfe — kein Ersatz für offizielle Warnungen Ihres nationalen Wetterdienstes.',
 			'radar_lightning_attribution' => 'Blitze: NOAA GOES-R GLM / EUMETSAT MTG LI',
 			'radar_data_sources' => 'LibreWXR-Datenquellen',
+			'radar_data_sources_note' => 'Einige Komposite CC-BY-SA — siehe Datenquellen',
 			'radar_cell_dbz' => 'Max. dBZ',
 			'radar_cell_speed' => 'Bewegung',
 			'radar_lightning_energy' => 'Energie',

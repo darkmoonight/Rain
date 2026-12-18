@@ -203,6 +203,7 @@ class TranslationsZhCn extends Translations with BaseTranslations<AppLocale, Tra
 	@override String get radar_lightning => '闪电';
 	@override String get radar_alerts => '天气预警';
 	@override String get radar_satellite => '卫星';
+	@override String get radar_coverage => '雷达覆盖范围';
 	@override String get radar_palette => '雷达色板';
 	@override String get radar_smooth => '平滑雷达';
 	@override String get radar_snow => '雪色显示';
@@ -216,6 +217,7 @@ class TranslationsZhCn extends Translations with BaseTranslations<AppLocale, Tra
 	@override String get radar_alert_disclaimer => '仅供决策参考，不能替代国家气象部门的官方预警。';
 	@override String get radar_lightning_attribution => '闪电：NOAA GOES-R GLM / EUMETSAT MTG LI';
 	@override String get radar_data_sources => 'LibreWXR 数据来源';
+	@override String get radar_data_sources_note => '部分合成数据为 CC-BY-SA — 参见数据来源';
 	@override String get radar_cell_dbz => '最大 dBZ';
 	@override String get radar_cell_speed => '移动';
 	@override String get radar_lightning_energy => '能量';
@@ -566,6 +568,7 @@ extension on TranslationsZhCn {
 			'radar_lightning' => '闪电',
 			'radar_alerts' => '天气预警',
 			'radar_satellite' => '卫星',
+			'radar_coverage' => '雷达覆盖范围',
 			'radar_palette' => '雷达色板',
 			'radar_smooth' => '平滑雷达',
 			'radar_snow' => '雪色显示',
@@ -579,6 +582,7 @@ extension on TranslationsZhCn {
 			'radar_alert_disclaimer' => '仅供决策参考，不能替代国家气象部门的官方预警。',
 			'radar_lightning_attribution' => '闪电：NOAA GOES-R GLM / EUMETSAT MTG LI',
 			'radar_data_sources' => 'LibreWXR 数据来源',
+			'radar_data_sources_note' => '部分合成数据为 CC-BY-SA — 参见数据来源',
 			'radar_cell_dbz' => '最大 dBZ',
 			'radar_cell_speed' => '移动',
 			'radar_lightning_energy' => '能量',

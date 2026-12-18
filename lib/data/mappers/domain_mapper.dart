@@ -30,6 +30,7 @@ class DomainMapper {
     radarLightning: s.radarLightning,
     radarAlerts: s.radarAlerts,
     radarSatellite: s.radarSatellite,
+    radarCoverage: s.radarCoverage,
     radarAutoplay: s.radarAutoplay,
     widgetPlaceId: s.widgetPlaceId,
     widgetBackgroundColor: s.widgetBackgroundColor,
@@ -79,6 +80,7 @@ class DomainMapper {
     s.radarLightning = e.radarLightning;
     s.radarAlerts = e.radarAlerts;
     s.radarSatellite = e.radarSatellite;
+    s.radarCoverage = e.radarCoverage;
     s.radarAutoplay = e.radarAutoplay;
     s.widgetPlaceId = e.widgetPlaceId;
     s.widgetBackgroundColor = e.widgetBackgroundColor;

@@ -7,7 +7,7 @@ import 'package:rain/core/widgets/button.dart';
 import 'package:rain/data/models/librewxr_weather_maps.dart';
 import 'package:rain/i18n/tr.dart';
 
-/// Compact alert card matching the reference layout in Rain theme colors.
+/// Compact LibreWXR weather-alert bottom sheet.
 class RadarAlertSheet extends StatefulWidget {
   const RadarAlertSheet({super.key, required this.alert});
 
@@ -32,7 +32,7 @@ class _RadarAlertSheetState extends State<RadarAlertSheet> {
   LibreWxrAlertFeature get alert => widget.alert;
 
   void _onViewFullAlert() {
-    // Expand in-sheet first (reference UX). External link is a secondary action.
+    // Prefer in-sheet expand; open source URI only when there is no body text.
     if (alert.description.isNotEmpty) {
       setState(() => _detailsExpanded = !_detailsExpanded);
       return;

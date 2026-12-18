@@ -203,6 +203,7 @@ class TranslationsCsCz extends Translations with BaseTranslations<AppLocale, Tra
 	@override String get radar_lightning => 'Blesky';
 	@override String get radar_alerts => 'Meteorologické výstrahy';
 	@override String get radar_satellite => 'Satelit';
+	@override String get radar_coverage => 'Pokrytí radarem';
 	@override String get radar_palette => 'Paleta radaru';
 	@override String get radar_smooth => 'Vyhlazený radar';
 	@override String get radar_snow => 'Barvy sněhu';
@@ -216,6 +217,7 @@ class TranslationsCsCz extends Translations with BaseTranslations<AppLocale, Tra
 	@override String get radar_alert_disclaimer => 'Pouze podpora rozhodování — nenahrazuje oficiální výstrahy národní meteorologické služby.';
 	@override String get radar_lightning_attribution => 'Blesky: NOAA GOES-R GLM / EUMETSAT MTG LI';
 	@override String get radar_data_sources => 'Zdroje dat LibreWXR';
+	@override String get radar_data_sources_note => 'Některé kompozity CC-BY-SA — viz zdroje dat';
 	@override String get radar_cell_dbz => 'Max. dBZ';
 	@override String get radar_cell_speed => 'Pohyb';
 	@override String get radar_lightning_energy => 'Energie';
@@ -566,6 +568,7 @@ extension on TranslationsCsCz {
 			'radar_lightning' => 'Blesky',
 			'radar_alerts' => 'Meteorologické výstrahy',
 			'radar_satellite' => 'Satelit',
+			'radar_coverage' => 'Pokrytí radarem',
 			'radar_palette' => 'Paleta radaru',
 			'radar_smooth' => 'Vyhlazený radar',
 			'radar_snow' => 'Barvy sněhu',
@@ -579,6 +582,7 @@ extension on TranslationsCsCz {
 			'radar_alert_disclaimer' => 'Pouze podpora rozhodování — nenahrazuje oficiální výstrahy národní meteorologické služby.',
 			'radar_lightning_attribution' => 'Blesky: NOAA GOES-R GLM / EUMETSAT MTG LI',
 			'radar_data_sources' => 'Zdroje dat LibreWXR',
+			'radar_data_sources_note' => 'Některé kompozity CC-BY-SA — viz zdroje dat',
 			'radar_cell_dbz' => 'Max. dBZ',
 			'radar_cell_speed' => 'Pohyb',
 			'radar_lightning_energy' => 'Energie',

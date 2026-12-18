@@ -203,6 +203,7 @@ class TranslationsGaIe extends Translations with BaseTranslations<AppLocale, Tra
 	@override String get radar_lightning => 'Tintreach';
 	@override String get radar_alerts => 'Foláirimh aimsire';
 	@override String get radar_satellite => 'Satailít';
+	@override String get radar_coverage => 'Clúdach radair';
 	@override String get radar_palette => 'Pailéad radair';
 	@override String get radar_smooth => 'Radar mín';
 	@override String get radar_snow => 'Dathanna sneachta';
@@ -216,6 +217,7 @@ class TranslationsGaIe extends Translations with BaseTranslations<AppLocale, Tra
 	@override String get radar_alert_disclaimer => 'Tacaíocht chinnidh amháin — ní ionad do rabhaidh oifigiúla do sheirbhís náisiúnta aimsire.';
 	@override String get radar_lightning_attribution => 'Tintreach: NOAA GOES-R GLM / EUMETSAT MTG LI';
 	@override String get radar_data_sources => 'Foinsí sonraí LibreWXR';
+	@override String get radar_data_sources_note => 'Tá roinnt cumaisc CC-BY-SA — féach foinsí sonraí';
 	@override String get radar_cell_dbz => 'Uasmh. dBZ';
 	@override String get radar_cell_speed => 'Gluaiseacht';
 	@override String get radar_lightning_energy => 'Fuinneamh';
@@ -566,6 +568,7 @@ extension on TranslationsGaIe {
 			'radar_lightning' => 'Tintreach',
 			'radar_alerts' => 'Foláirimh aimsire',
 			'radar_satellite' => 'Satailít',
+			'radar_coverage' => 'Clúdach radair',
 			'radar_palette' => 'Pailéad radair',
 			'radar_smooth' => 'Radar mín',
 			'radar_snow' => 'Dathanna sneachta',
@@ -579,6 +582,7 @@ extension on TranslationsGaIe {
 			'radar_alert_disclaimer' => 'Tacaíocht chinnidh amháin — ní ionad do rabhaidh oifigiúla do sheirbhís náisiúnta aimsire.',
 			'radar_lightning_attribution' => 'Tintreach: NOAA GOES-R GLM / EUMETSAT MTG LI',
 			'radar_data_sources' => 'Foinsí sonraí LibreWXR',
+			'radar_data_sources_note' => 'Tá roinnt cumaisc CC-BY-SA — féach foinsí sonraí',
 			'radar_cell_dbz' => 'Uasmh. dBZ',
 			'radar_cell_speed' => 'Gluaiseacht',
 			'radar_lightning_energy' => 'Fuinneamh',

@@ -228,7 +228,8 @@ void main() {
         url,
         'https://tile.librewxr.net/v2/radar/2000/'
         '${AppConstants.libreWxrRadarTileSize}/{z}/{x}/{y}/'
-        '${AppConstants.libreWxrRadarColorSchemeId}/1_1.png',
+        '${AppConstants.libreWxrRadarColorSchemeId}/1_1.'
+        '${AppConstants.libreWxrRadarTileExt}',
       );
     });
 
@@ -238,17 +239,18 @@ void main() {
         host: 'https://tile.librewxr.net',
         frame: frame,
         colorSchemeId: 2,
-        tileSize: 256,
+        tileSize: 512,
+        ext: 'webp',
         smooth: true,
         snow: false,
         arrows: 'light',
         cells: 'dark',
-        lightning: 'dots',
+        lightning: 'bolts',
       );
       expect(
         url,
-        'https://tile.librewxr.net/v2/radar/1/256/{z}/{x}/{y}/2/1_0.png'
-        '?arrows=light&cells=dark&lightning=dots',
+        'https://tile.librewxr.net/v2/radar/1/512/{z}/{x}/{y}/2/1_0.webp'
+        '?arrows=light&cells=dark&lightning=bolts',
       );
     });
 
@@ -260,7 +262,19 @@ void main() {
       );
       expect(
         url,
-        'https://api.librewxr.net/v2/satellite/4000/256/{z}/{x}/{y}/0/0_0.png',
+        'https://api.librewxr.net/v2/satellite/4000/256/{z}/{x}/{y}/0/0_0.'
+        '${AppConstants.libreWxrRadarTileExt}',
+      );
+    });
+
+    test('builds coverage tile URL as PNG', () {
+      final url = LibreWxrRemoteDatasource.coverageUrlTemplate(
+        host: 'https://tile.librewxr.net/',
+        tileSize: 512,
+      );
+      expect(
+        url,
+        'https://tile.librewxr.net/v2/coverage/0/512/{z}/{x}/{y}/0/0_0.png',
       );
     });
   });

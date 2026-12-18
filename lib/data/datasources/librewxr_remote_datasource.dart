@@ -206,6 +206,7 @@ class LibreWxrRemoteDatasource {
     required LibreWxrRadarFrame frame,
     int colorSchemeId = AppConstants.libreWxrRadarColorSchemeId,
     int tileSize = AppConstants.libreWxrRadarTileSize,
+    String ext = AppConstants.libreWxrRadarTileExt,
     bool smooth = true,
     bool snow = true,
     String? arrows,
@@ -218,7 +219,7 @@ class LibreWxrRemoteDatasource {
     final snowFlag = snow ? 1 : 0;
     final url =
         '$base$path/$tileSize/{z}/{x}/{y}/$colorSchemeId/'
-        '${smoothFlag}_$snowFlag.png';
+        '${smoothFlag}_$snowFlag.$ext';
     final query = <String>[
       if (arrows != null && arrows.isNotEmpty) 'arrows=$arrows',
       if (cells != null && cells.isNotEmpty) 'cells=$cells',
@@ -232,9 +233,20 @@ class LibreWxrRemoteDatasource {
     required String host,
     required LibreWxrRadarFrame frame,
     int tileSize = AppConstants.libreWxrRadarTileSize,
+    String ext = AppConstants.libreWxrRadarTileExt,
   }) {
     final base = host.replaceAll(RegExp(r'/$'), '');
     final path = frame.path.startsWith('/') ? frame.path : '/${frame.path}';
-    return '$base$path/$tileSize/{z}/{x}/{y}/0/0_0.png';
+    return '$base$path/$tileSize/{z}/{x}/{y}/0/0_0.$ext';
+  }
+
+  /// Coverage mask tiles (where radar data exists). Always PNG per LibreWXR docs.
+  static String coverageUrlTemplate({
+    String host = AppConstants.libreWxrDefaultTileHost,
+    int tileSize = AppConstants.libreWxrRadarTileSize,
+  }) {
+    final base = host.replaceAll(RegExp(r'/$'), '');
+    return '$base/v2/coverage/0/$tileSize/{z}/{x}/{y}/0/0_0.'
+        '${AppConstants.libreWxrCoverageTileExt}';
   }
 }

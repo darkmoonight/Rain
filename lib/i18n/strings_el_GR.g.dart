@@ -203,6 +203,7 @@ class TranslationsElGr extends Translations with BaseTranslations<AppLocale, Tra
 	@override String get radar_lightning => 'Αστραπές';
 	@override String get radar_alerts => 'Καιρικές προειδοποιήσεις';
 	@override String get radar_satellite => 'Δορυφόρος';
+	@override String get radar_coverage => 'Κάλυψη ραντάρ';
 	@override String get radar_palette => 'Παλέτα ραντάρ';
 	@override String get radar_smooth => 'Ομαλό ραντάρ';
 	@override String get radar_snow => 'Χρώματα χιονιού';
@@ -216,6 +217,7 @@ class TranslationsElGr extends Translations with BaseTranslations<AppLocale, Tra
 	@override String get radar_alert_disclaimer => 'Μόνο υποστήριξη αποφάσεων — δεν αντικαθιστά επίσημες προειδοποιήσεις της εθνικής μετεωρολογικής υπηρεσίας.';
 	@override String get radar_lightning_attribution => 'Αστραπές: NOAA GOES-R GLM / EUMETSAT MTG LI';
 	@override String get radar_data_sources => 'Πηγές δεδομένων LibreWXR';
+	@override String get radar_data_sources_note => 'Ορισμένα σύνθετα CC-BY-SA — δείτε τις πηγές δεδομένων';
 	@override String get radar_cell_dbz => 'Μέγ. dBZ';
 	@override String get radar_cell_speed => 'Κίνηση';
 	@override String get radar_lightning_energy => 'Ενέργεια';
@@ -566,6 +568,7 @@ extension on TranslationsElGr {
 			'radar_lightning' => 'Αστραπές',
 			'radar_alerts' => 'Καιρικές προειδοποιήσεις',
 			'radar_satellite' => 'Δορυφόρος',
+			'radar_coverage' => 'Κάλυψη ραντάρ',
 			'radar_palette' => 'Παλέτα ραντάρ',
 			'radar_smooth' => 'Ομαλό ραντάρ',
 			'radar_snow' => 'Χρώματα χιονιού',
@@ -579,6 +582,7 @@ extension on TranslationsElGr {
 			'radar_alert_disclaimer' => 'Μόνο υποστήριξη αποφάσεων — δεν αντικαθιστά επίσημες προειδοποιήσεις της εθνικής μετεωρολογικής υπηρεσίας.',
 			'radar_lightning_attribution' => 'Αστραπές: NOAA GOES-R GLM / EUMETSAT MTG LI',
 			'radar_data_sources' => 'Πηγές δεδομένων LibreWXR',
+			'radar_data_sources_note' => 'Ορισμένα σύνθετα CC-BY-SA — δείτε τις πηγές δεδομένων',
 			'radar_cell_dbz' => 'Μέγ. dBZ',
 			'radar_cell_speed' => 'Κίνηση',
 			'radar_lightning_energy' => 'Ενέργεια',

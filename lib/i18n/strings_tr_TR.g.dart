@@ -203,6 +203,7 @@ class TranslationsTrTr extends Translations with BaseTranslations<AppLocale, Tra
 	@override String get radar_lightning => 'Şimşek';
 	@override String get radar_alerts => 'Hava uyarıları';
 	@override String get radar_satellite => 'Uydu';
+	@override String get radar_coverage => 'Radar kapsamı';
 	@override String get radar_palette => 'Radar paleti';
 	@override String get radar_smooth => 'Yumuşak radar';
 	@override String get radar_snow => 'Kar renkleri';
@@ -216,6 +217,7 @@ class TranslationsTrTr extends Translations with BaseTranslations<AppLocale, Tra
 	@override String get radar_alert_disclaimer => 'Yalnızca karar desteği — ulusal meteoroloji servisinin resmi uyarılarının yerine geçmez.';
 	@override String get radar_lightning_attribution => 'Şimşek: NOAA GOES-R GLM / EUMETSAT MTG LI';
 	@override String get radar_data_sources => 'LibreWXR veri kaynakları';
+	@override String get radar_data_sources_note => 'Bazı kompozitler CC-BY-SA — veri kaynaklarına bakın';
 	@override String get radar_cell_dbz => 'Maks. dBZ';
 	@override String get radar_cell_speed => 'Hareket';
 	@override String get radar_lightning_energy => 'Enerji';
@@ -566,6 +568,7 @@ extension on TranslationsTrTr {
 			'radar_lightning' => 'Şimşek',
 			'radar_alerts' => 'Hava uyarıları',
 			'radar_satellite' => 'Uydu',
+			'radar_coverage' => 'Radar kapsamı',
 			'radar_palette' => 'Radar paleti',
 			'radar_smooth' => 'Yumuşak radar',
 			'radar_snow' => 'Kar renkleri',
@@ -579,6 +582,7 @@ extension on TranslationsTrTr {
 			'radar_alert_disclaimer' => 'Yalnızca karar desteği — ulusal meteoroloji servisinin resmi uyarılarının yerine geçmez.',
 			'radar_lightning_attribution' => 'Şimşek: NOAA GOES-R GLM / EUMETSAT MTG LI',
 			'radar_data_sources' => 'LibreWXR veri kaynakları',
+			'radar_data_sources_note' => 'Bazı kompozitler CC-BY-SA — veri kaynaklarına bakın',
 			'radar_cell_dbz' => 'Maks. dBZ',
 			'radar_cell_speed' => 'Hareket',
 			'radar_lightning_energy' => 'Enerji',

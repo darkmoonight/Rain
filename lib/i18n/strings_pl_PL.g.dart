@@ -203,6 +203,7 @@ class TranslationsPlPl extends Translations with BaseTranslations<AppLocale, Tra
 	@override String get radar_lightning => 'Błyskawice';
 	@override String get radar_alerts => 'Alerty pogodowe';
 	@override String get radar_satellite => 'Satelita';
+	@override String get radar_coverage => 'Zasięg radaru';
 	@override String get radar_palette => 'Paleta radaru';
 	@override String get radar_smooth => 'Wygładzony radar';
 	@override String get radar_snow => 'Kolory śniegu';
@@ -216,6 +217,7 @@ class TranslationsPlPl extends Translations with BaseTranslations<AppLocale, Tra
 	@override String get radar_alert_disclaimer => 'Tylko wsparcie decyzji — nie zastępuje oficjalnych ostrzeżeń krajowej służby meteorologicznej.';
 	@override String get radar_lightning_attribution => 'Błyskawice: NOAA GOES-R GLM / EUMETSAT MTG LI';
 	@override String get radar_data_sources => 'Źródła danych LibreWXR';
+	@override String get radar_data_sources_note => 'Niektóre kompozyty CC-BY-SA — zobacz źródła danych';
 	@override String get radar_cell_dbz => 'Maks. dBZ';
 	@override String get radar_cell_speed => 'Ruch';
 	@override String get radar_lightning_energy => 'Energia';
@@ -566,6 +568,7 @@ extension on TranslationsPlPl {
 			'radar_lightning' => 'Błyskawice',
 			'radar_alerts' => 'Alerty pogodowe',
 			'radar_satellite' => 'Satelita',
+			'radar_coverage' => 'Zasięg radaru',
 			'radar_palette' => 'Paleta radaru',
 			'radar_smooth' => 'Wygładzony radar',
 			'radar_snow' => 'Kolory śniegu',
@@ -579,6 +582,7 @@ extension on TranslationsPlPl {
 			'radar_alert_disclaimer' => 'Tylko wsparcie decyzji — nie zastępuje oficjalnych ostrzeżeń krajowej służby meteorologicznej.',
 			'radar_lightning_attribution' => 'Błyskawice: NOAA GOES-R GLM / EUMETSAT MTG LI',
 			'radar_data_sources' => 'Źródła danych LibreWXR',
+			'radar_data_sources_note' => 'Niektóre kompozyty CC-BY-SA — zobacz źródła danych',
 			'radar_cell_dbz' => 'Maks. dBZ',
 			'radar_cell_speed' => 'Ruch',
 			'radar_lightning_energy' => 'Energia',

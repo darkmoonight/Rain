@@ -234,6 +234,10 @@ class _MapPageState extends ConsumerState<MapPage>
   Widget _buildMapTileLayer(CacheStore? cacheStore) =>
       buildRainMapTileLayer(cacheStore: cacheStore);
 
+  int get _radarTileSize => AppConstants.libreWxrTileSizeForDpr(
+    MediaQuery.devicePixelRatioOf(context),
+  );
+
   Widget? _buildRadarTileLayer(CacheStore? cacheStore) {
     final radar = ref.watch(radarOverlayProvider);
     final frame = radar.selectedFrame;
@@ -245,11 +249,14 @@ class _MapPageState extends ConsumerState<MapPage>
       frame: frame,
       cacheStore: cacheStore,
       colorSchemeId: radar.colorSchemeId,
+      tileSize: _radarTileSize,
       smooth: radar.smooth,
       snow: radar.snow,
       arrows: radar.showArrows ? style : null,
       cells: radar.showCells ? style : null,
-      lightning: radar.showLightning ? 'dots' : null,
+      lightning: radar.showLightning
+          ? AppConstants.libreWxrLightningTileStyle
+          : null,
     );
   }
 
@@ -263,6 +270,20 @@ class _MapPageState extends ConsumerState<MapPage>
       host: radar.host,
       frame: frame,
       cacheStore: cacheStore,
+      tileSize: _radarTileSize,
+    );
+  }
+
+  Widget? _buildCoverageTileLayer(CacheStore? cacheStore) {
+    final radar = ref.watch(radarOverlayProvider);
+    if (!radar.showCoverage) return null;
+    final host = radar.host.isEmpty
+        ? AppConstants.libreWxrDefaultTileHost
+        : radar.host;
+    return buildLibreWxrCoverageTileLayer(
+      host: host,
+      cacheStore: cacheStore,
+      tileSize: _radarTileSize,
     );
   }
 
@@ -411,9 +432,9 @@ class _MapPageState extends ConsumerState<MapPage>
   }
 
   Widget _buildMapFab({required double lat, required double lon}) {
-    final (:radarEnabled, :showScrubber) = ref.watch(
+    final (:stackActive, :showScrubber) = ref.watch(
       radarOverlayProvider.select(
-        (s) => (radarEnabled: s.enabled, showScrubber: s.showScrubber),
+        (s) => (stackActive: !s.stackIdle, showScrubber: s.showScrubber),
       ),
     );
     return AnimatedBuilder(
@@ -441,12 +462,12 @@ class _MapPageState extends ConsumerState<MapPage>
             FloatingActionButton(
               heroTag: null,
               tooltip: 'radar'.tr,
-              backgroundColor: radarEnabled
+              backgroundColor: stackActive
                   ? Theme.of(context).colorScheme.primaryContainer
                   : null,
               child: Icon(
                 IconsaxPlusLinear.radar_2,
-                color: radarEnabled
+                color: stackActive
                     ? Theme.of(context).colorScheme.onPrimaryContainer
                     : null,
               ),
@@ -651,6 +672,7 @@ class _MapPageState extends ConsumerState<MapPage>
           showLightning: s.showLightning,
           showAlerts: s.showAlerts,
           showCells: s.showCells,
+          showCoverage: s.showCoverage,
         ),
       ),
     );
@@ -659,7 +681,8 @@ class _MapPageState extends ConsumerState<MapPage>
         radarChrome.showSatellite ||
         radarChrome.showAlerts ||
         radarChrome.showLightning ||
-        radarChrome.showCells;
+        radarChrome.showCells ||
+        radarChrome.showCoverage;
 
     return Scaffold(
       body: FutureBuilder<({CacheStore map, CacheStore radar})>(
@@ -667,6 +690,7 @@ class _MapPageState extends ConsumerState<MapPage>
         builder: (context, snapshot) {
           final mapCache = snapshot.data?.map;
           final radarCache = snapshot.data?.radar;
+          final coverageLayer = _buildCoverageTileLayer(radarCache);
           final satelliteLayer = _buildSatelliteTileLayer(radarCache);
           final radarLayer = _buildRadarTileLayer(radarCache);
           final alertsLayer = _buildAlertsLayer();
@@ -708,6 +732,7 @@ class _MapPageState extends ConsumerState<MapPage>
                     isDark: Theme.of(context).brightness == Brightness.dark,
                     child: _buildMapTileLayer(mapCache),
                   ),
+                  ?coverageLayer,
                   ?satelliteLayer,
                   ?radarLayer,
                   ?alertsLayer,

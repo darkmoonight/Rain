@@ -203,6 +203,7 @@ class TranslationsOrIn extends Translations with BaseTranslations<AppLocale, Tra
 	@override String get radar_lightning => 'ବଜ୍ରପାତ';
 	@override String get radar_alerts => 'ପାଣିପାଗ ସତର୍କତା';
 	@override String get radar_satellite => 'ଉପଗ୍ରହ';
+	@override String get radar_coverage => 'ରାଡାର କଭରେଜ୍';
 	@override String get radar_palette => 'ରାଡାର ପ୍ୟାଲେଟ୍';
 	@override String get radar_smooth => 'ସ୍ମୁଥ୍ ରାଡାର';
 	@override String get radar_snow => 'ବରଫ ରଙ୍ଗ';
@@ -216,6 +217,7 @@ class TranslationsOrIn extends Translations with BaseTranslations<AppLocale, Tra
 	@override String get radar_alert_disclaimer => 'କେବଳ ନିଷ୍ପତ୍ତି ସହାୟତା — ଜାତୀୟ ପାଣିପାଗ ସେବାର ସରକାରୀ ସତର୍କତାର ବିକଳ୍ପ ନୁହେଁ।';
 	@override String get radar_lightning_attribution => 'ବଜ୍ରପାତ: NOAA GOES-R GLM / EUMETSAT MTG LI';
 	@override String get radar_data_sources => 'LibreWXR ତଥ୍ୟ ଉତ୍ସ';
+	@override String get radar_data_sources_note => 'କିଛି କମ୍ପୋଜିଟ୍ CC-BY-SA — ତଥ୍ୟ ଉତ୍ସ ଦେଖନ୍ତୁ';
 	@override String get radar_cell_dbz => 'ସର୍ବାଧିକ dBZ';
 	@override String get radar_cell_speed => 'ଗତି';
 	@override String get radar_lightning_energy => 'ଶକ୍ତି';
@@ -566,6 +568,7 @@ extension on TranslationsOrIn {
 			'radar_lightning' => 'ବଜ୍ରପାତ',
 			'radar_alerts' => 'ପାଣିପାଗ ସତର୍କତା',
 			'radar_satellite' => 'ଉପଗ୍ରହ',
+			'radar_coverage' => 'ରାଡାର କଭରେଜ୍',
 			'radar_palette' => 'ରାଡାର ପ୍ୟାଲେଟ୍',
 			'radar_smooth' => 'ସ୍ମୁଥ୍ ରାଡାର',
 			'radar_snow' => 'ବରଫ ରଙ୍ଗ',
@@ -579,6 +582,7 @@ extension on TranslationsOrIn {
 			'radar_alert_disclaimer' => 'କେବଳ ନିଷ୍ପତ୍ତି ସହାୟତା — ଜାତୀୟ ପାଣିପାଗ ସେବାର ସରକାରୀ ସତର୍କତାର ବିକଳ୍ପ ନୁହେଁ।',
 			'radar_lightning_attribution' => 'ବଜ୍ରପାତ: NOAA GOES-R GLM / EUMETSAT MTG LI',
 			'radar_data_sources' => 'LibreWXR ତଥ୍ୟ ଉତ୍ସ',
+			'radar_data_sources_note' => 'କିଛି କମ୍ପୋଜିଟ୍ CC-BY-SA — ତଥ୍ୟ ଉତ୍ସ ଦେଖନ୍ତୁ',
 			'radar_cell_dbz' => 'ସର୍ବାଧିକ dBZ',
 			'radar_cell_speed' => 'ଗତି',
 			'radar_lightning_energy' => 'ଶକ୍ତି',

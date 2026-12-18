@@ -203,6 +203,7 @@ class TranslationsHuHu extends Translations with BaseTranslations<AppLocale, Tra
 	@override String get radar_lightning => 'Villám';
 	@override String get radar_alerts => 'Időjárási figyelmeztetések';
 	@override String get radar_satellite => 'Műhold';
+	@override String get radar_coverage => 'Radar lefedettség';
 	@override String get radar_palette => 'Radarpaletta';
 	@override String get radar_smooth => 'Simított radar';
 	@override String get radar_snow => 'Hószínek';
@@ -216,6 +217,7 @@ class TranslationsHuHu extends Translations with BaseTranslations<AppLocale, Tra
 	@override String get radar_alert_disclaimer => 'Csak döntéstámogatás — nem helyettesíti a nemzeti meteorológiai szolgálat hivatalos figyelmeztetéseit.';
 	@override String get radar_lightning_attribution => 'Villám: NOAA GOES-R GLM / EUMETSAT MTG LI';
 	@override String get radar_data_sources => 'LibreWXR adatforrások';
+	@override String get radar_data_sources_note => 'Egyes kompozitok CC-BY-SA — lásd az adatforrásokat';
 	@override String get radar_cell_dbz => 'Max. dBZ';
 	@override String get radar_cell_speed => 'Mozgás';
 	@override String get radar_lightning_energy => 'Energia';
@@ -566,6 +568,7 @@ extension on TranslationsHuHu {
 			'radar_lightning' => 'Villám',
 			'radar_alerts' => 'Időjárási figyelmeztetések',
 			'radar_satellite' => 'Műhold',
+			'radar_coverage' => 'Radar lefedettség',
 			'radar_palette' => 'Radarpaletta',
 			'radar_smooth' => 'Simított radar',
 			'radar_snow' => 'Hószínek',
@@ -579,6 +582,7 @@ extension on TranslationsHuHu {
 			'radar_alert_disclaimer' => 'Csak döntéstámogatás — nem helyettesíti a nemzeti meteorológiai szolgálat hivatalos figyelmeztetéseit.',
 			'radar_lightning_attribution' => 'Villám: NOAA GOES-R GLM / EUMETSAT MTG LI',
 			'radar_data_sources' => 'LibreWXR adatforrások',
+			'radar_data_sources_note' => 'Egyes kompozitok CC-BY-SA — lásd az adatforrásokat',
 			'radar_cell_dbz' => 'Max. dBZ',
 			'radar_cell_speed' => 'Mozgás',
 			'radar_lightning_energy' => 'Energia',

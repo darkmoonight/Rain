@@ -203,6 +203,7 @@ class TranslationsRoRo extends Translations with BaseTranslations<AppLocale, Tra
 	@override String get radar_lightning => 'Fulgere';
 	@override String get radar_alerts => 'Alerte meteo';
 	@override String get radar_satellite => 'Satelit';
+	@override String get radar_coverage => 'Acoperire radar';
 	@override String get radar_palette => 'Paletă radar';
 	@override String get radar_smooth => 'Radar netezit';
 	@override String get radar_snow => 'Culori zăpadă';
@@ -216,6 +217,7 @@ class TranslationsRoRo extends Translations with BaseTranslations<AppLocale, Tra
 	@override String get radar_alert_disclaimer => 'Doar sprijin pentru decizie — nu înlocuiește alertele oficiale ale serviciului meteo național.';
 	@override String get radar_lightning_attribution => 'Fulgere: NOAA GOES-R GLM / EUMETSAT MTG LI';
 	@override String get radar_data_sources => 'Surse de date LibreWXR';
+	@override String get radar_data_sources_note => 'Unele composite CC-BY-SA — vezi sursele de date';
 	@override String get radar_cell_dbz => 'Max. dBZ';
 	@override String get radar_cell_speed => 'Mișcare';
 	@override String get radar_lightning_energy => 'Energie';
@@ -566,6 +568,7 @@ extension on TranslationsRoRo {
 			'radar_lightning' => 'Fulgere',
 			'radar_alerts' => 'Alerte meteo',
 			'radar_satellite' => 'Satelit',
+			'radar_coverage' => 'Acoperire radar',
 			'radar_palette' => 'Paletă radar',
 			'radar_smooth' => 'Radar netezit',
 			'radar_snow' => 'Culori zăpadă',
@@ -579,6 +582,7 @@ extension on TranslationsRoRo {
 			'radar_alert_disclaimer' => 'Doar sprijin pentru decizie — nu înlocuiește alertele oficiale ale serviciului meteo național.',
 			'radar_lightning_attribution' => 'Fulgere: NOAA GOES-R GLM / EUMETSAT MTG LI',
 			'radar_data_sources' => 'Surse de date LibreWXR',
+			'radar_data_sources_note' => 'Unele composite CC-BY-SA — vezi sursele de date',
 			'radar_cell_dbz' => 'Max. dBZ',
 			'radar_cell_speed' => 'Mișcare',
 			'radar_lightning_energy' => 'Energie',

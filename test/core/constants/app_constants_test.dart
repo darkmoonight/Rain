@@ -24,5 +24,12 @@ void main() {
       expect(AppConstants.defaultNotificationTimeStart, '08:00');
       expect(AppConstants.defaultNotificationTimeEnd, '20:00');
     });
+
+    test('LibreWXR tile size follows device pixel ratio', () {
+      expect(AppConstants.libreWxrTileSizeForDpr(1), 256);
+      expect(AppConstants.libreWxrTileSizeForDpr(1.5), 256);
+      expect(AppConstants.libreWxrTileSizeForDpr(2), 512);
+      expect(AppConstants.libreWxrTileSizeForDpr(3), 512);
+    });
   });
 }

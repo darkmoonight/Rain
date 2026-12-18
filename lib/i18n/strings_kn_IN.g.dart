@@ -203,6 +203,7 @@ class TranslationsKnIn extends Translations with BaseTranslations<AppLocale, Tra
 	@override String get radar_lightning => 'ಮಿಂಚು';
 	@override String get radar_alerts => 'ಹವಾಮಾನ ಎಚ್ಚರಿಕೆಗಳು';
 	@override String get radar_satellite => 'ಉಪಗ್ರಹ';
+	@override String get radar_coverage => 'ರಾಡಾರ್ ಕವರೇಜ್';
 	@override String get radar_palette => 'ರಾಡಾರ್ ಪ್ಯಾಲೆಟ್';
 	@override String get radar_smooth => 'ಸ್ಮೂತ್ ರಾಡಾರ್';
 	@override String get radar_snow => 'ಹಿಮ ಬಣ್ಣಗಳು';
@@ -216,6 +217,7 @@ class TranslationsKnIn extends Translations with BaseTranslations<AppLocale, Tra
 	@override String get radar_alert_disclaimer => 'ಕೇವಲ ನಿರ್ಧಾರ ಬೆಂಬಲ — ರಾಷ್ಟ್ರೀಯ ಹವಾಮಾನ ಸೇವೆಯ ಅಧಿಕೃತ ಎಚ್ಚರಿಕೆಗಳಿಗೆ ಬದಲಿಯಲ್ಲ.';
 	@override String get radar_lightning_attribution => 'ಮಿಂಚು: NOAA GOES-R GLM / EUMETSAT MTG LI';
 	@override String get radar_data_sources => 'LibreWXR ಡೇಟಾ ಮೂಲಗಳು';
+	@override String get radar_data_sources_note => 'ಕೆಲವು ಕಾಂಪೋಸಿಟ್‌ಗಳು CC-BY-SA — ಡೇಟಾ ಮೂಲಗಳನ್ನು ನೋಡಿ';
 	@override String get radar_cell_dbz => 'ಗರಿಷ್ಠ dBZ';
 	@override String get radar_cell_speed => 'ಚಲನೆ';
 	@override String get radar_lightning_energy => 'ಶಕ್ತಿ';
@@ -566,6 +568,7 @@ extension on TranslationsKnIn {
 			'radar_lightning' => 'ಮಿಂಚು',
 			'radar_alerts' => 'ಹವಾಮಾನ ಎಚ್ಚರಿಕೆಗಳು',
 			'radar_satellite' => 'ಉಪಗ್ರಹ',
+			'radar_coverage' => 'ರಾಡಾರ್ ಕವರೇಜ್',
 			'radar_palette' => 'ರಾಡಾರ್ ಪ್ಯಾಲೆಟ್',
 			'radar_smooth' => 'ಸ್ಮೂತ್ ರಾಡಾರ್',
 			'radar_snow' => 'ಹಿಮ ಬಣ್ಣಗಳು',
@@ -579,6 +582,7 @@ extension on TranslationsKnIn {
 			'radar_alert_disclaimer' => 'ಕೇವಲ ನಿರ್ಧಾರ ಬೆಂಬಲ — ರಾಷ್ಟ್ರೀಯ ಹವಾಮಾನ ಸೇವೆಯ ಅಧಿಕೃತ ಎಚ್ಚರಿಕೆಗಳಿಗೆ ಬದಲಿಯಲ್ಲ.',
 			'radar_lightning_attribution' => 'ಮಿಂಚು: NOAA GOES-R GLM / EUMETSAT MTG LI',
 			'radar_data_sources' => 'LibreWXR ಡೇಟಾ ಮೂಲಗಳು',
+			'radar_data_sources_note' => 'ಕೆಲವು ಕಾಂಪೋಸಿಟ್‌ಗಳು CC-BY-SA — ಡೇಟಾ ಮೂಲಗಳನ್ನು ನೋಡಿ',
 			'radar_cell_dbz' => 'ಗರಿಷ್ಠ dBZ',
 			'radar_cell_speed' => 'ಚಲನೆ',
 			'radar_lightning_energy' => 'ಶಕ್ತಿ',

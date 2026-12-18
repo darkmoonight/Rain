@@ -11,18 +11,35 @@ import 'package:rain/data/datasources/librewxr_ws_client.dart';
 import 'package:rain/data/models/librewxr_weather_maps.dart';
 import 'package:rain/features/map/application/radar_overlay_state.dart';
 
-/// Controls LibreWXR radar overlay enablement, timeline, layers, and refresh.
+/// Tracks in-flight bbox GeoJSON requests so newer calls supersede older ones.
+class _BboxRequestGate {
+  CancelToken? token;
+  int requestId = 0;
+
+  (CancelToken, int) begin() {
+    token?.cancel('superseded');
+    final next = CancelToken();
+    token = next;
+    return (next, ++requestId);
+  }
+
+  void cancel(String reason) {
+    token?.cancel(reason);
+    token = null;
+  }
+
+  bool isCurrent(int id) => id == requestId;
+}
+
+/// LibreWXR map overlay: catalog, timeline, layers, and live refresh.
 class RadarOverlayNotifier extends Notifier<RadarOverlayState> {
   Timer? _refreshTimer;
   Timer? _autoplayTimer;
   Timer? _viewportDebounce;
   LibreWxrAlertsBbox? _lastViewportBbox;
-  CancelToken? _alertsCancelToken;
-  CancelToken? _lightningCancelToken;
-  CancelToken? _cellsCancelToken;
-  int _alertsRequestId = 0;
-  int _lightningRequestId = 0;
-  int _cellsRequestId = 0;
+  final _alertsGate = _BboxRequestGate();
+  final _lightningGate = _BboxRequestGate();
+  final _cellsGate = _BboxRequestGate();
   LibreWxrWsClient? _ws;
   bool _wsConnected = false;
 
@@ -32,15 +49,12 @@ class RadarOverlayNotifier extends Notifier<RadarOverlayState> {
       _refreshTimer?.cancel();
       _autoplayTimer?.cancel();
       _viewportDebounce?.cancel();
-      _alertsCancelToken?.cancel('disposed');
-      _lightningCancelToken?.cancel('disposed');
-      _cellsCancelToken?.cancel('disposed');
+      _cancelBboxRequests('disposed');
       _ws?.dispose();
       _ws = null;
     });
 
-    // Cold start: never auto-enable the stack. Style prefs restore immediately;
-    // overlay prefs apply when the user turns radar on (see [setEnabled]).
+    // Cold start keeps the stack off; style prefs apply immediately.
     final settings = ref.read(settingsProvider);
     final colorId = settings.radarColorSchemeId <= 0
         ? AppConstants.libreWxrRadarColorSchemeId
@@ -54,6 +68,12 @@ class RadarOverlayNotifier extends Notifier<RadarOverlayState> {
 
   LibreWxrRemoteDatasource get _remote =>
       ref.read(libreWxrRemoteDatasourceProvider);
+
+  void _cancelBboxRequests(String reason) {
+    _alertsGate.cancel(reason);
+    _lightningGate.cancel(reason);
+    _cellsGate.cancel(reason);
+  }
 
   Future<void> _persistPrefs({required bool includeOverlays}) async {
     if (!ref.mounted) return;
@@ -75,6 +95,9 @@ class RadarOverlayNotifier extends Notifier<RadarOverlayState> {
             radarSatellite: includeOverlays
                 ? current.showSatellite
                 : s.radarSatellite,
+            radarCoverage: includeOverlays
+                ? current.showCoverage
+                : s.radarCoverage,
             radarAutoplay: includeOverlays ? current.autoplay : s.radarAutoplay,
           ),
         );
@@ -88,6 +111,7 @@ class RadarOverlayNotifier extends Notifier<RadarOverlayState> {
     }
   }
 
+  /// Enables radar tiles (and restores saved overlays when starting from idle).
   Future<void> setEnabled(bool enabled) async {
     if (!enabled) {
       _stopAutoplay();
@@ -105,6 +129,7 @@ class RadarOverlayNotifier extends Notifier<RadarOverlayState> {
       showLightning: wasIdle ? prefs.radarLightning : state.showLightning,
       showAlerts: wasIdle ? prefs.radarAlerts : state.showAlerts,
       showSatellite: wasIdle ? prefs.radarSatellite : state.showSatellite,
+      showCoverage: wasIdle ? prefs.radarCoverage : state.showCoverage,
       clearError: true,
     );
     await _persistPrefs(includeOverlays: true);
@@ -115,7 +140,35 @@ class RadarOverlayNotifier extends Notifier<RadarOverlayState> {
     }
   }
 
-  Future<void> toggle() => setEnabled(!state.enabled);
+  /// Clears the whole stack after persisting overlay prefs.
+  Future<void> shutdownStack() async {
+    if (state.stackIdle) return;
+    _stopAutoplay();
+    await _persistPrefs(includeOverlays: true);
+    _cancelBboxRequests('stack disabled');
+    state = state.copyWith(
+      enabled: false,
+      autoplay: false,
+      showArrows: false,
+      showCells: false,
+      showLightning: false,
+      showAlerts: false,
+      showSatellite: false,
+      showCoverage: false,
+      alertsLoading: false,
+      clearError: true,
+      clearAlerts: true,
+      clearLightning: true,
+      clearStormCells: true,
+    );
+    _syncLiveUpdates();
+  }
+
+  /// Map FAB: shutdown when active, otherwise enable radar + saved overlays.
+  Future<void> toggle() {
+    if (!state.stackIdle) return shutdownStack();
+    return setEnabled(true);
+  }
 
   void selectFrame(int index) {
     if (state.usesSatelliteTimeline) {
@@ -180,8 +233,7 @@ class RadarOverlayNotifier extends Notifier<RadarOverlayState> {
 
   void setShowAlerts(bool value) {
     if (!value) {
-      _alertsCancelToken?.cancel('alerts disabled');
-      _alertsCancelToken = null;
+      _alertsGate.cancel('alerts disabled');
     }
     state = state.copyWith(
       showAlerts: value,
@@ -209,6 +261,11 @@ class RadarOverlayNotifier extends Notifier<RadarOverlayState> {
       if (state.host.isEmpty) await refresh(force: true);
     }
     _syncLiveUpdates();
+  }
+
+  void setShowCoverage(bool value) {
+    state = state.copyWith(showCoverage: value);
+    unawaited(_persistPrefs(includeOverlays: true));
   }
 
   void setAutoplay(bool playing) {
@@ -304,7 +361,7 @@ class RadarOverlayNotifier extends Notifier<RadarOverlayState> {
     _scheduleViewportFetches();
   }
 
-  /// Debounced reload of alerts / lightning / storm-cells for the viewport.
+  /// Debounced viewport reload for alerts, lightning, and storm cells.
   void scheduleViewportRefresh({
     required double west,
     required double south,
@@ -327,12 +384,29 @@ class RadarOverlayNotifier extends Notifier<RadarOverlayState> {
     if (state.showCells) unawaited(refreshStormCells(bbox: bbox));
   }
 
+  Future<T?> _runBboxFetch<T>({
+    required bool enabled,
+    required _BboxRequestGate gate,
+    required Future<T> Function(CancelToken token) fetch,
+    required String logTag,
+  }) async {
+    if (!enabled) return null;
+    final (token, requestId) = gate.begin();
+    try {
+      final result = await fetch(token);
+      if (!gate.isCurrent(requestId)) return null;
+      return result;
+    } catch (e, st) {
+      if (!gate.isCurrent(requestId)) return null;
+      if (e is DioException && CancelToken.isCancel(e)) return null;
+      debugLogError(logTag, e, st);
+      return null;
+    }
+  }
+
   Future<void> refreshAlerts({required LibreWxrAlertsBbox bbox}) async {
     if (!state.showAlerts) return;
-    _alertsCancelToken?.cancel('superseded');
-    final cancelToken = CancelToken();
-    _alertsCancelToken = cancelToken;
-    final requestId = ++_alertsRequestId;
+    final (token, requestId) = _alertsGate.begin();
     state = state.copyWith(alertsLoading: true);
     try {
       final alerts = await _remote.fetchAlerts(
@@ -340,12 +414,12 @@ class RadarOverlayNotifier extends Notifier<RadarOverlayState> {
         south: bbox.south,
         east: bbox.east,
         north: bbox.north,
-        cancelToken: cancelToken,
+        cancelToken: token,
       );
-      if (requestId != _alertsRequestId || !state.showAlerts) return;
+      if (!_alertsGate.isCurrent(requestId) || !state.showAlerts) return;
       state = state.copyWith(alerts: alerts, alertsLoading: false);
     } catch (e, st) {
-      if (requestId != _alertsRequestId) return;
+      if (!_alertsGate.isCurrent(requestId)) return;
       if (e is DioException && CancelToken.isCancel(e)) return;
       debugLogError('RadarOverlayNotifier.refreshAlerts', e, st);
       if (state.showAlerts) {
@@ -355,49 +429,37 @@ class RadarOverlayNotifier extends Notifier<RadarOverlayState> {
   }
 
   Future<void> refreshLightning({required LibreWxrAlertsBbox bbox}) async {
-    if (!state.showLightning) return;
-    _lightningCancelToken?.cancel('superseded');
-    final cancelToken = CancelToken();
-    _lightningCancelToken = cancelToken;
-    final requestId = ++_lightningRequestId;
-    try {
-      final strikes = await _remote.fetchLightning(
+    final strikes = await _runBboxFetch<List<LibreWxrLightningStrike>>(
+      enabled: state.showLightning,
+      gate: _lightningGate,
+      logTag: 'RadarOverlayNotifier.refreshLightning',
+      fetch: (token) => _remote.fetchLightning(
         west: bbox.west,
         south: bbox.south,
         east: bbox.east,
         north: bbox.north,
-        cancelToken: cancelToken,
-      );
-      if (requestId != _lightningRequestId || !state.showLightning) return;
-      state = state.copyWith(lightning: strikes);
-    } catch (e, st) {
-      if (requestId != _lightningRequestId) return;
-      if (e is DioException && CancelToken.isCancel(e)) return;
-      debugLogError('RadarOverlayNotifier.refreshLightning', e, st);
-    }
+        cancelToken: token,
+      ),
+    );
+    if (strikes == null || !state.showLightning) return;
+    state = state.copyWith(lightning: strikes);
   }
 
   Future<void> refreshStormCells({required LibreWxrAlertsBbox bbox}) async {
-    if (!state.showCells) return;
-    _cellsCancelToken?.cancel('superseded');
-    final cancelToken = CancelToken();
-    _cellsCancelToken = cancelToken;
-    final requestId = ++_cellsRequestId;
-    try {
-      final cells = await _remote.fetchStormCells(
+    final cells = await _runBboxFetch<List<LibreWxrStormCell>>(
+      enabled: state.showCells,
+      gate: _cellsGate,
+      logTag: 'RadarOverlayNotifier.refreshStormCells',
+      fetch: (token) => _remote.fetchStormCells(
         west: bbox.west,
         south: bbox.south,
         east: bbox.east,
         north: bbox.north,
-        cancelToken: cancelToken,
-      );
-      if (requestId != _cellsRequestId || !state.showCells) return;
-      state = state.copyWith(stormCells: cells);
-    } catch (e, st) {
-      if (requestId != _cellsRequestId) return;
-      if (e is DioException && CancelToken.isCancel(e)) return;
-      debugLogError('RadarOverlayNotifier.refreshStormCells', e, st);
-    }
+        cancelToken: token,
+      ),
+    );
+    if (cells == null || !state.showCells) return;
+    state = state.copyWith(stormCells: cells);
   }
 
   void _ensureLiveUpdates() {

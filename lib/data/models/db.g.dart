@@ -122,99 +122,104 @@ const SettingsSchema = CollectionSchema(
       name: r'radarColorSchemeId',
       type: IsarType.long,
     ),
-    r'radarEnabled': PropertySchema(
+    r'radarCoverage': PropertySchema(
       id: 25,
+      name: r'radarCoverage',
+      type: IsarType.bool,
+    ),
+    r'radarEnabled': PropertySchema(
+      id: 26,
       name: r'radarEnabled',
       type: IsarType.bool,
     ),
     r'radarLightning': PropertySchema(
-      id: 26,
+      id: 27,
       name: r'radarLightning',
       type: IsarType.bool,
     ),
     r'radarSatellite': PropertySchema(
-      id: 27,
+      id: 28,
       name: r'radarSatellite',
       type: IsarType.bool,
     ),
     r'radarSmooth': PropertySchema(
-      id: 28,
+      id: 29,
       name: r'radarSmooth',
       type: IsarType.bool,
     ),
     r'radarSnow': PropertySchema(
-      id: 29,
+      id: 30,
       name: r'radarSnow',
       type: IsarType.bool,
     ),
     r'roundDegree': PropertySchema(
-      id: 30,
+      id: 31,
       name: r'roundDegree',
       type: IsarType.bool,
     ),
-    r'theme': PropertySchema(id: 31, name: r'theme', type: IsarType.string),
-    r'timeEnd': PropertySchema(id: 32, name: r'timeEnd', type: IsarType.string),
+    r'theme': PropertySchema(id: 32, name: r'theme', type: IsarType.string),
+    r'timeEnd': PropertySchema(id: 33, name: r'timeEnd', type: IsarType.string),
     r'timeRange': PropertySchema(
-      id: 33,
+      id: 34,
       name: r'timeRange',
       type: IsarType.long,
     ),
     r'timeStart': PropertySchema(
-      id: 34,
+      id: 35,
       name: r'timeStart',
       type: IsarType.string,
     ),
     r'timeformat': PropertySchema(
-      id: 35,
+      id: 36,
       name: r'timeformat',
       type: IsarType.string,
     ),
     r'weatherCacheVersion': PropertySchema(
-      id: 36,
+      id: 37,
       name: r'weatherCacheVersion',
       type: IsarType.long,
     ),
     r'weatherIconTheme': PropertySchema(
-      id: 37,
+      id: 38,
       name: r'weatherIconTheme',
       type: IsarType.string,
     ),
     r'widgetBackgroundColor': PropertySchema(
-      id: 38,
+      id: 39,
       name: r'widgetBackgroundColor',
       type: IsarType.string,
     ),
     r'widgetBackgroundColorDark': PropertySchema(
-      id: 39,
+      id: 40,
       name: r'widgetBackgroundColorDark',
       type: IsarType.string,
     ),
     r'widgetBackgroundColorLight': PropertySchema(
-      id: 40,
+      id: 41,
       name: r'widgetBackgroundColorLight',
       type: IsarType.string,
     ),
     r'widgetPlaceId': PropertySchema(
-      id: 41,
+      id: 42,
       name: r'widgetPlaceId',
       type: IsarType.long,
     ),
     r'widgetTextColor': PropertySchema(
-      id: 42,
+      id: 43,
       name: r'widgetTextColor',
       type: IsarType.string,
     ),
     r'widgetTextColorDark': PropertySchema(
-      id: 43,
+      id: 44,
       name: r'widgetTextColorDark',
       type: IsarType.string,
     ),
     r'widgetTextColorLight': PropertySchema(
-      id: 44,
+      id: 45,
       name: r'widgetTextColorLight',
       type: IsarType.string,
     ),
-    r'wind': PropertySchema(id: 45, name: r'wind', type: IsarType.string),
+    r'wind': PropertySchema(id: 46, name: r'wind', type: IsarType.string),
   },
 
   estimateSize: _settingsEstimateSize,
@@ -341,27 +346,28 @@ void _settingsSerialize(
   writer.writeBool(offsets[22], object.radarAutoplay);
   writer.writeBool(offsets[23], object.radarCells);
   writer.writeLong(offsets[24], object.radarColorSchemeId);
-  writer.writeBool(offsets[25], object.radarEnabled);
-  writer.writeBool(offsets[26], object.radarLightning);
-  writer.writeBool(offsets[27], object.radarSatellite);
-  writer.writeBool(offsets[28], object.radarSmooth);
-  writer.writeBool(offsets[29], object.radarSnow);
-  writer.writeBool(offsets[30], object.roundDegree);
-  writer.writeString(offsets[31], object.theme);
-  writer.writeString(offsets[32], object.timeEnd);
-  writer.writeLong(offsets[33], object.timeRange);
-  writer.writeString(offsets[34], object.timeStart);
-  writer.writeString(offsets[35], object.timeformat);
-  writer.writeLong(offsets[36], object.weatherCacheVersion);
-  writer.writeString(offsets[37], object.weatherIconTheme);
-  writer.writeString(offsets[38], object.widgetBackgroundColor);
-  writer.writeString(offsets[39], object.widgetBackgroundColorDark);
-  writer.writeString(offsets[40], object.widgetBackgroundColorLight);
-  writer.writeLong(offsets[41], object.widgetPlaceId);
-  writer.writeString(offsets[42], object.widgetTextColor);
-  writer.writeString(offsets[43], object.widgetTextColorDark);
-  writer.writeString(offsets[44], object.widgetTextColorLight);
-  writer.writeString(offsets[45], object.wind);
+  writer.writeBool(offsets[25], object.radarCoverage);
+  writer.writeBool(offsets[26], object.radarEnabled);
+  writer.writeBool(offsets[27], object.radarLightning);
+  writer.writeBool(offsets[28], object.radarSatellite);
+  writer.writeBool(offsets[29], object.radarSmooth);
+  writer.writeBool(offsets[30], object.radarSnow);
+  writer.writeBool(offsets[31], object.roundDegree);
+  writer.writeString(offsets[32], object.theme);
+  writer.writeString(offsets[33], object.timeEnd);
+  writer.writeLong(offsets[34], object.timeRange);
+  writer.writeString(offsets[35], object.timeStart);
+  writer.writeString(offsets[36], object.timeformat);
+  writer.writeLong(offsets[37], object.weatherCacheVersion);
+  writer.writeString(offsets[38], object.weatherIconTheme);
+  writer.writeString(offsets[39], object.widgetBackgroundColor);
+  writer.writeString(offsets[40], object.widgetBackgroundColorDark);
+  writer.writeString(offsets[41], object.widgetBackgroundColorLight);
+  writer.writeLong(offsets[42], object.widgetPlaceId);
+  writer.writeString(offsets[43], object.widgetTextColor);
+  writer.writeString(offsets[44], object.widgetTextColorDark);
+  writer.writeString(offsets[45], object.widgetTextColorLight);
+  writer.writeString(offsets[46], object.wind);
 }
 
 Settings _settingsDeserialize(
@@ -397,27 +403,28 @@ Settings _settingsDeserialize(
   object.radarAutoplay = reader.readBool(offsets[22]);
   object.radarCells = reader.readBool(offsets[23]);
   object.radarColorSchemeId = reader.readLong(offsets[24]);
-  object.radarEnabled = reader.readBool(offsets[25]);
-  object.radarLightning = reader.readBool(offsets[26]);
-  object.radarSatellite = reader.readBool(offsets[27]);
-  object.radarSmooth = reader.readBool(offsets[28]);
-  object.radarSnow = reader.readBool(offsets[29]);
-  object.roundDegree = reader.readBool(offsets[30]);
-  object.theme = reader.readStringOrNull(offsets[31]);
-  object.timeEnd = reader.readStringOrNull(offsets[32]);
-  object.timeRange = reader.readLongOrNull(offsets[33]);
-  object.timeStart = reader.readStringOrNull(offsets[34]);
-  object.timeformat = reader.readString(offsets[35]);
-  object.weatherCacheVersion = reader.readLong(offsets[36]);
-  object.weatherIconTheme = reader.readString(offsets[37]);
-  object.widgetBackgroundColor = reader.readStringOrNull(offsets[38]);
-  object.widgetBackgroundColorDark = reader.readStringOrNull(offsets[39]);
-  object.widgetBackgroundColorLight = reader.readStringOrNull(offsets[40]);
-  object.widgetPlaceId = reader.readLongOrNull(offsets[41]);
-  object.widgetTextColor = reader.readStringOrNull(offsets[42]);
-  object.widgetTextColorDark = reader.readStringOrNull(offsets[43]);
-  object.widgetTextColorLight = reader.readStringOrNull(offsets[44]);
-  object.wind = reader.readString(offsets[45]);
+  object.radarCoverage = reader.readBool(offsets[25]);
+  object.radarEnabled = reader.readBool(offsets[26]);
+  object.radarLightning = reader.readBool(offsets[27]);
+  object.radarSatellite = reader.readBool(offsets[28]);
+  object.radarSmooth = reader.readBool(offsets[29]);
+  object.radarSnow = reader.readBool(offsets[30]);
+  object.roundDegree = reader.readBool(offsets[31]);
+  object.theme = reader.readStringOrNull(offsets[32]);
+  object.timeEnd = reader.readStringOrNull(offsets[33]);
+  object.timeRange = reader.readLongOrNull(offsets[34]);
+  object.timeStart = reader.readStringOrNull(offsets[35]);
+  object.timeformat = reader.readString(offsets[36]);
+  object.weatherCacheVersion = reader.readLong(offsets[37]);
+  object.weatherIconTheme = reader.readString(offsets[38]);
+  object.widgetBackgroundColor = reader.readStringOrNull(offsets[39]);
+  object.widgetBackgroundColorDark = reader.readStringOrNull(offsets[40]);
+  object.widgetBackgroundColorLight = reader.readStringOrNull(offsets[41]);
+  object.widgetPlaceId = reader.readLongOrNull(offsets[42]);
+  object.widgetTextColor = reader.readStringOrNull(offsets[43]);
+  object.widgetTextColorDark = reader.readStringOrNull(offsets[44]);
+  object.widgetTextColorLight = reader.readStringOrNull(offsets[45]);
+  object.wind = reader.readString(offsets[46]);
   return object;
 }
 
@@ -491,34 +498,36 @@ P _settingsDeserializeProp<P>(
     case 30:
       return (reader.readBool(offset)) as P;
     case 31:
-      return (reader.readStringOrNull(offset)) as P;
+      return (reader.readBool(offset)) as P;
     case 32:
       return (reader.readStringOrNull(offset)) as P;
     case 33:
-      return (reader.readLongOrNull(offset)) as P;
+      return (reader.readStringOrNull(offset)) as P;
     case 34:
-      return (reader.readStringOrNull(offset)) as P;
+      return (reader.readLongOrNull(offset)) as P;
     case 35:
-      return (reader.readString(offset)) as P;
-    case 36:
-      return (reader.readLong(offset)) as P;
-    case 37:
-      return (reader.readString(offset)) as P;
-    case 38:
       return (reader.readStringOrNull(offset)) as P;
+    case 36:
+      return (reader.readString(offset)) as P;
+    case 37:
+      return (reader.readLong(offset)) as P;
+    case 38:
+      return (reader.readString(offset)) as P;
     case 39:
       return (reader.readStringOrNull(offset)) as P;
     case 40:
       return (reader.readStringOrNull(offset)) as P;
     case 41:
-      return (reader.readLongOrNull(offset)) as P;
-    case 42:
       return (reader.readStringOrNull(offset)) as P;
+    case 42:
+      return (reader.readLongOrNull(offset)) as P;
     case 43:
       return (reader.readStringOrNull(offset)) as P;
     case 44:
       return (reader.readStringOrNull(offset)) as P;
     case 45:
+      return (reader.readStringOrNull(offset)) as P;
+    case 46:
       return (reader.readString(offset)) as P;
     default:
       throw IsarError('Unknown property with id $propertyId');
@@ -2096,6 +2105,16 @@ extension SettingsQueryFilter
           upper: upper,
           includeUpper: includeUpper,
         ),
+      );
+    });
+  }
+
+  QueryBuilder<Settings, Settings, QAfterFilterCondition> radarCoverageEqualTo(
+    bool value,
+  ) {
+    return QueryBuilder.apply(this, (query) {
+      return query.addFilterCondition(
+        FilterCondition.equalTo(property: r'radarCoverage', value: value),
       );
     });
   }
@@ -4599,6 +4618,18 @@ extension SettingsQuerySortBy on QueryBuilder<Settings, Settings, QSortBy> {
     });
   }
 
+  QueryBuilder<Settings, Settings, QAfterSortBy> sortByRadarCoverage() {
+    return QueryBuilder.apply(this, (query) {
+      return query.addSortBy(r'radarCoverage', Sort.asc);
+    });
+  }
+
+  QueryBuilder<Settings, Settings, QAfterSortBy> sortByRadarCoverageDesc() {
+    return QueryBuilder.apply(this, (query) {
+      return query.addSortBy(r'radarCoverage', Sort.desc);
+    });
+  }
+
   QueryBuilder<Settings, Settings, QAfterSortBy> sortByRadarEnabled() {
     return QueryBuilder.apply(this, (query) {
       return query.addSortBy(r'radarEnabled', Sort.asc);
@@ -5181,6 +5212,18 @@ extension SettingsQuerySortThenBy
     });
   }
 
+  QueryBuilder<Settings, Settings, QAfterSortBy> thenByRadarCoverage() {
+    return QueryBuilder.apply(this, (query) {
+      return query.addSortBy(r'radarCoverage', Sort.asc);
+    });
+  }
+
+  QueryBuilder<Settings, Settings, QAfterSortBy> thenByRadarCoverageDesc() {
+    return QueryBuilder.apply(this, (query) {
+      return query.addSortBy(r'radarCoverage', Sort.desc);
+    });
+  }
+
   QueryBuilder<Settings, Settings, QAfterSortBy> thenByRadarEnabled() {
     return QueryBuilder.apply(this, (query) {
       return query.addSortBy(r'radarEnabled', Sort.asc);
@@ -5611,6 +5654,12 @@ extension SettingsQueryWhereDistinct
     });
   }
 
+  QueryBuilder<Settings, Settings, QDistinct> distinctByRadarCoverage() {
+    return QueryBuilder.apply(this, (query) {
+      return query.addDistinctBy(r'radarCoverage');
+    });
+  }
+
   QueryBuilder<Settings, Settings, QDistinct> distinctByRadarEnabled() {
     return QueryBuilder.apply(this, (query) {
       return query.addDistinctBy(r'radarEnabled');
@@ -5939,6 +5988,12 @@ extension SettingsQueryProperty
   QueryBuilder<Settings, int, QQueryOperations> radarColorSchemeIdProperty() {
     return QueryBuilder.apply(this, (query) {
       return query.addPropertyName(r'radarColorSchemeId');
+    });
+  }
+
+  QueryBuilder<Settings, bool, QQueryOperations> radarCoverageProperty() {
+    return QueryBuilder.apply(this, (query) {
+      return query.addPropertyName(r'radarCoverage');
     });
   }
 

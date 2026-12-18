@@ -9,7 +9,7 @@ import 'package:rain/core/utils/url_launcher_util.dart';
 import 'package:rain/features/map/application/radar_overlay_notifier.dart';
 import 'package:rain/i18n/tr.dart';
 
-/// Bottom sheet for LibreWXR layer toggles and radar style options.
+/// LibreWXR layers and style bottom sheet.
 class RadarLayersSheet extends ConsumerWidget {
   const RadarLayersSheet({super.key});
 
@@ -85,6 +85,16 @@ class RadarLayersSheet extends ConsumerWidget {
               enable: v,
               persistCold: () => _persistColdOverlay(ref, satellite: v),
               activate: () => unawaited(notifier.setShowSatellite(v)),
+            ),
+          ),
+          (
+            titleKey: 'radarCoverage',
+            value: idle ? settings.radarCoverage : radar.showCoverage,
+            onChanged: (v) => _onOverlay(
+              idle: idle,
+              enable: v,
+              persistCold: () => _persistColdOverlay(ref, coverage: v),
+              activate: () => notifier.setShowCoverage(v),
             ),
           ),
         ];
@@ -178,6 +188,13 @@ class RadarLayersSheet extends ConsumerWidget {
                   child: Text('radarDataSources'.tr),
                 ),
               ),
+              Text(
+                'radarDataSourcesNote'.tr,
+                style: theme.textTheme.bodySmall?.copyWith(
+                  color: scheme.onSurfaceVariant,
+                  height: 1.3,
+                ),
+              ),
             ],
           ),
         ),
@@ -210,6 +227,7 @@ Future<void> _persistColdOverlay(
   bool? lightning,
   bool? alerts,
   bool? satellite,
+  bool? coverage,
 }) {
   return ref
       .read(settingsProvider.notifier)
@@ -221,6 +239,7 @@ Future<void> _persistColdOverlay(
           radarLightning: lightning ?? s.radarLightning,
           radarAlerts: alerts ?? s.radarAlerts,
           radarSatellite: satellite ?? s.radarSatellite,
+          radarCoverage: coverage ?? s.radarCoverage,
         ),
       );
 }

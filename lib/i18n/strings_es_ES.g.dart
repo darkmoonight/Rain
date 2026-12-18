@@ -203,6 +203,7 @@ class TranslationsEsEs extends Translations with BaseTranslations<AppLocale, Tra
 	@override String get radar_lightning => 'Rayos';
 	@override String get radar_alerts => 'Alertas meteorológicas';
 	@override String get radar_satellite => 'Satélite';
+	@override String get radar_coverage => 'Cobertura del radar';
 	@override String get radar_palette => 'Paleta del radar';
 	@override String get radar_smooth => 'Radar suavizado';
 	@override String get radar_snow => 'Colores de nieve';
@@ -216,6 +217,7 @@ class TranslationsEsEs extends Translations with BaseTranslations<AppLocale, Tra
 	@override String get radar_alert_disclaimer => 'Solo apoyo a la decisión: no sustituye las alertas oficiales de su servicio meteorológico nacional.';
 	@override String get radar_lightning_attribution => 'Rayos: NOAA GOES-R GLM / EUMETSAT MTG LI';
 	@override String get radar_data_sources => 'Fuentes de datos LibreWXR';
+	@override String get radar_data_sources_note => 'Algunos compuestos CC-BY-SA — ver fuentes de datos';
 	@override String get radar_cell_dbz => 'Máx. dBZ';
 	@override String get radar_cell_speed => 'Movimiento';
 	@override String get radar_lightning_energy => 'Energía';
@@ -566,6 +568,7 @@ extension on TranslationsEsEs {
 			'radar_lightning' => 'Rayos',
 			'radar_alerts' => 'Alertas meteorológicas',
 			'radar_satellite' => 'Satélite',
+			'radar_coverage' => 'Cobertura del radar',
 			'radar_palette' => 'Paleta del radar',
 			'radar_smooth' => 'Radar suavizado',
 			'radar_snow' => 'Colores de nieve',
@@ -579,6 +582,7 @@ extension on TranslationsEsEs {
 			'radar_alert_disclaimer' => 'Solo apoyo a la decisión: no sustituye las alertas oficiales de su servicio meteorológico nacional.',
 			'radar_lightning_attribution' => 'Rayos: NOAA GOES-R GLM / EUMETSAT MTG LI',
 			'radar_data_sources' => 'Fuentes de datos LibreWXR',
+			'radar_data_sources_note' => 'Algunos compuestos CC-BY-SA — ver fuentes de datos',
 			'radar_cell_dbz' => 'Máx. dBZ',
 			'radar_cell_speed' => 'Movimiento',
 			'radar_lightning_energy' => 'Energía',

@@ -203,6 +203,7 @@ class TranslationsFrFr extends Translations with BaseTranslations<AppLocale, Tra
 	@override String get radar_lightning => 'Foudre';
 	@override String get radar_alerts => 'Alertes météo';
 	@override String get radar_satellite => 'Satellite';
+	@override String get radar_coverage => 'Couverture radar';
 	@override String get radar_palette => 'Palette radar';
 	@override String get radar_smooth => 'Radar lissé';
 	@override String get radar_snow => 'Couleurs neige';
@@ -216,6 +217,7 @@ class TranslationsFrFr extends Translations with BaseTranslations<AppLocale, Tra
 	@override String get radar_alert_disclaimer => 'Aide à la décision uniquement — ne remplace pas les alertes officielles de votre service météo national.';
 	@override String get radar_lightning_attribution => 'Foudre : NOAA GOES-R GLM / EUMETSAT MTG LI';
 	@override String get radar_data_sources => 'Sources de données LibreWXR';
+	@override String get radar_data_sources_note => 'Certains composites CC-BY-SA — voir les sources de données';
 	@override String get radar_cell_dbz => 'Max. dBZ';
 	@override String get radar_cell_speed => 'Mouvement';
 	@override String get radar_lightning_energy => 'Énergie';
@@ -566,6 +568,7 @@ extension on TranslationsFrFr {
 			'radar_lightning' => 'Foudre',
 			'radar_alerts' => 'Alertes météo',
 			'radar_satellite' => 'Satellite',
+			'radar_coverage' => 'Couverture radar',
 			'radar_palette' => 'Palette radar',
 			'radar_smooth' => 'Radar lissé',
 			'radar_snow' => 'Couleurs neige',
@@ -579,6 +582,7 @@ extension on TranslationsFrFr {
 			'radar_alert_disclaimer' => 'Aide à la décision uniquement — ne remplace pas les alertes officielles de votre service météo national.',
 			'radar_lightning_attribution' => 'Foudre : NOAA GOES-R GLM / EUMETSAT MTG LI',
 			'radar_data_sources' => 'Sources de données LibreWXR',
+			'radar_data_sources_note' => 'Certains composites CC-BY-SA — voir les sources de données',
 			'radar_cell_dbz' => 'Max. dBZ',
 			'radar_cell_speed' => 'Mouvement',
 			'radar_lightning_energy' => 'Énergie',

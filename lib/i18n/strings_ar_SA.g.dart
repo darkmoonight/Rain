@@ -203,6 +203,7 @@ class TranslationsArSa extends Translations with BaseTranslations<AppLocale, Tra
 	@override String get radar_lightning => 'البرق';
 	@override String get radar_alerts => 'تحذيرات الطقس';
 	@override String get radar_satellite => 'القمر الصناعي';
+	@override String get radar_coverage => 'تغطية الرادار';
 	@override String get radar_palette => 'لوحة ألوان الرادار';
 	@override String get radar_smooth => 'رادار ناعم';
 	@override String get radar_snow => 'ألوان الثلج';
@@ -216,6 +217,7 @@ class TranslationsArSa extends Translations with BaseTranslations<AppLocale, Tra
 	@override String get radar_alert_disclaimer => 'للدعم في اتخاذ القرار فقط — لا يغني عن التحذيرات الرسمية من هيئة الأرصاد الوطنية.';
 	@override String get radar_lightning_attribution => 'البرق: NOAA GOES-R GLM / EUMETSAT MTG LI';
 	@override String get radar_data_sources => 'مصادر بيانات LibreWXR';
+	@override String get radar_data_sources_note => 'بعض المركّبات CC-BY-SA — انظر مصادر البيانات';
 	@override String get radar_cell_dbz => 'أقصى dBZ';
 	@override String get radar_cell_speed => 'الحركة';
 	@override String get radar_lightning_energy => 'الطاقة';
@@ -566,6 +568,7 @@ extension on TranslationsArSa {
 			'radar_lightning' => 'البرق',
 			'radar_alerts' => 'تحذيرات الطقس',
 			'radar_satellite' => 'القمر الصناعي',
+			'radar_coverage' => 'تغطية الرادار',
 			'radar_palette' => 'لوحة ألوان الرادار',
 			'radar_smooth' => 'رادار ناعم',
 			'radar_snow' => 'ألوان الثلج',
@@ -579,6 +582,7 @@ extension on TranslationsArSa {
 			'radar_alert_disclaimer' => 'للدعم في اتخاذ القرار فقط — لا يغني عن التحذيرات الرسمية من هيئة الأرصاد الوطنية.',
 			'radar_lightning_attribution' => 'البرق: NOAA GOES-R GLM / EUMETSAT MTG LI',
 			'radar_data_sources' => 'مصادر بيانات LibreWXR',
+			'radar_data_sources_note' => 'بعض المركّبات CC-BY-SA — انظر مصادر البيانات',
 			'radar_cell_dbz' => 'أقصى dBZ',
 			'radar_cell_speed' => 'الحركة',
 			'radar_lightning_energy' => 'الطاقة',

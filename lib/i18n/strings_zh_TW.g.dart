@@ -203,6 +203,7 @@ class TranslationsZhTw extends Translations with BaseTranslations<AppLocale, Tra
 	@override String get radar_lightning => '閃電';
 	@override String get radar_alerts => '天氣警報';
 	@override String get radar_satellite => '衛星';
+	@override String get radar_coverage => '雷達覆蓋範圍';
 	@override String get radar_palette => '雷達色盤';
 	@override String get radar_smooth => '平滑雷達';
 	@override String get radar_snow => '雪色顯示';
@@ -216,6 +217,7 @@ class TranslationsZhTw extends Translations with BaseTranslations<AppLocale, Tra
 	@override String get radar_alert_disclaimer => '僅供決策參考，不能取代國家氣象單位的官方警報。';
 	@override String get radar_lightning_attribution => '閃電：NOAA GOES-R GLM / EUMETSAT MTG LI';
 	@override String get radar_data_sources => 'LibreWXR 資料來源';
+	@override String get radar_data_sources_note => '部分合成資料為 CC-BY-SA — 請參閱資料來源';
 	@override String get radar_cell_dbz => '最大 dBZ';
 	@override String get radar_cell_speed => '移動';
 	@override String get radar_lightning_energy => '能量';
@@ -566,6 +568,7 @@ extension on TranslationsZhTw {
 			'radar_lightning' => '閃電',
 			'radar_alerts' => '天氣警報',
 			'radar_satellite' => '衛星',
+			'radar_coverage' => '雷達覆蓋範圍',
 			'radar_palette' => '雷達色盤',
 			'radar_smooth' => '平滑雷達',
 			'radar_snow' => '雪色顯示',
@@ -579,6 +582,7 @@ extension on TranslationsZhTw {
 			'radar_alert_disclaimer' => '僅供決策參考，不能取代國家氣象單位的官方警報。',
 			'radar_lightning_attribution' => '閃電：NOAA GOES-R GLM / EUMETSAT MTG LI',
 			'radar_data_sources' => 'LibreWXR 資料來源',
+			'radar_data_sources_note' => '部分合成資料為 CC-BY-SA — 請參閱資料來源',
 			'radar_cell_dbz' => '最大 dBZ',
 			'radar_cell_speed' => '移動',
 			'radar_lightning_energy' => '能量',

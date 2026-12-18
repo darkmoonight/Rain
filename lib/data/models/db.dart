@@ -29,6 +29,7 @@ class Settings {
   bool radarLightning = false;
   bool radarAlerts = false;
   bool radarSatellite = false;
+  bool radarCoverage = false;
   bool radarAutoplay = false;
   int? widgetPlaceId;
   String? widgetBackgroundColor;

@@ -203,6 +203,7 @@ class TranslationsNlNl extends Translations with BaseTranslations<AppLocale, Tra
 	@override String get radar_lightning => 'Bliksem';
 	@override String get radar_alerts => 'Weerwaarschuwingen';
 	@override String get radar_satellite => 'Satelliet';
+	@override String get radar_coverage => 'Radardekking';
 	@override String get radar_palette => 'Radarpalet';
 	@override String get radar_smooth => 'Vloeiende radar';
 	@override String get radar_snow => 'Sneeuwkleuren';
@@ -216,6 +217,7 @@ class TranslationsNlNl extends Translations with BaseTranslations<AppLocale, Tra
 	@override String get radar_alert_disclaimer => 'Alleen ter ondersteuning — geen vervanging van officiële waarschuwingen van je nationale weerdienst.';
 	@override String get radar_lightning_attribution => 'Bliksem: NOAA GOES-R GLM / EUMETSAT MTG LI';
 	@override String get radar_data_sources => 'LibreWXR-gegevensbronnen';
+	@override String get radar_data_sources_note => 'Sommige composieten CC-BY-SA — zie gegevensbronnen';
 	@override String get radar_cell_dbz => 'Max. dBZ';
 	@override String get radar_cell_speed => 'Beweging';
 	@override String get radar_lightning_energy => 'Energie';
@@ -566,6 +568,7 @@ extension on TranslationsNlNl {
 			'radar_lightning' => 'Bliksem',
 			'radar_alerts' => 'Weerwaarschuwingen',
 			'radar_satellite' => 'Satelliet',
+			'radar_coverage' => 'Radardekking',
 			'radar_palette' => 'Radarpalet',
 			'radar_smooth' => 'Vloeiende radar',
 			'radar_snow' => 'Sneeuwkleuren',
@@ -579,6 +582,7 @@ extension on TranslationsNlNl {
 			'radar_alert_disclaimer' => 'Alleen ter ondersteuning — geen vervanging van officiële waarschuwingen van je nationale weerdienst.',
 			'radar_lightning_attribution' => 'Bliksem: NOAA GOES-R GLM / EUMETSAT MTG LI',
 			'radar_data_sources' => 'LibreWXR-gegevensbronnen',
+			'radar_data_sources_note' => 'Sommige composieten CC-BY-SA — zie gegevensbronnen',
 			'radar_cell_dbz' => 'Max. dBZ',
 			'radar_cell_speed' => 'Beweging',
 			'radar_lightning_energy' => 'Energie',

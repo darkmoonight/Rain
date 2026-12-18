@@ -203,6 +203,7 @@ class TranslationsPtBr extends Translations with BaseTranslations<AppLocale, Tra
 	@override String get radar_lightning => 'Raios';
 	@override String get radar_alerts => 'Alertas meteorológicos';
 	@override String get radar_satellite => 'Satélite';
+	@override String get radar_coverage => 'Cobertura do radar';
 	@override String get radar_palette => 'Paleta do radar';
 	@override String get radar_smooth => 'Radar suavizado';
 	@override String get radar_snow => 'Cores de neve';
@@ -216,6 +217,7 @@ class TranslationsPtBr extends Translations with BaseTranslations<AppLocale, Tra
 	@override String get radar_alert_disclaimer => 'Apenas apoio à decisão — não substitui alertas oficiais do serviço meteorológico nacional.';
 	@override String get radar_lightning_attribution => 'Raios: NOAA GOES-R GLM / EUMETSAT MTG LI';
 	@override String get radar_data_sources => 'Fontes de dados LibreWXR';
+	@override String get radar_data_sources_note => 'Alguns compostos CC-BY-SA — veja as fontes de dados';
 	@override String get radar_cell_dbz => 'Máx. dBZ';
 	@override String get radar_cell_speed => 'Movimento';
 	@override String get radar_lightning_energy => 'Energia';
@@ -566,6 +568,7 @@ extension on TranslationsPtBr {
 			'radar_lightning' => 'Raios',
 			'radar_alerts' => 'Alertas meteorológicos',
 			'radar_satellite' => 'Satélite',
+			'radar_coverage' => 'Cobertura do radar',
 			'radar_palette' => 'Paleta do radar',
 			'radar_smooth' => 'Radar suavizado',
 			'radar_snow' => 'Cores de neve',
@@ -579,6 +582,7 @@ extension on TranslationsPtBr {
 			'radar_alert_disclaimer' => 'Apenas apoio à decisão — não substitui alertas oficiais do serviço meteorológico nacional.',
 			'radar_lightning_attribution' => 'Raios: NOAA GOES-R GLM / EUMETSAT MTG LI',
 			'radar_data_sources' => 'Fontes de dados LibreWXR',
+			'radar_data_sources_note' => 'Alguns compostos CC-BY-SA — veja as fontes de dados',
 			'radar_cell_dbz' => 'Máx. dBZ',
 			'radar_cell_speed' => 'Movimento',
 			'radar_lightning_energy' => 'Energia',

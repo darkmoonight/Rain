@@ -203,6 +203,7 @@ class TranslationsJaJp extends Translations with BaseTranslations<AppLocale, Tra
 	@override String get radar_lightning => '雷';
 	@override String get radar_alerts => '気象警報';
 	@override String get radar_satellite => '衛星';
+	@override String get radar_coverage => 'レーダーカバー範囲';
 	@override String get radar_palette => 'レーダーパレット';
 	@override String get radar_smooth => 'スムーズ表示';
 	@override String get radar_snow => '雪の色';
@@ -216,6 +217,7 @@ class TranslationsJaJp extends Translations with BaseTranslations<AppLocale, Tra
 	@override String get radar_alert_disclaimer => '意思決定の参考情報です。各国気象機関の公式警報の代わりにはなりません。';
 	@override String get radar_lightning_attribution => '雷：NOAA GOES-R GLM / EUMETSAT MTG LI';
 	@override String get radar_data_sources => 'LibreWXR データソース';
+	@override String get radar_data_sources_note => '一部の合成データは CC-BY-SA — データソースを参照';
 	@override String get radar_cell_dbz => '最大 dBZ';
 	@override String get radar_cell_speed => '移動';
 	@override String get radar_lightning_energy => 'エネルギー';
@@ -566,6 +568,7 @@ extension on TranslationsJaJp {
 			'radar_lightning' => '雷',
 			'radar_alerts' => '気象警報',
 			'radar_satellite' => '衛星',
+			'radar_coverage' => 'レーダーカバー範囲',
 			'radar_palette' => 'レーダーパレット',
 			'radar_smooth' => 'スムーズ表示',
 			'radar_snow' => '雪の色',
@@ -579,6 +582,7 @@ extension on TranslationsJaJp {
 			'radar_alert_disclaimer' => '意思決定の参考情報です。各国気象機関の公式警報の代わりにはなりません。',
 			'radar_lightning_attribution' => '雷：NOAA GOES-R GLM / EUMETSAT MTG LI',
 			'radar_data_sources' => 'LibreWXR データソース',
+			'radar_data_sources_note' => '一部の合成データは CC-BY-SA — データソースを参照',
 			'radar_cell_dbz' => '最大 dBZ',
 			'radar_cell_speed' => '移動',
 			'radar_lightning_energy' => 'エネルギー',

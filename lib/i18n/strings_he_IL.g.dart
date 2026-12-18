@@ -203,6 +203,7 @@ class TranslationsHeIl extends Translations with BaseTranslations<AppLocale, Tra
 	@override String get radar_lightning => 'ברקים';
 	@override String get radar_alerts => 'התראות מזג אוויר';
 	@override String get radar_satellite => 'לוויין';
+	@override String get radar_coverage => 'כיסוי מכ״ם';
 	@override String get radar_palette => 'פלטת מכ״ם';
 	@override String get radar_smooth => 'מכ״ם חלק';
 	@override String get radar_snow => 'צבעי שלג';
@@ -216,6 +217,7 @@ class TranslationsHeIl extends Translations with BaseTranslations<AppLocale, Tra
 	@override String get radar_alert_disclaimer => 'לתמיכה בהחלטות בלבד — אינו מחליף התראות רשמיות של שירות מזג האוויר הלאומי.';
 	@override String get radar_lightning_attribution => 'ברקים: NOAA GOES-R GLM / EUMETSAT MTG LI';
 	@override String get radar_data_sources => 'מקורות נתונים של LibreWXR';
+	@override String get radar_data_sources_note => 'חלק מהקומפוזיטים CC-BY-SA — ראו מקורות נתונים';
 	@override String get radar_cell_dbz => 'מקסימום dBZ';
 	@override String get radar_cell_speed => 'תנועה';
 	@override String get radar_lightning_energy => 'אנרגיה';
@@ -566,6 +568,7 @@ extension on TranslationsHeIl {
 			'radar_lightning' => 'ברקים',
 			'radar_alerts' => 'התראות מזג אוויר',
 			'radar_satellite' => 'לוויין',
+			'radar_coverage' => 'כיסוי מכ״ם',
 			'radar_palette' => 'פלטת מכ״ם',
 			'radar_smooth' => 'מכ״ם חלק',
 			'radar_snow' => 'צבעי שלג',
@@ -579,6 +582,7 @@ extension on TranslationsHeIl {
 			'radar_alert_disclaimer' => 'לתמיכה בהחלטות בלבד — אינו מחליף התראות רשמיות של שירות מזג האוויר הלאומי.',
 			'radar_lightning_attribution' => 'ברקים: NOAA GOES-R GLM / EUMETSAT MTG LI',
 			'radar_data_sources' => 'מקורות נתונים של LibreWXR',
+			'radar_data_sources_note' => 'חלק מהקומפוזיטים CC-BY-SA — ראו מקורות נתונים',
 			'radar_cell_dbz' => 'מקסימום dBZ',
 			'radar_cell_speed' => 'תנועה',
 			'radar_lightning_energy' => 'אנרגיה',

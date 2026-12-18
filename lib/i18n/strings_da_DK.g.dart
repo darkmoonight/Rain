@@ -203,6 +203,7 @@ class TranslationsDaDk extends Translations with BaseTranslations<AppLocale, Tra
 	@override String get radar_lightning => 'Lyn';
 	@override String get radar_alerts => 'Vejrvarsler';
 	@override String get radar_satellite => 'Satellit';
+	@override String get radar_coverage => 'Radardækning';
 	@override String get radar_palette => 'Radarpalet';
 	@override String get radar_smooth => 'Jævn radar';
 	@override String get radar_snow => 'Snefarver';
@@ -216,6 +217,7 @@ class TranslationsDaDk extends Translations with BaseTranslations<AppLocale, Tra
 	@override String get radar_alert_disclaimer => 'Kun beslutningsstøtte — erstatter ikke officielle varsler fra din nationale vejrtjeneste.';
 	@override String get radar_lightning_attribution => 'Lyn: NOAA GOES-R GLM / EUMETSAT MTG LI';
 	@override String get radar_data_sources => 'LibreWXR-datakilder';
+	@override String get radar_data_sources_note => 'Nogle kompositter CC-BY-SA — se datakilder';
 	@override String get radar_cell_dbz => 'Maks. dBZ';
 	@override String get radar_cell_speed => 'Bevægelse';
 	@override String get radar_lightning_energy => 'Energi';
@@ -566,6 +568,7 @@ extension on TranslationsDaDk {
 			'radar_lightning' => 'Lyn',
 			'radar_alerts' => 'Vejrvarsler',
 			'radar_satellite' => 'Satellit',
+			'radar_coverage' => 'Radardækning',
 			'radar_palette' => 'Radarpalet',
 			'radar_smooth' => 'Jævn radar',
 			'radar_snow' => 'Snefarver',
@@ -579,6 +582,7 @@ extension on TranslationsDaDk {
 			'radar_alert_disclaimer' => 'Kun beslutningsstøtte — erstatter ikke officielle varsler fra din nationale vejrtjeneste.',
 			'radar_lightning_attribution' => 'Lyn: NOAA GOES-R GLM / EUMETSAT MTG LI',
 			'radar_data_sources' => 'LibreWXR-datakilder',
+			'radar_data_sources_note' => 'Nogle kompositter CC-BY-SA — se datakilder',
 			'radar_cell_dbz' => 'Maks. dBZ',
 			'radar_cell_speed' => 'Bevægelse',
 			'radar_lightning_energy' => 'Energi',

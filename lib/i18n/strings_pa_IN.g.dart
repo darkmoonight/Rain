@@ -203,6 +203,7 @@ class TranslationsPaIn extends Translations with BaseTranslations<AppLocale, Tra
 	@override String get radar_lightning => 'ਬਿਜਲੀ';
 	@override String get radar_alerts => 'ਮੌਸਮ ਚੇਤਾਵਨੀਆਂ';
 	@override String get radar_satellite => 'ਉਪਗ੍ਰਹਿ';
+	@override String get radar_coverage => 'ਰੇਡਾਰ ਕਵਰੇਜ';
 	@override String get radar_palette => 'ਰੇਡਾਰ ਪੈਲੇਟ';
 	@override String get radar_smooth => 'ਸਮੂਥ ਰੇਡਾਰ';
 	@override String get radar_snow => 'ਬਰਫ਼ ਰੰਗ';
@@ -216,6 +217,7 @@ class TranslationsPaIn extends Translations with BaseTranslations<AppLocale, Tra
 	@override String get radar_alert_disclaimer => 'ਸਿਰਫ਼ ਫ਼ੈਸਲਾ ਸਹਾਇਤਾ — ਰਾਸ਼ਟਰੀ ਮੌਸਮ ਸੇਵਾ ਦੀਆਂ ਅਧਿਕਾਰਤ ਚੇਤਾਵਨੀਆਂ ਦਾ ਬਦਲ ਨਹੀਂ।';
 	@override String get radar_lightning_attribution => 'ਬਿਜਲੀ: NOAA GOES-R GLM / EUMETSAT MTG LI';
 	@override String get radar_data_sources => 'LibreWXR ਡਾਟਾ ਸਰੋਤ';
+	@override String get radar_data_sources_note => 'ਕੁਝ ਕੰਪੋਜ਼ਿਟ CC-BY-SA — ਡਾਟਾ ਸਰੋਤ ਵੇਖੋ';
 	@override String get radar_cell_dbz => 'ਵੱਧ ਤੋਂ ਵੱਧ dBZ';
 	@override String get radar_cell_speed => 'ਗਤੀ';
 	@override String get radar_lightning_energy => 'ਊਰਜਾ';
@@ -566,6 +568,7 @@ extension on TranslationsPaIn {
 			'radar_lightning' => 'ਬਿਜਲੀ',
 			'radar_alerts' => 'ਮੌਸਮ ਚੇਤਾਵਨੀਆਂ',
 			'radar_satellite' => 'ਉਪਗ੍ਰਹਿ',
+			'radar_coverage' => 'ਰੇਡਾਰ ਕਵਰੇਜ',
 			'radar_palette' => 'ਰੇਡਾਰ ਪੈਲੇਟ',
 			'radar_smooth' => 'ਸਮੂਥ ਰੇਡਾਰ',
 			'radar_snow' => 'ਬਰਫ਼ ਰੰਗ',
@@ -579,6 +582,7 @@ extension on TranslationsPaIn {
 			'radar_alert_disclaimer' => 'ਸਿਰਫ਼ ਫ਼ੈਸਲਾ ਸਹਾਇਤਾ — ਰਾਸ਼ਟਰੀ ਮੌਸਮ ਸੇਵਾ ਦੀਆਂ ਅਧਿਕਾਰਤ ਚੇਤਾਵਨੀਆਂ ਦਾ ਬਦਲ ਨਹੀਂ।',
 			'radar_lightning_attribution' => 'ਬਿਜਲੀ: NOAA GOES-R GLM / EUMETSAT MTG LI',
 			'radar_data_sources' => 'LibreWXR ਡਾਟਾ ਸਰੋਤ',
+			'radar_data_sources_note' => 'ਕੁਝ ਕੰਪੋਜ਼ਿਟ CC-BY-SA — ਡਾਟਾ ਸਰੋਤ ਵੇਖੋ',
 			'radar_cell_dbz' => 'ਵੱਧ ਤੋਂ ਵੱਧ dBZ',
 			'radar_cell_speed' => 'ਗਤੀ',
 			'radar_lightning_energy' => 'ਊਰਜਾ',

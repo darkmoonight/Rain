@@ -203,6 +203,7 @@ class TranslationsTaIn extends Translations with BaseTranslations<AppLocale, Tra
 	@override String get radar_lightning => 'மின்னல்';
 	@override String get radar_alerts => 'வானிலை எச்சரிக்கைகள்';
 	@override String get radar_satellite => 'செயற்கைக்கோள்';
+	@override String get radar_coverage => 'ரேடார் கவரேஜ்';
 	@override String get radar_palette => 'ரேடார் வண்ணத்தட்டு';
 	@override String get radar_smooth => 'மென்மையான ரேடார்';
 	@override String get radar_snow => 'பனி நிறங்கள்';
@@ -216,6 +217,7 @@ class TranslationsTaIn extends Translations with BaseTranslations<AppLocale, Tra
 	@override String get radar_alert_disclaimer => 'முடிவு ஆதரவு மட்டும் — தேசிய வானிலை சேவையின் அதிகாரப்பூர்வ எச்சரிக்கைகளுக்கு மாற்றாகாது.';
 	@override String get radar_lightning_attribution => 'மின்னல்: NOAA GOES-R GLM / EUMETSAT MTG LI';
 	@override String get radar_data_sources => 'LibreWXR தரவு மூலங்கள்';
+	@override String get radar_data_sources_note => 'சில கலவைகள் CC-BY-SA — தரவு மூலங்களைப் பார்க்கவும்';
 	@override String get radar_cell_dbz => 'அதிகபட்ச dBZ';
 	@override String get radar_cell_speed => 'இயக்கம்';
 	@override String get radar_lightning_energy => 'ஆற்றல்';
@@ -566,6 +568,7 @@ extension on TranslationsTaIn {
 			'radar_lightning' => 'மின்னல்',
 			'radar_alerts' => 'வானிலை எச்சரிக்கைகள்',
 			'radar_satellite' => 'செயற்கைக்கோள்',
+			'radar_coverage' => 'ரேடார் கவரேஜ்',
 			'radar_palette' => 'ரேடார் வண்ணத்தட்டு',
 			'radar_smooth' => 'மென்மையான ரேடார்',
 			'radar_snow' => 'பனி நிறங்கள்',
@@ -579,6 +582,7 @@ extension on TranslationsTaIn {
 			'radar_alert_disclaimer' => 'முடிவு ஆதரவு மட்டும் — தேசிய வானிலை சேவையின் அதிகாரப்பூர்வ எச்சரிக்கைகளுக்கு மாற்றாகாது.',
 			'radar_lightning_attribution' => 'மின்னல்: NOAA GOES-R GLM / EUMETSAT MTG LI',
 			'radar_data_sources' => 'LibreWXR தரவு மூலங்கள்',
+			'radar_data_sources_note' => 'சில கலவைகள் CC-BY-SA — தரவு மூலங்களைப் பார்க்கவும்',
 			'radar_cell_dbz' => 'அதிகபட்ச dBZ',
 			'radar_cell_speed' => 'இயக்கம்',
 			'radar_lightning_energy' => 'ஆற்றல்',

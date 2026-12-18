@@ -14,7 +14,7 @@ import 'package:rain/data/datasources/librewxr_remote_datasource.dart';
 import 'package:rain/data/models/librewxr_weather_maps.dart';
 import 'package:rain/i18n/tr.dart';
 
-/// Opens the on-disk cache store used for OpenStreetMap tiles.
+/// On-disk cache for OpenStreetMap tiles.
 Future<FileCacheStore> openMapTilesCacheStore() async {
   final dir = await getTemporaryDirectory();
   return FileCacheStore(
@@ -22,7 +22,7 @@ Future<FileCacheStore> openMapTilesCacheStore() async {
   );
 }
 
-/// Opens a short-lived cache store for LibreWXR radar tiles.
+/// On-disk cache for LibreWXR radar / satellite / coverage tiles.
 Future<FileCacheStore> openRadarTilesCacheStore() async {
   final dir = await getTemporaryDirectory();
   return FileCacheStore(
@@ -30,7 +30,15 @@ Future<FileCacheStore> openRadarTilesCacheStore() async {
   );
 }
 
-/// Builds the standard OpenStreetMap [TileLayer] for Rain map screens.
+CachedTileProvider? _radarTileProvider(CacheStore? cacheStore) {
+  if (cacheStore == null) return null;
+  return CachedTileProvider(
+    store: cacheStore,
+    maxStale: AppConstants.libreWxrRadarTileCacheTtl,
+  );
+}
+
+/// OpenStreetMap base [TileLayer].
 TileLayer buildRainMapTileLayer({CacheStore? cacheStore}) => TileLayer(
   urlTemplate: AppConstants.mapTileUrlTemplate,
   userAgentPackageName: AppConstants.mapUserAgentPackageName,
@@ -42,24 +50,28 @@ TileLayer buildRainMapTileLayer({CacheStore? cacheStore}) => TileLayer(
         ),
 );
 
-/// Builds a semi-transparent LibreWXR radar [TileLayer] for [frame].
+/// Semi-transparent LibreWXR radar [TileLayer] for [frame].
 TileLayer buildLibreWxrRadarTileLayer({
   required String host,
   required LibreWxrRadarFrame frame,
   CacheStore? cacheStore,
   int colorSchemeId = AppConstants.libreWxrRadarColorSchemeId,
+  int tileSize = AppConstants.libreWxrRadarTileSize,
+  String ext = AppConstants.libreWxrRadarTileExt,
   bool smooth = true,
   bool snow = true,
   String? arrows,
   String? cells,
   String? lightning,
 }) => TileLayer(
-  // Stable key: remounting on every frame path caused autoplay flicker.
+  // Stable key avoids remount flicker during autoplay frame changes.
   key: const ValueKey('librewxr-radar'),
   urlTemplate: LibreWxrRemoteDatasource.tileUrlTemplate(
     host: host,
     frame: frame,
     colorSchemeId: colorSchemeId,
+    tileSize: tileSize,
+    ext: ext,
     smooth: smooth,
     snow: snow,
     arrows: arrows,
@@ -70,38 +82,50 @@ TileLayer buildLibreWxrRadarTileLayer({
   tileDisplay: const TileDisplay.instantaneous(
     opacity: AppConstants.libreWxrRadarOpacity,
   ),
-  tileProvider: cacheStore == null
-      ? null
-      : CachedTileProvider(
-          store: cacheStore,
-          maxStale: AppConstants.libreWxrRadarTileCacheTtl,
-        ),
+  tileProvider: _radarTileProvider(cacheStore),
 );
 
-/// Builds a semi-transparent LibreWXR satellite [TileLayer] for [frame].
+/// Semi-transparent LibreWXR satellite [TileLayer] for [frame].
 TileLayer buildLibreWxrSatelliteTileLayer({
   required String host,
   required LibreWxrRadarFrame frame,
   CacheStore? cacheStore,
+  int tileSize = AppConstants.libreWxrRadarTileSize,
+  String ext = AppConstants.libreWxrRadarTileExt,
 }) => TileLayer(
   key: const ValueKey('librewxr-satellite'),
   urlTemplate: LibreWxrRemoteDatasource.satelliteUrlTemplate(
     host: host,
     frame: frame,
+    tileSize: tileSize,
+    ext: ext,
   ),
   userAgentPackageName: AppConstants.mapUserAgentPackageName,
   tileDisplay: const TileDisplay.instantaneous(
     opacity: AppConstants.libreWxrSatelliteOpacity,
   ),
-  tileProvider: cacheStore == null
-      ? null
-      : CachedTileProvider(
-          store: cacheStore,
-          maxStale: AppConstants.libreWxrRadarTileCacheTtl,
-        ),
+  tileProvider: _radarTileProvider(cacheStore),
 );
 
-/// Builds alert polygons for [alerts]; [hitValue] is the alert itself.
+/// Semi-transparent LibreWXR coverage mask [TileLayer].
+TileLayer buildLibreWxrCoverageTileLayer({
+  String host = AppConstants.libreWxrDefaultTileHost,
+  CacheStore? cacheStore,
+  int tileSize = AppConstants.libreWxrRadarTileSize,
+}) => TileLayer(
+  key: const ValueKey('librewxr-coverage'),
+  urlTemplate: LibreWxrRemoteDatasource.coverageUrlTemplate(
+    host: host,
+    tileSize: tileSize,
+  ),
+  userAgentPackageName: AppConstants.mapUserAgentPackageName,
+  tileDisplay: const TileDisplay.instantaneous(
+    opacity: AppConstants.libreWxrCoverageOpacity,
+  ),
+  tileProvider: _radarTileProvider(cacheStore),
+);
+
+/// Alert polygons; [hitValue] is the alert feature.
 List<Polygon<LibreWxrAlertFeature>> buildLibreWxrAlertPolygons({
   required List<LibreWxrAlertFeature> alerts,
   required Color fill,
@@ -117,7 +141,7 @@ List<Polygon<LibreWxrAlertFeature>> buildLibreWxrAlertPolygons({
     ),
 ];
 
-/// Wraps [child] with the shared dark-mode color filter when [isDark] is true.
+/// Applies the shared dark-mode color filter when [isDark] is true.
 Widget buildRainMapDarkModeFilter({
   required bool isDark,
   required Widget child,
@@ -131,7 +155,7 @@ Widget buildRainMapDarkModeFilter({
   );
 }
 
-/// Expandable OSM attribution, optionally with LibreWXR / lightning credits.
+/// Expandable OSM attribution with optional LibreWXR / lightning credits.
 Widget buildRainMapAttribution({
   Alignment alignment = Alignment.bottomLeft,
   bool includeLibreWxr = false,
@@ -168,6 +192,8 @@ Widget buildRainMapAttribution({
               recognizer: TapGestureRecognizer()
                 ..onTap = () => openUrl(AppConstants.libreWxrDataSourcesUrl),
             ),
+            const TextSpan(text: '\n'),
+            TextSpan(text: 'radarDataSourcesNote'.tr),
           ],
           if (includeLightning) ...[
             const TextSpan(text: '\n'),

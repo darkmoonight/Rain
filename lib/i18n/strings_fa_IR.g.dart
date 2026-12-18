@@ -203,6 +203,7 @@ class TranslationsFaIr extends Translations with BaseTranslations<AppLocale, Tra
 	@override String get radar_lightning => 'رعد و برق';
 	@override String get radar_alerts => 'هشدارهای هواشناسی';
 	@override String get radar_satellite => 'ماهواره';
+	@override String get radar_coverage => 'پوشش رادار';
 	@override String get radar_palette => 'پالت رادار';
 	@override String get radar_smooth => 'رادار هموار';
 	@override String get radar_snow => 'رنگ‌های برف';
@@ -216,6 +217,7 @@ class TranslationsFaIr extends Translations with BaseTranslations<AppLocale, Tra
 	@override String get radar_alert_disclaimer => 'فقط برای پشتیبانی تصمیم‌گیری — جایگزین هشدارهای رسمی سازمان هواشناسی ملی نیست.';
 	@override String get radar_lightning_attribution => 'رعد و برق: NOAA GOES-R GLM / EUMETSAT MTG LI';
 	@override String get radar_data_sources => 'منابع داده LibreWXR';
+	@override String get radar_data_sources_note => 'برخی ترکیب‌ها CC-BY-SA — منابع داده را ببینید';
 	@override String get radar_cell_dbz => 'حداکثر dBZ';
 	@override String get radar_cell_speed => 'حرکت';
 	@override String get radar_lightning_energy => 'انرژی';
@@ -566,6 +568,7 @@ extension on TranslationsFaIr {
 			'radar_lightning' => 'رعد و برق',
 			'radar_alerts' => 'هشدارهای هواشناسی',
 			'radar_satellite' => 'ماهواره',
+			'radar_coverage' => 'پوشش رادار',
 			'radar_palette' => 'پالت رادار',
 			'radar_smooth' => 'رادار هموار',
 			'radar_snow' => 'رنگ‌های برف',
@@ -579,6 +582,7 @@ extension on TranslationsFaIr {
 			'radar_alert_disclaimer' => 'فقط برای پشتیبانی تصمیم‌گیری — جایگزین هشدارهای رسمی سازمان هواشناسی ملی نیست.',
 			'radar_lightning_attribution' => 'رعد و برق: NOAA GOES-R GLM / EUMETSAT MTG LI',
 			'radar_data_sources' => 'منابع داده LibreWXR',
+			'radar_data_sources_note' => 'برخی ترکیب‌ها CC-BY-SA — منابع داده را ببینید',
 			'radar_cell_dbz' => 'حداکثر dBZ',
 			'radar_cell_speed' => 'حرکت',
 			'radar_lightning_energy' => 'انرژی',
