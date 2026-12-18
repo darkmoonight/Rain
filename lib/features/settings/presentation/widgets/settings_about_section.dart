@@ -35,11 +35,6 @@ class SettingsAboutSection extends ConsumerWidget {
               onTap: () => context.pushRouteUp(const AppLicensePage()),
             ),
             SettingsTile(
-              leading: const Icon(IconsaxPlusLinear.cloud_drizzle),
-              title: 'radarDataSources',
-              onTap: () => openUrl(AppConstants.libreWxrDataSourcesUrl),
-            ),
-            SettingsTile(
               leading: const Icon(LineAwesomeIcons.github),
               title: '${'project'.tr} GitHub',
               onTap: () => openUrl('https://github.com/darkmoonight/Rain'),
