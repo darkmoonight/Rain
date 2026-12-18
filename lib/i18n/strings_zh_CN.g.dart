@@ -143,6 +143,7 @@ class TranslationsZhCn extends Translations with BaseTranslations<AppLocale, Tra
 	@override String get groups => '我们的组';
 	@override String get system => '系统';
 	@override String get sunset => '日落';
+	@override String day_length({required Object hours, required Object minutes}) => '白昼时长 · ${hours}小时${minutes}分钟';
 	@override String get dewpoint => '露点';
 	@override String get shortwave_radiation => '短波辐射';
 	@override String get language => '语言';
@@ -479,6 +480,7 @@ extension on TranslationsZhCn {
 			'groups' => '我们的组',
 			'system' => '系统',
 			'sunset' => '日落',
+			'day_length' => ({required Object hours, required Object minutes}) => '白昼时长 · ${hours}小时${minutes}分钟',
 			'dewpoint' => '露点',
 			'shortwave_radiation' => '短波辐射',
 			'language' => '语言',

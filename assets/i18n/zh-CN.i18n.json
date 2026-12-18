@@ -103,6 +103,7 @@
   "groups": "我们的组",
   "system": "系统",
   "sunset": "日落",
+  "dayLength": "白昼时长 · ${hours}小时${minutes}分钟",
   "dewpoint": "露点",
   "shortwaveRadiation": "短波辐射",
   "language": "语言",

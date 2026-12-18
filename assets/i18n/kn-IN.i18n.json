@@ -103,6 +103,7 @@
   "groups": "ನಮ್ಮ ಗುಂಪುಗಳು",
   "system": "ವ್ಯವಸ್ಥೆ",
   "sunset": "ಸೂರ್ಯಾಸ್ತ",
+  "dayLength": "ಹಗಲಿನ ಅವಧಿ · $hours ಗಂಟೆ $minutes ನಿಮಿಷ",
   "dewpoint": "ಇಬ್ಬನಿ ಬಿಂದು",
   "shortwaveRadiation": "ಶಾರ್ಟ್‌ವೇವ್ ವಿಕಿರಣ",
   "language": "ಭಾಷೆ",

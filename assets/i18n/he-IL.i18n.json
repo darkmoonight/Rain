@@ -103,6 +103,7 @@
   "groups": "הקבוצות שלנו",
   "system": "מערכת",
   "sunset": "שקיעה",
+  "dayLength": "אורך היום · $hours שע׳ $minutes דק׳",
   "dewpoint": "נקודת טל",
   "shortwaveRadiation": "קרינה קצרת גל",
   "language": "שפה",

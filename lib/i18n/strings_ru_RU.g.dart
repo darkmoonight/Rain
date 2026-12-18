@@ -143,6 +143,7 @@ class TranslationsRuRu extends Translations with BaseTranslations<AppLocale, Tra
 	@override String get groups => 'Наши группы';
 	@override String get system => 'Системная';
 	@override String get sunset => 'Закат';
+	@override String day_length({required Object hours, required Object minutes}) => 'Долгота дня · ${hours} ч ${minutes} мин';
 	@override String get dewpoint => 'Точка росы';
 	@override String get shortwave_radiation => 'Коротковолновое излучение';
 	@override String get language => 'Язык';
@@ -479,6 +480,7 @@ extension on TranslationsRuRu {
 			'groups' => 'Наши группы',
 			'system' => 'Системная',
 			'sunset' => 'Закат',
+			'day_length' => ({required Object hours, required Object minutes}) => 'Долгота дня · ${hours} ч ${minutes} мин',
 			'dewpoint' => 'Точка росы',
 			'shortwave_radiation' => 'Коротковолновое излучение',
 			'language' => 'Язык',

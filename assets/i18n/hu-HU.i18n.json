@@ -103,6 +103,7 @@
   "groups": "Csoportjaink",
   "system": "Rendszer",
   "sunset": "Napnyugta",
+  "dayLength": "Nappal hossza · $hours ó $minutes p",
   "dewpoint": "Harmatpont",
   "shortwaveRadiation": "Rövidhullámú sugárzás",
   "language": "Nyelv",

@@ -103,6 +103,7 @@
   "groups": "எங்கள் குழுக்கள்",
   "system": "அமைப்பு",
   "sunset": "சூரிய அஸ்தமனம்",
+  "dayLength": "பகல் நீளம் · $hours மணி $minutes நிமி",
   "dewpoint": "பனிப்புள்ளி",
   "shortwaveRadiation": "குறுகிய அலை கதிர்வீச்சு",
   "language": "மொழி",

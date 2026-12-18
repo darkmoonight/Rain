@@ -103,6 +103,7 @@
   "groups": "ہماری گروپس",
   "system": "سسٹم",
   "sunset": "غروب آفتاب",
+  "dayLength": "دن کا دورانیہ · $hours گھنٹے $minutes منٹ",
   "dewpoint": "دھوا پوائنٹ",
   "shortwaveRadiation": "چھوٹی موجی شعاع",
   "language": "زبان",

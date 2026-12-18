@@ -143,6 +143,7 @@ class TranslationsMrIn extends Translations with BaseTranslations<AppLocale, Tra
 	@override String get groups => 'आमचे गट';
 	@override String get system => 'प्रणाली';
 	@override String get sunset => 'सूर्यास्त';
+	@override String day_length({required Object hours, required Object minutes}) => 'दिवसाचा कालावधी · ${hours} ता ${minutes} मि';
 	@override String get dewpoint => 'दवबिंदू';
 	@override String get shortwave_radiation => 'शॉर्टवेव्ह रेडिएशन';
 	@override String get language => 'भाषा';
@@ -479,6 +480,7 @@ extension on TranslationsMrIn {
 			'groups' => 'आमचे गट',
 			'system' => 'प्रणाली',
 			'sunset' => 'सूर्यास्त',
+			'day_length' => ({required Object hours, required Object minutes}) => 'दिवसाचा कालावधी · ${hours} ता ${minutes} मि',
 			'dewpoint' => 'दवबिंदू',
 			'shortwave_radiation' => 'शॉर्टवेव्ह रेडिएशन',
 			'language' => 'भाषा',

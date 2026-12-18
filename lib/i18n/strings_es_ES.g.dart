@@ -143,6 +143,7 @@ class TranslationsEsEs extends Translations with BaseTranslations<AppLocale, Tra
 	@override String get groups => 'Nuestros grupos';
 	@override String get system => 'Sistema';
 	@override String get sunset => 'Atardecer';
+	@override String day_length({required Object hours, required Object minutes}) => 'Duración del día · ${hours} h ${minutes} min';
 	@override String get dewpoint => 'Punto de rocío';
 	@override String get shortwave_radiation => 'Radiación de onda corta';
 	@override String get language => 'Idioma';
@@ -479,6 +480,7 @@ extension on TranslationsEsEs {
 			'groups' => 'Nuestros grupos',
 			'system' => 'Sistema',
 			'sunset' => 'Atardecer',
+			'day_length' => ({required Object hours, required Object minutes}) => 'Duración del día · ${hours} h ${minutes} min',
 			'dewpoint' => 'Punto de rocío',
 			'shortwave_radiation' => 'Radiación de onda corta',
 			'language' => 'Idioma',

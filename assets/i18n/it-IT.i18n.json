@@ -103,6 +103,7 @@
   "groups": "I nostri gruppi",
   "system": "Sistema",
   "sunset": "Tramonto",
+  "dayLength": "Durata del giorno · $hours h $minutes min",
   "dewpoint": "Punto di rugiada",
   "shortwaveRadiation": "Radiazione a onde corte",
   "language": "Lingua",

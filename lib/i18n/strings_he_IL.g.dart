@@ -143,6 +143,7 @@ class TranslationsHeIl extends Translations with BaseTranslations<AppLocale, Tra
 	@override String get groups => 'הקבוצות שלנו';
 	@override String get system => 'מערכת';
 	@override String get sunset => 'שקיעה';
+	@override String day_length({required Object hours, required Object minutes}) => 'אורך היום · ${hours} שע׳ ${minutes} דק׳';
 	@override String get dewpoint => 'נקודת טל';
 	@override String get shortwave_radiation => 'קרינה קצרת גל';
 	@override String get language => 'שפה';
@@ -479,6 +480,7 @@ extension on TranslationsHeIl {
 			'groups' => 'הקבוצות שלנו',
 			'system' => 'מערכת',
 			'sunset' => 'שקיעה',
+			'day_length' => ({required Object hours, required Object minutes}) => 'אורך היום · ${hours} שע׳ ${minutes} דק׳',
 			'dewpoint' => 'נקודת טל',
 			'shortwave_radiation' => 'קרינה קצרת גל',
 			'language' => 'שפה',

@@ -143,6 +143,7 @@ class TranslationsKnIn extends Translations with BaseTranslations<AppLocale, Tra
 	@override String get groups => 'ನಮ್ಮ ಗುಂಪುಗಳು';
 	@override String get system => 'ವ್ಯವಸ್ಥೆ';
 	@override String get sunset => 'ಸೂರ್ಯಾಸ್ತ';
+	@override String day_length({required Object hours, required Object minutes}) => 'ಹಗಲಿನ ಅವಧಿ · ${hours} ಗಂಟೆ ${minutes} ನಿಮಿಷ';
 	@override String get dewpoint => 'ಇಬ್ಬನಿ ಬಿಂದು';
 	@override String get shortwave_radiation => 'ಶಾರ್ಟ್‌ವೇವ್ ವಿಕಿರಣ';
 	@override String get language => 'ಭಾಷೆ';
@@ -479,6 +480,7 @@ extension on TranslationsKnIn {
 			'groups' => 'ನಮ್ಮ ಗುಂಪುಗಳು',
 			'system' => 'ವ್ಯವಸ್ಥೆ',
 			'sunset' => 'ಸೂರ್ಯಾಸ್ತ',
+			'day_length' => ({required Object hours, required Object minutes}) => 'ಹಗಲಿನ ಅವಧಿ · ${hours} ಗಂಟೆ ${minutes} ನಿಮಿಷ',
 			'dewpoint' => 'ಇಬ್ಬನಿ ಬಿಂದು',
 			'shortwave_radiation' => 'ಶಾರ್ಟ್‌ವೇವ್ ವಿಕಿರಣ',
 			'language' => 'ಭಾಷೆ',

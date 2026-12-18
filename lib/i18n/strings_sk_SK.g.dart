@@ -143,6 +143,7 @@ class TranslationsSkSk extends Translations with BaseTranslations<AppLocale, Tra
 	@override String get groups => 'Naše skupiny';
 	@override String get system => 'Systém';
 	@override String get sunset => 'Západ slnka';
+	@override String day_length({required Object hours, required Object minutes}) => 'Dĺžka dňa · ${hours} h ${minutes} min';
 	@override String get dewpoint => 'Rosný bod';
 	@override String get shortwave_radiation => 'Krátka vlnová radiácia';
 	@override String get language => 'Jazyk';
@@ -479,6 +480,7 @@ extension on TranslationsSkSk {
 			'groups' => 'Naše skupiny',
 			'system' => 'Systém',
 			'sunset' => 'Západ slnka',
+			'day_length' => ({required Object hours, required Object minutes}) => 'Dĺžka dňa · ${hours} h ${minutes} min',
 			'dewpoint' => 'Rosný bod',
 			'shortwave_radiation' => 'Krátka vlnová radiácia',
 			'language' => 'Jazyk',

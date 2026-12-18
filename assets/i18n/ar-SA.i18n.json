@@ -103,6 +103,7 @@
   "groups": "مجموعاتنا",
   "system": "النظام",
   "sunset": "غروب الشمس",
+  "dayLength": "طول النهار · $hours س $minutes د",
   "dewpoint": "نقطة الندى",
   "shortwaveRadiation": "الإشعاع قصير الموجة",
   "language": "اللغة",

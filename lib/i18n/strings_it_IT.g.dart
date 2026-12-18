@@ -143,6 +143,7 @@ class TranslationsItIt extends Translations with BaseTranslations<AppLocale, Tra
 	@override String get groups => 'I nostri gruppi';
 	@override String get system => 'Sistema';
 	@override String get sunset => 'Tramonto';
+	@override String day_length({required Object hours, required Object minutes}) => 'Durata del giorno · ${hours} h ${minutes} min';
 	@override String get dewpoint => 'Punto di rugiada';
 	@override String get shortwave_radiation => 'Radiazione a onde corte';
 	@override String get language => 'Lingua';
@@ -479,6 +480,7 @@ extension on TranslationsItIt {
 			'groups' => 'I nostri gruppi',
 			'system' => 'Sistema',
 			'sunset' => 'Tramonto',
+			'day_length' => ({required Object hours, required Object minutes}) => 'Durata del giorno · ${hours} h ${minutes} min',
 			'dewpoint' => 'Punto di rugiada',
 			'shortwave_radiation' => 'Radiazione a onde corte',
 			'language' => 'Lingua',

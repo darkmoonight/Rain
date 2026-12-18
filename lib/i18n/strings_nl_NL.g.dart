@@ -143,6 +143,7 @@ class TranslationsNlNl extends Translations with BaseTranslations<AppLocale, Tra
 	@override String get groups => 'Onze groepen';
 	@override String get system => 'Systeem';
 	@override String get sunset => 'Zonsondergang';
+	@override String day_length({required Object hours, required Object minutes}) => 'Daglengte · ${hours} u ${minutes} min';
 	@override String get dewpoint => 'Dauwpunt';
 	@override String get shortwave_radiation => 'Korte golfstraling';
 	@override String get language => 'Taal';
@@ -479,6 +480,7 @@ extension on TranslationsNlNl {
 			'groups' => 'Onze groepen',
 			'system' => 'Systeem',
 			'sunset' => 'Zonsondergang',
+			'day_length' => ({required Object hours, required Object minutes}) => 'Daglengte · ${hours} u ${minutes} min',
 			'dewpoint' => 'Dauwpunt',
 			'shortwave_radiation' => 'Korte golfstraling',
 			'language' => 'Taal',

@@ -103,6 +103,7 @@
   "groups": "ഞങ്ങളുടെ ഗ്രൂപ്പുകൾ",
   "system": "സിസ്റ്റം",
   "sunset": "സൂര്യാസ്തമയം",
+  "dayLength": "പകലിന്റെ ദൈർഘ്യം · $hours മണിക്കൂർ $minutes മിനിറ്റ്",
   "dewpoint": "മഞ്ഞുബിന്ദു",
   "shortwaveRadiation": "ഷോർട്ട്‌വേവ് റേഡിയേഷൻ",
   "language": "ഭാഷ",

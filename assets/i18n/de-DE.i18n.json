@@ -103,6 +103,7 @@
   "groups": "Unsere gruppen",
   "system": "Systemmodus",
   "sunset": "Sonnenuntergang",
+  "dayLength": "Tageslänge · $hours Std. $minutes Min.",
   "dewpoint": "Taupunkt",
   "shortwaveRadiation": "Kurzwellenstrahlung",
   "language": "Sprache",

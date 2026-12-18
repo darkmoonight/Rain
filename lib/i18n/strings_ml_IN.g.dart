@@ -143,6 +143,7 @@ class TranslationsMlIn extends Translations with BaseTranslations<AppLocale, Tra
 	@override String get groups => 'ഞങ്ങളുടെ ഗ്രൂപ്പുകൾ';
 	@override String get system => 'സിസ്റ്റം';
 	@override String get sunset => 'സൂര്യാസ്തമയം';
+	@override String day_length({required Object hours, required Object minutes}) => 'പകലിന്റെ ദൈർഘ്യം · ${hours} മണിക്കൂർ ${minutes} മിനിറ്റ്';
 	@override String get dewpoint => 'മഞ്ഞുബിന്ദു';
 	@override String get shortwave_radiation => 'ഷോർട്ട്‌വേവ് റേഡിയേഷൻ';
 	@override String get language => 'ഭാഷ';
@@ -479,6 +480,7 @@ extension on TranslationsMlIn {
 			'groups' => 'ഞങ്ങളുടെ ഗ്രൂപ്പുകൾ',
 			'system' => 'സിസ്റ്റം',
 			'sunset' => 'സൂര്യാസ്തമയം',
+			'day_length' => ({required Object hours, required Object minutes}) => 'പകലിന്റെ ദൈർഘ്യം · ${hours} മണിക്കൂർ ${minutes} മിനിറ്റ്',
 			'dewpoint' => 'മഞ്ഞുബിന്ദു',
 			'shortwave_radiation' => 'ഷോർട്ട്‌വേവ് റേഡിയേഷൻ',
 			'language' => 'ഭാഷ',

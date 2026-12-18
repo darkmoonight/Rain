@@ -143,6 +143,7 @@ class TranslationsFrFr extends Translations with BaseTranslations<AppLocale, Tra
 	@override String get groups => 'Nos groupes';
 	@override String get system => 'Système';
 	@override String get sunset => 'Coucher du soleil';
+	@override String day_length({required Object hours, required Object minutes}) => 'Durée du jour · ${hours} h ${minutes} min';
 	@override String get dewpoint => 'Point de rosée';
 	@override String get shortwave_radiation => 'Rayonnement à ondes courtes';
 	@override String get language => 'Langue';
@@ -479,6 +480,7 @@ extension on TranslationsFrFr {
 			'groups' => 'Nos groupes',
 			'system' => 'Système',
 			'sunset' => 'Coucher du soleil',
+			'day_length' => ({required Object hours, required Object minutes}) => 'Durée du jour · ${hours} h ${minutes} min',
 			'dewpoint' => 'Point de rosée',
 			'shortwave_radiation' => 'Rayonnement à ondes courtes',
 			'language' => 'Langue',

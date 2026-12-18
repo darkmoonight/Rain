@@ -103,6 +103,7 @@
   "groups": "Our groups",
   "system": "System",
   "sunset": "Sunset",
+  "dayLength": "Day length · ${hours}h ${minutes}m",
   "dewpoint": "Dewpoint",
   "shortwaveRadiation": "Shortwave radiation",
   "language": "Language",

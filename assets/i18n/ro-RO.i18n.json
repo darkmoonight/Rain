@@ -103,6 +103,7 @@
   "groups": "Grupurile noastre",
   "system": "Sistem",
   "sunset": "Apus",
+  "dayLength": "Durata zilei · $hours h $minutes min",
   "dewpoint": "Punct de rouă",
   "shortwaveRadiation": "Radiație cu unde scurte",
   "language": "Limba",

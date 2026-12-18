@@ -143,6 +143,7 @@ class TranslationsCsCz extends Translations with BaseTranslations<AppLocale, Tra
 	@override String get groups => 'Naše skupiny';
 	@override String get system => 'Systém';
 	@override String get sunset => 'Západ slunce';
+	@override String day_length({required Object hours, required Object minutes}) => 'Délka dne · ${hours} h ${minutes} min';
 	@override String get dewpoint => 'Rosný bod';
 	@override String get shortwave_radiation => 'Krátká vlnová radiace';
 	@override String get language => 'Jazyk';
@@ -479,6 +480,7 @@ extension on TranslationsCsCz {
 			'groups' => 'Naše skupiny',
 			'system' => 'Systém',
 			'sunset' => 'Západ slunce',
+			'day_length' => ({required Object hours, required Object minutes}) => 'Délka dne · ${hours} h ${minutes} min',
 			'dewpoint' => 'Rosný bod',
 			'shortwave_radiation' => 'Krátká vlnová radiace',
 			'language' => 'Jazyk',

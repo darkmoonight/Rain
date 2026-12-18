@@ -103,6 +103,7 @@
   "groups": "आमचे गट",
   "system": "प्रणाली",
   "sunset": "सूर्यास्त",
+  "dayLength": "दिवसाचा कालावधी · $hours ता $minutes मि",
   "dewpoint": "दवबिंदू",
   "shortwaveRadiation": "शॉर्टवेव्ह रेडिएशन",
   "language": "भाषा",

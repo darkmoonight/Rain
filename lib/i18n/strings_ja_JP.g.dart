@@ -143,6 +143,7 @@ class TranslationsJaJp extends Translations with BaseTranslations<AppLocale, Tra
 	@override String get groups => 'コミュニティ';
 	@override String get system => 'システム';
 	@override String get sunset => '日の入り';
+	@override String day_length({required Object hours, required Object minutes}) => '昼の長さ · ${hours}時間${minutes}分';
 	@override String get dewpoint => '露点';
 	@override String get shortwave_radiation => '短波放射';
 	@override String get language => '言語';
@@ -479,6 +480,7 @@ extension on TranslationsJaJp {
 			'groups' => 'コミュニティ',
 			'system' => 'システム',
 			'sunset' => '日の入り',
+			'day_length' => ({required Object hours, required Object minutes}) => '昼の長さ · ${hours}時間${minutes}分',
 			'dewpoint' => '露点',
 			'shortwave_radiation' => '短波放射',
 			'language' => '言語',

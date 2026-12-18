@@ -103,6 +103,7 @@
   "groups": "Vores grupper",
   "system": "Systemstandard",
   "sunset": "Solnedgang",
+  "dayLength": "Dagens længde · $hours t $minutes min",
   "dewpoint": "Dugpunktet",
   "shortwaveRadiation": "Kortbølgestråling",
   "language": "Sprog",

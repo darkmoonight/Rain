@@ -143,6 +143,7 @@ class TranslationsRoRo extends Translations with BaseTranslations<AppLocale, Tra
 	@override String get groups => 'Grupurile noastre';
 	@override String get system => 'Sistem';
 	@override String get sunset => 'Apus';
+	@override String day_length({required Object hours, required Object minutes}) => 'Durata zilei · ${hours} h ${minutes} min';
 	@override String get dewpoint => 'Punct de rouă';
 	@override String get shortwave_radiation => 'Radiație cu unde scurte';
 	@override String get language => 'Limba';
@@ -479,6 +480,7 @@ extension on TranslationsRoRo {
 			'groups' => 'Grupurile noastre',
 			'system' => 'Sistem',
 			'sunset' => 'Apus',
+			'day_length' => ({required Object hours, required Object minutes}) => 'Durata zilei · ${hours} h ${minutes} min',
 			'dewpoint' => 'Punct de rouă',
 			'shortwave_radiation' => 'Radiație cu unde scurte',
 			'language' => 'Limba',

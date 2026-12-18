@@ -248,16 +248,18 @@ class _SelectGeolocationState extends ConsumerState<SelectGeolocation> {
   }
 
   Future<void> _handleLocationButtonPress() async {
-    final serviceEnabled = await ref
-        .read(locationServiceProvider)
-        .isServiceEnabled();
-    if (!serviceEnabled) {
-      if (!context.mounted) return;
-      await _showLocationDialog();
-      return;
-    }
+    if (_isLoading) return;
     setState(() => _isLoading = true);
     try {
+      final serviceEnabled = await ref
+          .read(locationServiceProvider)
+          .isServiceEnabled()
+          .timeout(const Duration(seconds: 5));
+      if (!mounted) return;
+      if (!serviceEnabled) {
+        await _showLocationDialog();
+        return;
+      }
       if (ref.read(settingsProvider).location && !widget.isStart) {
         await ref
             .read(mainWeatherNotifierProvider.notifier)
@@ -441,7 +443,7 @@ class _SelectGeolocationState extends ConsumerState<SelectGeolocation> {
     trimPlaceController(_controllerDistrict);
     setState(() => _isSubmitting = true);
     try {
-      await ref
+      final saved = await ref
           .read(mainCitiesSyncProvider)
           .setMainLocation(
             latitude: double.parse(_controllerLat.text),
@@ -450,6 +452,11 @@ class _SelectGeolocationState extends ConsumerState<SelectGeolocation> {
             city: _controllerCity.text,
           );
       if (!mounted) return;
+      if (!saved) {
+        ref.read(mainWeatherNotifierProvider.notifier).clearUserMessage();
+        showSnackBar('error_occurred'.tr, isError: true);
+        return;
+      }
       if (widget.isStart) {
         context.go(AppRoutes.home);
       } else {

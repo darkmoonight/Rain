@@ -103,6 +103,7 @@
   "groups": "Οι ομάδες μας",
   "system": "Σύστημα",
   "sunset": "Ηλιοβασίλεμα",
+  "dayLength": "Διάρκεια ημέρας · $hours ώρ. $minutes λεπ.",
   "dewpoint": "Σημείο δρόσου",
   "shortwaveRadiation": "Βραχύκυμα ακτινοβολίας",
   "language": "Γλώσσα",

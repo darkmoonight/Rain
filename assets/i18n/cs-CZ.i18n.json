@@ -103,6 +103,7 @@
   "groups": "Naše skupiny",
   "system": "Systém",
   "sunset": "Západ slunce",
+  "dayLength": "Délka dne · $hours h $minutes min",
   "dewpoint": "Rosný bod",
   "shortwaveRadiation": "Krátká vlnová radiace",
   "language": "Jazyk",

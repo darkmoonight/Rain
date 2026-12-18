@@ -143,6 +143,7 @@ class TranslationsAsIn extends Translations with BaseTranslations<AppLocale, Tra
 	@override String get groups => 'আমাৰ গোট';
 	@override String get system => 'ব্যৱস্থা';
 	@override String get sunset => 'সূৰ্যাস্ত';
+	@override String day_length({required Object hours, required Object minutes}) => 'দিনৰ দৈৰ্ঘ্য · ${hours} ঘণ্টা ${minutes} মিনিট';
 	@override String get dewpoint => 'শিশিৰ বিন্দু';
 	@override String get shortwave_radiation => 'চুটি তৰংগ বিকিৰণ';
 	@override String get language => 'ভাষা';
@@ -479,6 +480,7 @@ extension on TranslationsAsIn {
 			'groups' => 'আমাৰ গোট',
 			'system' => 'ব্যৱস্থা',
 			'sunset' => 'সূৰ্যাস্ত',
+			'day_length' => ({required Object hours, required Object minutes}) => 'দিনৰ দৈৰ্ঘ্য · ${hours} ঘণ্টা ${minutes} মিনিট',
 			'dewpoint' => 'শিশিৰ বিন্দু',
 			'shortwave_radiation' => 'চুটি তৰংগ বিকিৰণ',
 			'language' => 'ভাষা',

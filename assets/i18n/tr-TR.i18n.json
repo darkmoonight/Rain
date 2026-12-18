@@ -103,6 +103,7 @@
   "groups": "Gruplarımız",
   "system": "Sistem",
   "sunset": "Güneş batışı",
+  "dayLength": "Gündüz süresi · $hours sa $minutes dk",
   "dewpoint": "Çiğ noktası",
   "shortwaveRadiation": "Kısa dalga radyasyonu",
   "language": "Dil",

@@ -103,6 +103,7 @@
   "groups": "گروه‌های ما",
   "system": "سیستم",
   "sunset": "غروب آفتاب",
+  "dayLength": "طول روز · $hours س $minutes د",
   "dewpoint": "نقطه شبنم",
   "shortwaveRadiation": "تابش موج کوتاه",
   "language": "زبان",

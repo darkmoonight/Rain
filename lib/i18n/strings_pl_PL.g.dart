@@ -143,6 +143,7 @@ class TranslationsPlPl extends Translations with BaseTranslations<AppLocale, Tra
 	@override String get groups => 'Nasze grupy';
 	@override String get system => 'Systemowy';
 	@override String get sunset => 'Zachód słońca';
+	@override String day_length({required Object hours, required Object minutes}) => 'Długość dnia · ${hours} godz. ${minutes} min';
 	@override String get dewpoint => 'Punkt rosy';
 	@override String get shortwave_radiation => 'Promieniowanie krótkofalowe';
 	@override String get language => 'Język';
@@ -479,6 +480,7 @@ extension on TranslationsPlPl {
 			'groups' => 'Nasze grupy',
 			'system' => 'Systemowy',
 			'sunset' => 'Zachód słońca',
+			'day_length' => ({required Object hours, required Object minutes}) => 'Długość dnia · ${hours} godz. ${minutes} min',
 			'dewpoint' => 'Punkt rosy',
 			'shortwave_radiation' => 'Promieniowanie krótkofalowe',
 			'language' => 'Język',

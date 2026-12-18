@@ -354,6 +354,9 @@ class Translations with BaseTranslations<AppLocale, Translations> {
 	/// en-US: 'Sunset'
 	String get sunset => 'Sunset';
 
+	/// en-US: 'Day length · ${hours}h ${minutes}m'
+	String day_length({required Object hours, required Object minutes}) => 'Day length · ${hours}h ${minutes}m';
+
 	/// en-US: 'Dewpoint'
 	String get dewpoint => 'Dewpoint';
 
@@ -1133,6 +1136,7 @@ extension on Translations {
 			'groups' => 'Our groups',
 			'system' => 'System',
 			'sunset' => 'Sunset',
+			'day_length' => ({required Object hours, required Object minutes}) => 'Day length · ${hours}h ${minutes}m',
 			'dewpoint' => 'Dewpoint',
 			'shortwave_radiation' => 'Shortwave radiation',
 			'language' => 'Language',

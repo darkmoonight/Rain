@@ -143,6 +143,7 @@ class TranslationsHuHu extends Translations with BaseTranslations<AppLocale, Tra
 	@override String get groups => 'Csoportjaink';
 	@override String get system => 'Rendszer';
 	@override String get sunset => 'Napnyugta';
+	@override String day_length({required Object hours, required Object minutes}) => 'Nappal hossza · ${hours} ó ${minutes} p';
 	@override String get dewpoint => 'Harmatpont';
 	@override String get shortwave_radiation => 'Rövidhullámú sugárzás';
 	@override String get language => 'Nyelv';
@@ -479,6 +480,7 @@ extension on TranslationsHuHu {
 			'groups' => 'Csoportjaink',
 			'system' => 'Rendszer',
 			'sunset' => 'Napnyugta',
+			'day_length' => ({required Object hours, required Object minutes}) => 'Nappal hossza · ${hours} ó ${minutes} p',
 			'dewpoint' => 'Harmatpont',
 			'shortwave_radiation' => 'Rövidhullámú sugárzás',
 			'language' => 'Nyelv',

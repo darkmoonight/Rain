@@ -143,6 +143,7 @@ class TranslationsPaIn extends Translations with BaseTranslations<AppLocale, Tra
 	@override String get groups => 'ਸਾਡੇ ਸਮੂਹ';
 	@override String get system => 'ਸਿਸਟਮ';
 	@override String get sunset => 'ਸੂਰਜ ਡੁੱਬਣਾ';
+	@override String day_length({required Object hours, required Object minutes}) => 'ਦਿਨ ਦੀ ਲੰਬਾਈ · ${hours} ਘੰਟੇ ${minutes} ਮਿੰਟ';
 	@override String get dewpoint => 'ਤ੍ਰੇਲ ਬਿੰਦੂ';
 	@override String get shortwave_radiation => 'ਸ਼ਾਰਟਵੇਵ ਰੇਡੀਏਸ਼ਨ';
 	@override String get language => 'ਭਾਸ਼ਾ';
@@ -479,6 +480,7 @@ extension on TranslationsPaIn {
 			'groups' => 'ਸਾਡੇ ਸਮੂਹ',
 			'system' => 'ਸਿਸਟਮ',
 			'sunset' => 'ਸੂਰਜ ਡੁੱਬਣਾ',
+			'day_length' => ({required Object hours, required Object minutes}) => 'ਦਿਨ ਦੀ ਲੰਬਾਈ · ${hours} ਘੰਟੇ ${minutes} ਮਿੰਟ',
 			'dewpoint' => 'ਤ੍ਰੇਲ ਬਿੰਦੂ',
 			'shortwave_radiation' => 'ਸ਼ਾਰਟਵੇਵ ਰੇਡੀਏਸ਼ਨ',
 			'language' => 'ਭਾਸ਼ਾ',

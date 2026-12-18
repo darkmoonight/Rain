@@ -143,6 +143,7 @@ class TranslationsTrTr extends Translations with BaseTranslations<AppLocale, Tra
 	@override String get groups => 'Gruplarımız';
 	@override String get system => 'Sistem';
 	@override String get sunset => 'Güneş batışı';
+	@override String day_length({required Object hours, required Object minutes}) => 'Gündüz süresi · ${hours} sa ${minutes} dk';
 	@override String get dewpoint => 'Çiğ noktası';
 	@override String get shortwave_radiation => 'Kısa dalga radyasyonu';
 	@override String get language => 'Dil';
@@ -479,6 +480,7 @@ extension on TranslationsTrTr {
 			'groups' => 'Gruplarımız',
 			'system' => 'Sistem',
 			'sunset' => 'Güneş batışı',
+			'day_length' => ({required Object hours, required Object minutes}) => 'Gündüz süresi · ${hours} sa ${minutes} dk',
 			'dewpoint' => 'Çiğ noktası',
 			'shortwave_radiation' => 'Kısa dalga radyasyonu',
 			'language' => 'Dil',

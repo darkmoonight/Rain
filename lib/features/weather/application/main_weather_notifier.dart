@@ -100,7 +100,7 @@ abstract class _MainWeatherNotifierCore extends Notifier<MainWeatherState> {
     bool showLoading = true,
     bool forceLoading = false,
   });
-  Future<void> _getLocationImpl(
+  Future<bool> _getLocationImpl(
     double lat,
     double lon,
     String district,

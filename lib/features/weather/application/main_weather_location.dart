@@ -92,43 +92,43 @@ mixin _MainWeatherLocationOps on _MainWeatherNotifierCore {
     }
   }
 
-  /// Fetches weather for coordinates when online; otherwise shows a snackbar and loads cache.
-  Future<void> getLocation(
-    double latitude,
-    double longitude,
-    String district,
-    String locality, {
-    bool showLoading = true,
-  }) => _enqueue(
-    () => _getLocationImpl(
-      latitude,
-      longitude,
-      district,
-      locality,
-      showLoading: showLoading,
-    ),
-  );
-
-  @override
-  Future<void> _getLocationImpl(
+  /// Fetches weather for coordinates; returns whether the cache was updated.
+  Future<bool> getLocation(
     double latitude,
     double longitude,
     String district,
     String locality, {
     bool showLoading = true,
   }) async {
-    if (!ref.mounted || _queue.isCancelled) return;
-    if (!await ConnectivityService.hasInternet()) {
-      if (ref.mounted) _emitUserMessage('no_inter');
-      await _readCacheImpl();
-      return;
-    }
-    if (!ref.mounted || _queue.isCancelled) return;
+    var saved = false;
+    await _enqueue(() async {
+      saved = await _getLocationImpl(
+        latitude,
+        longitude,
+        district,
+        locality,
+        showLoading: showLoading,
+      );
+    });
+    return saved;
+  }
+
+  @override
+  Future<bool> _getLocationImpl(
+    double latitude,
+    double longitude,
+    String district,
+    String locality, {
+    bool showLoading = true,
+  }) async {
+    if (!ref.mounted || _queue.isCancelled) return false;
     if (showLoading && !_hasDisplayableForecast) {
       _setState(state.copyWith(isLoading: true));
     }
     try {
-      await NetworkCacheHandler.fetchOrKeepCache(
+      // Skip connectivity probe; request deadline decides success.
+      return await NetworkCacheHandler.fetchOrKeepCache(
+        hasInternet: () async => true,
         onNetworkFetch: () =>
             _fetchAndSave(latitude, longitude, district, locality),
         onUseCache: _readCacheImpl,

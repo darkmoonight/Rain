@@ -103,6 +103,7 @@
   "groups": "우리 그룹",
   "system": "시스템",
   "sunset": "일몰",
+  "dayLength": "낮 길이 · ${hours}시간 ${minutes}분",
   "dewpoint": "이슬점",
   "shortwaveRadiation": "단파 복사",
   "language": "언어",

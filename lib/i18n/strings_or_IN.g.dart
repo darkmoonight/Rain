@@ -143,6 +143,7 @@ class TranslationsOrIn extends Translations with BaseTranslations<AppLocale, Tra
 	@override String get groups => 'ଆମର ଗୋଷ୍ଠୀ';
 	@override String get system => 'ସିଷ୍ଟମ୍';
 	@override String get sunset => 'ସୂର୍ଯ୍ୟାସ୍ତ';
+	@override String day_length({required Object hours, required Object minutes}) => 'ଦିନର ଦୈର୍ଘ୍ୟ · ${hours} ଘଣ୍ଟା ${minutes} ମିନିଟ୍';
 	@override String get dewpoint => 'ଶିଶିର ବିନ୍ଦୁ';
 	@override String get shortwave_radiation => 'ସର୍ଟୱେଭ୍ ବିକିରଣ';
 	@override String get language => 'ଭାଷା';
@@ -479,6 +480,7 @@ extension on TranslationsOrIn {
 			'groups' => 'ଆମର ଗୋଷ୍ଠୀ',
 			'system' => 'ସିଷ୍ଟମ୍',
 			'sunset' => 'ସୂର୍ଯ୍ୟାସ୍ତ',
+			'day_length' => ({required Object hours, required Object minutes}) => 'ଦିନର ଦୈର୍ଘ୍ୟ · ${hours} ଘଣ୍ଟା ${minutes} ମିନିଟ୍',
 			'dewpoint' => 'ଶିଶିର ବିନ୍ଦୁ',
 			'shortwave_radiation' => 'ସର୍ଟୱେଭ୍ ବିକିରଣ',
 			'language' => 'ଭାଷା',

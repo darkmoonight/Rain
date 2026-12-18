@@ -143,6 +143,7 @@ class TranslationsKaGe extends Translations with BaseTranslations<AppLocale, Tra
 	@override String get groups => 'ჩვენი ჯგუფები';
 	@override String get system => 'სისტემა';
 	@override String get sunset => 'მზის ჩასვლა';
+	@override String day_length({required Object hours, required Object minutes}) => 'დღის ხანგრძლივობა · ${hours} სთ ${minutes} წთ';
 	@override String get dewpoint => 'დევპოინტი';
 	@override String get shortwave_radiation => 'მოკლე ტალღის გამოსხივება';
 	@override String get language => 'ენა';
@@ -479,6 +480,7 @@ extension on TranslationsKaGe {
 			'groups' => 'ჩვენი ჯგუფები',
 			'system' => 'სისტემა',
 			'sunset' => 'მზის ჩასვლა',
+			'day_length' => ({required Object hours, required Object minutes}) => 'დღის ხანგრძლივობა · ${hours} სთ ${minutes} წთ',
 			'dewpoint' => 'დევპოინტი',
 			'shortwave_radiation' => 'მოკლე ტალღის გამოსხივება',
 			'language' => 'ენა',

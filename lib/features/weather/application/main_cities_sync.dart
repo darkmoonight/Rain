@@ -76,19 +76,18 @@ class MainCitiesSync {
     );
   }
 
-  /// Sets main from search/geo, then upserts cities list-top and disables GPS.
-  Future<void> setMainLocation({
+  /// Sets main location from search/geo. Returns false if the fetch fails.
+  Future<bool> setMainLocation({
     required double latitude,
     required double longitude,
     required String district,
     required String city,
   }) async {
     final main = _ref.read(mainWeatherNotifierProvider.notifier);
-    await main.deleteAll(true);
-    if (!_ref.mounted) return;
-    await main.getLocation(latitude, longitude, district, city);
-    if (!_ref.mounted) return;
+    final saved = await main.getLocation(latitude, longitude, district, city);
+    if (!_ref.mounted || !saved) return false;
     await upsertCitiesFromMain(disableGps: true);
+    return true;
   }
 }
 

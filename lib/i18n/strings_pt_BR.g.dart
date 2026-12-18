@@ -143,6 +143,7 @@ class TranslationsPtBr extends Translations with BaseTranslations<AppLocale, Tra
 	@override String get groups => 'Nossos grupos';
 	@override String get system => 'Sistema';
 	@override String get sunset => 'Pôr do sol';
+	@override String day_length({required Object hours, required Object minutes}) => 'Duração do dia · ${hours} h ${minutes} min';
 	@override String get dewpoint => 'Ponto de orvalho';
 	@override String get shortwave_radiation => 'Radiação de ondas curtas';
 	@override String get language => 'Idioma';
@@ -479,6 +480,7 @@ extension on TranslationsPtBr {
 			'groups' => 'Nossos grupos',
 			'system' => 'Sistema',
 			'sunset' => 'Pôr do sol',
+			'day_length' => ({required Object hours, required Object minutes}) => 'Duração do dia · ${hours} h ${minutes} min',
 			'dewpoint' => 'Ponto de orvalho',
 			'shortwave_radiation' => 'Radiação de ondas curtas',
 			'language' => 'Idioma',

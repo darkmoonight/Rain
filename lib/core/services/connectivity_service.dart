@@ -54,6 +54,12 @@ class ConnectivityService {
     _subscription = null;
   }
 
-  /// Returns whether the device currently has internet access.
-  static Future<bool> hasInternet() => isOnline.value;
+  /// Online check with a short timeout; probe failure is treated as online.
+  static Future<bool> hasInternet() async {
+    try {
+      return await isOnline.value.timeout(const Duration(seconds: 3));
+    } catch (_) {
+      return true;
+    }
+  }
 }

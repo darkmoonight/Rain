@@ -143,6 +143,7 @@ class TranslationsBnIn extends Translations with BaseTranslations<AppLocale, Tra
 	@override String get groups => 'আমাদের দলগুলি';
 	@override String get system => 'সিস্টেম';
 	@override String get sunset => 'সূর্যাস্ত';
+	@override String day_length({required Object hours, required Object minutes}) => 'দিনের দৈর্ঘ্য · ${hours} ঘণ্টা ${minutes} মিনিট';
 	@override String get dewpoint => 'তুষার বিন্দু';
 	@override String get shortwave_radiation => 'সংক্ষেপণ তরঙ্গ প্রকৃতি';
 	@override String get language => 'ভাষা';
@@ -479,6 +480,7 @@ extension on TranslationsBnIn {
 			'groups' => 'আমাদের দলগুলি',
 			'system' => 'সিস্টেম',
 			'sunset' => 'সূর্যাস্ত',
+			'day_length' => ({required Object hours, required Object minutes}) => 'দিনের দৈর্ঘ্য · ${hours} ঘণ্টা ${minutes} মিনিট',
 			'dewpoint' => 'তুষার বিন্দু',
 			'shortwave_radiation' => 'সংক্ষেপণ তরঙ্গ প্রকৃতি',
 			'language' => 'ভাষা',

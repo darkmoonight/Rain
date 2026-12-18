@@ -143,6 +143,7 @@ class TranslationsTaIn extends Translations with BaseTranslations<AppLocale, Tra
 	@override String get groups => 'எங்கள் குழுக்கள்';
 	@override String get system => 'அமைப்பு';
 	@override String get sunset => 'சூரிய அஸ்தமனம்';
+	@override String day_length({required Object hours, required Object minutes}) => 'பகல் நீளம் · ${hours} மணி ${minutes} நிமி';
 	@override String get dewpoint => 'பனிப்புள்ளி';
 	@override String get shortwave_radiation => 'குறுகிய அலை கதிர்வீச்சு';
 	@override String get language => 'மொழி';
@@ -479,6 +480,7 @@ extension on TranslationsTaIn {
 			'groups' => 'எங்கள் குழுக்கள்',
 			'system' => 'அமைப்பு',
 			'sunset' => 'சூரிய அஸ்தமனம்',
+			'day_length' => ({required Object hours, required Object minutes}) => 'பகல் நீளம் · ${hours} மணி ${minutes} நிமி',
 			'dewpoint' => 'பனிப்புள்ளி',
 			'shortwave_radiation' => 'குறுகிய அலை கதிர்வீச்சு',
 			'language' => 'மொழி',

@@ -103,6 +103,7 @@
   "groups": "Ár ngrúpaí",
   "system": "Córas",
   "sunset": "Dul faoi na Gréine",
+  "dayLength": "Fad an lae · $hours u $minutes nóim.",
   "dewpoint": "Poinnte Dé",
   "shortwaveRadiation": "Fuinneamh Ghearrfhad",
   "language": "Teanga",

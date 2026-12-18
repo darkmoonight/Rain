@@ -143,6 +143,7 @@ class TranslationsArSa extends Translations with BaseTranslations<AppLocale, Tra
 	@override String get groups => 'مجموعاتنا';
 	@override String get system => 'النظام';
 	@override String get sunset => 'غروب الشمس';
+	@override String day_length({required Object hours, required Object minutes}) => 'طول النهار · ${hours} س ${minutes} د';
 	@override String get dewpoint => 'نقطة الندى';
 	@override String get shortwave_radiation => 'الإشعاع قصير الموجة';
 	@override String get language => 'اللغة';
@@ -479,6 +480,7 @@ extension on TranslationsArSa {
 			'groups' => 'مجموعاتنا',
 			'system' => 'النظام',
 			'sunset' => 'غروب الشمس',
+			'day_length' => ({required Object hours, required Object minutes}) => 'طول النهار · ${hours} س ${minutes} د',
 			'dewpoint' => 'نقطة الندى',
 			'shortwave_radiation' => 'الإشعاع قصير الموجة',
 			'language' => 'اللغة',

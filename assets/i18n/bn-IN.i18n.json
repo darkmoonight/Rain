@@ -103,6 +103,7 @@
   "groups": "আমাদের দলগুলি",
   "system": "সিস্টেম",
   "sunset": "সূর্যাস্ত",
+  "dayLength": "দিনের দৈর্ঘ্য · $hours ঘণ্টা $minutes মিনিট",
   "dewpoint": "তুষার বিন্দু",
   "shortwaveRadiation": "সংক্ষেপণ তরঙ্গ প্রকৃতি",
   "language": "ভাষা",

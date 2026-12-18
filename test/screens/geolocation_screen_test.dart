@@ -14,6 +14,7 @@ import 'package:rain/core/navigation/app_router.dart';
 import 'package:rain/core/navigation/app_routes.dart';
 import 'package:rain/core/widgets/text_form.dart';
 import 'package:rain/features/geolocation/presentation/geolocation_screen.dart';
+import 'package:rain/features/weather/application/main_cities_sync.dart';
 import 'package:rain/features/weather/application/main_weather_notifier.dart';
 
 Future<void> _enterGeolocationField(
@@ -62,6 +63,7 @@ List geolocationTestOverrides() => [
   mainWeatherNotifierProvider.overrideWith(
     _GeolocationSubmitMainWeatherNotifier.new,
   ),
+  mainCitiesSyncProvider.overrideWith((ref) => _StubMainCitiesSync(ref)),
 ];
 
 void main() {
@@ -357,17 +359,13 @@ void main() {
         tester,
         const SelectGeolocation(isStart: true),
         bootstrap: ctx.bootstrap,
-        overrides: [
-          locationServiceProvider.overrideWithValue(FakeLocationService()),
-          weatherRemoteDatasourceProvider.overrideWithValue(
-            createFakeWeatherRemoteDatasource(),
-          ),
-        ],
+        overrides: geolocationTestOverrides(),
       );
       await tester.pump();
 
       await _fillGeolocationForm(tester);
       await _tapDone(tester);
+      await tester.pump();
 
       expect(tester.takeException(), isNull);
       expect(find.text('Please enter a value'), findsNothing);
@@ -470,11 +468,23 @@ class _GeolocationSubmitMainWeatherNotifier extends MainWeatherNotifier {
   Future<void> deleteAll(bool changeCity) async {}
 
   @override
-  Future<void> getLocation(
+  Future<bool> getLocation(
     double latitude,
     double longitude,
     String district,
     String locality, {
     bool showLoading = true,
-  }) async {}
+  }) async => true;
+}
+
+class _StubMainCitiesSync extends MainCitiesSync {
+  _StubMainCitiesSync(super.ref);
+
+  @override
+  Future<bool> setMainLocation({
+    required double latitude,
+    required double longitude,
+    required String district,
+    required String city,
+  }) async => true;
 }

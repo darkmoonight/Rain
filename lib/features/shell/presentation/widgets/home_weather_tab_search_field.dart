@@ -4,6 +4,7 @@ import 'package:iconsax_plus/iconsax_plus.dart';
 import 'package:rain/core/constants/app_constants.dart';
 import 'package:rain/core/di/providers.dart';
 import 'package:rain/core/utils/responsive_utils.dart';
+import 'package:rain/core/utils/show_snack_bar.dart';
 import 'package:rain/core/widgets/city_search_field.dart';
 import 'package:rain/domain/entities/city_search_result.dart';
 import 'package:rain/features/cities/domain/weather_card_validator.dart';
@@ -80,7 +81,7 @@ class _HomeWeatherTabSearchFieldState
       emptyQueryOptions: _savedCityOptions,
       onSelected: (selection) async {
         if (!selection.hasCoordinates) return;
-        await ref
+        final saved = await ref
             .read(mainCitiesSyncProvider)
             .setMainLocation(
               latitude: selection.latitude!,
@@ -88,6 +89,10 @@ class _HomeWeatherTabSearchFieldState
               district: selection.admin1 ?? '',
               city: selection.name ?? '',
             );
+        if (!saved) {
+          if (mounted) showSnackBar('error_occurred'.tr, isError: true);
+          return;
+        }
         widget.onClose();
       },
       fieldViewBuilder: (context, _, _, _) => Material(

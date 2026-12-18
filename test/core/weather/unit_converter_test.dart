@@ -79,6 +79,7 @@ void main() {
         '6',
       );
       expect(UnitConverter.formatWindSpeed(36, _settings(wind: 'm/s')), '10.0');
+      expect(UnitConverter.formatWindSpeed(10, _settings(wind: 'mph')), '6');
     });
 
     test('formatPressure respects units', () {
@@ -115,6 +116,7 @@ void main() {
     test('unit keys and temperature suffix', () {
       final metric = _settings();
       expect(UnitConverter.windSpeedUnitKey(metric), 'kph');
+      expect(UnitConverter.windSpeedUnitKey(_settings(wind: 'mph')), 'mph');
       expect(UnitConverter.pressureUnitKey(metric), 'hPa');
       expect(UnitConverter.visibilityUnitKey(metric), 'km');
       expect(UnitConverter.precipitationUnitKey(metric), 'mm');

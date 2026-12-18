@@ -143,6 +143,7 @@ class TranslationsDeDe extends Translations with BaseTranslations<AppLocale, Tra
 	@override String get groups => 'Unsere gruppen';
 	@override String get system => 'Systemmodus';
 	@override String get sunset => 'Sonnenuntergang';
+	@override String day_length({required Object hours, required Object minutes}) => 'Tageslänge · ${hours} Std. ${minutes} Min.';
 	@override String get dewpoint => 'Taupunkt';
 	@override String get shortwave_radiation => 'Kurzwellenstrahlung';
 	@override String get language => 'Sprache';
@@ -479,6 +480,7 @@ extension on TranslationsDeDe {
 			'groups' => 'Unsere gruppen',
 			'system' => 'Systemmodus',
 			'sunset' => 'Sonnenuntergang',
+			'day_length' => ({required Object hours, required Object minutes}) => 'Tageslänge · ${hours} Std. ${minutes} Min.',
 			'dewpoint' => 'Taupunkt',
 			'shortwave_radiation' => 'Kurzwellenstrahlung',
 			'language' => 'Sprache',

@@ -103,6 +103,7 @@
   "groups": "コミュニティ",
   "system": "システム",
   "sunset": "日の入り",
+  "dayLength": "昼の長さ · ${hours}時間${minutes}分",
   "dewpoint": "露点",
   "shortwaveRadiation": "短波放射",
   "language": "言語",

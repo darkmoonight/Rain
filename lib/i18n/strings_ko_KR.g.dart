@@ -143,6 +143,7 @@ class TranslationsKoKr extends Translations with BaseTranslations<AppLocale, Tra
 	@override String get groups => '우리 그룹';
 	@override String get system => '시스템';
 	@override String get sunset => '일몰';
+	@override String day_length({required Object hours, required Object minutes}) => '낮 길이 · ${hours}시간 ${minutes}분';
 	@override String get dewpoint => '이슬점';
 	@override String get shortwave_radiation => '단파 복사';
 	@override String get language => '언어';
@@ -479,6 +480,7 @@ extension on TranslationsKoKr {
 			'groups' => '우리 그룹',
 			'system' => '시스템',
 			'sunset' => '일몰',
+			'day_length' => ({required Object hours, required Object minutes}) => '낮 길이 · ${hours}시간 ${minutes}분',
 			'dewpoint' => '이슬점',
 			'shortwave_radiation' => '단파 복사',
 			'language' => '언어',

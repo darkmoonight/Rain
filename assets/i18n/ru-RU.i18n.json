@@ -103,6 +103,7 @@
   "groups": "Наши группы",
   "system": "Системная",
   "sunset": "Закат",
+  "dayLength": "Долгота дня · $hours ч $minutes мин",
   "dewpoint": "Точка росы",
   "shortwaveRadiation": "Коротковолновое излучение",
   "language": "Язык",

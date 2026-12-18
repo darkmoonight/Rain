@@ -103,6 +103,7 @@
   "groups": "ჩვენი ჯგუფები",
   "system": "სისტემა",
   "sunset": "მზის ჩასვლა",
+  "dayLength": "დღის ხანგრძლივობა · $hours სთ $minutes წთ",
   "dewpoint": "დევპოინტი",
   "shortwaveRadiation": "მოკლე ტალღის გამოსხივება",
   "language": "ენა",

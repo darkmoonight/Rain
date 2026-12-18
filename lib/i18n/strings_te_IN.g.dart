@@ -143,6 +143,7 @@ class TranslationsTeIn extends Translations with BaseTranslations<AppLocale, Tra
 	@override String get groups => 'మా గ్రూపులు';
 	@override String get system => 'సిస్టమ్';
 	@override String get sunset => 'సూర్యాస్తమయం';
+	@override String day_length({required Object hours, required Object minutes}) => 'పగటి వ్యవధి · ${hours} గం ${minutes} ని';
 	@override String get dewpoint => 'మంచు బిందువు';
 	@override String get shortwave_radiation => 'షార్ట్‌వేవ్ రేడియేషన్';
 	@override String get language => 'భాష';
@@ -479,6 +480,7 @@ extension on TranslationsTeIn {
 			'groups' => 'మా గ్రూపులు',
 			'system' => 'సిస్టమ్',
 			'sunset' => 'సూర్యాస్తమయం',
+			'day_length' => ({required Object hours, required Object minutes}) => 'పగటి వ్యవధి · ${hours} గం ${minutes} ని',
 			'dewpoint' => 'మంచు బిందువు',
 			'shortwave_radiation' => 'షార్ట్‌వేవ్ రేడియేషన్',
 			'language' => 'భాష',

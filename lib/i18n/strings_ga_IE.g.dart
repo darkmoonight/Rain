@@ -143,6 +143,7 @@ class TranslationsGaIe extends Translations with BaseTranslations<AppLocale, Tra
 	@override String get groups => 'Ár ngrúpaí';
 	@override String get system => 'Córas';
 	@override String get sunset => 'Dul faoi na Gréine';
+	@override String day_length({required Object hours, required Object minutes}) => 'Fad an lae · ${hours} u ${minutes} nóim.';
 	@override String get dewpoint => 'Poinnte Dé';
 	@override String get shortwave_radiation => 'Fuinneamh Ghearrfhad';
 	@override String get language => 'Teanga';
@@ -479,6 +480,7 @@ extension on TranslationsGaIe {
 			'groups' => 'Ár ngrúpaí',
 			'system' => 'Córas',
 			'sunset' => 'Dul faoi na Gréine',
+			'day_length' => ({required Object hours, required Object minutes}) => 'Fad an lae · ${hours} u ${minutes} nóim.',
 			'dewpoint' => 'Poinnte Dé',
 			'shortwave_radiation' => 'Fuinneamh Ghearrfhad',
 			'language' => 'Teanga',

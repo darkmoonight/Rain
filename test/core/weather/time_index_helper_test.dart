@@ -225,4 +225,25 @@ void main() {
       expect(formatted, contains('14:30'));
     });
   });
+
+  group('TimeIndexHelper.daylightDuration', () {
+    test('computes duration from ISO and HH:mm sun times', () {
+      expect(
+        TimeIndexHelper.daylightDuration(
+          '2024-06-21T04:30',
+          '2024-06-21T21:00',
+        ),
+        const Duration(hours: 16, minutes: 30),
+      );
+      expect(
+        TimeIndexHelper.daylightDuration('06:00', '18:30'),
+        const Duration(hours: 12, minutes: 30),
+      );
+    });
+
+    test('returns null for invalid or inverted times', () {
+      expect(TimeIndexHelper.daylightDuration('bad', '18:00'), isNull);
+      expect(TimeIndexHelper.daylightDuration('18:00', '06:00'), isNull);
+    });
+  });
 }

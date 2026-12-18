@@ -143,6 +143,7 @@ class TranslationsElGr extends Translations with BaseTranslations<AppLocale, Tra
 	@override String get groups => 'Οι ομάδες μας';
 	@override String get system => 'Σύστημα';
 	@override String get sunset => 'Ηλιοβασίλεμα';
+	@override String day_length({required Object hours, required Object minutes}) => 'Διάρκεια ημέρας · ${hours} ώρ. ${minutes} λεπ.';
 	@override String get dewpoint => 'Σημείο δρόσου';
 	@override String get shortwave_radiation => 'Βραχύκυμα ακτινοβολίας';
 	@override String get language => 'Γλώσσα';
@@ -479,6 +480,7 @@ extension on TranslationsElGr {
 			'groups' => 'Οι ομάδες μας',
 			'system' => 'Σύστημα',
 			'sunset' => 'Ηλιοβασίλεμα',
+			'day_length' => ({required Object hours, required Object minutes}) => 'Διάρκεια ημέρας · ${hours} ώρ. ${minutes} λεπ.',
 			'dewpoint' => 'Σημείο δρόσου',
 			'shortwave_radiation' => 'Βραχύκυμα ακτινοβολίας',
 			'language' => 'Γλώσσα',

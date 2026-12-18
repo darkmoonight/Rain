@@ -132,6 +132,24 @@ class TimeIndexHelper {
     required LocationClock clock,
   }) => (hour: getTime(hourly, clock), day: getDay(daily, clock));
 
+  /// Daylight span between location-local sunrise/sunset strings.
+  static Duration? daylightDuration(String sunrise, String sunset) {
+    final rise = _parseLocalSunTime(sunrise);
+    final set = _parseLocalSunTime(sunset);
+    if (rise == null || set == null || !set.isAfter(rise)) return null;
+    final duration = set.difference(rise);
+    if (duration > const Duration(hours: 24)) return null;
+    return duration;
+  }
+
+  /// Parses Open-Meteo sun times as UTC so length ignores device timezone.
+  static DateTime? _parseLocalSunTime(String value) {
+    final raw = value.contains('T')
+        ? value
+        : '2000-01-01T${value.padLeft(5, '0')}';
+    return DateTime.tryParse(raw.endsWith('Z') ? raw : '${raw}Z');
+  }
+
   /// Whether [hourIndex]/[dayIndex] match [clock]'s current forecast slots.
   static bool isCurrentTimeSlot({
     required List<String> hourly,

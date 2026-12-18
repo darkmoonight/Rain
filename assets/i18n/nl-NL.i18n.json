@@ -103,6 +103,7 @@
   "groups": "Onze groepen",
   "system": "Systeem",
   "sunset": "Zonsondergang",
+  "dayLength": "Daglengte · $hours u $minutes min",
   "dewpoint": "Dauwpunt",
   "shortwaveRadiation": "Korte golfstraling",
   "language": "Taal",

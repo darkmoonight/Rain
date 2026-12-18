@@ -103,6 +103,7 @@
   "groups": "Nossos grupos",
   "system": "Sistema",
   "sunset": "Pôr do sol",
+  "dayLength": "Duração do dia · $hours h $minutes min",
   "dewpoint": "Ponto de orvalho",
   "shortwaveRadiation": "Radiação de ondas curtas",
   "language": "Idioma",

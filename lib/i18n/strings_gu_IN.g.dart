@@ -143,6 +143,7 @@ class TranslationsGuIn extends Translations with BaseTranslations<AppLocale, Tra
 	@override String get groups => 'અમારા જૂથો';
 	@override String get system => 'સિસ્ટમ';
 	@override String get sunset => 'સૂર્યાસ્ત';
+	@override String day_length({required Object hours, required Object minutes}) => 'દિવસની લંબાઈ · ${hours} કલાક ${minutes} મિનિટ';
 	@override String get dewpoint => 'ઝાકળ બિંદુ';
 	@override String get shortwave_radiation => 'શોર્ટવેવ રેડિયેશન';
 	@override String get language => 'ભાષા';
@@ -479,6 +480,7 @@ extension on TranslationsGuIn {
 			'groups' => 'અમારા જૂથો',
 			'system' => 'સિસ્ટમ',
 			'sunset' => 'સૂર્યાસ્ત',
+			'day_length' => ({required Object hours, required Object minutes}) => 'દિવસની લંબાઈ · ${hours} કલાક ${minutes} મિનિટ',
 			'dewpoint' => 'ઝાકળ બિંદુ',
 			'shortwave_radiation' => 'શોર્ટવેવ રેડિયેશન',
 			'language' => 'ભાષા',

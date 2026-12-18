@@ -1,11 +1,13 @@
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:rain/core/constants/app_constants.dart';
 import 'package:rain/core/di/provider_refs.dart';
 import 'package:rain/core/weather/status_data.dart';
+import 'package:rain/core/weather/time_index_helper.dart';
 import 'package:rain/core/weather/weather_icon_theme.dart';
 import 'package:rain/i18n/tr.dart';
 
-/// Card showing sunrise and sunset times for the selected day.
+/// Sunrise/sunset card with optional daylight length under a divider.
 class SunsetSunrise extends ConsumerWidget {
   const SunsetSunrise({
     super.key,
@@ -16,7 +18,6 @@ class SunsetSunrise extends ConsumerWidget {
   final String timeSunrise;
   final String timeSunset;
 
-  /// Builds the sunrise and sunset times card for the selected day.
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     ref.watch(
@@ -24,48 +25,78 @@ class SunsetSunrise extends ConsumerWidget {
     );
     final settings = ref.read(settingsProvider);
     final statusData = StatusData(settings: settings);
+    final theme = Theme.of(context);
+    final textTheme = theme.textTheme;
     final themeId = settings.weatherIconTheme;
-    final textTheme = Theme.of(context).textTheme;
-    final titleSmall = textTheme.titleSmall;
-    final titleLarge = textTheme.titleLarge;
+    final dayLength = TimeIndexHelper.daylightDuration(timeSunrise, timeSunset);
 
     return Card(
-      margin: const EdgeInsets.only(bottom: 15),
+      margin: const EdgeInsets.only(bottom: AppConstants.cardBottomMargin),
       child: Padding(
         padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 20),
-        child: Row(
+        child: Column(
+          mainAxisSize: MainAxisSize.min,
           children: [
-            _buildSunTimeColumn(
-              context,
-              'sunrise'.tr,
-              statusData.getTimeFormat(timeSunrise),
-              WeatherIconTheme.asset('sunrise.png', themeId: themeId),
-              titleSmall,
-              titleLarge,
+            Row(
+              children: [
+                _sunColumn(
+                  label: 'sunrise'.tr,
+                  time: statusData.getTimeFormat(timeSunrise),
+                  imagePath: WeatherIconTheme.asset(
+                    'sunrise.png',
+                    themeId: themeId,
+                  ),
+                  labelStyle: textTheme.titleSmall,
+                  timeStyle: textTheme.titleLarge,
+                ),
+                _sunColumn(
+                  label: 'sunset'.tr,
+                  time: statusData.getTimeFormat(timeSunset),
+                  imagePath: WeatherIconTheme.asset(
+                    'sunset.png',
+                    themeId: themeId,
+                  ),
+                  labelStyle: textTheme.titleSmall,
+                  timeStyle: textTheme.titleLarge,
+                ),
+              ],
             ),
-            _buildSunTimeColumn(
-              context,
-              'sunset'.tr,
-              statusData.getTimeFormat(timeSunset),
-              WeatherIconTheme.asset('sunset.png', themeId: themeId),
-              titleSmall,
-              titleLarge,
-            ),
+            if (dayLength != null) ...[
+              const Padding(
+                padding: EdgeInsets.symmetric(vertical: AppConstants.spacingM),
+                child: Divider(height: 1),
+              ),
+              Text(
+                _dayLengthLabel(context, dayLength),
+                style: textTheme.bodyMedium?.copyWith(
+                  color: theme.colorScheme.onSurfaceVariant,
+                ),
+                textAlign: TextAlign.center,
+              ),
+            ],
           ],
         ),
       ),
     );
   }
 
-  /// Builds one labeled sun-time column with [imagePath] and formatted [time].
-  Widget _buildSunTimeColumn(
-    BuildContext context,
-    String label,
-    String time,
-    String imagePath,
-    TextStyle? labelStyle,
-    TextStyle? timeStyle,
-  ) => Expanded(
+  String _dayLengthLabel(BuildContext context, Duration dayLength) {
+    final localizations = MaterialLocalizations.of(context);
+    return t.day_length(
+      hours: localizations.formatDecimal(dayLength.inHours),
+      minutes: localizations.formatDecimal(
+        dayLength.inMinutes % Duration.minutesPerHour,
+      ),
+    );
+  }
+
+  Widget _sunColumn({
+    required String label,
+    required String time,
+    required String imagePath,
+    required TextStyle? labelStyle,
+    required TextStyle? timeStyle,
+  }) => Expanded(
     child: Row(
       mainAxisAlignment: MainAxisAlignment.center,
       spacing: 5,

@@ -143,6 +143,7 @@ class TranslationsUrPk extends Translations with BaseTranslations<AppLocale, Tra
 	@override String get groups => 'ہماری گروپس';
 	@override String get system => 'سسٹم';
 	@override String get sunset => 'غروب آفتاب';
+	@override String day_length({required Object hours, required Object minutes}) => 'دن کا دورانیہ · ${hours} گھنٹے ${minutes} منٹ';
 	@override String get dewpoint => 'دھوا پوائنٹ';
 	@override String get shortwave_radiation => 'چھوٹی موجی شعاع';
 	@override String get language => 'زبان';
@@ -479,6 +480,7 @@ extension on TranslationsUrPk {
 			'groups' => 'ہماری گروپس',
 			'system' => 'سسٹم',
 			'sunset' => 'غروب آفتاب',
+			'day_length' => ({required Object hours, required Object minutes}) => 'دن کا دورانیہ · ${hours} گھنٹے ${minutes} منٹ',
 			'dewpoint' => 'دھوا پوائنٹ',
 			'shortwave_radiation' => 'چھوٹی موجی شعاع',
 			'language' => 'زبان',

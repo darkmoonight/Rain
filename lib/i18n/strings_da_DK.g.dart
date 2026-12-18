@@ -143,6 +143,7 @@ class TranslationsDaDk extends Translations with BaseTranslations<AppLocale, Tra
 	@override String get groups => 'Vores grupper';
 	@override String get system => 'Systemstandard';
 	@override String get sunset => 'Solnedgang';
+	@override String day_length({required Object hours, required Object minutes}) => 'Dagens længde · ${hours} t ${minutes} min';
 	@override String get dewpoint => 'Dugpunktet';
 	@override String get shortwave_radiation => 'Kortbølgestråling';
 	@override String get language => 'Sprog';
@@ -479,6 +480,7 @@ extension on TranslationsDaDk {
 			'groups' => 'Vores grupper',
 			'system' => 'Systemstandard',
 			'sunset' => 'Solnedgang',
+			'day_length' => ({required Object hours, required Object minutes}) => 'Dagens længde · ${hours} t ${minutes} min',
 			'dewpoint' => 'Dugpunktet',
 			'shortwave_radiation' => 'Kortbølgestråling',
 			'language' => 'Sprog',

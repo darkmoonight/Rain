@@ -143,6 +143,7 @@ class TranslationsFaIr extends Translations with BaseTranslations<AppLocale, Tra
 	@override String get groups => 'گروه‌های ما';
 	@override String get system => 'سیستم';
 	@override String get sunset => 'غروب آفتاب';
+	@override String day_length({required Object hours, required Object minutes}) => 'طول روز · ${hours} س ${minutes} د';
 	@override String get dewpoint => 'نقطه شبنم';
 	@override String get shortwave_radiation => 'تابش موج کوتاه';
 	@override String get language => 'زبان';
@@ -479,6 +480,7 @@ extension on TranslationsFaIr {
 			'groups' => 'گروه‌های ما',
 			'system' => 'سیستم',
 			'sunset' => 'غروب آفتاب',
+			'day_length' => ({required Object hours, required Object minutes}) => 'طول روز · ${hours} س ${minutes} د',
 			'dewpoint' => 'نقطه شبنم',
 			'shortwave_radiation' => 'تابش موج کوتاه',
 			'language' => 'زبان',

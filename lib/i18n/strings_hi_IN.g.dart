@@ -143,6 +143,7 @@ class TranslationsHiIn extends Translations with BaseTranslations<AppLocale, Tra
 	@override String get groups => 'हमारे समूह';
 	@override String get system => 'सिस्टम';
 	@override String get sunset => 'सूर्यास्त';
+	@override String day_length({required Object hours, required Object minutes}) => 'दिन की अवधि · ${hours} घं ${minutes} मि';
 	@override String get dewpoint => 'बर्फ़ के बिंदु';
 	@override String get shortwave_radiation => 'शॉर्टवेव विकिरण';
 	@override String get language => 'भाषा';
@@ -479,6 +480,7 @@ extension on TranslationsHiIn {
 			'groups' => 'हमारे समूह',
 			'system' => 'सिस्टम',
 			'sunset' => 'सूर्यास्त',
+			'day_length' => ({required Object hours, required Object minutes}) => 'दिन की अवधि · ${hours} घं ${minutes} मि',
 			'dewpoint' => 'बर्फ़ के बिंदु',
 			'shortwave_radiation' => 'शॉर्टवेव विकिरण',
 			'language' => 'भाषा',
