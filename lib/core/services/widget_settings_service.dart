@@ -10,12 +10,10 @@ class WidgetSettingsService {
   final Ref _ref;
 
   /// Pushes the latest cache and [settings] to all home-screen widgets.
-  Future<bool> refreshWidgets({AppSettings? settings}) => _ref
-      .read(homeWidgetServiceProvider)
-      .updateFromIsar(
-        _ref.read(isarProvider),
-        settings: settings ?? _ref.read(settingsProvider),
-      );
+  Future<bool> refreshWidgets({AppSettings? settings}) {
+    final AppSettings resolved = settings ?? _ref.read(settingsProvider);
+    return _ref.read(homeWidgetServiceProvider).update(resolved, null);
+  }
 
   /// Persists settings via [update], then pushes updates to home widgets.
   Future<bool> _saveAndRefresh(

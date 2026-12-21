@@ -7,7 +7,6 @@
   "discard": "Отменить",
   "east": "Восток",
   "timeEnd": "Время окончания",
-  "searchMethod": "Воспользуйтесь поиском или геолокацией",
   "hourlyVariables": "Почасовые погодные условия",
   "uvIndex": "УФ-индекс",
   "clear_sky": "Чистое небо",
@@ -353,5 +352,7 @@
   "editDetails": "Изменить данные",
   "dropPinHint": "Найдите город или зажмите карту",
   "location_permission_denied": "Нет доступа к геолокации",
-  "location_permission_denied_forever": "Геолокация запрещена навсегда. Разрешите доступ в настройках."
+  "location_permission_denied_forever": "Геолокация запрещена навсегда. Разрешите доступ в настройках.",
+  "radarPaletteDefault": "Универсальный синий",
+  "alpha": "А"
 }

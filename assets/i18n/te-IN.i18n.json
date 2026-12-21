@@ -7,7 +7,6 @@
   "discard": "విస్మరించు",
   "east": "తూర్పు",
   "timeEnd": "ముగింపు సమయం",
-  "searchMethod": "వెతకడం లేదా జియోలొకేషన్ ఉపయోగించండి",
   "hourlyVariables": "గంటవారీ వాతావరణ వేరియబుల్స్",
   "uvIndex": "UV సూచిక",
   "clear_sky": "స్పష్టమైన ఆకాశం",
@@ -353,5 +352,7 @@
   "editDetails": "వివరాలను సవరించండి",
   "dropPinHint": "వెతకండి లేదా మ్యాప్‌ను ఎక్కువసేపు నొక్కండి",
   "location_permission_denied": "స్థాన అనుమతి నిరాకరించబడింది",
-  "location_permission_denied_forever": "స్థాన అనుమతి శాశ్వతంగా నిరాకరించబడింది. సెట్టింగ్‌లలో అనుమతించండి."
+  "location_permission_denied_forever": "స్థాన అనుమతి శాశ్వతంగా నిరాకరించబడింది. సెట్టింగ్‌లలో అనుమతించండి.",
+  "radarPaletteDefault": "సార్వత్రిక నీలం",
+  "alpha": "అ"
 }

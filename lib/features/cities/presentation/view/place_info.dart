@@ -3,7 +3,10 @@ import 'dart:async';
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:iconsax_plus/iconsax_plus.dart';
+import 'package:rain/core/constants/app_constants.dart';
 import 'package:rain/core/di/providers.dart';
+import 'package:rain/features/weather/application/main_weather_notifier.dart';
+import 'package:rain/features/cities/application/cities_notifier.dart';
 import 'package:rain/core/theme/theme_text.dart';
 import 'package:rain/core/widgets/app_back_button.dart';
 import 'package:rain/core/widgets/confirmation_dialog.dart';
@@ -11,7 +14,7 @@ import 'package:rain/core/utils/location_label.dart';
 import 'package:rain/core/utils/navigation_helper.dart';
 import 'package:rain/core/utils/responsive_utils.dart';
 import 'package:rain/core/weather/time_index_helper.dart';
-import 'package:rain/features/cities/domain/weather_card_validator.dart';
+import 'package:rain/domain/services/weather_card_validator.dart';
 import 'package:rain/features/cities/presentation/widgets/place_action.dart';
 import 'package:rain/features/weather/presentation/widgets/daily/daily_card_list.dart';
 import 'package:rain/features/weather/presentation/widgets/weather_detail_view.dart';
@@ -48,7 +51,7 @@ class _PlaceInfoState extends ConsumerState<PlaceInfo> {
     super.initState();
     timeNow = 0;
     dayNow = 0;
-    _clockTimer = Timer.periodic(const Duration(seconds: 30), (_) {
+    _clockTimer = Timer.periodic(AppConstants.clockTickInterval, (_) {
       if (!mounted) return;
       final card = _resolveCard(ref.read(citiesNotifierProvider));
       if (card != null) _refreshTimeIndices(card, scrollToHour: false);
@@ -187,7 +190,7 @@ class _PlaceInfoState extends ConsumerState<PlaceInfo> {
       context: context,
       isScrollControlled: true,
       enableDrag: false,
-      builder: (_) => PlaceAction(edit: true, card: card),
+      builder: (_) => PlaceAction.edit(card: card),
     );
     if (mounted) setState(() {});
   }

@@ -7,7 +7,6 @@
   "discard": "취소",
   "east": "동",
   "timeEnd": "종료 시간",
-  "searchMethod": "검색 또는 지리적 위치를 사용하세요",
   "hourlyVariables": "시간별 날씨 변수",
   "uvIndex": "UV 정도",
   "clear_sky": "맑음",
@@ -353,5 +352,7 @@
   "editDetails": "세부정보 편집",
   "dropPinHint": "검색하거나 지도를 길게 누르세요",
   "location_permission_denied": "위치 권한이 거부되었습니다",
-  "location_permission_denied_forever": "위치 권한이 영구적으로 거부되었습니다. 설정에서 허용하세요."
+  "location_permission_denied_forever": "위치 권한이 영구적으로 거부되었습니다. 설정에서 허용하세요.",
+  "radarPaletteDefault": "유니버설 블루",
+  "alpha": "투명도"
 }

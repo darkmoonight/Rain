@@ -65,7 +65,9 @@ void main() {
     testWidgets('opens light background color picker dialog', (tester) async {
       await pumpPage(tester);
 
-      await tester.tap(find.text('Widget background (light)'));
+      final tile = find.text('Widget background (light)');
+      await tester.ensureVisible(tile);
+      await tester.tap(tile);
       await tester.pump();
       await tester.pump(const Duration(milliseconds: 300));
 

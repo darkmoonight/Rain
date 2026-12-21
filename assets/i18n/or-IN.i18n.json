@@ -7,7 +7,6 @@
   "discard": "ବାତିଲ",
   "east": "ପୂର୍ବ",
   "timeEnd": "ଶେଷ ସମୟ",
-  "searchMethod": "ସନ୍ଧାନ କିମ୍ବା ଜିଓଲୋକେସନ୍ ବ୍ୟବହାର କରନ୍ତୁ",
   "hourlyVariables": "ଘଣ୍ଟାଭିତ୍ତିକ ପାଣିପାଗ ଭେରିଏବଲ୍",
   "uvIndex": "UV ସୂଚକାଙ୍କ",
   "clear_sky": "ସ୍ୱଚ୍ଛ ଆକାଶ",
@@ -353,5 +352,7 @@
   "editDetails": "ବିବରଣୀ ସମ୍ପାଦନା କରନ୍ତୁ",
   "dropPinHint": "ଖୋଜନ୍ତୁ କିମ୍ବା ମାନଚିତ୍ରରେ ଦୀର୍ଘ ସମୟ ଦବାନ୍ତୁ",
   "location_permission_denied": "ଅବସ୍ଥାନ ଅନୁମତି ପ୍ରତ୍ୟାଖ୍ୟାନ",
-  "location_permission_denied_forever": "ଅବସ୍ଥାନ ଅନୁମତି ସ୍ଥାୟୀ ଭାବେ ପ୍ରତ୍ୟାଖ୍ୟାନ। ସେଟିଂରେ ଅନୁମତି ଦିଅନ୍ତୁ।"
+  "location_permission_denied_forever": "ଅବସ୍ଥାନ ଅନୁମତି ସ୍ଥାୟୀ ଭାବେ ପ୍ରତ୍ୟାଖ୍ୟାନ। ସେଟିଂରେ ଅନୁମତି ଦିଅନ୍ତୁ।",
+  "radarPaletteDefault": "ସାର୍ବଜନୀନ ନୀଳ",
+  "alpha": "ଅ"
 }

@@ -7,7 +7,6 @@
   "discard": "Negeren",
   "east": "Oost",
   "timeEnd": "Eindtijd",
-  "searchMethod": "Gebruik zoeken of geolocatie",
   "hourlyVariables": "Uurlijkse weervariabelen",
   "uvIndex": "UV-index",
   "clear_sky": "Heldere lucht",
@@ -154,7 +153,7 @@
   "openMeteo": "Gegevens van Open-Meteo (CC-BY 4.0)",
   "openStreetMapContributors": "OpenStreetMap-bijdragers",
   "radar": "Radar",
-  "radarNowcast": "Nowcast",
+  "radarNowcast": "Korte-termijnvoorspelling",
   "radarAttribution": "Radar door LibreWXR (CC-BY 4.0)",
   "radarLayers": "Lagen",
   "radarPlay": "Afspelen",
@@ -353,5 +352,7 @@
   "editDetails": "Details bewerken",
   "dropPinHint": "Zoek of houd de kaart ingedrukt",
   "location_permission_denied": "Locatietoestemming geweigerd",
-  "location_permission_denied_forever": "Locatietoestemming permanent geweigerd. Schakel in via instellingen."
+  "location_permission_denied_forever": "Locatietoestemming permanent geweigerd. Schakel in via instellingen.",
+  "radarPaletteDefault": "Universeel blauw",
+  "alpha": "A"
 }

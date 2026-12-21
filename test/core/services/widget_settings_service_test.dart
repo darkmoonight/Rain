@@ -49,18 +49,26 @@ void main() {
       );
 
       expect(ok, isTrue);
-      expect(ctx.bootstrap.settings.widgetBackgroundColorLight, '#112233');
+      expect(
+        container.read(settingsProvider).widgetBackgroundColorLight,
+        '#112233',
+      );
       expect(fakeHomeWidget.updateCalls, 1);
     });
 
     test('resetBackgroundColor clears custom light theme color', () async {
-      ctx.bootstrap.settings.widgetBackgroundColorLight = '#112233';
+      await ctx.patchSettings(
+        (s) => s.copyWith(widgetBackgroundColorLight: '#112233'),
+      );
       final container = createContainer();
       final service = container.read(widgetSettingsServiceProvider);
 
       await service.resetBackgroundColor(lightTheme: true);
 
-      expect(ctx.bootstrap.settings.widgetBackgroundColorLight, isNull);
+      expect(
+        container.read(settingsProvider).widgetBackgroundColorLight,
+        isNull,
+      );
       expect(fakeHomeWidget.updateCalls, 1);
     });
 
@@ -70,25 +78,29 @@ void main() {
 
       await service.updateTextColor(lightTheme: false, color: '#AABBCC');
 
-      expect(ctx.bootstrap.settings.widgetTextColorDark, '#AABBCC');
+      expect(container.read(settingsProvider).widgetTextColorDark, '#AABBCC');
       expect(fakeHomeWidget.updateCalls, 1);
     });
 
     test('resetAllWidgetColors clears all custom widget colors', () async {
-      ctx.bootstrap.settings
-        ..widgetBackgroundColorLight = '#111111'
-        ..widgetBackgroundColorDark = '#222222'
-        ..widgetTextColorLight = '#333333'
-        ..widgetTextColorDark = '#444444';
+      await ctx.patchSettings(
+        (s) => s.copyWith(
+          widgetBackgroundColorLight: '#111111',
+          widgetBackgroundColorDark: '#222222',
+          widgetTextColorLight: '#333333',
+          widgetTextColorDark: '#444444',
+        ),
+      );
       final container = createContainer();
       final service = container.read(widgetSettingsServiceProvider);
 
       await service.resetAllWidgetColors();
 
-      expect(ctx.bootstrap.settings.widgetBackgroundColorLight, isNull);
-      expect(ctx.bootstrap.settings.widgetBackgroundColorDark, isNull);
-      expect(ctx.bootstrap.settings.widgetTextColorLight, isNull);
-      expect(ctx.bootstrap.settings.widgetTextColorDark, isNull);
+      final settings = container.read(settingsProvider);
+      expect(settings.widgetBackgroundColorLight, isNull);
+      expect(settings.widgetBackgroundColorDark, isNull);
+      expect(settings.widgetTextColorLight, isNull);
+      expect(settings.widgetTextColorDark, isNull);
       expect(fakeHomeWidget.updateCalls, 1);
     });
   });

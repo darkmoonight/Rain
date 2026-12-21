@@ -5,11 +5,7 @@ import 'package:flutter_test/flutter_test.dart';
 /// Paths under lib/ that may import Isar persistence models (`db.dart`).
 const _allowedDbImportPrefixes = <String>[
   'lib/data/',
-  'lib/core/database/',
   'lib/core/bootstrap/',
-  'lib/core/services/notification_isar_bridge.dart',
-  'lib/core/services/home_widget_service.dart',
-  'lib/core/services/widget_background_service.dart',
   'lib/core/settings/clock_skew_persistence.dart',
 ];
 
@@ -19,8 +15,12 @@ const _allowedDataRepositoryImportPrefixes = <String>[
   'lib/core/di/provider_refs.dart',
   'lib/core/di/core_providers.dart',
   'lib/core/settings/clock_skew_persistence.dart',
-  'lib/core/settings/settings_notifier.dart',
   'lib/core/services/widget_background_service.dart',
+];
+
+/// Composition root that registers feature screens.
+const _coreFeatureImportAllowlist = <String>[
+  'lib/core/navigation/app_router.dart',
 ];
 
 bool _allowsPrefix(String relativePath, List<String> allowed) {
@@ -85,6 +85,46 @@ void main() {
       violations,
       isEmpty,
       reason: 'Unexpected data/repositories imports:\n${violations.join('\n')}',
+    );
+  });
+
+  test('core must not import features', () {
+    final violations = <String>[];
+    for (final relative in _dartFilesUnderLib()) {
+      if (!relative.startsWith('lib/core/')) continue;
+      if (_allowsPrefix(relative, _coreFeatureImportAllowlist)) continue;
+
+      final content = File(relative).readAsStringSync();
+      if (content.contains('package:rain/features/')) {
+        violations.add(relative);
+      }
+    }
+
+    expect(
+      violations,
+      isEmpty,
+      reason: 'core imports features:\n${violations.join('\n')}',
+    );
+  });
+
+  test('presentation and application must not import data', () {
+    final violations = <String>[];
+    for (final relative in _dartFilesUnderLib()) {
+      if (!relative.contains('/presentation/') &&
+          !relative.contains('/application/')) {
+        continue;
+      }
+
+      final content = File(relative).readAsStringSync();
+      if (content.contains('package:rain/data/')) {
+        violations.add(relative);
+      }
+    }
+
+    expect(
+      violations,
+      isEmpty,
+      reason: 'presentation/application import data:\n${violations.join('\n')}',
     );
   });
 

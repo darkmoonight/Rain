@@ -47,7 +47,6 @@ class TranslationsKoKr extends Translations with BaseTranslations<AppLocale, Tra
 	@override String get discard => '취소';
 	@override String get east => '동';
 	@override String get time_end => '종료 시간';
-	@override String get search_method => '검색 또는 지리적 위치를 사용하세요';
 	@override String get hourly_variables => '시간별 날씨 변수';
 	@override String get uv_index => 'UV 정도';
 	@override String get clear_sky => '맑음';
@@ -394,6 +393,8 @@ class TranslationsKoKr extends Translations with BaseTranslations<AppLocale, Tra
 	@override String get drop_pin_hint => '검색하거나 지도를 길게 누르세요';
 	@override String get location_permission_denied => '위치 권한이 거부되었습니다';
 	@override String get location_permission_denied_forever => '위치 권한이 영구적으로 거부되었습니다. 설정에서 허용하세요.';
+	@override String get radar_palette_default => '유니버설 블루';
+	@override String get alpha => '투명도';
 }
 
 /// The flat map containing all translations for locale <ko-KR>.
@@ -412,7 +413,6 @@ extension on TranslationsKoKr {
 			'discard' => '취소',
 			'east' => '동',
 			'time_end' => '종료 시간',
-			'search_method' => '검색 또는 지리적 위치를 사용하세요',
 			'hourly_variables' => '시간별 날씨 변수',
 			'uv_index' => 'UV 정도',
 			'clear_sky' => '맑음',
@@ -759,6 +759,8 @@ extension on TranslationsKoKr {
 			'drop_pin_hint' => '검색하거나 지도를 길게 누르세요',
 			'location_permission_denied' => '위치 권한이 거부되었습니다',
 			'location_permission_denied_forever' => '위치 권한이 영구적으로 거부되었습니다. 설정에서 허용하세요.',
+			'radar_palette_default' => '유니버설 블루',
+			'alpha' => '투명도',
 			_ => null,
 		};
 	}

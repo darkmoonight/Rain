@@ -4,7 +4,7 @@ import 'dart:ui';
 import 'package:flutter/widgets.dart';
 import 'package:flutter_local_notifications/flutter_local_notifications.dart';
 import 'package:rain/core/bootstrap/timezone_bootstrap.dart';
-import 'package:rain/core/services/notification_service.dart';
+import 'package:rain/core/services/notification_channels.dart';
 import 'package:rain/core/utils/debug_log.dart';
 import 'package:timezone/timezone.dart' as tz;
 
@@ -26,15 +26,15 @@ AndroidFlutterLocalNotificationsPlugin? get androidNotificationsPlugin {
 
 /// Legacy forecast channel ids (pre-split and pre-v3 sound-channel rotation).
 const _legacyForecastChannelIds = [
-  NotificationService.legacyForecastChannelId,
-  NotificationService.legacyPreSplitSoundChannelId,
-  NotificationService.legacyForecastSoundChannelId,
-  NotificationService.legacyForecastSoundChannelIdV2,
+  NotificationChannels.legacyForecastChannelId,
+  NotificationChannels.legacyPreSplitSoundChannelId,
+  NotificationChannels.legacyForecastSoundChannelId,
+  NotificationChannels.legacyForecastSoundChannelIdV2,
 ];
 
 /// Default system notification sound for sounding forecast channels.
 const _defaultNotificationSound = UriAndroidNotificationSound(
-  NotificationService.defaultNotificationSoundUri,
+  NotificationChannels.defaultNotificationSoundUri,
 );
 
 /// Removes obsolete Android channels so users are not stuck with muted/legacy ids.
@@ -80,9 +80,9 @@ Future<void> _ensureAndroidNotificationChannels() async {
 
   await android.createNotificationChannel(
     AndroidNotificationChannel(
-      NotificationService.forecastChannelId,
-      NotificationService.forecastChannelName,
-      description: NotificationService.forecastChannelDescription,
+      NotificationChannels.forecastChannelId,
+      NotificationChannels.forecastChannelName,
+      description: NotificationChannels.forecastChannelDescription,
       importance: Importance.high,
       playSound: false,
       enableVibration: false,
@@ -90,13 +90,13 @@ Future<void> _ensureAndroidNotificationChannels() async {
   );
 
   final soundChannelId = await _createVerifiedForecastSoundChannel(android);
-  NotificationService.setActiveForecastSoundChannelId(soundChannelId);
+  NotificationChannels.setActiveForecastSoundChannelId(soundChannelId);
 
   await android.createNotificationChannel(
     AndroidNotificationChannel(
-      NotificationService.persistentChannelId,
-      NotificationService.persistentChannelName,
-      description: NotificationService.persistentChannelDescription,
+      NotificationChannels.persistentChannelId,
+      NotificationChannels.persistentChannelName,
+      description: NotificationChannels.persistentChannelDescription,
       importance: Importance.low,
     ),
   );
@@ -105,8 +105,8 @@ Future<void> _ensureAndroidNotificationChannels() async {
 AndroidNotificationChannel _forecastSoundChannel(String id) =>
     AndroidNotificationChannel(
       id,
-      NotificationService.forecastSoundChannelName,
-      description: NotificationService.forecastSoundChannelDescription,
+      NotificationChannels.forecastSoundChannelName,
+      description: NotificationChannels.forecastSoundChannelDescription,
       importance: Importance.max,
       playSound: true,
       enableVibration: true,
@@ -118,8 +118,8 @@ AndroidNotificationChannel _forecastSoundChannel(String id) =>
 Future<String> _createVerifiedForecastSoundChannel(
   AndroidFlutterLocalNotificationsPlugin android,
 ) async {
-  const primary = NotificationService.forecastSoundChannelIdPrimary;
-  const fallback = NotificationService.forecastSoundChannelIdFallback;
+  const primary = NotificationChannels.forecastSoundChannelIdPrimary;
+  const fallback = NotificationChannels.forecastSoundChannelIdFallback;
 
   await android.createNotificationChannel(_forecastSoundChannel(primary));
   if (await _channelReportsSound(android, primary)) return primary;

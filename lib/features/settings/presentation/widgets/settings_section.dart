@@ -3,7 +3,7 @@ import 'package:rain/i18n/tr.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:rain/core/constants/app_constants.dart';
 import 'package:rain/core/utils/responsive_utils.dart';
-import 'package:rain/features/settings/presentation/widgets/settings_card_shape.dart';
+import 'package:rain/core/widgets/settings_card_shape.dart';
 import 'package:rain/core/di/provider_refs.dart';
 
 /// Grouped settings rows with a section title and card container.
@@ -21,7 +21,9 @@ class SettingsSection extends ConsumerWidget {
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
-    final settings = ref.watch(settingsProvider);
+    final amoledTheme = ref.watch(
+      settingsProvider.select((s) => s.amoledTheme),
+    );
     final colorScheme = Theme.of(context).colorScheme;
     final dividerColor = SettingsCardShape.settingsDividerColor(colorScheme);
 
@@ -52,7 +54,7 @@ class SettingsSection extends ConsumerWidget {
         Card(
           margin: EdgeInsets.zero,
           shape: SettingsCardShape.cardShape(
-            amoledTheme: settings.amoledTheme,
+            amoledTheme: amoledTheme,
             colorScheme: colorScheme,
           ),
           child: Column(

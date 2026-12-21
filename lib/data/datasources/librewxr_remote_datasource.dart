@@ -9,24 +9,27 @@ import 'package:rain/core/utils/debug_log.dart';
 import 'package:rain/core/utils/http_request.dart';
 import 'package:rain/data/datasources/json_isolate_parsers.dart';
 import 'package:rain/data/datasources/librewxr_alerts_bbox.dart';
-import 'package:rain/data/models/librewxr_weather_maps.dart';
+import 'package:rain/data/mappers/librewxr_mapper.dart';
+import 'package:rain/domain/entities/radar.dart';
+
+final _trailingSlash = RegExp(r'/$');
 
 /// Fetches LibreWXR weather-maps metadata and bbox GeoJSON overlays.
 class LibreWxrRemoteDatasource {
-  LibreWxrRemoteDatasource({Dio? dio}) : _dio = dio ?? Dio();
+  LibreWxrRemoteDatasource({required this.dio});
 
-  final Dio _dio;
+  final Dio dio;
   LibreWxrWeatherMaps? _weatherMapsMemory;
 
   /// Loads weather-maps catalog; on failure falls back to last memory/disk copy.
   Future<LibreWxrWeatherMaps> fetchWeatherMaps() async {
     try {
       final response = await getWithDeadline(
-        _dio,
+        dio,
         AppConstants.libreWxrWeatherMapsUrl,
       );
       final json = asJsonMap(response.data);
-      final maps = LibreWxrWeatherMaps.fromJson(json);
+      final maps = radarMapsFromJson(json);
       _weatherMapsMemory = maps;
       unawaited(_writeWeatherMapsDiskCache(json));
       return maps;
@@ -42,7 +45,7 @@ class LibreWxrRemoteDatasource {
 
   /// Applies a WebSocket weather-maps payload without an HTTP round-trip.
   LibreWxrWeatherMaps applyWeatherMapsJson(Map<String, dynamic> json) {
-    final maps = LibreWxrWeatherMaps.fromJson(json);
+    final maps = radarMapsFromJson(json);
     _weatherMapsMemory = maps;
     unawaited(_writeWeatherMapsDiskCache(json));
     return maps;
@@ -75,7 +78,7 @@ class LibreWxrRemoteDatasource {
       if (!await file.exists()) return null;
       final decoded = jsonDecode(await file.readAsString());
       if (decoded is! Map<String, dynamic>) return null;
-      final maps = LibreWxrWeatherMaps.fromJson(decoded);
+      final maps = radarMapsFromJson(decoded);
       _weatherMapsMemory = maps;
       return maps;
     } catch (e, st) {
@@ -116,7 +119,7 @@ class LibreWxrRemoteDatasource {
         },
       );
       final response = await getWithDeadline(
-        _dio,
+        dio,
         uri.toString(),
         timeout: AppConstants.libreWxrAlertsTimeout,
         cancelToken: cancelToken,
@@ -156,7 +159,7 @@ class LibreWxrRemoteDatasource {
       cancelToken: cancelToken,
       logTag: 'LibreWxrRemoteDatasource.fetchAlerts',
     );
-    return LibreWxrAlertFeature.listFromGeoJson(json);
+    return radarAlertsFromGeoJson(json);
   }
 
   Future<List<LibreWxrLightningStrike>> fetchLightning({
@@ -176,7 +179,7 @@ class LibreWxrRemoteDatasource {
       cancelToken: cancelToken,
       logTag: 'LibreWxrRemoteDatasource.fetchLightning',
     );
-    return LibreWxrLightningStrike.listFromGeoJson(json);
+    return radarLightningFromGeoJson(json);
   }
 
   Future<List<LibreWxrStormCell>> fetchStormCells({
@@ -195,7 +198,7 @@ class LibreWxrRemoteDatasource {
       cancelToken: cancelToken,
       logTag: 'LibreWxrRemoteDatasource.fetchStormCells',
     );
-    final cells = LibreWxrStormCell.listFromGeoJson(json);
+    final cells = radarStormCellsFromGeoJson(json);
     if (cells.length <= AppConstants.libreWxrStormCellsLimit) return cells;
     return cells.sublist(0, AppConstants.libreWxrStormCellsLimit);
   }
@@ -213,7 +216,7 @@ class LibreWxrRemoteDatasource {
     String? cells,
     String? lightning,
   }) {
-    final base = host.replaceAll(RegExp(r'/$'), '');
+    final base = host.replaceAll(_trailingSlash, '');
     final path = frame.path.startsWith('/') ? frame.path : '/${frame.path}';
     final smoothFlag = smooth ? 1 : 0;
     final snowFlag = snow ? 1 : 0;
@@ -235,7 +238,7 @@ class LibreWxrRemoteDatasource {
     int tileSize = AppConstants.libreWxrRadarTileSize,
     String ext = AppConstants.libreWxrRadarTileExt,
   }) {
-    final base = host.replaceAll(RegExp(r'/$'), '');
+    final base = host.replaceAll(_trailingSlash, '');
     final path = frame.path.startsWith('/') ? frame.path : '/${frame.path}';
     return '$base$path/$tileSize/{z}/{x}/{y}/0/0_0.$ext';
   }
@@ -245,7 +248,7 @@ class LibreWxrRemoteDatasource {
     String host = AppConstants.libreWxrDefaultTileHost,
     int tileSize = AppConstants.libreWxrRadarTileSize,
   }) {
-    final base = host.replaceAll(RegExp(r'/$'), '');
+    final base = host.replaceAll(_trailingSlash, '');
     return '$base/v2/coverage/0/$tileSize/{z}/{x}/{y}/0/0_0.'
         '${AppConstants.libreWxrCoverageTileExt}';
   }

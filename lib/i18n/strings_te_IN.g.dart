@@ -47,7 +47,6 @@ class TranslationsTeIn extends Translations with BaseTranslations<AppLocale, Tra
 	@override String get discard => 'విస్మరించు';
 	@override String get east => 'తూర్పు';
 	@override String get time_end => 'ముగింపు సమయం';
-	@override String get search_method => 'వెతకడం లేదా జియోలొకేషన్ ఉపయోగించండి';
 	@override String get hourly_variables => 'గంటవారీ వాతావరణ వేరియబుల్స్';
 	@override String get uv_index => 'UV సూచిక';
 	@override String get clear_sky => 'స్పష్టమైన ఆకాశం';
@@ -394,6 +393,8 @@ class TranslationsTeIn extends Translations with BaseTranslations<AppLocale, Tra
 	@override String get drop_pin_hint => 'వెతకండి లేదా మ్యాప్‌ను ఎక్కువసేపు నొక్కండి';
 	@override String get location_permission_denied => 'స్థాన అనుమతి నిరాకరించబడింది';
 	@override String get location_permission_denied_forever => 'స్థాన అనుమతి శాశ్వతంగా నిరాకరించబడింది. సెట్టింగ్‌లలో అనుమతించండి.';
+	@override String get radar_palette_default => 'సార్వత్రిక నీలం';
+	@override String get alpha => 'అ';
 }
 
 /// The flat map containing all translations for locale <te-IN>.
@@ -412,7 +413,6 @@ extension on TranslationsTeIn {
 			'discard' => 'విస్మరించు',
 			'east' => 'తూర్పు',
 			'time_end' => 'ముగింపు సమయం',
-			'search_method' => 'వెతకడం లేదా జియోలొకేషన్ ఉపయోగించండి',
 			'hourly_variables' => 'గంటవారీ వాతావరణ వేరియబుల్స్',
 			'uv_index' => 'UV సూచిక',
 			'clear_sky' => 'స్పష్టమైన ఆకాశం',
@@ -759,6 +759,8 @@ extension on TranslationsTeIn {
 			'drop_pin_hint' => 'వెతకండి లేదా మ్యాప్‌ను ఎక్కువసేపు నొక్కండి',
 			'location_permission_denied' => 'స్థాన అనుమతి నిరాకరించబడింది',
 			'location_permission_denied_forever' => 'స్థాన అనుమతి శాశ్వతంగా నిరాకరించబడింది. సెట్టింగ్‌లలో అనుమతించండి.',
+			'radar_palette_default' => 'సార్వత్రిక నీలం',
+			'alpha' => 'అ',
 			_ => null,
 		};
 	}

@@ -211,6 +211,8 @@ void main() {
     test('includes hours at the end of the notification window', () {
       final cache = sampleWeatherForecast().copyWith(
         time: ['2026-06-05T20:00'],
+        temperature2M: [20.0],
+        weathercode: [0],
       );
 
       final slots = buildWeatherNotificationSlots(
@@ -241,6 +243,8 @@ void main() {
         sunset: ['18:00'],
         temperature2M: [20.0, 21.0, 22.0, 23.0],
         weathercode: [0, 1, 2, 3],
+        temperature2MMax: [25.0],
+        temperature2MMin: [15.0],
       );
 
       final slots = buildWeatherNotificationSlots(
@@ -272,6 +276,8 @@ void main() {
         sunset: ['18:00'],
         temperature2M: [26.5, 26.0, 25.3, 26.5, 27.0],
         weathercode: [1, 0, 3, 3, 3],
+        temperature2MMax: [27.0],
+        temperature2MMin: [25.0],
       );
 
       final slots = buildWeatherNotificationSlots(
@@ -297,6 +303,8 @@ void main() {
         sunset: ['18:00'],
         temperature2M: [24.0, 24.5, 25.0],
         weathercode: [3, 3, 3],
+        temperature2MMax: [25.0],
+        temperature2MMin: [24.0],
       );
 
       final slots = buildWeatherNotificationSlots(
@@ -322,6 +330,8 @@ void main() {
         sunset: ['21:00'],
         temperature2M: [21.0, 20.5],
         weathercode: [3, 3],
+        temperature2MMax: [21.0],
+        temperature2MMin: [20.5],
       );
 
       final slots = buildWeatherNotificationSlots(
@@ -370,6 +380,8 @@ void main() {
         sunset: ['18:00', '18:00', '18:00'],
         temperature2M: [20.0, 21.0, 22.0],
         weathercode: [0, 1, 2],
+        temperature2MMax: [25.0, 26.0, 27.0],
+        temperature2MMin: [15.0, 16.0, 17.0],
       );
 
       final slots = buildWeatherNotificationSlots(
@@ -394,6 +406,8 @@ void main() {
         timeDaily: [DateTime(2026, 6, 5), DateTime(2026, 6, 6)],
         sunrise: ['06:00', '06:01'],
         sunset: ['18:00', '18:01'],
+        temperature2M: [20.0],
+        weathercode: [0],
       );
 
       final slots = buildWeatherNotificationSlots(

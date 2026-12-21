@@ -7,7 +7,6 @@
   "discard": "Renunță",
   "east": "Est",
   "timeEnd": "Ora de sfârșit",
-  "searchMethod": "Folosiți căutarea sau geolocația",
   "hourlyVariables": "Variabile meteorologice orare",
   "uvIndex": "Index UV",
   "clear_sky": "Senin",
@@ -154,7 +153,7 @@
   "openMeteo": "Date de la Open-Meteo (CC-BY 4.0)",
   "openStreetMapContributors": "Contribuitori OpenStreetMap",
   "radar": "Radar",
-  "radarNowcast": "Nowcast",
+  "radarNowcast": "Prognoză imediată",
   "radarAttribution": "Radar LibreWXR (CC-BY 4.0)",
   "radarLayers": "Straturi",
   "radarPlay": "Redare",
@@ -353,5 +352,7 @@
   "editDetails": "Editează detaliile",
   "dropPinHint": "Caută sau apasă lung pe hartă",
   "location_permission_denied": "Permisiune locație refuzată",
-  "location_permission_denied_forever": "Permisiune locație refuzată permanent. Activați din setări."
+  "location_permission_denied_forever": "Permisiune locație refuzată permanent. Activați din setări.",
+  "radarPaletteDefault": "Albastru universal",
+  "alpha": "A"
 }

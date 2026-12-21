@@ -151,10 +151,7 @@ void main() {
         ctx.isarContext.isar,
         completeSavedPlace(),
       );
-      final settings = DomainMapper.settingsToDomain(ctx.bootstrap.settings)
-          .copyWith(widgetPlaceId: card.id);
-      DomainMapper.applySettingsToIsar(settings, ctx.bootstrap.settings);
-      await seedSettings(ctx.isarContext.isar, ctx.bootstrap.settings);
+      await ctx.patchSettings((s) => s.copyWith(widgetPlaceId: card.id));
 
       final fakeHomeWidget = FakeHomeWidgetService();
       final container = createContainer(
@@ -295,10 +292,7 @@ void main() {
         location: sampleGeoPlace(),
       );
 
-      final settings = DomainMapper.settingsToDomain(ctx.bootstrap.settings)
-          .copyWith(location: true);
-      DomainMapper.applySettingsToIsar(settings, ctx.bootstrap.settings);
-      await seedSettings(ctx.isarContext.isar, ctx.bootstrap.settings);
+      await ctx.patchSettings((s) => s.copyWith(location: true));
 
       final fakeHomeWidget = FakeHomeWidgetService();
       final container = createContainer(
@@ -528,10 +522,7 @@ void main() {
     );
 
     test('upsertDefaultFromMain disables GPS when requested', () async {
-      final settings = DomainMapper.settingsToDomain(ctx.bootstrap.settings)
-          .copyWith(location: true);
-      DomainMapper.applySettingsToIsar(settings, ctx.bootstrap.settings);
-      await seedSettings(ctx.isarContext.isar, ctx.bootstrap.settings);
+      await ctx.patchSettings((s) => s.copyWith(location: true));
 
       final forecast = DomainMapper.forecastFromSavedPlace(
         completeSavedPlace(),

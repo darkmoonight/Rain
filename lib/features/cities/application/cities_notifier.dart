@@ -3,15 +3,14 @@ import 'package:rain/core/constants/app_constants.dart';
 import 'package:rain/core/di/provider_refs.dart';
 import 'package:rain/core/settings/clock_skew_persistence.dart';
 import 'package:rain/core/settings/settings_persistence.dart';
-import 'package:rain/core/services/connectivity_service.dart';
 import 'package:rain/core/services/network_cache_handler.dart';
 import 'package:rain/core/utils/async_queue.dart';
 import 'package:rain/core/utils/debug_log.dart';
 import 'package:rain/core/utils/geo_coordinates.dart';
 import 'package:rain/core/utils/parallel_runner.dart';
 import 'package:rain/core/weather/location_timezone_helper.dart';
-import 'package:rain/features/cities/domain/cities_load_resolver.dart';
-import 'package:rain/features/cities/domain/weather_card_validator.dart';
+import 'package:rain/domain/services/cities_load_resolver.dart';
+import 'package:rain/domain/services/weather_card_validator.dart';
 import 'package:rain/features/weather/application/main_cities_sync.dart';
 import 'package:rain/domain/entities/entities.dart';
 import 'package:rain/domain/repositories/cities_repository.dart';
@@ -170,7 +169,7 @@ class CitiesNotifier extends Notifier<CitiesState> {
 
   /// Returns false and shows a snackbar when the device is offline.
   Future<bool> _requireInternet() async {
-    if (await ConnectivityService.hasInternet()) return true;
+    if (await ref.read(connectivityServiceProvider).hasInternet()) return true;
     if (!ref.mounted) return false;
     _emitUserMessage('no_inter');
     return false;
@@ -252,6 +251,7 @@ class CitiesNotifier extends Notifier<CitiesState> {
     _setState(state.copyWith(isRefreshing: true, loadError: false));
     try {
       await NetworkCacheHandler.fetchOrKeepCache(
+        hasInternet: () => ref.read(connectivityServiceProvider).hasInternet(),
         onNetworkFetch: () => _fetchRemoteUpdates(all: false),
         onUseCache: _loadImpl,
         onOffline: () {
@@ -274,6 +274,7 @@ class CitiesNotifier extends Notifier<CitiesState> {
     _setState(state.copyWith(isRefreshing: true, loadError: false));
     try {
       await NetworkCacheHandler.fetchOrKeepCache(
+        hasInternet: () => ref.read(connectivityServiceProvider).hasInternet(),
         onNetworkFetch: () => _fetchRemoteUpdates(all: all),
         onUseCache: _loadImpl,
         onError: () {
@@ -342,6 +343,15 @@ class CitiesNotifier extends Notifier<CitiesState> {
       await persistClockSkew(ref, card.clockSkewSeconds ?? 0);
     }),
   );
+
+  /// Applies an edit to a saved city's coordinates and labels.
+  Future<void> editCard(
+    SavedPlace card,
+    double latitude,
+    double longitude,
+    String city,
+    String district,
+  ) => updateCardLocation(card, latitude, longitude, city, district);
 
   /// Re-fetches forecast data after the card's location label or coordinates change.
   Future<void> updateCardLocation(

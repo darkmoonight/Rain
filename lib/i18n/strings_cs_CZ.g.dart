@@ -47,7 +47,6 @@ class TranslationsCsCz extends Translations with BaseTranslations<AppLocale, Tra
 	@override String get discard => 'Zahodit';
 	@override String get east => 'Východ';
 	@override String get time_end => 'Čas ukončení';
-	@override String get search_method => 'Použijte hledání nebo geolokaci';
 	@override String get hourly_variables => 'Hodinové meteorologické proměnné';
 	@override String get uv_index => 'UV index';
 	@override String get clear_sky => 'Jasno';
@@ -194,7 +193,7 @@ class TranslationsCsCz extends Translations with BaseTranslations<AppLocale, Tra
 	@override String get open_meteo => 'Data z Open-Meteo (CC-BY 4.0)';
 	@override String get open_street_map_contributors => 'Přispěvatelé OpenStreetMap';
 	@override String get radar => 'Radar';
-	@override String get radar_nowcast => 'Nowcast';
+	@override String get radar_nowcast => 'Okamžitá předpověď';
 	@override String get radar_attribution => 'Radar LibreWXR (CC-BY 4.0)';
 	@override String get radar_layers => 'Vrstvy';
 	@override String get radar_play => 'Přehrát';
@@ -394,6 +393,8 @@ class TranslationsCsCz extends Translations with BaseTranslations<AppLocale, Tra
 	@override String get drop_pin_hint => 'Hledejte nebo dlouze stiskněte mapu';
 	@override String get location_permission_denied => 'Oprávnění k poloze zamítnuto';
 	@override String get location_permission_denied_forever => 'Oprávnění k poloze trvale zamítnuto. Povolte jej v nastavení.';
+	@override String get radar_palette_default => 'Univerzální modrá';
+	@override String get alpha => 'A';
 }
 
 /// The flat map containing all translations for locale <cs-CZ>.
@@ -412,7 +413,6 @@ extension on TranslationsCsCz {
 			'discard' => 'Zahodit',
 			'east' => 'Východ',
 			'time_end' => 'Čas ukončení',
-			'search_method' => 'Použijte hledání nebo geolokaci',
 			'hourly_variables' => 'Hodinové meteorologické proměnné',
 			'uv_index' => 'UV index',
 			'clear_sky' => 'Jasno',
@@ -559,7 +559,7 @@ extension on TranslationsCsCz {
 			'open_meteo' => 'Data z Open-Meteo (CC-BY 4.0)',
 			'open_street_map_contributors' => 'Přispěvatelé OpenStreetMap',
 			'radar' => 'Radar',
-			'radar_nowcast' => 'Nowcast',
+			'radar_nowcast' => 'Okamžitá předpověď',
 			'radar_attribution' => 'Radar LibreWXR (CC-BY 4.0)',
 			'radar_layers' => 'Vrstvy',
 			'radar_play' => 'Přehrát',
@@ -759,6 +759,8 @@ extension on TranslationsCsCz {
 			'drop_pin_hint' => 'Hledejte nebo dlouze stiskněte mapu',
 			'location_permission_denied' => 'Oprávnění k poloze zamítnuto',
 			'location_permission_denied_forever' => 'Oprávnění k poloze trvale zamítnuto. Povolte jej v nastavení.',
+			'radar_palette_default' => 'Univerzální modrá',
+			'alpha' => 'A',
 			_ => null,
 		};
 	}

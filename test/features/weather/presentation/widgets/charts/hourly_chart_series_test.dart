@@ -2,7 +2,9 @@ import '../../../../../helpers/fixtures.dart';
 import '../../../../../helpers/test_helpers.dart';
 
 import 'package:flutter_test/flutter_test.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:rain/core/weather/status_data.dart';
+import 'package:rain/core/weather/unit_format.dart';
 import 'package:rain/data/mappers/domain_mapper.dart';
 import 'package:rain/data/models/db.dart';
 import 'package:rain/domain/entities/entities.dart';
@@ -61,8 +63,11 @@ void main() {
     });
 
     test('formatRawValue uses StatusData units', () {
+      final settings = DomainMapper.settingsToDomain(Settings());
       final statusData = StatusData(
-        settings: DomainMapper.settingsToDomain(Settings()),
+        settings: settings,
+        locale: const Locale('en'),
+        units: UnitFormat.fromSettings(settings),
       );
       final text = HourlyChartSeries.formatRawValue(
         12.5,

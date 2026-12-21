@@ -142,7 +142,9 @@ class LibreWxrWsClient {
     if (socket != null) {
       try {
         await socket.close();
-      } catch (_) {}
+      } catch (e, st) {
+        debugLogError('LibreWxrWsClient.close', e, st);
+      }
     }
   }
 

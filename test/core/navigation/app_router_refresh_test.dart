@@ -7,7 +7,6 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:rain/core/di/provider_refs.dart';
 import 'package:rain/core/navigation/app_router.dart';
 import 'package:rain/core/navigation/app_routes.dart';
-import 'package:rain/data/mappers/domain_mapper.dart';
 import 'package:rain/domain/entities/entities.dart';
 
 void main() {
@@ -26,22 +25,22 @@ void main() {
 
         expect(
           resolveAppRedirect(
-            DomainMapper.settingsToDomain(ctx.bootstrap.settings),
+            ctx.bootstrap.settings,
             container.read(locationCacheProvider),
             AppRoutes.home,
           ),
           AppRoutes.geolocationStart,
         );
 
-        container.read(
-          Provider<void>((ref) {
-            syncBootstrapLocationCache(ref, sampleGeoPlace());
+        await container.read(
+          Provider<Future<void>>((ref) {
+            return syncBootstrapLocationCache(ref, sampleGeoPlace());
           }),
         );
 
         expect(
           resolveAppRedirect(
-            DomainMapper.settingsToDomain(ctx.bootstrap.settings),
+            ctx.bootstrap.settings,
             container.read(locationCacheProvider),
             AppRoutes.home,
           ),

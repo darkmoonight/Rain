@@ -1,7 +1,6 @@
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:rain/core/di/core_providers.dart';
-import 'package:rain/data/mappers/domain_mapper.dart';
 import 'package:rain/domain/entities/app_settings.dart';
 import 'package:rain/i18n/locale_utils.dart';
 import 'package:rain/i18n/strings.g.dart';
@@ -16,23 +15,19 @@ final settingsProvider = NotifierProvider<SettingsNotifier, AppSettings>(
 /// Reads initial state from bootstrap; after [apply] / [update], [state] is the
 /// persisted snapshot (no revision counter).
 class SettingsNotifier extends Notifier<AppSettings> {
-  /// Loads settings from the bootstrap Isar row.
+  /// Loads settings from the domain bootstrap snapshot.
   @override
-  AppSettings build() =>
-      DomainMapper.settingsToDomain(ref.watch(bootstrapProvider).settings);
+  AppSettings build() => ref.watch(bootstrapProvider).settings;
 
-  /// Re-reads bootstrap into [state] after out-of-band Isar mutations
-  /// (e.g. clock-skew persistence).
-  void syncFromBootstrap() {
+  /// Replaces in-memory settings after a repository write outside [apply].
+  void replace(AppSettings settings) {
     if (!ref.mounted) return;
-    state = DomainMapper.settingsToDomain(ref.read(bootstrapProvider).settings);
+    state = settings;
   }
 
   /// Applies [update], persists via the settings repository, and sets [state].
   Future<void> apply(AppSettings Function(AppSettings settings) update) async {
-    final isarSettings = ref.read(bootstrapProvider).settings;
     final updated = update(state);
-    DomainMapper.applySettingsToIsar(updated, isarSettings);
     await ref.read(settingsRepositoryProvider).save(updated);
     if (!ref.mounted) return;
     state = updated;

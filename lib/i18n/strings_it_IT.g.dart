@@ -47,7 +47,6 @@ class TranslationsItIt extends Translations with BaseTranslations<AppLocale, Tra
 	@override String get discard => 'Annulla';
 	@override String get east => 'Est';
 	@override String get time_end => 'Ora di fine';
-	@override String get search_method => 'Utilizza la ricerca o la geolocalizzazione';
 	@override String get hourly_variables => 'Variabili meteorologiche orarie';
 	@override String get uv_index => 'Indice UV';
 	@override String get clear_sky => 'Sereno';
@@ -194,7 +193,7 @@ class TranslationsItIt extends Translations with BaseTranslations<AppLocale, Tra
 	@override String get open_meteo => 'Dati da Open-Meteo (CC-BY 4.0)';
 	@override String get open_street_map_contributors => 'Collaboratori di OpenStreetMap';
 	@override String get radar => 'Radar';
-	@override String get radar_nowcast => 'Nowcast';
+	@override String get radar_nowcast => 'Previsione immediata';
 	@override String get radar_attribution => 'Radar di LibreWXR (CC-BY 4.0)';
 	@override String get radar_layers => 'Livelli';
 	@override String get radar_play => 'Riproduci';
@@ -202,7 +201,7 @@ class TranslationsItIt extends Translations with BaseTranslations<AppLocale, Tra
 	@override String get radar_cells => 'Celle temporalesche';
 	@override String get radar_lightning => 'Fulmini';
 	@override String get radar_alerts => 'Allerte meteo';
-	@override String get radar_satellite => 'Satellite';
+	@override String get radar_satellite => 'Satellitare';
 	@override String get radar_coverage => 'Copertura radar';
 	@override String get radar_palette => 'Palette radar';
 	@override String get radar_smooth => 'Radar uniformato';
@@ -394,6 +393,8 @@ class TranslationsItIt extends Translations with BaseTranslations<AppLocale, Tra
 	@override String get drop_pin_hint => 'Cerca o tieni premuto sulla mappa';
 	@override String get location_permission_denied => 'Autorizzazione posizione negata';
 	@override String get location_permission_denied_forever => 'Autorizzazione posizione negata in modo permanente. Abilitala nelle impostazioni.';
+	@override String get radar_palette_default => 'Blu universale';
+	@override String get alpha => 'A';
 }
 
 /// The flat map containing all translations for locale <it-IT>.
@@ -412,7 +413,6 @@ extension on TranslationsItIt {
 			'discard' => 'Annulla',
 			'east' => 'Est',
 			'time_end' => 'Ora di fine',
-			'search_method' => 'Utilizza la ricerca o la geolocalizzazione',
 			'hourly_variables' => 'Variabili meteorologiche orarie',
 			'uv_index' => 'Indice UV',
 			'clear_sky' => 'Sereno',
@@ -559,7 +559,7 @@ extension on TranslationsItIt {
 			'open_meteo' => 'Dati da Open-Meteo (CC-BY 4.0)',
 			'open_street_map_contributors' => 'Collaboratori di OpenStreetMap',
 			'radar' => 'Radar',
-			'radar_nowcast' => 'Nowcast',
+			'radar_nowcast' => 'Previsione immediata',
 			'radar_attribution' => 'Radar di LibreWXR (CC-BY 4.0)',
 			'radar_layers' => 'Livelli',
 			'radar_play' => 'Riproduci',
@@ -567,7 +567,7 @@ extension on TranslationsItIt {
 			'radar_cells' => 'Celle temporalesche',
 			'radar_lightning' => 'Fulmini',
 			'radar_alerts' => 'Allerte meteo',
-			'radar_satellite' => 'Satellite',
+			'radar_satellite' => 'Satellitare',
 			'radar_coverage' => 'Copertura radar',
 			'radar_palette' => 'Palette radar',
 			'radar_smooth' => 'Radar uniformato',
@@ -759,6 +759,8 @@ extension on TranslationsItIt {
 			'drop_pin_hint' => 'Cerca o tieni premuto sulla mappa',
 			'location_permission_denied' => 'Autorizzazione posizione negata',
 			'location_permission_denied_forever' => 'Autorizzazione posizione negata in modo permanente. Abilitala nelle impostazioni.',
+			'radar_palette_default' => 'Blu universale',
+			'alpha' => 'A',
 			_ => null,
 		};
 	}

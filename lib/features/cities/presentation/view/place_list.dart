@@ -1,13 +1,13 @@
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:iconsax_plus/iconsax_plus.dart';
-import 'package:rain/core/di/providers.dart';
+import 'package:rain/features/cities/application/cities_notifier.dart';
 import 'package:rain/core/utils/responsive_utils.dart';
 import 'package:rain/core/utils/show_snack_bar.dart';
 import 'package:rain/core/weather/cache_display_helper.dart';
 import 'package:rain/core/widgets/async_state_views.dart';
 import 'package:rain/core/widgets/text_form.dart';
-import 'package:rain/features/cities/domain/weather_card_validator.dart';
+import 'package:rain/domain/services/weather_card_validator.dart';
 import 'package:rain/i18n/tr.dart';
 import 'package:rain/features/cities/presentation/widgets/place_card_list.dart';
 import 'package:rain/features/cities/presentation/widgets/place_card_shimmer.dart';

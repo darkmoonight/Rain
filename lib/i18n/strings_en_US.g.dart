@@ -66,9 +66,6 @@ class Translations with BaseTranslations<AppLocale, Translations> {
 	/// en-US: 'End time'
 	String get time_end => 'End time';
 
-	/// en-US: 'Use search or geolocation'
-	String get search_method => 'Use search or geolocation';
-
 	/// en-US: 'Hourly weather variables'
 	String get hourly_variables => 'Hourly weather variables';
 
@@ -1106,6 +1103,12 @@ class Translations with BaseTranslations<AppLocale, Translations> {
 
 	/// en-US: 'Location permission permanently denied. Open settings to allow access.'
 	String get location_permission_denied_forever => 'Location permission permanently denied. Open settings to allow access.';
+
+	/// en-US: 'Universal Blue'
+	String get radar_palette_default => 'Universal Blue';
+
+	/// en-US: 'A'
+	String get alpha => 'A';
 }
 
 /// The flat map containing all translations for locale <en-US>.
@@ -1124,7 +1127,6 @@ extension on Translations {
 			'discard' => 'Discard',
 			'east' => 'East',
 			'time_end' => 'End time',
-			'search_method' => 'Use search or geolocation',
 			'hourly_variables' => 'Hourly weather variables',
 			'uv_index' => 'UV-index',
 			'clear_sky' => 'Clear sky',
@@ -1471,6 +1473,8 @@ extension on Translations {
 			'drop_pin_hint' => 'Search or long-press the map',
 			'location_permission_denied' => 'Location permission denied',
 			'location_permission_denied_forever' => 'Location permission permanently denied. Open settings to allow access.',
+			'radar_palette_default' => 'Universal Blue',
+			'alpha' => 'A',
 			_ => null,
 		};
 	}

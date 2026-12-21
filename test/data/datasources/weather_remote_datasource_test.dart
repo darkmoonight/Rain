@@ -1,3 +1,5 @@
+import 'dart:async';
+
 import '../../helpers/fixtures.dart';
 
 import 'package:dio/dio.dart';
@@ -22,17 +24,21 @@ void main() {
     });
 
     test('fetchWeather succeeds when air quality API fails', () async {
+      var aqCalls = 0;
       final dio = createFakeWeatherDio();
       final failingAq = AirQualityRemoteDatasource(
         dio: Dio()
           ..interceptors.add(
             InterceptorsWrapper(
-              onRequest: (options, handler) => handler.reject(
-                DioException(
-                  requestOptions: options,
-                  type: DioExceptionType.connectionError,
-                ),
-              ),
+              onRequest: (options, handler) {
+                aqCalls++;
+                handler.reject(
+                  DioException(
+                    requestOptions: options,
+                    type: DioExceptionType.connectionError,
+                  ),
+                );
+              },
             ),
           ),
       );
@@ -46,6 +52,91 @@ void main() {
 
       expect(cache.temperature2M, [20.0, 21.0]);
       expect(cache.europeanAqi, isNull);
+      expect(aqCalls, 1);
+    });
+
+    test('fetchWeather returns before hanging air quality completes', () async {
+      var aqCalls = 0;
+      final aqRelease = Completer<void>();
+      addTearDown(() {
+        if (!aqRelease.isCompleted) aqRelease.complete();
+      });
+      final weatherDio = createFakeWeatherDio();
+      final hangingAq = AirQualityRemoteDatasource(
+        dio: Dio()
+          ..interceptors.add(
+            InterceptorsWrapper(
+              onRequest: (options, handler) async {
+                aqCalls++;
+                await aqRelease.future;
+                handler.resolve(
+                  Response(
+                    requestOptions: options,
+                    data: sampleAirQualityJson(),
+                    statusCode: 200,
+                  ),
+                );
+              },
+            ),
+          ),
+      );
+      final datasource = WeatherRemoteDatasource(
+        dio: weatherDio,
+        dioLocation: weatherDio,
+        airQuality: hangingAq,
+      );
+
+      final cache = await datasource.fetchWeather(55.75, 37.62);
+
+      expect(cache.temperature2M, [20.0, 21.0]);
+      expect(cache.europeanAqi, isNull);
+      expect(aqCalls, 1);
+    });
+
+    test('concurrent fetchWeather calls share one in-flight request', () async {
+      var weatherCalls = 0;
+      var aqCalls = 0;
+      final dio = Dio()
+        ..interceptors.add(
+          InterceptorsWrapper(
+            onRequest: (options, handler) {
+              if (options.uri.host.contains('air-quality')) {
+                aqCalls++;
+                handler.resolve(
+                  Response(
+                    requestOptions: options,
+                    data: sampleAirQualityJson(),
+                    statusCode: 200,
+                  ),
+                );
+                return;
+              }
+              weatherCalls++;
+              handler.resolve(
+                Response(
+                  requestOptions: options,
+                  data: sampleWeatherJson(),
+                  statusCode: 200,
+                ),
+              );
+            },
+          ),
+        );
+      final datasource = WeatherRemoteDatasource(
+        dio: dio,
+        dioLocation: dio,
+        airQuality: AirQualityRemoteDatasource(dio: dio),
+      );
+
+      final results = await Future.wait([
+        datasource.fetchWeather(55.75, 37.62),
+        datasource.fetchWeather(55.75, 37.62),
+      ]);
+
+      expect(results, hasLength(2));
+      expect(results.first.temperature2M, [20.0, 21.0]);
+      expect(weatherCalls, 1);
+      expect(aqCalls, 1);
     });
 
     test('fetchWeatherCard includes location metadata', () async {

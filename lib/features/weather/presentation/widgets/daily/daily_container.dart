@@ -7,6 +7,7 @@ import 'package:rain/core/settings/app_settings_notifier.dart';
 import 'package:rain/core/utils/responsive_utils.dart';
 import 'package:rain/core/weather/daily_display_helper.dart';
 import 'package:rain/core/weather/status_data.dart';
+import 'package:rain/features/weather/presentation/widgets/daily/daily_forecast_anchor.dart';
 import 'package:rain/i18n/tr.dart';
 import 'package:rain/domain/entities/entities.dart';
 
@@ -41,8 +42,7 @@ class _DailyContainerState extends ConsumerState<DailyContainer> {
   @override
   Widget build(BuildContext context) {
     final locale = ref.watch(localeProvider);
-    ref.watch(settingsProvider.select((s) => (s.degrees, s.roundDegree)));
-    final statusData = StatusData(settings: ref.read(settingsProvider));
+    final statusData = ref.watch(statusDataProvider);
     final labelLarge = Theme.of(context).textTheme.labelLarge;
     final weatherData = widget.weatherData;
     final previewDays =

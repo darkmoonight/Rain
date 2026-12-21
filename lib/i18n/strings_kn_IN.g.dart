@@ -47,7 +47,6 @@ class TranslationsKnIn extends Translations with BaseTranslations<AppLocale, Tra
 	@override String get discard => 'ತ್ಯಜಿಸಿ';
 	@override String get east => 'ಪೂರ್ವ';
 	@override String get time_end => 'ಅಂತ್ಯ ಸಮಯ';
-	@override String get search_method => 'ಹುಡುಕಾಟ ಅಥವಾ ಜಿಯೋಲೊಕೇಶನ್ ಬಳಸಿ';
 	@override String get hourly_variables => 'ಗಂಟೆಯ ಹವಾಮಾನ ಅಸ್ಥಿರಗಳು';
 	@override String get uv_index => 'UV ಸೂಚ್ಯಂಕ';
 	@override String get clear_sky => 'ಸ್ಪಷ್ಟ ಆಕಾಶ';
@@ -394,6 +393,8 @@ class TranslationsKnIn extends Translations with BaseTranslations<AppLocale, Tra
 	@override String get drop_pin_hint => 'ಹುಡುಕಿ ಅಥವಾ ನಕ್ಷೆಯನ್ನು ದೀರ್ಘವಾಗಿ ಒತ್ತಿ';
 	@override String get location_permission_denied => 'ಸ್ಥಳ ಅನುಮತಿ ನಿರಾಕರಿಸಲಾಗಿದೆ';
 	@override String get location_permission_denied_forever => 'ಸ್ಥಳ ಅನುಮತಿ ಶಾಶ್ವತವಾಗಿ ನಿರಾಕರಿಸಲಾಗಿದೆ. ಸೆಟ್ಟಿಂಗ್‌ಗಳಲ್ಲಿ ಅನುಮತಿಸಿ.';
+	@override String get radar_palette_default => 'ಸಾರ್ವತ್ರಿಕ ನೀಲಿ';
+	@override String get alpha => 'ಅ';
 }
 
 /// The flat map containing all translations for locale <kn-IN>.
@@ -412,7 +413,6 @@ extension on TranslationsKnIn {
 			'discard' => 'ತ್ಯಜಿಸಿ',
 			'east' => 'ಪೂರ್ವ',
 			'time_end' => 'ಅಂತ್ಯ ಸಮಯ',
-			'search_method' => 'ಹುಡುಕಾಟ ಅಥವಾ ಜಿಯೋಲೊಕೇಶನ್ ಬಳಸಿ',
 			'hourly_variables' => 'ಗಂಟೆಯ ಹವಾಮಾನ ಅಸ್ಥಿರಗಳು',
 			'uv_index' => 'UV ಸೂಚ್ಯಂಕ',
 			'clear_sky' => 'ಸ್ಪಷ್ಟ ಆಕಾಶ',
@@ -759,6 +759,8 @@ extension on TranslationsKnIn {
 			'drop_pin_hint' => 'ಹುಡುಕಿ ಅಥವಾ ನಕ್ಷೆಯನ್ನು ದೀರ್ಘವಾಗಿ ಒತ್ತಿ',
 			'location_permission_denied' => 'ಸ್ಥಳ ಅನುಮತಿ ನಿರಾಕರಿಸಲಾಗಿದೆ',
 			'location_permission_denied_forever' => 'ಸ್ಥಳ ಅನುಮತಿ ಶಾಶ್ವತವಾಗಿ ನಿರಾಕರಿಸಲಾಗಿದೆ. ಸೆಟ್ಟಿಂಗ್‌ಗಳಲ್ಲಿ ಅನುಮತಿಸಿ.',
+			'radar_palette_default' => 'ಸಾರ್ವತ್ರಿಕ ನೀಲಿ',
+			'alpha' => 'ಅ',
 			_ => null,
 		};
 	}

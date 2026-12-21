@@ -1,11 +1,13 @@
-import 'dart:async';
 import 'dart:io';
 
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:rain/core/config/setting_enum_pickers.dart';
+import 'package:rain/core/constants/app_constants.dart';
 import 'package:rain/core/di/providers.dart';
+import 'package:rain/features/weather/application/main_weather_notifier.dart';
 import 'package:rain/core/settings/settings_persistence.dart';
 import 'package:restart_app/restart_app.dart';
+import 'package:rain/core/utils/fire_and_forget.dart';
 import 'package:rain/domain/entities/app_settings.dart';
 
 /// Shared save and notification side-effect helpers for settings sections.
@@ -36,7 +38,7 @@ class SettingsSaveActions {
     }
     if (afterSave != null) {
       if (backgroundAfterSave) {
-        unawaited(afterSave());
+        fireAndForget(afterSave(), 'SettingsSaveActions.afterSave');
       } else {
         await afterSave();
       }
@@ -53,7 +55,9 @@ class SettingsSaveActions {
   );
 
   void runInBackground(Future<void> Function()? action) {
-    if (action != null) unawaited(action());
+    if (action != null) {
+      fireAndForget(action(), 'SettingsSaveActions.background');
+    }
   }
 
   /// Persists [settings.location] and optionally refreshes GPS weather.
@@ -103,10 +107,14 @@ class SettingsSaveActions {
       (s) => s.copyWith(persistentNotification: enabled),
     );
     if (enabled) {
-      unawaited(weather.refreshPersistentNotification(force: true));
+      fireAndForget(
+        weather.refreshPersistentNotification(force: true),
+        'SettingsSaveActions.persistent',
+      );
     } else {
-      unawaited(
+      fireAndForget(
         ref.read(notificationServiceProvider).cancelPersistentNotification(),
+        'SettingsSaveActions.cancelPersistent',
       );
     }
     _setState(() {});
@@ -117,9 +125,9 @@ class SettingsSaveActions {
     await ref.persistSettings((s) => s.copyWith(hideMap: enabled));
     _setState(() {});
     if (Platform.isAndroid || Platform.isIOS) {
-      Future.delayed(
-        const Duration(milliseconds: 500),
-        () => Restart.restartApp(),
+      fireAndForget(
+        Future<void>.delayed(AppConstants.restartDelay, Restart.restartApp),
+        'SettingsSaveActions.restart',
       );
     }
   }

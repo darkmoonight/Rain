@@ -7,7 +7,6 @@
   "discard": "放棄",
   "east": "東",
   "timeEnd": "終止時間",
-  "searchMethod": "使用搜尋或地理位置",
   "hourlyVariables": "每小時天氣變數",
   "uvIndex": "UV值",
   "clear_sky": "晴朗",
@@ -353,5 +352,7 @@
   "editDetails": "編輯詳細資料",
   "dropPinHint": "搜尋或長按地圖",
   "location_permission_denied": "已拒絕位置權限",
-  "location_permission_denied_forever": "位置權限已被永久拒絕。請在設定中開啟。"
+  "location_permission_denied_forever": "位置權限已被永久拒絕。請在設定中開啟。",
+  "radarPaletteDefault": "通用藍",
+  "alpha": "透明度"
 }

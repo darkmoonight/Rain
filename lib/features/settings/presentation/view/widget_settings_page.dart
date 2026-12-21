@@ -2,12 +2,14 @@ import 'dart:io';
 
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:intl/intl.dart';
 import 'package:home_widget/home_widget.dart';
 import 'package:iconsax_plus/iconsax_plus.dart';
 import 'package:rain/core/config/widget_color_sections.dart';
 import 'package:rain/core/config/widget_registry.dart';
 import 'package:rain/core/constants/app_constants.dart';
 import 'package:rain/core/di/providers.dart';
+import 'package:rain/features/cities/application/cities_notifier.dart';
 import 'package:rain/core/services/background_platform_service.dart';
 import 'package:rain/core/services/background_refresh_log.dart';
 import 'package:rain/core/utils/color_converter.dart';
@@ -56,7 +58,7 @@ class _WidgetSettingsPageState extends ConsumerState<WidgetSettingsPage> {
   }
 
   String _formatBackgroundRefreshAt(DateTime at) =>
-      at.toLocal().toString().substring(0, 16);
+      DateFormat.yMd().add_Hm().format(at.toLocal());
 
   List<SettingsTile> _backgroundRefreshTiles() {
     if (!_backgroundRefreshLoaded) return const [];
@@ -114,9 +116,11 @@ class _WidgetSettingsPageState extends ConsumerState<WidgetSettingsPage> {
   }
 
   String _widgetCitySubtitle() {
-    final placeId = ref.watch(settingsProvider).widgetPlaceId;
+    final placeId = ref.watch(settingsProvider.select((s) => s.widgetPlaceId));
     if (placeId == null) return 'widgetCityMain'.tr;
-    final card = ref.watch(citiesNotifierProvider).cardById(placeId);
+    final card = ref.watch(
+      citiesNotifierProvider.select((s) => s.cardById(placeId)),
+    );
     if (card == null) return 'widgetCityMain'.tr;
     return formatLocationLabel(card.city, card.district);
   }

@@ -13,9 +13,11 @@ import 'package:rain/core/widgets/place_form_fields.dart';
 import 'package:rain/domain/entities/city_search_result.dart';
 import 'package:rain/core/constants/app_constants.dart';
 import 'package:rain/core/di/providers.dart';
-import 'package:rain/core/services/location_permission_failure.dart';
+import 'package:rain/features/weather/application/main_cities_sync.dart';
+import 'package:rain/features/weather/application/main_weather_notifier.dart';
 import 'package:rain/core/utils/debug_log.dart';
 import 'package:rain/core/navigation/app_routes.dart';
+import 'package:rain/features/geolocation/application/location_controller.dart';
 import 'package:rain/features/geolocation/presentation/widgets/geolocation_confirm_sheet.dart';
 import 'package:rain/features/geolocation/presentation/widgets/geolocation_map_pane.dart';
 import 'package:rain/i18n/tr.dart';
@@ -251,46 +253,32 @@ class _SelectGeolocationState extends ConsumerState<SelectGeolocation> {
     if (_isLoading) return;
     setState(() => _isLoading = true);
     try {
-      final serviceEnabled = await ref
-          .read(locationServiceProvider)
-          .isServiceEnabled()
-          .timeout(const Duration(seconds: 5));
+      final result = await ref
+          .read(locationControllerProvider.notifier)
+          .locate(isStart: widget.isStart, refreshMainWhenEnabled: true);
       if (!mounted) return;
-      if (!serviceEnabled) {
-        await _showLocationDialog();
-        return;
+      switch (result) {
+        case LocationServiceDisabled():
+          await _showLocationDialog();
+        case LocationMainRefreshed():
+          NavigationHelper.back(context);
+        case LocationPlace(
+          :final lat,
+          :final lon,
+          :final city,
+          :final district,
+        ):
+          fillControllerGeo({
+            'lat': lat,
+            'lon': lon,
+            'city': city,
+            'district': district,
+          });
+        case LocationPermissionDenied(:final messageKey):
+          showSnackBar((messageKey ?? 'no_location').tr, isError: true);
+        case LocationLookupFailed():
+          showSnackBar('location_not_found'.tr, isError: true);
       }
-      if (ref.read(settingsProvider).location && !widget.isStart) {
-        await ref
-            .read(mainWeatherNotifierProvider.notifier)
-            .getCurrentLocation(forceLoading: true);
-        if (!mounted) return;
-        NavigationHelper.back(context);
-        return;
-      }
-      final place = await ref
-          .read(locationServiceProvider)
-          .getCurrentPlace(
-            resolveLabels: (lat, lon) => ref
-                .read(mainWeatherNotifierProvider.notifier)
-                .reverseGeocode(
-                  lat,
-                  lon,
-                  languageCode: ref.read(localeProvider).languageCode,
-                ),
-          );
-      if (place == null) {
-        if (mounted) showSnackBar('location_not_found'.tr, isError: true);
-        return;
-      }
-      fillControllerGeo({
-        'lat': place.lat,
-        'lon': place.lon,
-        'city': place.city,
-        'district': place.district,
-      });
-    } on LocationPermissionFailure catch (e) {
-      if (mounted) showSnackBar(e.messageKey.tr, isError: true);
     } catch (e, st) {
       debugLogError('SelectGeolocation._handleLocationButtonPress', e, st);
       if (mounted) showSnackBar('no_location'.tr, isError: true);

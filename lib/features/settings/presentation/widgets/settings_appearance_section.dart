@@ -25,7 +25,6 @@ class _SettingsAppearanceSectionState
     extends SettingsSectionConsumerState<SettingsAppearanceSection> {
   @override
   Widget build(BuildContext context) {
-    ref.watch(themeModeProvider);
     final settings = ref.watch(
       settingsProvider.select(
         (s) => (

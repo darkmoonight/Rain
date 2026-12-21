@@ -1,15 +1,17 @@
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:iconsax_plus/iconsax_plus.dart';
+import 'package:rain/core/utils/debug_log.dart';
 import 'package:rain/core/utils/place_form_helpers.dart';
 import 'package:rain/core/widgets/place_form_fields.dart';
 import 'package:rain/core/constants/app_constants.dart';
-import 'package:rain/core/di/providers.dart';
+import 'package:rain/features/cities/application/cities_notifier.dart';
 import 'package:rain/i18n/tr.dart';
 import 'package:rain/core/widgets/confirmation_dialog.dart';
 import 'package:rain/core/utils/navigation_helper.dart';
 import 'package:rain/core/utils/show_snack_bar.dart';
 import 'package:rain/features/cities/presentation/widgets/place_action_editing_controller.dart';
+import 'package:rain/features/cities/presentation/widgets/place_action_chrome.dart';
 import 'package:rain/features/cities/presentation/widgets/place_action_form_sections.dart';
 import 'package:rain/core/utils/responsive_utils.dart';
 import 'package:rain/domain/entities/entities.dart';
@@ -23,6 +25,12 @@ class PlaceAction extends ConsumerStatefulWidget {
     required this.edit,
     this.card,
   });
+
+  /// Edit sheet for a saved card that is already known to exist.
+  const PlaceAction.edit({super.key, required SavedPlace this.card})
+    : edit = true,
+      latitude = null,
+      longitude = null;
 
   final String? latitude;
   final String? longitude;
@@ -205,13 +213,18 @@ class _PlaceActionState extends ConsumerState<PlaceAction>
         constraints: BoxConstraints(
           maxWidth: isMobile ? double.infinity : AppConstants.maxModalWidth,
           maxHeight:
-              MediaQuery.of(context).size.height * (isMobile ? 0.95 : 0.90),
+              MediaQuery.sizeOf(context).height * (isMobile ? 0.95 : 0.90),
         ),
         child: Column(
           mainAxisSize: MainAxisSize.min,
           children: [
-            _buildDragHandle(colorScheme, isMobile),
-            _buildHeader(colorScheme, padding),
+            PlaceActionDragHandle(colorScheme: colorScheme, isMobile: isMobile),
+            PlaceActionHeader(
+              colorScheme: colorScheme,
+              padding: padding,
+              edit: widget.edit,
+              saveButton: _buildSaveButton(colorScheme),
+            ),
             Divider(
               height: 1,
               thickness: 1,
@@ -232,152 +245,17 @@ class _PlaceActionState extends ConsumerState<PlaceAction>
     );
   }
 
-  /// Builds the mobile drag handle indicator at the top of the sheet.
-  Widget _buildDragHandle(ColorScheme colorScheme, bool isMobile) {
-    if (!isMobile) return const SizedBox.shrink();
-
-    return Container(
-      margin: const EdgeInsets.only(
-        top: AppConstants.spacingM,
-        bottom: AppConstants.spacingS,
-      ),
-      width: 32,
-      height: 4,
-      decoration: BoxDecoration(
-        color: colorScheme.onSurfaceVariant.withValues(alpha: 0.4),
-        borderRadius: const BorderRadius.all(Radius.circular(2)),
-      ),
-    );
-  }
-
-  /// Builds the sheet header with icon, title, and save button.
-  Widget _buildHeader(ColorScheme colorScheme, double padding) {
-    return Padding(
-      padding: EdgeInsets.symmetric(
-        horizontal: padding * 1.5,
-        vertical: padding,
-      ),
-      child: Row(
-        children: [
-          Container(
-            padding: const EdgeInsets.all(AppConstants.spacingS + 2),
-            decoration: BoxDecoration(
-              color: colorScheme.primaryContainer,
-              borderRadius: BorderRadius.circular(
-                AppConstants.borderRadiusMedium,
-              ),
-            ),
-            child: Icon(
-              widget.edit ? IconsaxPlusBold.edit : IconsaxPlusBold.location_add,
-              size: AppConstants.iconSizeLarge,
-              color: colorScheme.onPrimaryContainer,
-            ),
-          ),
-          SizedBox(width: padding * 1.2),
-          Expanded(
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                Text(
-                  widget.edit ? 'edit'.tr : 'create'.tr,
-                  style: Theme.of(context).textTheme.titleLarge?.copyWith(
-                    fontWeight: FontWeight.w600,
-                    color: colorScheme.onSurface,
-                    fontSize: ResponsiveUtils.getResponsiveFontSize(
-                      context,
-                      20,
-                    ),
-                    letterSpacing: -0.5,
-                  ),
-                ),
-                const SizedBox(height: AppConstants.spacingXS),
-                Text(
-                  widget.edit ? 'editCityHint'.tr : 'createCityHint'.tr,
-                  style: Theme.of(context).textTheme.bodySmall?.copyWith(
-                    color: colorScheme.onSurfaceVariant,
-                    fontSize: ResponsiveUtils.getResponsiveFontSize(
-                      context,
-                      12,
-                    ),
-                  ),
-                ),
-              ],
-            ),
-          ),
-          SizedBox(width: padding * 0.8),
-          _buildSaveButton(colorScheme),
-        ],
-      ),
-    );
-  }
-
   /// Builds the save/done button, enabled when the form is complete and changed.
   Widget _buildSaveButton(ColorScheme colorScheme) {
     return ValueListenableBuilder<bool>(
       valueListenable: _editingController.canCompose,
       builder: (context, canCompose, _) {
-        return AnimatedScale(
-          scale: canCompose || _isSaving ? 1.0 : 0.92,
-          duration: AppConstants.longAnimation,
-          curve: Curves.easeOutCubic,
-          child: Material(
-            color: canCompose || _isSaving
-                ? colorScheme.primary
-                : colorScheme.surfaceContainerHigh,
-            elevation: canCompose || _isSaving ? AppConstants.elevationLow : 0,
-            shadowColor: colorScheme.primary.withValues(alpha: 0.3),
-            borderRadius: BorderRadius.circular(
-              AppConstants.borderRadiusXLarge,
-            ),
-            child: InkWell(
-              onTap: (canCompose && !_isSaving) ? _onSavePressed : null,
-              borderRadius: BorderRadius.circular(
-                AppConstants.borderRadiusXLarge,
-              ),
-              child: Padding(
-                padding: const EdgeInsets.symmetric(
-                  horizontal: 14,
-                  vertical: AppConstants.spacingS,
-                ),
-                child: _isSaving
-                    ? SizedBox(
-                        width: 16,
-                        height: 16,
-                        child: CircularProgressIndicator(
-                          strokeWidth: 2,
-                          color: colorScheme.onPrimary,
-                        ),
-                      )
-                    : Row(
-                        mainAxisSize: MainAxisSize.min,
-                        children: [
-                          Icon(
-                            IconsaxPlusBold.tick_circle,
-                            size: AppConstants.iconSizeSmall,
-                            color: canCompose
-                                ? colorScheme.onPrimary
-                                : colorScheme.onSurfaceVariant,
-                          ),
-                          const SizedBox(width: AppConstants.spacingXS + 2),
-                          Text(
-                            widget.edit ? 'save'.tr : 'done'.tr,
-                            style: TextStyle(
-                              fontSize: ResponsiveUtils.getResponsiveFontSize(
-                                context,
-                                13,
-                              ),
-                              fontWeight: FontWeight.w600,
-                              letterSpacing: 0.2,
-                              color: canCompose
-                                  ? colorScheme.onPrimary
-                                  : colorScheme.onSurfaceVariant,
-                            ),
-                          ),
-                        ],
-                      ),
-              ),
-            ),
-          ),
+        return PlaceActionSaveButton(
+          colorScheme: colorScheme,
+          canCompose: canCompose,
+          isSaving: _isSaving,
+          edit: widget.edit,
+          onPressed: _onSavePressed,
         );
       },
     );
@@ -386,9 +264,7 @@ class _PlaceActionState extends ConsumerState<PlaceAction>
   /// Builds the scrollable form with search, location, and info sections.
   Widget _buildForm(BuildContext context, double padding) {
     return Padding(
-      padding: EdgeInsets.only(
-        bottom: MediaQuery.of(context).viewInsets.bottom,
-      ),
+      padding: EdgeInsets.only(bottom: MediaQuery.viewInsetsOf(context).bottom),
       child: Form(
         key: _formKey,
         child: SingleChildScrollView(
@@ -414,13 +290,24 @@ class _PlaceActionState extends ConsumerState<PlaceAction>
   Future<void> _handleSubmit() async {
     if (_formKey.currentState!.validate()) {
       try {
+        final lat = double.tryParse(_latController.text);
+        final lon = double.tryParse(_lonController.text);
+        if (lat == null || lon == null || !lat.isFinite || !lon.isFinite) {
+          if (mounted) showSnackBar('error_occurred'.tr, isError: true);
+          return;
+        }
         if (widget.edit) {
+          final card = widget.card;
+          if (card == null) {
+            if (mounted) showSnackBar('error_occurred'.tr, isError: true);
+            return;
+          }
           await ref
               .read(citiesNotifierProvider.notifier)
-              .updateCardLocation(
-                widget.card!,
-                double.parse(_latController.text),
-                double.parse(_lonController.text),
+              .editCard(
+                card,
+                lat,
+                lon,
                 _cityController.text,
                 _districtController.text,
               );
@@ -428,14 +315,15 @@ class _PlaceActionState extends ConsumerState<PlaceAction>
           await ref
               .read(citiesNotifierProvider.notifier)
               .addCard(
-                double.parse(_latController.text),
-                double.parse(_lonController.text),
+                lat,
+                lon,
                 _cityController.text,
                 _districtController.text,
               );
         }
         if (mounted) NavigationHelper.back(context);
-      } catch (e) {
+      } catch (e, st) {
+        debugLogError('PlaceAction.submit', e, st);
         if (mounted) {
           showSnackBar('error_occurred'.tr, isError: true);
         }

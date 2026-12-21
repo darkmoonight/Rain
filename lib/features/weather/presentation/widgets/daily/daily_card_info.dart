@@ -4,6 +4,8 @@ import 'package:rain/core/di/providers.dart';
 import 'package:rain/core/i18n/locale_format_helper.dart';
 import 'package:rain/core/theme/theme_text.dart';
 import 'package:rain/core/utils/responsive_utils.dart';
+import 'package:rain/core/weather/status_data.dart';
+import 'package:rain/core/weather/unit_format.dart';
 import 'package:rain/core/weather/time_index_helper.dart';
 import 'package:rain/core/widgets/app_back_button.dart';
 import 'package:rain/features/weather/presentation/widgets/charts/hourly_charts_card.dart';
@@ -276,8 +278,18 @@ class _DailyCardInfoState extends ConsumerState<DailyCardInfo> {
       return const SizedBox.shrink();
     }
 
+    ref.watch(
+      settingsProvider.select((s) => (s.degrees, s.roundDegree, s.timeformat)),
+    );
+    final statusData = StatusData(
+      settings: ref.read(settingsProvider),
+      locale: ref.read(localeProvider),
+      units: UnitFormat.fromSettings(ref.read(settingsProvider)),
+    );
+    final statusWeather = ref.watch(statusWeatherProvider);
+    final locale = ref.watch(localeProvider);
     return HourlyStripTile(
-      key: ValueKey('hour-$i-$hourOfDay'),
+      key: ValueKey(i),
       selected: i == hourOfDay,
       onTap: () => setState(() => hourOfDay = i),
       child: Hourly(
@@ -286,6 +298,9 @@ class _DailyCardInfoState extends ConsumerState<DailyCardInfo> {
         degree: temperature,
         timeDay: sunrise,
         timeNight: sunset,
+        statusData: statusData,
+        statusWeather: statusWeather,
+        locale: locale,
       ),
     );
   }

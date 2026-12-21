@@ -1,9 +1,9 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:rain/core/di/provider_refs.dart';
+import 'package:rain/core/utils/geo_coordinates.dart';
 import 'package:rain/core/navigation/app_router.dart';
 import 'package:rain/core/settings/clock_skew_persistence.dart';
 import 'package:rain/core/settings/settings_persistence.dart';
-import 'package:rain/data/mappers/domain_mapper.dart';
 import 'package:rain/domain/entities/entities.dart';
 import 'package:rain/features/cities/application/cities_notifier.dart';
 import 'package:rain/features/weather/application/main_weather_notifier.dart';
@@ -21,7 +21,7 @@ class MainCitiesSync {
       if (!_ref.mounted) return;
     }
 
-    final forecast = DomainMapper.forecastFromSavedPlace(place);
+    final forecast = place.toForecast();
     final location = GeoPlace(
       lat: place.lat,
       lon: place.lon,
@@ -32,7 +32,7 @@ class MainCitiesSync {
     if (!_ref.mounted) return;
     await persistClockSkew(_ref, place.clockSkewSeconds ?? 0);
     if (!_ref.mounted) return;
-    syncBootstrapLocationCache(_ref, location);
+    await syncBootstrapLocationCache(_ref, location);
     refreshAppRouterFromRef(_ref);
     if (_ref.read(mainWeatherNotifierProvider.exists)) {
       await _ref
@@ -83,6 +83,7 @@ class MainCitiesSync {
     required String district,
     required String city,
   }) async {
+    if (!GeoCoordinates.isValid(latitude, longitude)) return false;
     final main = _ref.read(mainWeatherNotifierProvider.notifier);
     final saved = await main.getLocation(latitude, longitude, district, city);
     if (!_ref.mounted || !saved) return false;

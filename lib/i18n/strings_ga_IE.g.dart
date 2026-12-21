@@ -47,7 +47,6 @@ class TranslationsGaIe extends Translations with BaseTranslations<AppLocale, Tra
 	@override String get discard => 'Caith';
 	@override String get east => 'Thoir';
 	@override String get time_end => 'Críoch Am';
-	@override String get search_method => 'Úsáid ceangal nó geolocáid';
 	@override String get hourly_variables => 'Athrógacha aimsire uaireanta';
 	@override String get uv_index => 'Indéacs UV';
 	@override String get clear_sky => 'Spéir Ghlán';
@@ -194,7 +193,7 @@ class TranslationsGaIe extends Translations with BaseTranslations<AppLocale, Tra
 	@override String get open_meteo => 'Sonraí ó Open-Meteo (CC-BY 4.0)';
 	@override String get open_street_map_contributors => 'Rannpháirtithe OpenStreetMap';
 	@override String get radar => 'Radar';
-	@override String get radar_nowcast => 'Nowcast';
+	@override String get radar_nowcast => 'Réamhaisnéis láithreach';
 	@override String get radar_attribution => 'Radar le LibreWXR (CC-BY 4.0)';
 	@override String get radar_layers => 'Sraitheanna';
 	@override String get radar_play => 'Seinn';
@@ -394,6 +393,8 @@ class TranslationsGaIe extends Translations with BaseTranslations<AppLocale, Tra
 	@override String get drop_pin_hint => 'Cuardaigh nó brúigh an léarscáil go fada';
 	@override String get location_permission_denied => 'Cead suímh diúltaithe';
 	@override String get location_permission_denied_forever => 'Cead suímh diúltaithe go buan. Cumasaigh sna socruithe.';
+	@override String get radar_palette_default => 'Gorm uilíoch';
+	@override String get alpha => 'A';
 }
 
 /// The flat map containing all translations for locale <ga-IE>.
@@ -412,7 +413,6 @@ extension on TranslationsGaIe {
 			'discard' => 'Caith',
 			'east' => 'Thoir',
 			'time_end' => 'Críoch Am',
-			'search_method' => 'Úsáid ceangal nó geolocáid',
 			'hourly_variables' => 'Athrógacha aimsire uaireanta',
 			'uv_index' => 'Indéacs UV',
 			'clear_sky' => 'Spéir Ghlán',
@@ -559,7 +559,7 @@ extension on TranslationsGaIe {
 			'open_meteo' => 'Sonraí ó Open-Meteo (CC-BY 4.0)',
 			'open_street_map_contributors' => 'Rannpháirtithe OpenStreetMap',
 			'radar' => 'Radar',
-			'radar_nowcast' => 'Nowcast',
+			'radar_nowcast' => 'Réamhaisnéis láithreach',
 			'radar_attribution' => 'Radar le LibreWXR (CC-BY 4.0)',
 			'radar_layers' => 'Sraitheanna',
 			'radar_play' => 'Seinn',
@@ -759,6 +759,8 @@ extension on TranslationsGaIe {
 			'drop_pin_hint' => 'Cuardaigh nó brúigh an léarscáil go fada',
 			'location_permission_denied' => 'Cead suímh diúltaithe',
 			'location_permission_denied_forever' => 'Cead suímh diúltaithe go buan. Cumasaigh sna socruithe.',
+			'radar_palette_default' => 'Gorm uilíoch',
+			'alpha' => 'A',
 			_ => null,
 		};
 	}

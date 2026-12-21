@@ -7,7 +7,6 @@
   "discard": "நிராகரி",
   "east": "கிழக்கு",
   "timeEnd": "முடிவு நேரம்",
-  "searchMethod": "தேடல் அல்லது புவியிடத்தைப் பயன்படுத்தவும்",
   "hourlyVariables": "மணிநேர வானிலை மாறிகள்",
   "uvIndex": "யுவி குறியீடு",
   "clear_sky": "தெளிவான வானம்",
@@ -353,5 +352,7 @@
   "editDetails": "விவரங்களைத் திருத்து",
   "dropPinHint": "தேடுங்கள் அல்லது வரைபடத்தை நீண்ட நேரம் அழுத்துங்கள்",
   "location_permission_denied": "இட அனுமதி மறுக்கப்பட்டது",
-  "location_permission_denied_forever": "இட அனுமதி நிரந்தரமாக மறுக்கப்பட்டது. அமைப்புகளில் அனுமதிக்கவும்."
+  "location_permission_denied_forever": "இட அனுமதி நிரந்தரமாக மறுக்கப்பட்டது. அமைப்புகளில் அனுமதிக்கவும்.",
+  "radarPaletteDefault": "பொது நீலம்",
+  "alpha": "அ"
 }

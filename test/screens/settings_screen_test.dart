@@ -3,9 +3,11 @@ import '../helpers/fake_services.dart';
 import '../helpers/test_bootstrap.dart';
 import '../helpers/widget_test_harness.dart';
 
+import 'package:isar_community/isar.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:rain/core/di/provider_refs.dart';
+import 'package:rain/data/models/db.dart';
 import 'package:rain/core/utils/responsive_utils.dart';
 import 'package:rain/features/settings/presentation/view/settings.dart';
 import 'package:rain/features/settings/presentation/widgets/settings_section.dart';
@@ -37,7 +39,7 @@ void main() {
     });
 
     testWidgets('reflects persisted AMOLED theme setting', (tester) async {
-      ctx.bootstrap.settings.amoledTheme = true;
+      await ctx.patchSettings((s) => s.copyWith(amoledTheme: true));
 
       await pumpRainWidget(
         tester,
@@ -95,7 +97,8 @@ void main() {
       await tester.pump();
       await tester.pump(const Duration(milliseconds: 200));
 
-      expect(ctx.bootstrap.settings.location, isTrue);
+      final saved = ctx.isarContext.isar.settings.where().findFirstSync();
+      expect(saved?.location, isTrue);
     });
 
     testWidgets('renders sections on phone width', (tester) async {

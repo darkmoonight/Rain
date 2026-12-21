@@ -1,4 +1,3 @@
-import 'dart:async';
 import 'dart:io';
 
 import 'package:material_ui/material_ui.dart';
@@ -6,6 +5,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:rain/core/di/provider_refs.dart';
 import 'package:rain/core/settings/settings_persistence.dart';
 import 'package:rain/i18n/tr.dart';
+import 'package:rain/core/utils/fire_and_forget.dart';
 import 'package:rain/domain/entities/app_settings.dart';
 
 /// Provides the persisted theme mode preference as [ThemeMode].
@@ -37,9 +37,6 @@ class ThemeModeNotifier extends Notifier<ThemeMode> {
   /// Saves [themeMode] to storage and updates the notifier state.
   Future<void> saveTheme(String themeMode) => setTheme(themeMode);
 
-  /// Alias for [setTheme].
-  Future<void> changeThemeMode(String themeMode) => setTheme(themeMode);
-
   /// Persists the selected theme mode string and refreshes state.
   Future<void> setTheme(String themeMode) async {
     await persistSettings(
@@ -48,10 +45,11 @@ class ThemeModeNotifier extends Notifier<ThemeMode> {
     );
     state = _fromSettings(ref.read(settingsProvider));
     if (Platform.isAndroid) {
-      unawaited(
+      fireAndForget(
         ref
             .read(widgetSettingsServiceProvider)
             .refreshWidgets(settings: ref.read(settingsProvider)),
+        'ThemeModeNotifier.refreshWidgets',
       );
     }
   }

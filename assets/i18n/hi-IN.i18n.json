@@ -7,7 +7,6 @@
   "discard": "छोड़ें",
   "east": "पूर्व",
   "timeEnd": "समाप्ति समय",
-  "searchMethod": "खोज या स्थानगति का उपयोग करें",
   "hourlyVariables": "घंटेवार मौसम चर",
   "uvIndex": "यूवी-सूचकांक",
   "clear_sky": "साफ आकाश",
@@ -353,5 +352,7 @@
   "editDetails": "विवरण संपादित करें",
   "dropPinHint": "खोजें या मानचित्र को देर तक दबाएँ",
   "location_permission_denied": "स्थान अनुमति अस्वीकृत",
-  "location_permission_denied_forever": "स्थान अनुमति स्थायी रूप से अस्वीकृत। सेटिंग्स में अनुमति दें।"
+  "location_permission_denied_forever": "स्थान अनुमति स्थायी रूप से अस्वीकृत। सेटिंग्स में अनुमति दें।",
+  "radarPaletteDefault": "सार्वभौमिक नीला",
+  "alpha": "अ"
 }

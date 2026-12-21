@@ -9,8 +9,8 @@ import 'package:rain/core/utils/responsive_utils.dart';
 import 'package:rain/core/widgets/defer_until_route_transition.dart';
 import 'package:rain/features/settings/application/package_licenses.dart';
 import 'package:rain/features/settings/presentation/widgets/app_license_page_shimmer.dart';
-import 'package:rain/features/settings/presentation/widgets/settings_card_shape.dart';
-import 'package:rain/features/settings/presentation/widgets/settings_list_dialog_shell.dart';
+import 'package:rain/core/widgets/settings_card_shape.dart';
+import 'package:rain/core/widgets/settings_list_dialog_shell.dart';
 import 'package:rain/features/settings/presentation/widgets/settings_secondary_app_bar.dart';
 import 'package:rain/features/settings/presentation/widgets/settings_section.dart';
 import 'package:rain/features/settings/presentation/widgets/settings_tile.dart';
@@ -103,10 +103,19 @@ class _LicensePackageList extends StatelessWidget {
 }
 
 /// Dialog that loads one package's license text on demand.
-class _LicenseDetailDialog extends StatelessWidget {
+class _LicenseDetailDialog extends StatefulWidget {
   const _LicenseDetailDialog({required this.license});
 
   final PackageLicenseInfo license;
+
+  @override
+  State<_LicenseDetailDialog> createState() => _LicenseDetailDialogState();
+}
+
+class _LicenseDetailDialogState extends State<_LicenseDetailDialog> {
+  late final Future<String> _licenseText = loadPackageLicenseText(
+    widget.license.packageName,
+  );
 
   @override
   Widget build(BuildContext context) {
@@ -115,11 +124,11 @@ class _LicenseDetailDialog extends StatelessWidget {
     return SettingsListDialogShell(
       maxHeightFraction: 0.85,
       header: SettingsListDialogHeader(
-        title: license.packageName,
+        title: widget.license.packageName,
         icon: IconsaxPlusLinear.document_text,
       ),
       body: FutureBuilder<String>(
-        future: loadPackageLicenseText(license.packageName),
+        future: _licenseText,
         builder: (context, snapshot) {
           if (snapshot.connectionState != ConnectionState.done) {
             return const Padding(
@@ -180,14 +189,16 @@ class _LicenseAppHeader extends ConsumerWidget {
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final colorScheme = Theme.of(context).colorScheme;
-    final settings = ref.watch(settingsProvider);
+    final amoledTheme = ref.watch(
+      settingsProvider.select((s) => s.amoledTheme),
+    );
 
     return Padding(
       padding: const EdgeInsets.only(bottom: AppConstants.spacingL),
       child: Card(
         margin: EdgeInsets.zero,
         shape: SettingsCardShape.cardShape(
-          amoledTheme: settings.amoledTheme,
+          amoledTheme: amoledTheme,
           colorScheme: colorScheme,
         ),
         child: Padding(

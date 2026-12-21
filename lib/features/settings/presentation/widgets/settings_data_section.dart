@@ -27,7 +27,27 @@ class _SettingsDataSectionState
     final roundDegree = ref.watch(
       settingsProvider.select((s) => s.roundDegree),
     );
-    final settings = ref.watch(settingsProvider);
+    final units = ref.watch(
+      settingsProvider.select(
+        (s) => (
+          degrees: s.degrees,
+          measurements: s.measurements,
+          wind: s.wind,
+          pressure: s.pressure,
+          timeformat: s.timeformat,
+          aqiStandard: s.aqiStandard,
+        ),
+      ),
+    );
+    String pickerValue(String titleKey) => switch (titleKey) {
+      'degrees' => units.degrees,
+      'measurements' => units.measurements,
+      'wind' => units.wind,
+      'pressure' => units.pressure,
+      'aqiStandard' => units.aqiStandard,
+      'timeformat' => units.timeformat,
+      _ => '',
+    };
 
     return SettingsSection(
       title: 'data',
@@ -49,8 +69,9 @@ class _SettingsDataSectionState
           SettingsTile(
             leading: Icon(def.icon),
             title: def.titleKey,
-            value: def.read(settings).tr,
-            onTap: () => _showDataEnumPicker(context, settings, def),
+            value: pickerValue(def.titleKey).tr,
+            onTap: () =>
+                _showDataEnumPicker(context, ref.read(settingsProvider), def),
           ),
       ],
     );

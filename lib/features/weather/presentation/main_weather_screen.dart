@@ -4,6 +4,7 @@ import 'package:material_ui/material_ui.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:rain/core/constants/app_constants.dart';
 import 'package:rain/core/di/providers.dart';
+import 'package:rain/features/weather/application/main_weather_notifier.dart';
 import 'package:rain/core/utils/responsive_utils.dart';
 import 'package:rain/core/utils/show_snack_bar.dart';
 import 'package:rain/core/widgets/shimmer.dart';
@@ -25,11 +26,21 @@ class MainWeatherScreen extends ConsumerStatefulWidget {
 class _MainWeatherScreenState extends ConsumerState<MainWeatherScreen> {
   Timer? _clockTimer;
   final _itemScrollController = ItemScrollController();
+  WeatherForecast? _cachedForecast;
+  SavedPlace? _cachedCard;
+
+  SavedPlace _cardFor(WeatherForecast forecast) {
+    if (identical(_cachedForecast, forecast) && _cachedCard != null) {
+      return _cachedCard!;
+    }
+    _cachedForecast = forecast;
+    return _cachedCard = SavedPlace.fromForecast(forecast);
+  }
 
   @override
   void initState() {
     super.initState();
-    _clockTimer = Timer.periodic(const Duration(seconds: 30), (_) {
+    _clockTimer = Timer.periodic(AppConstants.clockTickInterval, (_) {
       if (!mounted) return;
       ref.read(mainWeatherNotifierProvider.notifier).syncCurrentTimeIndices();
     });
@@ -125,7 +136,7 @@ class _MainWeatherScreenState extends ConsumerState<MainWeatherScreen> {
       return _emptyView(context);
     }
 
-    final weatherCard = SavedPlace.fromForecast(mainWeather);
+    final weatherCard = _cardFor(mainWeather);
     final hour = hourOfDay.clamp(0, mainWeather.time!.length - 1);
     final day = dayOfNow.clamp(0, mainWeather.timeDaily!.length - 1);
 

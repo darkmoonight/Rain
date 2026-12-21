@@ -24,7 +24,11 @@ Future<void> recordBackgroundRefreshResult({
 
   if (!kDebugMode) return;
   if (success) {
-    debugPrint('RainBackground: refresh succeeded at $now');
+    if (error == null || error.isEmpty) {
+      debugPrint('RainBackground: refresh succeeded at $now');
+    } else {
+      debugPrint('RainBackground: refresh succeeded at $now with error $error');
+    }
   } else {
     debugPrint('RainBackground: refresh failed at $now — $error');
   }

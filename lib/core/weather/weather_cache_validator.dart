@@ -22,7 +22,7 @@ class WeatherCacheValidator {
     }
     if (cache.weathercode == null || cache.weathercode!.isEmpty) return false;
     if (cache.sunrise == null || cache.sunset == null) return false;
-    return true;
+    return cache.hasConsistentHourly && cache.hasConsistentDaily;
   }
 
   /// True when [cache] can drive the ongoing current-weather notification.

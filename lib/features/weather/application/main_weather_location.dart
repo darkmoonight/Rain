@@ -13,12 +13,12 @@ mixin _MainWeatherLocationOps on _MainWeatherNotifierCore {
     }
 
     final cached = await ref.read(weatherRepositoryProvider).readCache();
-    if (cached.weather == null || cached.location == null) {
+    final loc = cached.location;
+    if (cached.weather == null || loc == null) {
       await _readCacheImpl();
       return;
     }
 
-    final loc = cached.location!;
     final repo = ref.read(weatherRepositoryProvider);
     if (loc.lat == null || loc.lon == null) {
       await _readCacheImpl();
@@ -64,7 +64,7 @@ mixin _MainWeatherLocationOps on _MainWeatherNotifierCore {
     if (showLoading && (!_hasDisplayableForecast || forceLoading)) {
       _setState(state.copyWith(isLoading: true));
     }
-    if (!await ConnectivityService.hasInternet()) {
+    if (!await ref.read(connectivityServiceProvider).hasInternet()) {
       if (ref.mounted) _emitUserMessage('no_inter');
       await _readCacheImpl();
       return;
@@ -79,6 +79,7 @@ mixin _MainWeatherLocationOps on _MainWeatherNotifierCore {
     if (!ref.mounted || _queue.isCancelled) return;
     try {
       await NetworkCacheHandler.fetchOrKeepCache(
+        hasInternet: () => ref.read(connectivityServiceProvider).hasInternet(),
         onNetworkFetch: () => _fetchFromGps(createCitiesCard: createCitiesCard),
         onUseCache: _readCacheImpl,
         onError: () {
@@ -231,7 +232,7 @@ mixin _MainWeatherLocationOps on _MainWeatherNotifierCore {
     }
     await persistClockSkew(ref, weather.clockSkewSeconds ?? 0);
     if (!ref.mounted || _queue.isCancelled) return;
-    syncBootstrapLocationCache(ref, location);
+    await syncBootstrapLocationCache(ref, location);
     refreshAppRouterFromRef(ref);
     await _readCacheImpl(rescheduleNotifications: true);
     if (!ref.mounted || _queue.isCancelled) return;

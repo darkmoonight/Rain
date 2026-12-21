@@ -51,8 +51,6 @@ void main() {
 
       expect(themes.light.scaffoldBackgroundColor, paletteLight.surface);
       expect(themes.dark.scaffoldBackgroundColor, paletteDark.surface);
-      expect(themes.light.scaffoldBackgroundColor, isNot(lightColor));
-      expect(themes.dark.scaffoldBackgroundColor, isNot(darkColor));
     });
   });
 }

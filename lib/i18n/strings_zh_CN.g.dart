@@ -47,7 +47,6 @@ class TranslationsZhCn extends Translations with BaseTranslations<AppLocale, Tra
 	@override String get discard => '放弃';
 	@override String get east => '东';
 	@override String get time_end => '结束时间';
-	@override String get search_method => '使用搜索或地理定位';
 	@override String get hourly_variables => '每小时天气变量';
 	@override String get uv_index => '紫外线指数';
 	@override String get clear_sky => '晴朗';
@@ -394,6 +393,8 @@ class TranslationsZhCn extends Translations with BaseTranslations<AppLocale, Tra
 	@override String get drop_pin_hint => '搜索或长按地图';
 	@override String get location_permission_denied => '已拒绝位置权限';
 	@override String get location_permission_denied_forever => '位置权限已被永久拒绝。请在设置中开启。';
+	@override String get radar_palette_default => '通用蓝';
+	@override String get alpha => '透明度';
 }
 
 /// The flat map containing all translations for locale <zh-CN>.
@@ -412,7 +413,6 @@ extension on TranslationsZhCn {
 			'discard' => '放弃',
 			'east' => '东',
 			'time_end' => '结束时间',
-			'search_method' => '使用搜索或地理定位',
 			'hourly_variables' => '每小时天气变量',
 			'uv_index' => '紫外线指数',
 			'clear_sky' => '晴朗',
@@ -759,6 +759,8 @@ extension on TranslationsZhCn {
 			'drop_pin_hint' => '搜索或长按地图',
 			'location_permission_denied' => '已拒绝位置权限',
 			'location_permission_denied_forever' => '位置权限已被永久拒绝。请在设置中开启。',
+			'radar_palette_default' => '通用蓝',
+			'alpha' => '透明度',
 			_ => null,
 		};
 	}

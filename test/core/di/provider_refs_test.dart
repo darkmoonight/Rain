@@ -14,9 +14,9 @@ void main() {
       );
       addTearDown(container.dispose);
 
-      container.read(
-        Provider<void>((ref) {
-          syncBootstrapLocationCache(
+      await container.read(
+        Provider<Future<void>>((ref) {
+          return syncBootstrapLocationCache(
             ref,
             const GeoPlace(
               city: 'Berlin',
@@ -28,7 +28,7 @@ void main() {
         }),
       );
 
-      final cache = ctx.bootstrap.locationCache;
+      final cache = container.read(locationCacheProvider);
       expect(cache.city, 'Berlin');
       expect(cache.district, 'Berlin');
       expect(cache.lat, 52.52);

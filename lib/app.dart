@@ -7,7 +7,6 @@ import 'package:rain/core/navigation/app_router.dart';
 import 'package:rain/i18n/tr.dart';
 import 'package:rain/core/theme/material_ui_dynamic_color_builder.dart';
 import 'package:rain/core/theme/theme.dart';
-import 'package:rain/core/utils/device_info.dart';
 import 'package:rain/core/utils/snackbar_overlay.dart';
 
 /// Root widget: routing, theming, localization, and global overlays.
@@ -31,14 +30,10 @@ class _RainAppState extends ConsumerState<RainApp> {
   @override
   Widget build(BuildContext context) {
     final appSettings = ref.watch(appSettingsProvider);
-    final appearance = ref.watch(
-      settingsProvider.select(
-        (s) => (appFont: s.appFont, colorPalette: s.colorPalette),
-      ),
-    );
-    final themeMode = ref.watch(themeModeProvider);
     final router = ref.watch(appRouterProvider);
-    final edgeToEdgeAvailable = DeviceFeature().isEdgeToEdgeAvailable();
+    final edgeToEdgeAvailable = ref
+        .watch(deviceFeatureProvider)
+        .edgeToEdgeAvailable;
 
     return GestureDetector(
       onTap: () => FocusManager.instance.primaryFocus?.unfocus(),
@@ -47,17 +42,17 @@ class _RainAppState extends ConsumerState<RainApp> {
           final themes = resolveAppThemes(
             materialColor: appSettings.materialColor,
             amoledTheme: appSettings.amoledTheme,
-            colorPalette: appearance.colorPalette,
+            colorPalette: appSettings.colorPalette,
             lightDynamic: lightColorScheme,
             darkDynamic: darkColorScheme,
             edgeToEdgeAvailable: edgeToEdgeAvailable,
-            appFont: appearance.appFont,
+            appFont: appSettings.appFont,
           );
 
           return TranslationProvider(
             child: MaterialApp.router(
               routerConfig: router,
-              themeMode: themeMode,
+              themeMode: appSettings.themeMode,
               theme: themes.light,
               darkTheme: themes.dark,
               locale: appSettings.locale,

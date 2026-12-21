@@ -1,9 +1,10 @@
-import 'dart:isolate';
+import 'dart:async';
 
 import 'package:dio/dio.dart';
 import 'package:flutter/foundation.dart';
 import 'package:rain/core/constants/app_constants.dart';
 import 'package:rain/core/utils/debug_log.dart';
+import 'package:rain/core/utils/geo_coordinates.dart';
 import 'package:rain/core/utils/http_date_parser.dart';
 import 'package:rain/core/utils/http_request.dart';
 import 'package:rain/core/utils/location_label.dart';
@@ -24,19 +25,18 @@ class WeatherRemoteDatasource {
   /// When [dioLocation] is omitted, geocoding reuses [dio] so tests can stub both APIs
   /// with a single fake client instead of hitting the network.
   WeatherRemoteDatasource({
-    Dio? dio,
+    required Dio dio,
     Dio? dioLocation,
     AirQualityRemoteDatasource? airQuality,
-  }) : _dio = dio ?? Dio()
-         ..options.baseUrl = 'https://api.open-meteo.com/v1/forecast?',
-       _dioLocation = dioLocation ?? dio ?? Dio(),
-       // Always use a dedicated AQ client by default so weather baseUrl cannot
-       // interfere. Tests may inject [airQuality] (optionally sharing a fake Dio).
-       _airQuality = airQuality ?? AirQualityRemoteDatasource();
+  }) : _dio = dio,
+       _dioLocation = dioLocation ?? dio,
+       _airQuality = airQuality ?? AirQualityRemoteDatasource(dio: dio);
 
   final Dio _dio;
   final Dio _dioLocation;
   final AirQualityRemoteDatasource _airQuality;
+  final Map<String, Future<(WeatherDataApi, AirQualityDataApi?, int)>>
+  _weatherAndAqInFlight = {};
 
   static const String _weatherParams =
       'hourly=temperature_2m,relativehumidity_2m,apparent_temperature,precipitation,rain,weathercode,surface_pressure,visibility,evapotranspiration,windspeed_10m,winddirection_10m,windgusts_10m,cloudcover,uv_index,dewpoint_2m,precipitation_probability,shortwave_radiation'
@@ -45,31 +45,64 @@ class WeatherRemoteDatasource {
 
   /// Builds the forecast query string for the given coordinates.
   String _buildWeatherUrl(double lat, double lon) =>
-      'latitude=$lat&longitude=$lon&$_weatherParams';
+      'https://api.open-meteo.com/v1/forecast?latitude=$lat&longitude=$lon&$_weatherParams';
 
   /// Fetches weather and air quality in parallel.
   ///
-  /// Air quality failures are ignored so the main forecast still loads.
-  /// One immediate AQ retry covers transient soft-fails that would otherwise
-  /// leave the main cache without AQI until a later backfill.
+  /// Identical in-flight coordinates share one request. Air quality failures
+  /// are ignored so the main forecast still loads. Weather returns as soon as
+  /// the forecast body is decoded; AQ is merged only when that request has
+  /// already finished. A later backfill can fill AQI if AQ is still pending.
   Future<(WeatherDataApi, AirQualityDataApi?, int clockSkewSeconds)>
-  _fetchWeatherAndAq(double lat, double lon) async {
-    final weatherFuture = getWithDeadline(_dio, _buildWeatherUrl(lat, lon));
-    final aqFuture = _airQuality.fetchAirQuality(lat, lon);
+  _fetchWeatherAndAq(double lat, double lon) {
+    final key = '$lat,$lon';
+    final existing = _weatherAndAqInFlight[key];
+    if (existing != null) return existing;
+
+    final future = _fetchWeatherAndAqOnce(lat, lon);
+    _weatherAndAqInFlight[key] = future;
+    future.whenComplete(() {
+      if (identical(_weatherAndAqInFlight[key], future)) {
+        _weatherAndAqInFlight.remove(key);
+      }
+    });
+    return future;
+  }
+
+  Future<(WeatherDataApi, AirQualityDataApi?, int clockSkewSeconds)>
+  _fetchWeatherAndAqOnce(double lat, double lon) async {
+    final weatherFuture = getWithDeadline(
+      _dio,
+      _buildWeatherUrl(lat, lon),
+      options: Options(responseType: ResponseType.plain),
+    );
+    final aqCompleter = Completer<AirQualityDataApi?>();
+    unawaited(
+      _airQuality
+          .fetchAirQuality(lat, lon)
+          .then(
+            aqCompleter.complete,
+            onError: (_) {
+              if (!aqCompleter.isCompleted) aqCompleter.complete(null);
+            },
+          ),
+    );
     final weatherResponse = await weatherFuture;
-    var aqData = await aqFuture;
-    aqData ??= await _airQuality.fetchAirQuality(lat, lon);
     final serverUtc = parseHttpDate(weatherResponse.headers.value('date'));
     final skew = serverUtc == null ? 0 : clockSkewSeconds(serverUtc);
-    final weatherJson = asJsonMap(weatherResponse.data);
-    final weatherData = await Isolate.run(
-      () => parseWeatherDataApiJson(weatherJson),
-    );
+    final weatherPayload = weatherResponse.data;
+    final weatherData = await decodeWeatherPayloadInIsolate(weatherPayload);
+    // Let an already-finished AQ request settle without waiting on a slow one.
+    await Future<void>.value();
+    final aqData = aqCompleter.isCompleted ? await aqCompleter.future : null;
     return (weatherData, aqData, skew);
   }
 
   /// Fetches a 12-day forecast and maps it to a main weather cache model.
   Future<MainWeatherCache> fetchWeather(double lat, double lon) async {
+    if (!GeoCoordinates.isValid(lat, lon)) {
+      throw const FormatException('Invalid coordinates');
+    }
     try {
       final (weatherData, aqData, skew) = await _fetchWeatherAndAq(lat, lon);
       final cache = WeatherMapper.toMainWeatherCache(

@@ -4,6 +4,8 @@ import '../../../helpers/widget_test_harness.dart';
 
 import 'package:flutter_test/flutter_test.dart';
 import 'package:rain/core/di/providers.dart';
+import 'package:rain/features/weather/application/main_cities_sync.dart';
+import 'package:rain/features/cities/application/cities_notifier.dart';
 import 'package:rain/domain/entities/entities.dart';
 
 void main() {

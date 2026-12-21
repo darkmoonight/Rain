@@ -10,9 +10,24 @@ import 'package:rain/i18n/strings.g.dart';
 
 import 'test_helpers.dart';
 
+/// Mutable online flag used by test connectivity overrides.
+bool testConnectivityOnline = true;
+
+/// Test connectivity service whose [hasInternet] follows [testConnectivityOnline].
+class TestConnectivityService extends ConnectivityService {
+  TestConnectivityService()
+    : super(
+        connectivityStreamFactory: () => const Stream.empty(),
+        internetChecker: () async => testConnectivityOnline,
+      );
+
+  @override
+  Future<bool> hasInternet() async => testConnectivityOnline;
+}
+
 /// Sets whether tests treat the device as online.
 void setTestConnectivity(bool online) {
-  ConnectivityService.isOnline.value = Future.value(online);
+  testConnectivityOnline = online;
 }
 
 /// Pumps [widget] inside ProviderScope with optional overrides.
@@ -29,6 +44,9 @@ Future<void> pumpRainWidget(
     ProviderScope(
       overrides: [
         if (bootstrap != null) bootstrapProvider.overrideWithValue(bootstrap),
+        connectivityServiceProvider.overrideWithValue(
+          TestConnectivityService(),
+        ),
         ...overrides,
       ],
       child: MaterialApp(
@@ -61,6 +79,9 @@ Future<void> pumpRainRouter(
       overrides: [
         bootstrapProvider.overrideWithValue(bootstrap),
         appRouterProvider.overrideWithValue(router),
+        connectivityServiceProvider.overrideWithValue(
+          TestConnectivityService(),
+        ),
         ...overrides,
       ],
       child: MaterialApp.router(

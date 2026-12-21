@@ -7,7 +7,6 @@
   "discard": "বাতিল",
   "east": "পূর্ব",
   "timeEnd": "শেষ সময়",
-  "searchMethod": "অনুসন্ধান বা জিওলোকেশন ব্যবহার করুন",
   "hourlyVariables": "ঘণ্টায় আবহাওয়ার পরিবর্তনশীল",
   "uvIndex": "আল্ট্রাভায়োলেট-সূচী",
   "clear_sky": "পরিষ্কার আকাশ",
@@ -353,5 +352,7 @@
   "editDetails": "বিস্তারিত সম্পাদনা",
   "dropPinHint": "অনুসন্ধান করুন বা মানচিত্রে দীর্ঘক্ষণ চাপুন",
   "location_permission_denied": "অবস্থানের অনুমতি প্রত্যাখ্যান",
-  "location_permission_denied_forever": "অবস্থানের অনুমতি স্থায়ীভাবে প্রত্যাখ্যান। সেটিংসে চালু করুন।"
+  "location_permission_denied_forever": "অবস্থানের অনুমতি স্থায়ীভাবে প্রত্যাখ্যান। সেটিংসে চালু করুন।",
+  "radarPaletteDefault": "সার্বজনীন নীল",
+  "alpha": "অ"
 }

@@ -15,16 +15,16 @@ class ResponsiveUtils {
 
   /// Whether the current width is below the mobile breakpoint.
   static bool isMobile(BuildContext context) =>
-      MediaQuery.of(context).size.width < mobileBreakpoint;
+      MediaQuery.sizeOf(context).width < mobileBreakpoint;
 
   /// Whether the current width falls within the tablet range.
   static bool isTablet(BuildContext context) =>
-      MediaQuery.of(context).size.width >= mobileBreakpoint &&
-      MediaQuery.of(context).size.width < tabletBreakpoint;
+      MediaQuery.sizeOf(context).width >= mobileBreakpoint &&
+      MediaQuery.sizeOf(context).width < tabletBreakpoint;
 
   /// Whether the current width is at or above the tablet breakpoint (desktop layouts).
   static bool isDesktop(BuildContext context) =>
-      MediaQuery.of(context).size.width >= tabletBreakpoint;
+      MediaQuery.sizeOf(context).width >= tabletBreakpoint;
 
   /// Returns screen-edge padding scaled to the current form factor.
   static double getResponsivePadding(BuildContext context) {
@@ -130,26 +130,6 @@ class ResponsiveUtils {
   /// Caps onboarding column width (alias of [getFormMaxWidth]).
   static double getOnboardingMaxWidth(BuildContext context) =>
       getFormMaxWidth(context);
-
-  /// Returns uniform edge insets based on responsive padding.
-  static EdgeInsets getResponsiveEdgeInsets(BuildContext context) {
-    final padding = getResponsivePadding(context);
-    return EdgeInsets.all(padding);
-  }
-
-  /// Returns the circular slider diameter for the current form factor.
-  static double getCircularSliderSize(BuildContext context) {
-    if (isMobile(context)) return 70;
-    if (isTablet(context)) return 90;
-    return 110;
-  }
-
-  /// Returns a smaller circular control diameter for compact layouts.
-  static double getTaskCardCircularSliderSize(BuildContext context) {
-    if (isMobile(context)) return 60;
-    if (isTablet(context)) return 70;
-    return 80;
-  }
 }
 
 /// Picks among mobile, tablet, and desktop child widgets by width.

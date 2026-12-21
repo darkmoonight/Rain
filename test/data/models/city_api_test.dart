@@ -35,5 +35,18 @@ void main() {
       });
       expect(result.admin1, '');
     });
+
+    test('skips malformed and non-finite city matches', () {
+      final api = CityApi.fromJson({
+        'results': [
+          {'name': 'Moscow', 'latitude': 55.75, 'longitude': 37.62},
+          {'name': 'Bad', 'latitude': 'x', 'longitude': 1},
+          {'name': 'NaN', 'latitude': double.nan, 'longitude': 1},
+          'nope',
+        ],
+      });
+      expect(api.results, hasLength(1));
+      expect(api.results.single.name, 'Moscow');
+    });
   });
 }

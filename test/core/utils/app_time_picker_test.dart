@@ -36,7 +36,7 @@ void main() {
   });
 
   testWidgets('uses 24-hour format when settings prefer it', (tester) async {
-    ctx.bootstrap.settings.timeformat = '24';
+    await ctx.patchSettings((s) => s.copyWith(timeformat: '24'));
 
     await pumpRainWidget(
       tester,

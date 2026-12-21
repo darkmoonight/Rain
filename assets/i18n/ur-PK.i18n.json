@@ -7,7 +7,6 @@
   "discard": "مسترد",
   "east": "مشرق",
   "timeEnd": "مختتم کا وقت",
-  "searchMethod": "تلاش یا جغرافیائی مقام استعمال کریں",
   "hourlyVariables": "ہر گھنٹے کے موسمی متغیرات",
   "uvIndex": "یووی-انڈیکس",
   "clear_sky": "صاف آسمان",
@@ -353,5 +352,7 @@
   "editDetails": "تفصیلات میں ترمیم کریں",
   "dropPinHint": "تلاش کریں یا نقشے کو دیر تک دبائیں",
   "location_permission_denied": "مقام کی اجازت مسترد",
-  "location_permission_denied_forever": "مقام کی اجازت مستقل طور پر مسترد۔ سیٹنگز میں فعال کریں۔"
+  "location_permission_denied_forever": "مقام کی اجازت مستقل طور پر مسترد۔ سیٹنگز میں فعال کریں۔",
+  "radarPaletteDefault": "عالمی نیلا",
+  "alpha": "ا"
 }

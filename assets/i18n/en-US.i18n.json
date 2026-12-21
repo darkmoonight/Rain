@@ -7,7 +7,6 @@
   "discard": "Discard",
   "east": "East",
   "timeEnd": "End time",
-  "searchMethod": "Use search or geolocation",
   "hourlyVariables": "Hourly weather variables",
   "uvIndex": "UV-index",
   "clear_sky": "Clear sky",
@@ -353,5 +352,7 @@
   "editDetails": "Edit details",
   "dropPinHint": "Search or long-press the map",
   "location_permission_denied": "Location permission denied",
-  "location_permission_denied_forever": "Location permission permanently denied. Open settings to allow access."
+  "location_permission_denied_forever": "Location permission permanently denied. Open settings to allow access.",
+  "radarPaletteDefault": "Universal Blue",
+  "alpha": "A"
 }

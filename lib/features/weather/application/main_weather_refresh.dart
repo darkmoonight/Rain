@@ -6,7 +6,7 @@ mixin _MainWeatherRefreshOps on _MainWeatherNotifierCore {
 
   Future<void> _deleteAllImpl(bool changeCity) async {
     if (!ref.mounted || _queue.isCancelled) return;
-    if (!await ConnectivityService.hasInternet()) return;
+    if (!await ref.read(connectivityServiceProvider).hasInternet()) return;
     if (!ref.mounted || _queue.isCancelled) return;
     final settings = ref.read(settingsProvider);
     final serviceEnabled = await ref
@@ -30,6 +30,7 @@ mixin _MainWeatherRefreshOps on _MainWeatherNotifierCore {
 
   Future<void> _refreshImpl() async {
     await NetworkCacheHandler.fetchOrKeepCache(
+      hasInternet: () => ref.read(connectivityServiceProvider).hasInternet(),
       onOffline: () => _emitUserMessage('no_inter'),
       onError: () => _emitUserMessage('error_occurred', isError: true),
       onNetworkFetch: _refreshFromNetwork,
@@ -55,7 +56,10 @@ mixin _MainWeatherRefreshOps on _MainWeatherNotifierCore {
 
     syncCurrentTimeIndices();
     // Yield to the event loop so resume touch events are handled first.
-    unawaited(Future<void>.delayed(Duration.zero, _syncForegroundSideEffects));
+    fireAndForget(
+      Future<void>.delayed(Duration.zero, _syncForegroundSideEffects),
+      'MainWeatherRefresh.sideEffects',
+    );
   }
 
   /// Refreshes the main forecast when the 12h cache window has passed.

@@ -205,7 +205,10 @@ WeatherForecast sampleFutureWeatherForecast() {
   final d = day.day.toString().padLeft(2, '0');
   return sampleWeatherForecast().copyWith(
     time: ['$y-$m-${d}T12:00', '$y-$m-${d}T13:00'],
-    timeDaily: [DateTime(y, day.month, day.day)],
+    timeDaily: [
+      DateTime(y, day.month, day.day),
+      DateTime(y, day.month, day.day).add(const Duration(days: 1)),
+    ],
   );
 }
 

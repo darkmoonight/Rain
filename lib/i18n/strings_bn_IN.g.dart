@@ -47,7 +47,6 @@ class TranslationsBnIn extends Translations with BaseTranslations<AppLocale, Tra
 	@override String get discard => 'বাতিল';
 	@override String get east => 'পূর্ব';
 	@override String get time_end => 'শেষ সময়';
-	@override String get search_method => 'অনুসন্ধান বা জিওলোকেশন ব্যবহার করুন';
 	@override String get hourly_variables => 'ঘণ্টায় আবহাওয়ার পরিবর্তনশীল';
 	@override String get uv_index => 'আল্ট্রাভায়োলেট-সূচী';
 	@override String get clear_sky => 'পরিষ্কার আকাশ';
@@ -394,6 +393,8 @@ class TranslationsBnIn extends Translations with BaseTranslations<AppLocale, Tra
 	@override String get drop_pin_hint => 'অনুসন্ধান করুন বা মানচিত্রে দীর্ঘক্ষণ চাপুন';
 	@override String get location_permission_denied => 'অবস্থানের অনুমতি প্রত্যাখ্যান';
 	@override String get location_permission_denied_forever => 'অবস্থানের অনুমতি স্থায়ীভাবে প্রত্যাখ্যান। সেটিংসে চালু করুন।';
+	@override String get radar_palette_default => 'সার্বজনীন নীল';
+	@override String get alpha => 'অ';
 }
 
 /// The flat map containing all translations for locale <bn-IN>.
@@ -412,7 +413,6 @@ extension on TranslationsBnIn {
 			'discard' => 'বাতিল',
 			'east' => 'পূর্ব',
 			'time_end' => 'শেষ সময়',
-			'search_method' => 'অনুসন্ধান বা জিওলোকেশন ব্যবহার করুন',
 			'hourly_variables' => 'ঘণ্টায় আবহাওয়ার পরিবর্তনশীল',
 			'uv_index' => 'আল্ট্রাভায়োলেট-সূচী',
 			'clear_sky' => 'পরিষ্কার আকাশ',
@@ -759,6 +759,8 @@ extension on TranslationsBnIn {
 			'drop_pin_hint' => 'অনুসন্ধান করুন বা মানচিত্রে দীর্ঘক্ষণ চাপুন',
 			'location_permission_denied' => 'অবস্থানের অনুমতি প্রত্যাখ্যান',
 			'location_permission_denied_forever' => 'অবস্থানের অনুমতি স্থায়ীভাবে প্রত্যাখ্যান। সেটিংসে চালু করুন।',
+			'radar_palette_default' => 'সার্বজনীন নীল',
+			'alpha' => 'অ',
 			_ => null,
 		};
 	}

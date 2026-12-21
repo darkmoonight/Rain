@@ -3,7 +3,7 @@ description: Weather application
 
 publish_to: "none"
 
-version: 1.4.0+54
+version: 1.4.1+55
 
 environment:
   sdk: ">=3.14.3 <4.0.0"

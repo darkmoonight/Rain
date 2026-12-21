@@ -47,7 +47,6 @@ class TranslationsRoRo extends Translations with BaseTranslations<AppLocale, Tra
 	@override String get discard => 'Renunță';
 	@override String get east => 'Est';
 	@override String get time_end => 'Ora de sfârșit';
-	@override String get search_method => 'Folosiți căutarea sau geolocația';
 	@override String get hourly_variables => 'Variabile meteorologice orare';
 	@override String get uv_index => 'Index UV';
 	@override String get clear_sky => 'Senin';
@@ -194,7 +193,7 @@ class TranslationsRoRo extends Translations with BaseTranslations<AppLocale, Tra
 	@override String get open_meteo => 'Date de la Open-Meteo (CC-BY 4.0)';
 	@override String get open_street_map_contributors => 'Contribuitori OpenStreetMap';
 	@override String get radar => 'Radar';
-	@override String get radar_nowcast => 'Nowcast';
+	@override String get radar_nowcast => 'Prognoză imediată';
 	@override String get radar_attribution => 'Radar LibreWXR (CC-BY 4.0)';
 	@override String get radar_layers => 'Straturi';
 	@override String get radar_play => 'Redare';
@@ -394,6 +393,8 @@ class TranslationsRoRo extends Translations with BaseTranslations<AppLocale, Tra
 	@override String get drop_pin_hint => 'Caută sau apasă lung pe hartă';
 	@override String get location_permission_denied => 'Permisiune locație refuzată';
 	@override String get location_permission_denied_forever => 'Permisiune locație refuzată permanent. Activați din setări.';
+	@override String get radar_palette_default => 'Albastru universal';
+	@override String get alpha => 'A';
 }
 
 /// The flat map containing all translations for locale <ro-RO>.
@@ -412,7 +413,6 @@ extension on TranslationsRoRo {
 			'discard' => 'Renunță',
 			'east' => 'Est',
 			'time_end' => 'Ora de sfârșit',
-			'search_method' => 'Folosiți căutarea sau geolocația',
 			'hourly_variables' => 'Variabile meteorologice orare',
 			'uv_index' => 'Index UV',
 			'clear_sky' => 'Senin',
@@ -559,7 +559,7 @@ extension on TranslationsRoRo {
 			'open_meteo' => 'Date de la Open-Meteo (CC-BY 4.0)',
 			'open_street_map_contributors' => 'Contribuitori OpenStreetMap',
 			'radar' => 'Radar',
-			'radar_nowcast' => 'Nowcast',
+			'radar_nowcast' => 'Prognoză imediată',
 			'radar_attribution' => 'Radar LibreWXR (CC-BY 4.0)',
 			'radar_layers' => 'Straturi',
 			'radar_play' => 'Redare',
@@ -759,6 +759,8 @@ extension on TranslationsRoRo {
 			'drop_pin_hint' => 'Caută sau apasă lung pe hartă',
 			'location_permission_denied' => 'Permisiune locație refuzată',
 			'location_permission_denied_forever' => 'Permisiune locație refuzată permanent. Activați din setări.',
+			'radar_palette_default' => 'Albastru universal',
+			'alpha' => 'A',
 			_ => null,
 		};
 	}

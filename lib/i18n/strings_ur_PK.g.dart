@@ -47,7 +47,6 @@ class TranslationsUrPk extends Translations with BaseTranslations<AppLocale, Tra
 	@override String get discard => 'مسترد';
 	@override String get east => 'مشرق';
 	@override String get time_end => 'مختتم کا وقت';
-	@override String get search_method => 'تلاش یا جغرافیائی مقام استعمال کریں';
 	@override String get hourly_variables => 'ہر گھنٹے کے موسمی متغیرات';
 	@override String get uv_index => 'یووی-انڈیکس';
 	@override String get clear_sky => 'صاف آسمان';
@@ -394,6 +393,8 @@ class TranslationsUrPk extends Translations with BaseTranslations<AppLocale, Tra
 	@override String get drop_pin_hint => 'تلاش کریں یا نقشے کو دیر تک دبائیں';
 	@override String get location_permission_denied => 'مقام کی اجازت مسترد';
 	@override String get location_permission_denied_forever => 'مقام کی اجازت مستقل طور پر مسترد۔ سیٹنگز میں فعال کریں۔';
+	@override String get radar_palette_default => 'عالمی نیلا';
+	@override String get alpha => 'ا';
 }
 
 /// The flat map containing all translations for locale <ur-PK>.
@@ -412,7 +413,6 @@ extension on TranslationsUrPk {
 			'discard' => 'مسترد',
 			'east' => 'مشرق',
 			'time_end' => 'مختتم کا وقت',
-			'search_method' => 'تلاش یا جغرافیائی مقام استعمال کریں',
 			'hourly_variables' => 'ہر گھنٹے کے موسمی متغیرات',
 			'uv_index' => 'یووی-انڈیکس',
 			'clear_sky' => 'صاف آسمان',
@@ -759,6 +759,8 @@ extension on TranslationsUrPk {
 			'drop_pin_hint' => 'تلاش کریں یا نقشے کو دیر تک دبائیں',
 			'location_permission_denied' => 'مقام کی اجازت مسترد',
 			'location_permission_denied_forever' => 'مقام کی اجازت مستقل طور پر مسترد۔ سیٹنگز میں فعال کریں۔',
+			'radar_palette_default' => 'عالمی نیلا',
+			'alpha' => 'ا',
 			_ => null,
 		};
 	}

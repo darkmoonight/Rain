@@ -39,16 +39,11 @@ class Now extends ConsumerWidget {
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
-    ref.watch(
-      settingsProvider.select(
-        (s) => (s.largeElement, s.degrees, s.roundDegree, s.timeformat),
-      ),
-    );
-    final settings = ref.read(settingsProvider);
+    final units = ref.watch(unitFormatProvider);
     final statusWeather = ref.watch(statusWeatherProvider);
-    final statusData = StatusData(settings: settings);
+    final statusData = ref.watch(statusDataProvider);
 
-    return settings.largeElement
+    return units.largeElement
         ? _buildLargeElementLayout(context, ref, statusWeather, statusData)
         : _buildCompactElementLayout(context, ref, statusWeather, statusData);
   }
@@ -67,7 +62,7 @@ class Now extends ConsumerWidget {
         children: [
           const Gap(15),
           _buildWeatherImage(statusWeather, 200),
-          _buildTemperatureText(context, statusData, degree, 90),
+          _buildTemperatureText(context, statusData, degree),
           Text(
             statusWeather.getText(weather),
             style: Theme.of(context).textTheme.titleLarge,
@@ -108,7 +103,7 @@ class Now extends ConsumerWidget {
                   Text(
                     statusWeather.getText(weather),
                     style: Theme.of(context).textTheme.titleLarge
-                        ?.copyWith(fontSize: 20),
+                        ?.copyWith(fontWeight: FontWeight.w600),
                   ),
                   _buildFeelsLikeText(context, statusData),
                   const Gap(30),
@@ -141,17 +136,16 @@ class Now extends ConsumerWidget {
         height: height,
       );
 
-  /// Formats and displays [value] as a temperature label at [fontSize].
+  /// Formats and displays [value] as a large temperature label.
   Widget _buildTemperatureText(
     BuildContext context,
     StatusData statusData,
     double value,
-    double fontSize,
   ) {
     return Text(
       statusData.getDegree(value),
       style: Theme.of(context).textTheme.displayLarge
-          ?.copyWith(fontSize: fontSize, fontWeight: FontWeight.w600),
+          ?.copyWith(fontWeight: FontWeight.w600),
     );
   }
 

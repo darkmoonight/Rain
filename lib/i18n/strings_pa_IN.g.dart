@@ -47,7 +47,6 @@ class TranslationsPaIn extends Translations with BaseTranslations<AppLocale, Tra
 	@override String get discard => 'ਰੱਦ ਕਰੋ';
 	@override String get east => 'ਪੂਰਬ';
 	@override String get time_end => 'ਅੰਤ ਦਾ ਸਮਾਂ';
-	@override String get search_method => 'ਖੋਜ ਜਾਂ ਭੂਗੋਲਿਕ ਸਥਾਨ ਦੀ ਵਰਤੋਂ ਕਰੋ';
 	@override String get hourly_variables => 'ਘੰਟੇਵਾਰ ਮੌਸਮੀ ਵੇਰੀਏਬਲ';
 	@override String get uv_index => 'ਯੂਵੀ ਸੂਚਕਾਂਕ';
 	@override String get clear_sky => 'ਸਾਫ਼ ਅਸਮਾਨ';
@@ -394,6 +393,8 @@ class TranslationsPaIn extends Translations with BaseTranslations<AppLocale, Tra
 	@override String get drop_pin_hint => 'ਖੋਜੋ ਜਾਂ ਨਕਸ਼ੇ ਨੂੰ ਦੇਰ ਤੱਕ ਦਬਾਓ';
 	@override String get location_permission_denied => 'ਟਿਕਾਣਾ ਇਜਾਜ਼ਤ ਅਸਵੀਕਾਰ';
 	@override String get location_permission_denied_forever => 'ਟਿਕਾਣਾ ਇਜਾਜ਼ਤ ਪੱਕੀ ਤਰ੍ਹਾਂ ਅਸਵੀਕਾਰ। ਸੈਟਿੰਗਾਂ ਵਿੱਚ ਆਗਿਆ ਦਿਓ।';
+	@override String get radar_palette_default => 'ਸਰਬਵਿਆਪੀ ਨੀਲਾ';
+	@override String get alpha => 'ਅ';
 }
 
 /// The flat map containing all translations for locale <pa-IN>.
@@ -412,7 +413,6 @@ extension on TranslationsPaIn {
 			'discard' => 'ਰੱਦ ਕਰੋ',
 			'east' => 'ਪੂਰਬ',
 			'time_end' => 'ਅੰਤ ਦਾ ਸਮਾਂ',
-			'search_method' => 'ਖੋਜ ਜਾਂ ਭੂਗੋਲਿਕ ਸਥਾਨ ਦੀ ਵਰਤੋਂ ਕਰੋ',
 			'hourly_variables' => 'ਘੰਟੇਵਾਰ ਮੌਸਮੀ ਵੇਰੀਏਬਲ',
 			'uv_index' => 'ਯੂਵੀ ਸੂਚਕਾਂਕ',
 			'clear_sky' => 'ਸਾਫ਼ ਅਸਮਾਨ',
@@ -759,6 +759,8 @@ extension on TranslationsPaIn {
 			'drop_pin_hint' => 'ਖੋਜੋ ਜਾਂ ਨਕਸ਼ੇ ਨੂੰ ਦੇਰ ਤੱਕ ਦਬਾਓ',
 			'location_permission_denied' => 'ਟਿਕਾਣਾ ਇਜਾਜ਼ਤ ਅਸਵੀਕਾਰ',
 			'location_permission_denied_forever' => 'ਟਿਕਾਣਾ ਇਜਾਜ਼ਤ ਪੱਕੀ ਤਰ੍ਹਾਂ ਅਸਵੀਕਾਰ। ਸੈਟਿੰਗਾਂ ਵਿੱਚ ਆਗਿਆ ਦਿਓ।',
+			'radar_palette_default' => 'ਸਰਬਵਿਆਪੀ ਨੀਲਾ',
+			'alpha' => 'ਅ',
 			_ => null,
 		};
 	}

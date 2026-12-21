@@ -5,6 +5,9 @@ abstract class CitiesRepository {
   /// Returns all weather cards sorted by display index.
   Future<List<SavedPlace>> getAllSorted();
 
+  /// Returns the card with [id], or null when it is missing.
+  Future<SavedPlace?> getById(int id);
+
   /// Reassigns sequential indices when stored order has gaps or duplicates.
   Future<void> repairIndices();
 

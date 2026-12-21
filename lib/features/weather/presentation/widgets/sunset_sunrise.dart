@@ -2,7 +2,6 @@ import 'package:material_ui/material_ui.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:rain/core/constants/app_constants.dart';
 import 'package:rain/core/di/provider_refs.dart';
-import 'package:rain/core/weather/status_data.dart';
 import 'package:rain/core/weather/time_index_helper.dart';
 import 'package:rain/core/weather/weather_icon_theme.dart';
 import 'package:rain/i18n/tr.dart';
@@ -20,14 +19,13 @@ class SunsetSunrise extends ConsumerWidget {
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
-    ref.watch(
-      settingsProvider.select((s) => (s.timeformat, s.weatherIconTheme)),
-    );
-    final settings = ref.read(settingsProvider);
-    final statusData = StatusData(settings: settings);
+    ref.watch(unitFormatProvider);
+    final statusData = ref.watch(statusDataProvider);
     final theme = Theme.of(context);
     final textTheme = theme.textTheme;
-    final themeId = settings.weatherIconTheme;
+    final themeId = ref.watch(
+      settingsProvider.select((s) => s.weatherIconTheme),
+    );
     final dayLength = TimeIndexHelper.daylightDuration(timeSunrise, timeSunset);
 
     return Card(

@@ -47,7 +47,6 @@ class TranslationsFaIr extends Translations with BaseTranslations<AppLocale, Tra
 	@override String get discard => 'نادیده گرفتن';
 	@override String get east => 'شرق';
 	@override String get time_end => 'زمان پایان';
-	@override String get search_method => 'از جستجو یا موقعیت جغرافیایی استفاده کنید';
 	@override String get hourly_variables => 'متغیرهای ساعتی هواشناسی';
 	@override String get uv_index => 'شاخص اشعه ماوراء بنفش';
 	@override String get clear_sky => 'آسمان صاف';
@@ -394,6 +393,8 @@ class TranslationsFaIr extends Translations with BaseTranslations<AppLocale, Tra
 	@override String get drop_pin_hint => 'جستجو کنید یا نقشه را لمس طولانی کنید';
 	@override String get location_permission_denied => 'مجوز موقعیت رد شد';
 	@override String get location_permission_denied_forever => 'مجوز موقعیت برای همیشه رد شده است. در تنظیمات فعال کنید.';
+	@override String get radar_palette_default => 'آبی جهانی';
+	@override String get alpha => 'ش';
 }
 
 /// The flat map containing all translations for locale <fa-IR>.
@@ -412,7 +413,6 @@ extension on TranslationsFaIr {
 			'discard' => 'نادیده گرفتن',
 			'east' => 'شرق',
 			'time_end' => 'زمان پایان',
-			'search_method' => 'از جستجو یا موقعیت جغرافیایی استفاده کنید',
 			'hourly_variables' => 'متغیرهای ساعتی هواشناسی',
 			'uv_index' => 'شاخص اشعه ماوراء بنفش',
 			'clear_sky' => 'آسمان صاف',
@@ -759,6 +759,8 @@ extension on TranslationsFaIr {
 			'drop_pin_hint' => 'جستجو کنید یا نقشه را لمس طولانی کنید',
 			'location_permission_denied' => 'مجوز موقعیت رد شد',
 			'location_permission_denied_forever' => 'مجوز موقعیت برای همیشه رد شده است. در تنظیمات فعال کنید.',
+			'radar_palette_default' => 'آبی جهانی',
+			'alpha' => 'ش',
 			_ => null,
 		};
 	}

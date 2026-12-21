@@ -7,7 +7,6 @@
   "discard": "বাদ দিয়ক",
   "east": "পূব",
   "timeEnd": "শেষৰ সময়",
-  "searchMethod": "অনুসন্ধান বা ভৌগোলিক অৱস্থান ব্যৱহাৰ কৰক",
   "hourlyVariables": "ঘণ্টাভিত্তিক বতৰৰ চলক",
   "uvIndex": "UV সূচক",
   "clear_sky": "পৰিষ্কাৰ আকাশ",
@@ -353,5 +352,7 @@
   "editDetails": "বিৱৰণ সম্পাদনা কৰক",
   "dropPinHint": "বিচাৰক বা মানচিত্ৰত দীঘলকৈ টিপক",
   "location_permission_denied": "অৱস্থানৰ অনুমতি প্ৰত্যাখ্যান",
-  "location_permission_denied_forever": "অৱস্থানৰ অনুমতি স্থায়ীভাৱে প্ৰত্যাখ্যান। ছেটিংছত সক্ষম কৰক।"
+  "location_permission_denied_forever": "অৱস্থানৰ অনুমতি স্থায়ীভাৱে প্ৰত্যাখ্যান। ছেটিংছত সক্ষম কৰক।",
+  "radarPaletteDefault": "সাৰ্বজনীন নীলা",
+  "alpha": "অ"
 }

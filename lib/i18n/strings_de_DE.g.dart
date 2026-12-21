@@ -47,7 +47,6 @@ class TranslationsDeDe extends Translations with BaseTranslations<AppLocale, Tra
 	@override String get discard => 'Verwerfen';
 	@override String get east => 'Osten';
 	@override String get time_end => 'Endzeit';
-	@override String get search_method => 'Verwenden Sie die Suche oder die Geolokalisierung';
 	@override String get hourly_variables => 'Stündliche Wettervariablen';
 	@override String get uv_index => 'UV-Index';
 	@override String get clear_sky => 'Klarer Himmel';
@@ -194,7 +193,7 @@ class TranslationsDeDe extends Translations with BaseTranslations<AppLocale, Tra
 	@override String get open_meteo => 'Daten von Open-Meteo (CC-BY 4.0)';
 	@override String get open_street_map_contributors => 'OpenStreetMap-Mitwirkende';
 	@override String get radar => 'Radar';
-	@override String get radar_nowcast => 'Nowcast';
+	@override String get radar_nowcast => 'Nahvorhersage';
 	@override String get radar_attribution => 'Radar von LibreWXR (CC-BY 4.0)';
 	@override String get radar_layers => 'Ebenen';
 	@override String get radar_play => 'Abspielen';
@@ -394,6 +393,8 @@ class TranslationsDeDe extends Translations with BaseTranslations<AppLocale, Tra
 	@override String get drop_pin_hint => 'Suchen oder lange auf die Karte tippen';
 	@override String get location_permission_denied => 'Standortberechtigung verweigert';
 	@override String get location_permission_denied_forever => 'Standortberechtigung dauerhaft verweigert. Bitte in den Einstellungen erlauben.';
+	@override String get radar_palette_default => 'Universalblau';
+	@override String get alpha => 'A';
 }
 
 /// The flat map containing all translations for locale <de-DE>.
@@ -412,7 +413,6 @@ extension on TranslationsDeDe {
 			'discard' => 'Verwerfen',
 			'east' => 'Osten',
 			'time_end' => 'Endzeit',
-			'search_method' => 'Verwenden Sie die Suche oder die Geolokalisierung',
 			'hourly_variables' => 'Stündliche Wettervariablen',
 			'uv_index' => 'UV-Index',
 			'clear_sky' => 'Klarer Himmel',
@@ -559,7 +559,7 @@ extension on TranslationsDeDe {
 			'open_meteo' => 'Daten von Open-Meteo (CC-BY 4.0)',
 			'open_street_map_contributors' => 'OpenStreetMap-Mitwirkende',
 			'radar' => 'Radar',
-			'radar_nowcast' => 'Nowcast',
+			'radar_nowcast' => 'Nahvorhersage',
 			'radar_attribution' => 'Radar von LibreWXR (CC-BY 4.0)',
 			'radar_layers' => 'Ebenen',
 			'radar_play' => 'Abspielen',
@@ -759,6 +759,8 @@ extension on TranslationsDeDe {
 			'drop_pin_hint' => 'Suchen oder lange auf die Karte tippen',
 			'location_permission_denied' => 'Standortberechtigung verweigert',
 			'location_permission_denied_forever' => 'Standortberechtigung dauerhaft verweigert. Bitte in den Einstellungen erlauben.',
+			'radar_palette_default' => 'Universalblau',
+			'alpha' => 'A',
 			_ => null,
 		};
 	}

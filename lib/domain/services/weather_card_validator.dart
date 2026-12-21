@@ -5,7 +5,8 @@ class WeatherCardValidator {
   const WeatherCardValidator._();
 
   /// Returns true when [card] has forecast and location fields required for network refresh.
-  static bool isComplete(SavedPlace card) => card.isTileReady;
+  static bool isComplete(SavedPlace card) =>
+      card.isTileReady && card.hasConsistentHourly && card.hasConsistentDaily;
 
   /// Returns true when [card] has no timestamp or was last updated before [expiry].
   static bool isExpired(SavedPlace card, DateTime expiry) =>

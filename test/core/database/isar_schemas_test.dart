@@ -2,7 +2,7 @@ import 'dart:io';
 
 import 'package:flutter_test/flutter_test.dart';
 import 'package:isar_community/isar.dart';
-import 'package:rain/core/database/isar_schemas.dart';
+import 'package:rain/data/migrations/isar_schemas.dart';
 import 'package:rain/data/models/db.dart';
 
 void main() {

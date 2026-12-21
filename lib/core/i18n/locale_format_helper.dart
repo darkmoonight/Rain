@@ -1,5 +1,5 @@
 import 'package:intl/date_symbol_data_local.dart';
-import 'package:intl/intl.dart';
+import 'package:rain/core/i18n/cached_date_format.dart';
 import 'package:rain/core/utils/string_utils.dart';
 
 /// Locale-aware date labels for cards, headers, and forecast rows.
@@ -18,7 +18,7 @@ class LocaleFormatHelper {
   }
 
   static String _format(DateTime date, String languageCode, String pattern) =>
-      capitalizeFirst(DateFormat(pattern, languageCode).format(date));
+      capitalizeFirst(cachedDateFormat(pattern, languageCode).format(date));
 
   /// Full weekday name (`EEEE`), e.g. Monday / Понедельник.
   static String weekdayName(DateTime date, String languageCode) =>

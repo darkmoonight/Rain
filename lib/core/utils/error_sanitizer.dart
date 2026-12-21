@@ -1,3 +1,5 @@
+import 'dart:async';
+
 import 'package:dio/dio.dart';
 
 /// Maps an exception to a stable, non-PII error code for persistence and UI.
@@ -18,6 +20,7 @@ String sanitizeErrorCode(Object error) {
       DioExceptionType.unknown => 'network_error',
     };
   }
+  if (error is TimeoutException) return 'timeout';
   if (error is FormatException) return 'parse_error';
   if (error is ArgumentError) return 'invalid_argument';
   return 'unknown_error';

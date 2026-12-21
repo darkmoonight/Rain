@@ -105,8 +105,8 @@ class AqiHelper {
   static List<String> _aqiLabelKeys(String standard) =>
       _isAmerican(standard) ? _usLabelKeys : _euLabelKeys;
 
-  static List<double> _pollutantThresholdsFor(String pollutantKey) =>
-      _pollutantThresholds[pollutantKey]!;
+  static List<double>? _pollutantThresholdsFor(String pollutantKey) =>
+      _pollutantThresholds[pollutantKey];
 
   static int _bandIndex(List<double> thresholds, double value) {
     for (var i = 0; i < thresholds.length; i++) {
@@ -168,15 +168,21 @@ class AqiHelper {
       _bandIndex(_aqiThresholds(standard), aqi);
 
   /// Zero-based EEA severity band for a [pollutantKey] concentration.
-  static int pollutantBandIndex(String pollutantKey, double value) =>
-      _bandIndex(_pollutantThresholdsFor(pollutantKey), value);
+  static int pollutantBandIndex(String pollutantKey, double value) {
+    final thresholds = _pollutantThresholdsFor(pollutantKey);
+    if (thresholds == null) return 0;
+    return _bandIndex(thresholds, value);
+  }
 
   /// Upper bound of the pollutant bar scale (aligned with EEA color bands).
   static double _pollutantBarScaleMax(String pollutantKey) {
     final thresholds = _pollutantThresholdsFor(pollutantKey);
-    return pollutantKey == 'co'
-        ? thresholds.first
-        : thresholds[_pollutantBarCapBand];
+    if (thresholds == null || thresholds.isEmpty) return 1;
+    if (pollutantKey == 'co') return thresholds.first;
+    final index = _pollutantBarCapBand < thresholds.length
+        ? _pollutantBarCapBand
+        : thresholds.length - 1;
+    return thresholds[index];
   }
 
   /// Bar fill fraction for [value] on the [pollutantKey] EEA scale.

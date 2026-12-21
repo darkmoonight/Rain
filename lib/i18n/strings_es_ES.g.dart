@@ -47,7 +47,6 @@ class TranslationsEsEs extends Translations with BaseTranslations<AppLocale, Tra
 	@override String get discard => 'Descartar';
 	@override String get east => 'Este';
 	@override String get time_end => 'Hora de finalización';
-	@override String get search_method => 'Usa la búsqueda o la geolocalización';
 	@override String get hourly_variables => 'Variables meteorológicas horarias';
 	@override String get uv_index => 'UV-índice';
 	@override String get clear_sky => 'Cielo despejado';
@@ -194,7 +193,7 @@ class TranslationsEsEs extends Translations with BaseTranslations<AppLocale, Tra
 	@override String get open_meteo => 'Datos de Open-Meteo (CC-BY 4.0)';
 	@override String get open_street_map_contributors => 'Colaboradores de OpenStreetMap';
 	@override String get radar => 'Radar';
-	@override String get radar_nowcast => 'Nowcast';
+	@override String get radar_nowcast => 'Predicción inmediata';
 	@override String get radar_attribution => 'Radar de LibreWXR (CC-BY 4.0)';
 	@override String get radar_layers => 'Capas';
 	@override String get radar_play => 'Reproducir';
@@ -394,6 +393,8 @@ class TranslationsEsEs extends Translations with BaseTranslations<AppLocale, Tra
 	@override String get drop_pin_hint => 'Busca o mantén pulsado el mapa';
 	@override String get location_permission_denied => 'Permiso de ubicación denegado';
 	@override String get location_permission_denied_forever => 'Permiso de ubicación denegado permanentemente. Actívalo en ajustes.';
+	@override String get radar_palette_default => 'Azul universal';
+	@override String get alpha => 'A';
 }
 
 /// The flat map containing all translations for locale <es-ES>.
@@ -412,7 +413,6 @@ extension on TranslationsEsEs {
 			'discard' => 'Descartar',
 			'east' => 'Este',
 			'time_end' => 'Hora de finalización',
-			'search_method' => 'Usa la búsqueda o la geolocalización',
 			'hourly_variables' => 'Variables meteorológicas horarias',
 			'uv_index' => 'UV-índice',
 			'clear_sky' => 'Cielo despejado',
@@ -559,7 +559,7 @@ extension on TranslationsEsEs {
 			'open_meteo' => 'Datos de Open-Meteo (CC-BY 4.0)',
 			'open_street_map_contributors' => 'Colaboradores de OpenStreetMap',
 			'radar' => 'Radar',
-			'radar_nowcast' => 'Nowcast',
+			'radar_nowcast' => 'Predicción inmediata',
 			'radar_attribution' => 'Radar de LibreWXR (CC-BY 4.0)',
 			'radar_layers' => 'Capas',
 			'radar_play' => 'Reproducir',
@@ -759,6 +759,8 @@ extension on TranslationsEsEs {
 			'drop_pin_hint' => 'Busca o mantén pulsado el mapa',
 			'location_permission_denied' => 'Permiso de ubicación denegado',
 			'location_permission_denied_forever' => 'Permiso de ubicación denegado permanentemente. Actívalo en ajustes.',
+			'radar_palette_default' => 'Azul universal',
+			'alpha' => 'A',
 			_ => null,
 		};
 	}

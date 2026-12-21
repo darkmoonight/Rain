@@ -1,7 +1,7 @@
 import 'dart:io';
 
 import 'package:isar_community/isar.dart';
-import 'package:rain/core/database/isar_schemas.dart';
+import 'package:rain/data/migrations/isar_schemas.dart';
 import 'package:rain/data/mappers/domain_mapper.dart';
 import 'package:rain/data/models/db.dart';
 import 'package:rain/domain/entities/entities.dart';

@@ -7,7 +7,6 @@
   "discard": "Elvetés",
   "east": "Kelet",
   "timeEnd": "Befejezési idő",
-  "searchMethod": "Használja a keresést vagy a földrajzi helyet",
   "hourlyVariables": "Óránkénti időjárási változók",
   "uvIndex": "UV-index",
   "clear_sky": "Tiszta ég",
@@ -154,7 +153,7 @@
   "openMeteo": "Adatok az Open-Meteo-tól (CC-BY 4.0)",
   "openStreetMapContributors": "OpenStreetMap közreműködők",
   "radar": "Radar",
-  "radarNowcast": "Nowcast",
+  "radarNowcast": "Azonnali előrejelzés",
   "radarAttribution": "LibreWXR radar (CC-BY 4.0)",
   "radarLayers": "Rétegek",
   "radarPlay": "Lejátszás",
@@ -353,5 +352,7 @@
   "editDetails": "Részletek szerkesztése",
   "dropPinHint": "Keressen vagy tartsa lenyomva a térképet",
   "location_permission_denied": "Helymeghatározási engedély megtagadva",
-  "location_permission_denied_forever": "Helymeghatározás véglegesen megtagadva. Engedélyezze a beállításokban."
+  "location_permission_denied_forever": "Helymeghatározás véglegesen megtagadva. Engedélyezze a beállításokban.",
+  "radarPaletteDefault": "Univerzális kék",
+  "alpha": "A"
 }

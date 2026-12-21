@@ -7,7 +7,6 @@
   "discard": "Zrušiť",
   "east": "Východ",
   "timeEnd": "Čas ukončenia",
-  "searchMethod": "Použite vyhľadávanie alebo geolokáciu",
   "hourlyVariables": "Hodinové meteorologické premenné",
   "uvIndex": "UV index",
   "clear_sky": "Jasno",
@@ -154,7 +153,7 @@
   "openMeteo": "Údaje od Open-Meteo (CC-BY 4.0)",
   "openStreetMapContributors": "Prispievatelia OpenStreetMap",
   "radar": "Radar",
-  "radarNowcast": "Nowcast",
+  "radarNowcast": "Okamžitá predpoveď",
   "radarAttribution": "Radar LibreWXR (CC-BY 4.0)",
   "radarLayers": "Vrstvy",
   "radarPlay": "Prehrať",
@@ -353,5 +352,7 @@
   "editDetails": "Upraviť podrobnosti",
   "dropPinHint": "Hľadajte alebo dlho stlačte mapu",
   "location_permission_denied": "Povolenie polohy zamietnuté",
-  "location_permission_denied_forever": "Povolenie polohy trvalo zamietnuté. Povoľte ho v nastaveniach."
+  "location_permission_denied_forever": "Povolenie polohy trvalo zamietnuté. Povoľte ho v nastaveniach.",
+  "radarPaletteDefault": "Univerzálna modrá",
+  "alpha": "A"
 }

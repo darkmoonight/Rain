@@ -6,12 +6,11 @@ import 'package:material_ui/material_ui.dart';
 import 'package:flutter_map/flutter_map.dart';
 import 'package:flutter_map_cache/flutter_map_cache.dart';
 import 'package:http_cache_file_store/http_cache_file_store.dart';
-import 'package:latlong2/latlong.dart';
 import 'package:path_provider/path_provider.dart';
 import 'package:rain/core/constants/app_constants.dart';
+import 'package:latlong2/latlong.dart';
 import 'package:rain/core/utils/url_launcher_util.dart';
-import 'package:rain/data/datasources/librewxr_remote_datasource.dart';
-import 'package:rain/data/models/librewxr_weather_maps.dart';
+import 'package:rain/domain/entities/radar.dart';
 import 'package:rain/i18n/tr.dart';
 
 /// On-disk cache for OpenStreetMap tiles.
@@ -30,9 +29,20 @@ Future<FileCacheStore> openRadarTilesCacheStore() async {
   );
 }
 
+final _osmTileProviders = Expando<CachedTileProvider>();
+final _radarTileProviders = Expando<CachedTileProvider>();
+
+CachedTileProvider? _osmTileProvider(CacheStore? cacheStore) {
+  if (cacheStore == null) return null;
+  return _osmTileProviders[cacheStore] ??= CachedTileProvider(
+    store: cacheStore,
+    maxStale: AppConstants.mapTileCacheDays,
+  );
+}
+
 CachedTileProvider? _radarTileProvider(CacheStore? cacheStore) {
   if (cacheStore == null) return null;
-  return CachedTileProvider(
+  return _radarTileProviders[cacheStore] ??= CachedTileProvider(
     store: cacheStore,
     maxStale: AppConstants.libreWxrRadarTileCacheTtl,
   );
@@ -42,42 +52,17 @@ CachedTileProvider? _radarTileProvider(CacheStore? cacheStore) {
 TileLayer buildRainMapTileLayer({CacheStore? cacheStore}) => TileLayer(
   urlTemplate: AppConstants.mapTileUrlTemplate,
   userAgentPackageName: AppConstants.mapUserAgentPackageName,
-  tileProvider: cacheStore == null
-      ? null
-      : CachedTileProvider(
-          store: cacheStore,
-          maxStale: AppConstants.mapTileCacheDays,
-        ),
+  tileProvider: _osmTileProvider(cacheStore),
 );
 
 /// Semi-transparent LibreWXR radar [TileLayer] for [frame].
 TileLayer buildLibreWxrRadarTileLayer({
-  required String host,
-  required LibreWxrRadarFrame frame,
+  required String urlTemplate,
   CacheStore? cacheStore,
-  int colorSchemeId = AppConstants.libreWxrRadarColorSchemeId,
-  int tileSize = AppConstants.libreWxrRadarTileSize,
-  String ext = AppConstants.libreWxrRadarTileExt,
-  bool smooth = true,
-  bool snow = true,
-  String? arrows,
-  String? cells,
-  String? lightning,
 }) => TileLayer(
   // Stable key avoids remount flicker during autoplay frame changes.
   key: const ValueKey('librewxr-radar'),
-  urlTemplate: LibreWxrRemoteDatasource.tileUrlTemplate(
-    host: host,
-    frame: frame,
-    colorSchemeId: colorSchemeId,
-    tileSize: tileSize,
-    ext: ext,
-    smooth: smooth,
-    snow: snow,
-    arrows: arrows,
-    cells: cells,
-    lightning: lightning,
-  ),
+  urlTemplate: urlTemplate,
   userAgentPackageName: AppConstants.mapUserAgentPackageName,
   tileDisplay: const TileDisplay.instantaneous(
     opacity: AppConstants.libreWxrRadarOpacity,
@@ -87,19 +72,11 @@ TileLayer buildLibreWxrRadarTileLayer({
 
 /// Semi-transparent LibreWXR satellite [TileLayer] for [frame].
 TileLayer buildLibreWxrSatelliteTileLayer({
-  required String host,
-  required LibreWxrRadarFrame frame,
+  required String urlTemplate,
   CacheStore? cacheStore,
-  int tileSize = AppConstants.libreWxrRadarTileSize,
-  String ext = AppConstants.libreWxrRadarTileExt,
 }) => TileLayer(
   key: const ValueKey('librewxr-satellite'),
-  urlTemplate: LibreWxrRemoteDatasource.satelliteUrlTemplate(
-    host: host,
-    frame: frame,
-    tileSize: tileSize,
-    ext: ext,
-  ),
+  urlTemplate: urlTemplate,
   userAgentPackageName: AppConstants.mapUserAgentPackageName,
   tileDisplay: const TileDisplay.instantaneous(
     opacity: AppConstants.libreWxrSatelliteOpacity,
@@ -109,15 +86,11 @@ TileLayer buildLibreWxrSatelliteTileLayer({
 
 /// Semi-transparent LibreWXR coverage mask [TileLayer].
 TileLayer buildLibreWxrCoverageTileLayer({
-  String host = AppConstants.libreWxrDefaultTileHost,
+  required String urlTemplate,
   CacheStore? cacheStore,
-  int tileSize = AppConstants.libreWxrRadarTileSize,
 }) => TileLayer(
   key: const ValueKey('librewxr-coverage'),
-  urlTemplate: LibreWxrRemoteDatasource.coverageUrlTemplate(
-    host: host,
-    tileSize: tileSize,
-  ),
+  urlTemplate: urlTemplate,
   userAgentPackageName: AppConstants.mapUserAgentPackageName,
   tileDisplay: const TileDisplay.instantaneous(
     opacity: AppConstants.libreWxrCoverageOpacity,

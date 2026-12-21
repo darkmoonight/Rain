@@ -171,9 +171,9 @@ void main() {
           ),
         );
 
+        await ctx.patchSettings((s) => s.copyWith(location: true));
         final container = createContainer();
         final notifier = container.read(mainWeatherNotifierProvider.notifier);
-        ctx.bootstrap.settings.location = true;
 
         await notifier.readCache();
         await notifier.refreshIfStale();
@@ -253,9 +253,9 @@ void main() {
     });
 
     test('getCurrentLocation fetches GPS place when online', () async {
+      await ctx.patchSettings((s) => s.copyWith(location: true));
       final container = createContainer();
       final notifier = container.read(mainWeatherNotifierProvider.notifier);
-      ctx.bootstrap.settings.location = true;
 
       await notifier.getCurrentLocation();
 
@@ -267,9 +267,9 @@ void main() {
     test(
       'getCurrentLocation shows loading when forceLoading with cached forecast',
       () async {
+        await ctx.patchSettings((s) => s.copyWith(location: true));
         final container = createContainer();
         final notifier = container.read(mainWeatherNotifierProvider.notifier);
-        ctx.bootstrap.settings.location = true;
 
         await notifier.readCache();
         expect(container.read(mainWeatherNotifierProvider).isLoading, isFalse);
@@ -317,7 +317,7 @@ void main() {
     test(
       'readCache schedules notifications when pending queue is empty',
       () async {
-        ctx.bootstrap.settings.notifications = true;
+        await ctx.patchSettings((s) => s.copyWith(notifications: true));
         final fakeNotifications = FakeNotificationService();
 
         final container = createTestContainer(
@@ -347,7 +347,7 @@ void main() {
     );
 
     test('readCache reschedules notifications after a network fetch', () async {
-      ctx.bootstrap.settings.notifications = true;
+      await ctx.patchSettings((s) => s.copyWith(notifications: true));
       final fakeNotifications = FakeNotificationService();
 
       final container = createTestContainer(

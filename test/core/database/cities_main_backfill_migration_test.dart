@@ -6,7 +6,7 @@ import '../../helpers/isar_test_helper.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:isar_community/isar.dart';
 import 'package:rain/core/constants/app_constants.dart';
-import 'package:rain/core/database/cities_main_backfill_migration.dart';
+import 'package:rain/data/migrations/cities_main_backfill_migration.dart';
 import 'package:rain/data/models/db.dart';
 
 void main() {

@@ -16,7 +16,10 @@ void main() {
           .apply((s) => s.copyWith(degrees: 'fahrenheit'));
 
       expect(container.read(settingsProvider).degrees, 'fahrenheit');
-      expect(ctx.bootstrap.settings.degrees, 'fahrenheit');
+      final fromDb = await container
+          .read(settingsRepositoryProvider)
+          .getSettings();
+      expect(fromDb.degrees, 'fahrenheit');
     });
 
     test('settingsProvider.update persists locale', () async {

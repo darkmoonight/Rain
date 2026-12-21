@@ -7,7 +7,6 @@
   "discard": "გაუქმება",
   "east": "აღმოსავლეთი",
   "timeEnd": "დასრულების დრო",
-  "searchMethod": "გამოიყენეთ ძებნა ან გეოლოკაცია",
   "hourlyVariables": "საათობრივი ამინდის ცვლადები",
   "uvIndex": "UV-ინდექსი",
   "clear_sky": "წმინდა ცა",
@@ -353,5 +352,7 @@
   "editDetails": "დეტალების რედაქტირება",
   "dropPinHint": "მოძებნეთ ან ხანგრძლივად დააჭირეთ რუკას",
   "location_permission_denied": "მდებარეობის ნებართვა უარყოფილია",
-  "location_permission_denied_forever": "მდებარეობის ნებართვა სამუდამოდ უარყოფილია. ჩართეთ პარამეტრებში."
+  "location_permission_denied_forever": "მდებარეობის ნებართვა სამუდამოდ უარყოფილია. ჩართეთ პარამეტრებში.",
+  "radarPaletteDefault": "უნივერსალური ლურჯი",
+  "alpha": "ა"
 }

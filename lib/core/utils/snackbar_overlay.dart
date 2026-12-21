@@ -1,9 +1,15 @@
+import 'dart:async';
+
 import 'package:material_ui/material_ui.dart';
 import 'package:rain/i18n/tr.dart';
 import 'package:iconsax_plus/iconsax_plus.dart';
 import 'package:rain/core/constants/app_constants.dart';
 
 /// Global toast controller mounted above the app scaffold.
+///
+/// Documented exception to Riverpod DI: this is app-level UI infrastructure
+/// analogous to [ScaffoldMessenger], and keeps a static instance so any screen
+/// can show a toast without a [BuildContext].
 class SnackBarOverlay {
   static final SnackBarOverlay instance = SnackBarOverlay();
 
@@ -116,14 +122,21 @@ class _ToastOverlayState extends State<_ToastOverlay>
       widget.data.onPressed != null ? _displayDuration * 2 : _displayDuration,
       () {
         if (mounted) {
-          _controller.reverse().then((_) {
-            if (mounted) {
-              SnackBarOverlay.instance.hide();
-            }
-          });
+          unawaited(_reverseAndHide());
         }
       },
     );
+  }
+
+  Future<void> _reverseAndHide() async {
+    try {
+      await _controller.reverse().orCancel;
+    } on TickerCanceled {
+      return;
+    }
+    if (mounted) {
+      SnackBarOverlay.instance.hide();
+    }
   }
 
   /// Disposes the animation controller.
@@ -162,11 +175,8 @@ class _ToastOverlayState extends State<_ToastOverlay>
       Expanded(
         child: Text(
           widget.data.message,
-          style: TextStyle(
-            fontSize: 15,
-            fontWeight: FontWeight.w600,
-            color: textColor,
-          ),
+          style: Theme.of(context).textTheme.titleSmall
+              ?.copyWith(fontWeight: FontWeight.w600, color: textColor),
           maxLines: 2,
           overflow: TextOverflow.ellipsis,
         ),
@@ -178,11 +188,7 @@ class _ToastOverlayState extends State<_ToastOverlay>
         const SizedBox(width: 8),
         TextButton(
           onPressed: () {
-            _controller.reverse().then((_) {
-              if (mounted) {
-                SnackBarOverlay.instance.hide();
-              }
-            });
+            unawaited(_reverseAndHide());
             widget.data.onPressed!();
           },
           style: TextButton.styleFrom(
@@ -194,18 +200,15 @@ class _ToastOverlayState extends State<_ToastOverlay>
           ),
           child: Text(
             'settings'.tr,
-            style: TextStyle(
-              color: textColor,
-              fontWeight: FontWeight.w700,
-              fontSize: 14,
-            ),
+            style: Theme.of(context).textTheme.labelLarge
+                ?.copyWith(color: textColor, fontWeight: FontWeight.w700),
           ),
         ),
       ]);
     }
 
     return Positioned(
-      top: MediaQuery.of(context).padding.top + 16,
+      top: MediaQuery.paddingOf(context).top + 16,
       left: 16,
       right: 16,
       child: FadeTransition(
@@ -226,7 +229,7 @@ class _ToastOverlayState extends State<_ToastOverlay>
                 ),
                 boxShadow: [
                   BoxShadow(
-                    color: Colors.black.withValues(alpha: 0.2),
+                    color: colorScheme.shadow.withValues(alpha: 0.2),
                     blurRadius: 16,
                     offset: const Offset(0, 6),
                   ),

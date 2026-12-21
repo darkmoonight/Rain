@@ -4,8 +4,9 @@ import 'package:gap/gap.dart';
 import 'package:iconsax_plus/iconsax_plus.dart';
 import 'package:rain/core/di/city_clock_provider.dart';
 import 'package:rain/core/di/provider_refs.dart';
+import 'package:rain/core/utils/list_safe_at.dart';
 import 'package:rain/core/utils/location_label.dart';
-import 'package:rain/features/cities/domain/weather_card_validator.dart';
+import 'package:rain/domain/services/weather_card_validator.dart';
 import 'package:rain/i18n/tr.dart';
 import 'package:rain/core/weather/status_data.dart';
 import 'package:rain/core/constants/app_constants.dart';
@@ -45,22 +46,28 @@ class PlaceCard extends ConsumerWidget {
   /// Builds the card showing current temperature, conditions, location, and time.
   @override
   Widget build(BuildContext context, WidgetRef ref) {
-    ref.watch(
-      settingsProvider.select(
-        (s) => (s.degrees, s.roundDegree, s.timeformat, s.clockSkewSeconds),
-      ),
+    final clockSkewSeconds = ref.watch(
+      settingsProvider.select((s) => s.clockSkewSeconds),
     );
-    final settings = ref.read(settingsProvider);
     final statusWeather = ref.watch(statusWeatherProvider);
-    final statusData = StatusData(settings: settings);
+    final statusData = ref.watch(statusDataProvider);
     final clock = LocationClock.fromSavedPlace(
       card,
-      settingsClockSkewSeconds: settings.clockSkewSeconds,
+      settingsClockSkewSeconds: clockSkewSeconds,
     );
-    final time = card.time!;
-    final timeDaily = card.timeDaily!;
+    final time = card.time;
+    final timeDaily = card.timeDaily;
+    if (time == null ||
+        time.isEmpty ||
+        timeDaily == null ||
+        timeDaily.isEmpty) {
+      return const SizedBox.shrink();
+    }
     final currentTimeIndex = TimeIndexHelper.getTime(time, clock);
     final currentDayIndex = TimeIndexHelper.getDay(timeDaily, clock);
+    final weatherCode = card.weathercode.at(currentTimeIndex) ?? 0;
+    final sunrise = card.sunrise.at(currentDayIndex) ?? '';
+    final sunset = card.sunset.at(currentDayIndex) ?? '';
 
     return Card(
       margin: margin,
@@ -79,7 +86,7 @@ class PlaceCard extends ConsumerWidget {
                         children: [
                           Text(
                             statusData.getDegree(
-                              card.temperature2M![currentTimeIndex],
+                              card.temperature2M.at(currentTimeIndex),
                             ),
                             style: Theme.of(context).textTheme.titleLarge
                                 ?.copyWith(
@@ -90,9 +97,7 @@ class PlaceCard extends ConsumerWidget {
                           const Gap(7),
                           Expanded(
                             child: Text(
-                              statusWeather.getText(
-                                card.weathercode![currentTimeIndex],
-                              ),
+                              statusWeather.getText(weatherCode),
                               overflow: TextOverflow.ellipsis,
                               style: Theme.of(context).textTheme.titleMedium
                                   ?.copyWith(
@@ -120,10 +125,10 @@ class PlaceCard extends ConsumerWidget {
                 ),
                 Image.asset(
                   statusWeather.getImageNow(
-                    card.weathercode![currentTimeIndex],
+                    weatherCode,
                     TimeIndexHelper.wallClockTimeString(clock),
-                    card.sunrise![currentDayIndex],
-                    card.sunset![currentDayIndex],
+                    sunrise,
+                    sunset,
                   ),
                   scale: AppConstants.dailyExtendedListIconScale,
                 ),

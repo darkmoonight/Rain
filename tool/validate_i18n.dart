@@ -33,6 +33,9 @@ const allowedEnglishI18nKeys = {
   'widgetBackgroundTransparent',
   // Proper-name attribution; English is acceptable in many locales.
   'openStreetMapContributors',
+  // Loanword / abbreviation identical in many Latin-script locales.
+  'radar',
+  'alpha',
 };
 
 /// Whether [key] may legitimately match the base locale in translated files.

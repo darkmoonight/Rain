@@ -111,15 +111,6 @@ void main() {
     });
   });
 
-  group('TimeIndexHelper.parseCalendarDate', () {
-    test('keeps calendar components from API date strings', () {
-      final date = TimeIndexHelper.parseCalendarDate('2026-06-10');
-      expect(date.year, 2026);
-      expect(date.month, 6);
-      expect(date.day, 10);
-    });
-  });
-
   group('TimeIndexHelper.getTime', () {
     test('returns 0 for empty input', () {
       expect(TimeIndexHelper.getTime([], moscowClock), 0);

@@ -7,7 +7,6 @@
   "discard": "בטל",
   "east": "מזרח",
   "timeEnd": "זמן סיום",
-  "searchMethod": "השתמש בחיפוש או במיקום גיאוגרפי",
   "hourlyVariables": "משתני מזג אויר שעתיים",
   "uvIndex": "מדד UV",
   "clear_sky": "שמיים בהירים",
@@ -353,5 +352,7 @@
   "editDetails": "עריכת פרטים",
   "dropPinHint": "חפש או לחץ לחיצה ארוכה על המפה",
   "location_permission_denied": "הרשאת מיקום נדחתה",
-  "location_permission_denied_forever": "הרשאת מיקום נדחתה לצמיתות. אפשר בהגדרות."
+  "location_permission_denied_forever": "הרשאת מיקום נדחתה לצמיתות. אפשר בהגדרות.",
+  "radarPaletteDefault": "כחול אוניברסלי",
+  "alpha": "א"
 }

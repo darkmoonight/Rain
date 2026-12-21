@@ -7,13 +7,11 @@ import 'package:rain/data/repositories/settings_repository.dart';
 /// Persists HTTP clock skew when it differs from stored settings.
 Future<void> persistClockSkew(Ref ref, int skew) async {
   await ref.read(settingsRepositoryProvider).persistClockSkew(skew);
-  final bootstrap = ref.read(bootstrapProvider).settings;
-  if (bootstrap.clockSkewSeconds != skew) {
-    bootstrap.clockSkewSeconds = skew;
-  }
-  final current = ref.read(settingsProvider).clockSkewSeconds;
-  if (current != skew) {
-    ref.read(settingsProvider.notifier).syncFromBootstrap();
+  final current = ref.read(settingsProvider);
+  if (current.clockSkewSeconds != skew) {
+    ref
+        .read(settingsProvider.notifier)
+        .replace(current.copyWith(clockSkewSeconds: skew));
   }
 }
 

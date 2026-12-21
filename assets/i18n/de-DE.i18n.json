@@ -7,7 +7,6 @@
   "discard": "Verwerfen",
   "east": "Osten",
   "timeEnd": "Endzeit",
-  "searchMethod": "Verwenden Sie die Suche oder die Geolokalisierung",
   "hourlyVariables": "Stündliche Wettervariablen",
   "uvIndex": "UV-Index",
   "clear_sky": "Klarer Himmel",
@@ -154,7 +153,7 @@
   "openMeteo": "Daten von Open-Meteo (CC-BY 4.0)",
   "openStreetMapContributors": "OpenStreetMap-Mitwirkende",
   "radar": "Radar",
-  "radarNowcast": "Nowcast",
+  "radarNowcast": "Nahvorhersage",
   "radarAttribution": "Radar von LibreWXR (CC-BY 4.0)",
   "radarLayers": "Ebenen",
   "radarPlay": "Abspielen",
@@ -353,5 +352,7 @@
   "editDetails": "Details bearbeiten",
   "dropPinHint": "Suchen oder lange auf die Karte tippen",
   "location_permission_denied": "Standortberechtigung verweigert",
-  "location_permission_denied_forever": "Standortberechtigung dauerhaft verweigert. Bitte in den Einstellungen erlauben."
+  "location_permission_denied_forever": "Standortberechtigung dauerhaft verweigert. Bitte in den Einstellungen erlauben.",
+  "radarPaletteDefault": "Universalblau",
+  "alpha": "A"
 }

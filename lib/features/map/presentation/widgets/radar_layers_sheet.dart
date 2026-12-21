@@ -1,10 +1,9 @@
-import 'dart:async';
-
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:gap/gap.dart';
 import 'package:rain/core/constants/app_constants.dart';
 import 'package:rain/core/di/provider_refs.dart';
+import 'package:rain/core/utils/fire_and_forget.dart';
 import 'package:rain/core/utils/url_launcher_util.dart';
 import 'package:rain/features/map/application/radar_overlay_notifier.dart';
 import 'package:rain/i18n/tr.dart';
@@ -24,8 +23,36 @@ class RadarLayersSheet extends ConsumerWidget {
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
-    final radar = ref.watch(radarOverlayProvider);
-    final settings = ref.watch(settingsProvider);
+    final radar = ref.watch(
+      radarOverlayProvider.select(
+        (s) => (
+          enabled: s.enabled,
+          stackIdle: s.stackIdle,
+          showArrows: s.showArrows,
+          showCells: s.showCells,
+          showLightning: s.showLightning,
+          showAlerts: s.showAlerts,
+          showSatellite: s.showSatellite,
+          showCoverage: s.showCoverage,
+          colorSchemes: s.colorSchemes,
+          colorSchemeId: s.colorSchemeId,
+          smooth: s.smooth,
+          snow: s.snow,
+        ),
+      ),
+    );
+    final settings = ref.watch(
+      settingsProvider.select(
+        (s) => (
+          radarArrows: s.radarArrows,
+          radarCells: s.radarCells,
+          radarLightning: s.radarLightning,
+          radarAlerts: s.radarAlerts,
+          radarSatellite: s.radarSatellite,
+          radarCoverage: s.radarCoverage,
+        ),
+      ),
+    );
     final notifier = ref.read(radarOverlayProvider.notifier);
     final theme = Theme.of(context);
     final scheme = theme.colorScheme;
@@ -84,7 +111,10 @@ class RadarLayersSheet extends ConsumerWidget {
               idle: idle,
               enable: v,
               persistCold: () => _persistColdOverlay(ref, satellite: v),
-              activate: () => unawaited(notifier.setShowSatellite(v)),
+              activate: () => fireAndForget(
+                notifier.setShowSatellite(v),
+                'RadarLayersSheet.satellite',
+              ),
             ),
           ),
           (
@@ -116,7 +146,10 @@ class RadarLayersSheet extends ConsumerWidget {
                 contentPadding: EdgeInsets.zero,
                 title: Text('radar'.tr, style: theme.textTheme.titleMedium),
                 value: radar.enabled,
-                onChanged: (v) => unawaited(notifier.setEnabled(v)),
+                onChanged: (v) => fireAndForget(
+                  notifier.setEnabled(v),
+                  'RadarLayersSheet.enabled',
+                ),
               ),
               const Gap(AppConstants.spacingS),
               Divider(height: 1, color: scheme.outlineVariant),
@@ -145,7 +178,10 @@ class RadarLayersSheet extends ConsumerWidget {
               ),
               const Gap(AppConstants.spacingS),
               if (radar.colorSchemes.isEmpty)
-                Text('Universal Blue', style: theme.textTheme.bodyMedium)
+                Text(
+                  'radarPaletteDefault'.tr,
+                  style: theme.textTheme.bodyMedium,
+                )
               else
                 DropdownButtonFormField<int>(
                   initialValue: paletteId,
@@ -216,7 +252,7 @@ void _onOverlay({
   if (enable) {
     activate();
   } else {
-    unawaited(persistCold());
+    fireAndForget(persistCold(), 'RadarLayersSheet.persistCold');
   }
 }
 

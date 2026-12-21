@@ -8,8 +8,14 @@ import '../../helpers/isar_test_helper.dart';
 import '../../helpers/test_bootstrap.dart';
 
 import 'package:flutter_test/flutter_test.dart';
+import 'package:rain/core/network/rain_dio.dart';
 import 'package:rain/core/services/asset_cache_service.dart';
 import 'package:rain/core/services/home_widget_service.dart';
+import 'package:rain/data/datasources/weather_local_datasource.dart';
+import 'package:rain/data/datasources/weather_remote_datasource.dart';
+import 'package:rain/data/repositories/cities_repository.dart';
+import 'package:rain/data/repositories/location_cache_repository.dart';
+import 'package:rain/data/repositories/weather_repository.dart';
 
 void main() {
   TestWidgetsFlutterBinding.ensureInitialized();
@@ -25,35 +31,47 @@ void main() {
 
     setUp(() async {
       ctx = await createTestBootstrap();
-      service = HomeWidgetService(AssetCacheService());
+      final isar = ctx.isarContext.isar;
+      final remote = WeatherRemoteDatasource(dio: createRainDio());
+      service = HomeWidgetService(
+        AssetCacheService(),
+        weatherRepository: IsarWeatherRepository(
+          remote,
+          WeatherLocalDatasource(isar),
+        ),
+        citiesRepository: IsarCitiesRepository(isar, remote),
+        locationCacheRepository: IsarLocationCacheRepository(isar),
+      );
     });
 
-    test('updateFromIsar returns false when cache is empty', () async {
-      final result = await service.updateFromIsar(ctx.isarContext.isar);
+    Future<bool> update() => service.update(ctx.bootstrap.settings, null);
+
+    test('update returns true when cache is empty', () async {
+      final result = await update();
 
       expect(result, isTrue);
     });
 
-    test('updateFromIsar handles seeded weather cache', () async {
+    test('update handles seeded weather cache', () async {
       await seedWeatherForecast(
         ctx.isarContext.isar,
         weather: sampleWeatherForecast(),
         location: sampleGeoPlace(),
       );
 
-      final result = await service.updateFromIsar(ctx.isarContext.isar);
+      final result = await update();
 
       expect(result, isTrue);
     });
 
-    test('updateFromIsar writes condition into widget_bundle', () async {
+    test('update writes condition into widget_bundle', () async {
       await seedWeatherForecast(
         ctx.isarContext.isar,
         weather: sampleWeatherForecast(),
         location: sampleGeoPlace(),
       );
 
-      await service.updateFromIsar(ctx.isarContext.isar);
+      await update();
 
       final raw = savedWidgetData['widget_bundle'] as String?;
       expect(raw, isNotNull);
@@ -63,15 +81,17 @@ void main() {
       expect(current['temperature'], isNotNull);
     });
 
-    test('updateFromIsar writes per-theme widget color prefs', () async {
-      final settings = ctx.bootstrap.settings
-        ..widgetBackgroundColorLight = '#111111'
-        ..widgetBackgroundColorDark = '#222222'
-        ..widgetTextColorLight = '#333333'
-        ..widgetTextColorDark = '#444444';
-      await seedSettings(ctx.isarContext.isar, settings);
+    test('update writes per-theme widget color prefs', () async {
+      await ctx.patchSettings(
+        (s) => s.copyWith(
+          widgetBackgroundColorLight: '#111111',
+          widgetBackgroundColorDark: '#222222',
+          widgetTextColorLight: '#333333',
+          widgetTextColorDark: '#444444',
+        ),
+      );
 
-      await service.updateFromIsar(ctx.isarContext.isar);
+      await service.update(ctx.bootstrap.settings, null);
 
       expect(savedWidgetData['background_color_light'], '#111111');
       expect(savedWidgetData['background_color_dark'], '#222222');
@@ -80,19 +100,18 @@ void main() {
     });
 
     test(
-      'updateFromIsar writes widget theme prefs for native palette resolution',
+      'update writes widget theme prefs for native palette resolution',
       () async {
-        final settings = ctx.bootstrap.settings..theme = 'dark';
-        await seedSettings(ctx.isarContext.isar, settings);
+        await ctx.patchSettings((s) => s.copyWith(theme: 'dark'));
 
-        await service.updateFromIsar(ctx.isarContext.isar);
+        await service.update(ctx.bootstrap.settings, null);
 
         expect(savedWidgetData['widget_theme_mode'], 'dark');
       },
     );
 
     test(
-      'updateFromIsar writes widget data before requesting widget refresh',
+      'update writes widget data before requesting widget refresh',
       () async {
         await seedWeatherForecast(
           ctx.isarContext.isar,
@@ -101,7 +120,7 @@ void main() {
         );
 
         homeWidgetCallLog.clear();
-        await service.updateFromIsar(ctx.isarContext.isar);
+        await update();
 
         final firstUpdateIndex = homeWidgetCallLog.indexOf('updateWidget');
         expect(firstUpdateIndex, greaterThan(0));
@@ -116,7 +135,7 @@ void main() {
       },
     );
 
-    test('updateFromIsar uses saved city when widgetPlaceId is set', () async {
+    test('update uses saved city when widgetPlaceId is set', () async {
       await seedWeatherForecast(
         ctx.isarContext.isar,
         weather: sampleWeatherForecast(),
@@ -129,10 +148,9 @@ void main() {
           district: 'District',
         ),
       );
-      final settings = ctx.bootstrap.settings..widgetPlaceId = place.id;
-      await seedSettings(ctx.isarContext.isar, settings);
+      await ctx.patchSettings((s) => s.copyWith(widgetPlaceId: place.id));
 
-      await service.updateFromIsar(ctx.isarContext.isar);
+      await service.update(ctx.bootstrap.settings, null);
 
       final raw = savedWidgetData['widget_bundle'] as String?;
       expect(raw, isNotNull);

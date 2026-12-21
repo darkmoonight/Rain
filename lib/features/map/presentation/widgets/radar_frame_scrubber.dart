@@ -2,7 +2,7 @@ import 'package:material_ui/material_ui.dart';
 import 'package:gap/gap.dart';
 import 'package:intl/intl.dart';
 import 'package:rain/core/constants/app_constants.dart';
-import 'package:rain/data/models/librewxr_weather_maps.dart';
+import 'package:rain/domain/entities/radar.dart';
 import 'package:rain/i18n/tr.dart';
 
 /// LibreWXR frame timeline scrubber (radar or satellite).

@@ -12,6 +12,9 @@ class AppSettingsState {
     this.roundDegree = false,
     this.largeElement = false,
     this.locale = const Locale('en', 'US'),
+    this.theme = 'system',
+    this.appFont = 'ubuntu',
+    this.colorPalette = 'purple',
     this.timeRange = AppConstants.defaultNotificationIntervalHours,
     this.timeStart = AppConstants.defaultNotificationTimeStart,
     this.timeEnd = AppConstants.defaultNotificationTimeEnd,
@@ -26,6 +29,9 @@ class AppSettingsState {
   final bool roundDegree;
   final bool largeElement;
   final Locale locale;
+  final String theme;
+  final String appFont;
+  final String colorPalette;
   final int timeRange;
   final String timeStart;
   final String timeEnd;
@@ -34,6 +40,18 @@ class AppSettingsState {
   final String widgetTextColorLight;
   final String widgetTextColorDark;
 
+  /// [ThemeMode] derived from the persisted [theme] key.
+  ThemeMode get themeMode {
+    switch (theme) {
+      case 'system':
+        return ThemeMode.system;
+      case 'dark':
+        return ThemeMode.dark;
+      default:
+        return ThemeMode.light;
+    }
+  }
+
   /// Returns a copy with selectively replaced theme, locale, widget, and notification fields.
   AppSettingsState copyWith({
     bool? amoledTheme,
@@ -41,6 +59,9 @@ class AppSettingsState {
     bool? roundDegree,
     bool? largeElement,
     Locale? locale,
+    String? theme,
+    String? appFont,
+    String? colorPalette,
     int? timeRange,
     String? timeStart,
     String? timeEnd,
@@ -54,6 +75,9 @@ class AppSettingsState {
     roundDegree: roundDegree ?? this.roundDegree,
     largeElement: largeElement ?? this.largeElement,
     locale: locale ?? this.locale,
+    theme: theme ?? this.theme,
+    appFont: appFont ?? this.appFont,
+    colorPalette: colorPalette ?? this.colorPalette,
     timeRange: timeRange ?? this.timeRange,
     timeStart: timeStart ?? this.timeStart,
     timeEnd: timeEnd ?? this.timeEnd,
@@ -80,6 +104,9 @@ class AppSettingsState {
       roundDegree: settings.roundDegree,
       largeElement: settings.largeElement,
       locale: locale,
+      theme: settings.theme ?? 'system',
+      appFont: settings.appFont,
+      colorPalette: settings.colorPalette,
       timeRange: timeRange,
       timeStart:
           settings.timeStart ?? AppConstants.defaultNotificationTimeStart,
@@ -90,4 +117,42 @@ class AppSettingsState {
       widgetTextColorDark: settings.widgetTextColorDark ?? '',
     );
   }
+
+  @override
+  bool operator ==(Object other) =>
+      other is AppSettingsState &&
+      amoledTheme == other.amoledTheme &&
+      materialColor == other.materialColor &&
+      roundDegree == other.roundDegree &&
+      largeElement == other.largeElement &&
+      locale == other.locale &&
+      theme == other.theme &&
+      appFont == other.appFont &&
+      colorPalette == other.colorPalette &&
+      timeRange == other.timeRange &&
+      timeStart == other.timeStart &&
+      timeEnd == other.timeEnd &&
+      widgetBackgroundColorLight == other.widgetBackgroundColorLight &&
+      widgetBackgroundColorDark == other.widgetBackgroundColorDark &&
+      widgetTextColorLight == other.widgetTextColorLight &&
+      widgetTextColorDark == other.widgetTextColorDark;
+
+  @override
+  int get hashCode => Object.hash(
+    amoledTheme,
+    materialColor,
+    roundDegree,
+    largeElement,
+    locale,
+    theme,
+    appFont,
+    colorPalette,
+    timeRange,
+    timeStart,
+    timeEnd,
+    widgetBackgroundColorLight,
+    widgetBackgroundColorDark,
+    widgetTextColorLight,
+    widgetTextColorDark,
+  );
 }

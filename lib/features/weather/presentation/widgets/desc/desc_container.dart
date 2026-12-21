@@ -6,7 +6,6 @@ import 'package:rain/core/utils/responsive_utils.dart';
 import 'package:rain/core/widgets/collapsible_section.dart';
 import 'package:rain/core/weather/desc_metrics_catalog.dart';
 import 'package:rain/core/weather/message.dart';
-import 'package:rain/core/weather/status_data.dart';
 import 'package:rain/features/weather/presentation/widgets/charts/hourly_chart_metric.dart';
 import 'package:rain/features/weather/presentation/widgets/desc/desc.dart';
 import 'package:rain/domain/entities/entities.dart';
@@ -137,21 +136,15 @@ class DescContainer extends ConsumerWidget {
   /// Builds the expandable grid of available hourly or daily weather metrics.
   @override
   Widget build(BuildContext context, WidgetRef ref) {
-    ref.watch(
+    final display = ref.watch(
       settingsProvider.select(
         (s) => (
-          s.degrees,
-          s.roundDegree,
-          s.measurements,
-          s.wind,
-          s.pressure,
-          s.weatherIconTheme,
-          s.hideWeatherCharts,
+          weatherIconTheme: s.weatherIconTheme,
+          hideWeatherCharts: s.hideWeatherCharts,
         ),
       ),
     );
-    final settings = ref.read(settingsProvider);
-    final statusData = StatusData(settings: settings);
+    final statusData = ref.watch(statusDataProvider);
     final metrics = DescMetricsCatalog.build(
       input: DescMetricsInput(
         humidity: humidity,
@@ -181,10 +174,10 @@ class DescContainer extends ConsumerWidget {
       ),
       statusData: statusData,
       message: Message(),
-      themeId: settings.weatherIconTheme,
+      themeId: display.weatherIconTheme,
     ).where((m) => m.hasValue).toList();
 
-    final hideCharts = settings.hideWeatherCharts;
+    final hideCharts = display.hideWeatherCharts;
 
     return Card(
       margin: const EdgeInsets.only(bottom: AppConstants.cardBottomMargin),

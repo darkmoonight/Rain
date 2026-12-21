@@ -20,18 +20,19 @@ class IsarSettingsRepository implements SettingsRepository {
 
   @override
   Future<void> save(AppSettings settings) async {
-    final existing = await _isar.settings.where().findFirst();
+    // Sync txn so widget tests complete persistence under FakeAsync.
+    final existing = _isar.settings.where().findFirstSync();
     final isar = DomainMapper.settingsToIsar(settings, existing: existing);
-    await _isar.writeTxn(() => _isar.settings.put(isar));
+    _isar.writeTxnSync(() => _isar.settings.putSync(isar));
     onSaved?.call();
   }
 
   @override
   Future<void> persistClockSkew(int clockSkewSeconds) async {
-    final existing = await _isar.settings.where().findFirst() ?? Settings();
+    final existing = _isar.settings.where().findFirstSync() ?? Settings();
     if (existing.clockSkewSeconds == clockSkewSeconds) return;
     existing.clockSkewSeconds = clockSkewSeconds;
-    await _isar.writeTxn(() => _isar.settings.put(existing));
+    _isar.writeTxnSync(() => _isar.settings.putSync(existing));
     onSaved?.call();
   }
 

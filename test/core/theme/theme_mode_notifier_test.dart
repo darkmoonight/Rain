@@ -36,7 +36,6 @@ void main() {
       await container.read(themeModeProvider.notifier).setTheme('dark');
 
       expect(container.read(themeModeProvider), ThemeMode.dark);
-      expect(ctx.bootstrap.settings.theme, 'dark');
       final fromDb = await container
           .read(settingsRepositoryProvider)
           .getSettings();
@@ -50,7 +49,6 @@ void main() {
       await container.read(themeModeProvider.notifier).setTheme('system');
 
       expect(container.read(settingsProvider).theme, 'system');
-      expect(ctx.bootstrap.settings.theme, 'system');
     });
 
     test('themePreferenceLabel maps stored theme keys', () {
@@ -65,7 +63,10 @@ void main() {
 
       await container.read(themeModeProvider.notifier).saveOledTheme(true);
 
-      expect(ctx.bootstrap.settings.amoledTheme, isTrue);
+      final fromDb = await container
+          .read(settingsRepositoryProvider)
+          .getSettings();
+      expect(fromDb.amoledTheme, isTrue);
     });
   });
 }

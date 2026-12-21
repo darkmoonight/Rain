@@ -47,7 +47,6 @@ class TranslationsAsIn extends Translations with BaseTranslations<AppLocale, Tra
 	@override String get discard => 'বাদ দিয়ক';
 	@override String get east => 'পূব';
 	@override String get time_end => 'শেষৰ সময়';
-	@override String get search_method => 'অনুসন্ধান বা ভৌগোলিক অৱস্থান ব্যৱহাৰ কৰক';
 	@override String get hourly_variables => 'ঘণ্টাভিত্তিক বতৰৰ চলক';
 	@override String get uv_index => 'UV সূচক';
 	@override String get clear_sky => 'পৰিষ্কাৰ আকাশ';
@@ -394,6 +393,8 @@ class TranslationsAsIn extends Translations with BaseTranslations<AppLocale, Tra
 	@override String get drop_pin_hint => 'বিচাৰক বা মানচিত্ৰত দীঘলকৈ টিপক';
 	@override String get location_permission_denied => 'অৱস্থানৰ অনুমতি প্ৰত্যাখ্যান';
 	@override String get location_permission_denied_forever => 'অৱস্থানৰ অনুমতি স্থায়ীভাৱে প্ৰত্যাখ্যান। ছেটিংছত সক্ষম কৰক।';
+	@override String get radar_palette_default => 'সাৰ্বজনীন নীলা';
+	@override String get alpha => 'অ';
 }
 
 /// The flat map containing all translations for locale <as-IN>.
@@ -412,7 +413,6 @@ extension on TranslationsAsIn {
 			'discard' => 'বাদ দিয়ক',
 			'east' => 'পূব',
 			'time_end' => 'শেষৰ সময়',
-			'search_method' => 'অনুসন্ধান বা ভৌগোলিক অৱস্থান ব্যৱহাৰ কৰক',
 			'hourly_variables' => 'ঘণ্টাভিত্তিক বতৰৰ চলক',
 			'uv_index' => 'UV সূচক',
 			'clear_sky' => 'পৰিষ্কাৰ আকাশ',
@@ -759,6 +759,8 @@ extension on TranslationsAsIn {
 			'drop_pin_hint' => 'বিচাৰক বা মানচিত্ৰত দীঘলকৈ টিপক',
 			'location_permission_denied' => 'অৱস্থানৰ অনুমতি প্ৰত্যাখ্যান',
 			'location_permission_denied_forever' => 'অৱস্থানৰ অনুমতি স্থায়ীভাৱে প্ৰত্যাখ্যান। ছেটিংছত সক্ষম কৰক।',
+			'radar_palette_default' => 'সাৰ্বজনীন নীলা',
+			'alpha' => 'অ',
 			_ => null,
 		};
 	}

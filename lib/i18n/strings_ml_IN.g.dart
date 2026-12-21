@@ -47,7 +47,6 @@ class TranslationsMlIn extends Translations with BaseTranslations<AppLocale, Tra
 	@override String get discard => 'ഉപേക്ഷിക്കുക';
 	@override String get east => 'കിഴക്ക്';
 	@override String get time_end => 'അവസാന സമയം';
-	@override String get search_method => 'തിരയൽ അല്ലെങ്കിൽ ജിയോലൊക്കേഷൻ ഉപയോഗിക്കുക';
 	@override String get hourly_variables => 'മണിക്കൂർ തോറുമുള്ള കാലാവസ്ഥാ വേരിയബിളുകൾ';
 	@override String get uv_index => 'യുവി സൂചിക';
 	@override String get clear_sky => 'തെളിഞ്ഞ ആകാശം';
@@ -394,6 +393,8 @@ class TranslationsMlIn extends Translations with BaseTranslations<AppLocale, Tra
 	@override String get drop_pin_hint => 'തിരയുക അല്ലെങ്കിൽ മാപ്പിൽ ദീർഘനേരം അമർത്തുക';
 	@override String get location_permission_denied => 'ലൊക്കേഷൻ അനുമതി നിരസിച്ചു';
 	@override String get location_permission_denied_forever => 'ലൊക്കേഷൻ അനുമതി ശാശ്വതമായി നിരസിച്ചു. ക്രമീകരണങ്ങളിൽ അനുവദിക്കുക.';
+	@override String get radar_palette_default => 'സാർവത്രിക നീല';
+	@override String get alpha => 'അ';
 }
 
 /// The flat map containing all translations for locale <ml-IN>.
@@ -412,7 +413,6 @@ extension on TranslationsMlIn {
 			'discard' => 'ഉപേക്ഷിക്കുക',
 			'east' => 'കിഴക്ക്',
 			'time_end' => 'അവസാന സമയം',
-			'search_method' => 'തിരയൽ അല്ലെങ്കിൽ ജിയോലൊക്കേഷൻ ഉപയോഗിക്കുക',
 			'hourly_variables' => 'മണിക്കൂർ തോറുമുള്ള കാലാവസ്ഥാ വേരിയബിളുകൾ',
 			'uv_index' => 'യുവി സൂചിക',
 			'clear_sky' => 'തെളിഞ്ഞ ആകാശം',
@@ -759,6 +759,8 @@ extension on TranslationsMlIn {
 			'drop_pin_hint' => 'തിരയുക അല്ലെങ്കിൽ മാപ്പിൽ ദീർഘനേരം അമർത്തുക',
 			'location_permission_denied' => 'ലൊക്കേഷൻ അനുമതി നിരസിച്ചു',
 			'location_permission_denied_forever' => 'ലൊക്കേഷൻ അനുമതി ശാശ്വതമായി നിരസിച്ചു. ക്രമീകരണങ്ങളിൽ അനുവദിക്കുക.',
+			'radar_palette_default' => 'സാർവത്രിക നീല',
+			'alpha' => 'അ',
 			_ => null,
 		};
 	}

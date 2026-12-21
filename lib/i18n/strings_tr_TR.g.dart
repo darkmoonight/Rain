@@ -47,7 +47,6 @@ class TranslationsTrTr extends Translations with BaseTranslations<AppLocale, Tra
 	@override String get discard => 'İptal';
 	@override String get east => 'Doğu';
 	@override String get time_end => 'Bitiş zamanı';
-	@override String get search_method => 'Arama veya konum belirleme kullanın';
 	@override String get hourly_variables => 'Saatlik hava değişkenleri';
 	@override String get uv_index => 'UV-indeksi';
 	@override String get clear_sky => 'Açık gökyüzü';
@@ -194,7 +193,7 @@ class TranslationsTrTr extends Translations with BaseTranslations<AppLocale, Tra
 	@override String get open_meteo => 'Open-Meteo\'dan veriler (CC-BY 4.0)';
 	@override String get open_street_map_contributors => 'OpenStreetMap katkıda bulunanları';
 	@override String get radar => 'Radar';
-	@override String get radar_nowcast => 'Nowcast';
+	@override String get radar_nowcast => 'Anlık tahmin';
 	@override String get radar_attribution => 'LibreWXR radarı (CC-BY 4.0)';
 	@override String get radar_layers => 'Katmanlar';
 	@override String get radar_play => 'Oynat';
@@ -394,6 +393,8 @@ class TranslationsTrTr extends Translations with BaseTranslations<AppLocale, Tra
 	@override String get drop_pin_hint => 'Arayın veya haritaya uzun basın';
 	@override String get location_permission_denied => 'Konum izni reddedildi';
 	@override String get location_permission_denied_forever => 'Konum izni kalıcı olarak reddedildi. Ayarlardan izin verin.';
+	@override String get radar_palette_default => 'Evrensel mavi';
+	@override String get alpha => 'A';
 }
 
 /// The flat map containing all translations for locale <tr-TR>.
@@ -412,7 +413,6 @@ extension on TranslationsTrTr {
 			'discard' => 'İptal',
 			'east' => 'Doğu',
 			'time_end' => 'Bitiş zamanı',
-			'search_method' => 'Arama veya konum belirleme kullanın',
 			'hourly_variables' => 'Saatlik hava değişkenleri',
 			'uv_index' => 'UV-indeksi',
 			'clear_sky' => 'Açık gökyüzü',
@@ -559,7 +559,7 @@ extension on TranslationsTrTr {
 			'open_meteo' => 'Open-Meteo\'dan veriler (CC-BY 4.0)',
 			'open_street_map_contributors' => 'OpenStreetMap katkıda bulunanları',
 			'radar' => 'Radar',
-			'radar_nowcast' => 'Nowcast',
+			'radar_nowcast' => 'Anlık tahmin',
 			'radar_attribution' => 'LibreWXR radarı (CC-BY 4.0)',
 			'radar_layers' => 'Katmanlar',
 			'radar_play' => 'Oynat',
@@ -759,6 +759,8 @@ extension on TranslationsTrTr {
 			'drop_pin_hint' => 'Arayın veya haritaya uzun basın',
 			'location_permission_denied' => 'Konum izni reddedildi',
 			'location_permission_denied_forever' => 'Konum izni kalıcı olarak reddedildi. Ayarlardan izin verin.',
+			'radar_palette_default' => 'Evrensel mavi',
+			'alpha' => 'A',
 			_ => null,
 		};
 	}

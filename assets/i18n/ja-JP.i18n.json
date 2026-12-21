@@ -7,7 +7,6 @@
   "discard": "破棄",
   "east": "東",
   "timeEnd": "終了時刻",
-  "searchMethod": "検索または現在地",
   "hourlyVariables": "時間別気象変数",
   "uvIndex": "UV指数",
   "clear_sky": "快晴",
@@ -353,5 +352,7 @@
   "editDetails": "詳細を編集",
   "dropPinHint": "検索するか地図を長押し",
   "location_permission_denied": "位置情報の許可が拒否されました",
-  "location_permission_denied_forever": "位置情報が永久に拒否されています。設定で許可してください。"
+  "location_permission_denied_forever": "位置情報が永久に拒否されています。設定で許可してください。",
+  "radarPaletteDefault": "ユニバーサルブルー",
+  "alpha": "不透明度"
 }

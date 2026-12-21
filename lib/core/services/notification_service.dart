@@ -8,6 +8,8 @@ import 'package:rain/core/services/forecast_notification_time.dart';
 import 'package:rain/core/services/notification_content_builder.dart';
 import 'package:rain/core/services/notification_reschedule_guard.dart';
 import 'package:rain/core/services/notification_channels.dart';
+import 'package:rain/core/services/notification_forecast_ids.dart'
+    as forecast_ids;
 import 'package:rain/core/services/notification_persistent.dart';
 import 'package:rain/core/services/notification_scheduler.dart';
 import 'package:rain/core/services/notification_sound_schedule.dart';
@@ -24,7 +26,7 @@ class NotificationService {
   NotificationService(this._assets);
 
   final AssetCacheService _assets;
-  static Future<void>? _rescheduleInFlight;
+  Future<void>? _rescheduleInFlight;
 
   /// Last [AppSettings.notificationSound] used when slots were scheduled on this isolate.
   bool? _scheduledWithSound;
@@ -44,7 +46,7 @@ class NotificationService {
   @visibleForTesting
   String? get scheduledSoundChannelId => _scheduledSoundChannelId;
 
-  static Future<void> _awaitRescheduleIdle() async {
+  Future<void> _awaitRescheduleIdle() async {
     while (_rescheduleInFlight != null) {
       await _rescheduleInFlight;
     }
@@ -52,126 +54,47 @@ class NotificationService {
 
   static Set<int> _pendingForecastNotificationIds(
     List<PendingNotificationRequest> pending,
-  ) {
-    return {
-      for (final notification in pending)
-        if (notification.id != persistentNotificationId) notification.id,
-    };
-  }
+  ) => forecast_ids.pendingForecastNotificationIds(pending);
 
   /// Forecast ids among [candidateIds] that should be cancelled.
-  ///
-  /// Never includes [persistentNotificationId]; keeps any id in [keepIds].
   @visibleForTesting
   static Set<int> forecastNotificationIdsToCancel({
     required Iterable<int> candidateIds,
     required Set<int> keepIds,
-  }) {
-    return {
-      for (final id in candidateIds)
-        if (id != persistentNotificationId && !keepIds.contains(id)) id,
-    };
-  }
+  }) => forecast_ids.forecastNotificationIdsToCancel(
+    candidateIds: candidateIds,
+    keepIds: keepIds,
+  );
 
-  /// Active forecast ids to drop so at most the newest (max id) remains in the shade.
-  ///
-  /// Ids are derived from schedule epochs, so the maximum id is the latest hour.
-  /// Never includes [persistentNotificationId].
+  /// Active forecast ids to drop so at most the newest remains in the shade.
   @visibleForTesting
-  static Set<int> olderActiveForecastIdsToCancel(Iterable<int> activeIds) {
-    final forecastIds = [
-      for (final id in activeIds)
-        if (id != persistentNotificationId) id,
-    ]..sort();
-    if (forecastIds.length <= 1) return {};
-    return forecastIds.sublist(0, forecastIds.length - 1).toSet();
-  }
+  static Set<int> olderActiveForecastIdsToCancel(Iterable<int> activeIds) =>
+      forecast_ids.olderActiveForecastIdsToCancel(activeIds);
 
   /// Whether [notification] is a delivered hourly forecast alert (not persistent).
-  ///
-  /// Matches forecast channels (including ultra-legacy and sound ids); if
-  /// [ActiveNotification.channelId] is null (older Android), falls back to any
-  /// id other than [persistentNotificationId].
   @visibleForTesting
-  static bool isForecastActiveNotification(ActiveNotification notification) {
-    final id = notification.id;
-    if (id == null || id == persistentNotificationId) return false;
-    final channel = notification.channelId;
-    if (channel == null) return true;
-    return channel == forecastChannelId ||
-        channel == legacyForecastChannelId ||
-        isForecastSoundChannelId(channel);
-  }
+  static bool isForecastActiveNotification(ActiveNotification notification) =>
+      forecast_ids.isForecastActiveNotification(notification);
 
   /// Whether [channelId] is a current or legacy forecast sound channel.
   @visibleForTesting
   static bool isForecastSoundChannelId(String channelId) =>
-      forecastSoundChannelIds.contains(channelId);
+      forecast_ids.isForecastSoundChannelId(channelId);
 
   /// Ids of delivered forecast alerts from [active].
   @visibleForTesting
-  static List<int> activeForecastIdsFrom(Iterable<ActiveNotification> active) {
-    return [
-      for (final notification in active)
-        if (isForecastActiveNotification(notification)) notification.id!,
-    ];
-  }
+  static List<int> activeForecastIdsFrom(Iterable<ActiveNotification> active) =>
+      forecast_ids.activeForecastIdsFrom(active);
 
   /// Active forecast ids to cancel: all of them, or all but the newest.
   @visibleForTesting
   static Set<int> activeForecastIdsToCancel({
     required Iterable<int> activeForecastIds,
     required bool clearAll,
-  }) {
-    if (clearAll) {
-      return forecastNotificationIdsToCancel(
-        candidateIds: activeForecastIds,
-        keepIds: const {},
-      );
-    }
-    return olderActiveForecastIdsToCancel(activeForecastIds);
-  }
-
-  // Channel ids / localized names — see [NotificationChannels].
-  static const forecastChannelId = NotificationChannels.forecastChannelId;
-  static String get forecastChannelName =>
-      NotificationChannels.forecastChannelName;
-  static String get forecastChannelDescription =>
-      NotificationChannels.forecastChannelDescription;
-  static const legacyForecastChannelId =
-      NotificationChannels.legacyForecastChannelId;
-  static const legacyPreSplitSoundChannelId =
-      NotificationChannels.legacyPreSplitSoundChannelId;
-  static const legacyForecastSoundChannelId =
-      NotificationChannels.legacyForecastSoundChannelId;
-  static const legacyForecastSoundChannelIdV2 =
-      NotificationChannels.legacyForecastSoundChannelIdV2;
-  static const forecastSoundChannelIdPrimary =
-      NotificationChannels.forecastSoundChannelIdPrimary;
-  static const forecastSoundChannelIdFallback =
-      NotificationChannels.forecastSoundChannelIdFallback;
-  static String get forecastSoundChannelId =>
-      NotificationChannels.forecastSoundChannelId;
-  static void setActiveForecastSoundChannelId(String channelId) =>
-      NotificationChannels.setActiveForecastSoundChannelId(channelId);
-  @visibleForTesting
-  static void resetActiveForecastSoundChannelId() =>
-      NotificationChannels.resetActiveForecastSoundChannelId();
-  static const forecastSoundChannelIds =
-      NotificationChannels.forecastSoundChannelIds;
-  static const defaultNotificationSoundUri =
-      NotificationChannels.defaultNotificationSoundUri;
-  static String get forecastSoundChannelName =>
-      NotificationChannels.forecastSoundChannelName;
-  static String get forecastSoundChannelDescription =>
-      NotificationChannels.forecastSoundChannelDescription;
-  static const persistentChannelId = NotificationChannels.persistentChannelId;
-  static String get persistentChannelName =>
-      NotificationChannels.persistentChannelName;
-  static String get persistentChannelDescription =>
-      NotificationChannels.persistentChannelDescription;
-  static const persistentNotificationId =
-      NotificationChannels.persistentNotificationId;
+  }) => forecast_ids.activeForecastIdsToCancel(
+    activeForecastIds: activeForecastIds,
+    clearAll: clearAll,
+  );
 
   AndroidFlutterLocalNotificationsPlugin? get _android =>
       androidNotificationsPlugin;
@@ -179,7 +102,7 @@ class NotificationService {
   /// Cancels pending and active forecast notifications whose ids are not in [keepIds].
   ///
   /// Does not await [_rescheduleInFlight] — safe to call from inside a reschedule.
-  /// Never cancels [persistentNotificationId].
+  /// Never cancels [NotificationChannels.persistentNotificationId].
   Future<void> _cancelForecastNotificationsExcept(Set<int> keepIds) async {
     if (keepIds.isEmpty) {
       await cancelScheduled();
@@ -213,7 +136,9 @@ class NotificationService {
   ) async {
     for (final notification in notifications) {
       final id = notification.id;
-      if (id == null || id == persistentNotificationId) continue;
+      if (id == null || id == NotificationChannels.persistentNotificationId) {
+        continue;
+      }
       await flutterLocalNotificationsPlugin.cancel(
         id: id,
         tag: notification.tag,
@@ -390,7 +315,9 @@ class NotificationService {
     lastScheduledSlotCount = scheduledCount;
     if (scheduledCount > 0) {
       final withSound = settings.notificationSound;
-      final channelId = withSound ? forecastSoundChannelId : null;
+      final channelId = withSound
+          ? NotificationChannels.forecastSoundChannelId
+          : null;
       _scheduledWithSound = withSound;
       _scheduledSoundChannelId = channelId;
       await writeScheduledNotificationSound(withSound, channelId: channelId);
@@ -419,7 +346,8 @@ class NotificationService {
     if (!settings.notificationSound) return false;
     final channelId = scheduled.channelId;
     if (channelId == null || channelId.isEmpty) return false;
-    final active = activeSoundChannelId ?? forecastSoundChannelId;
+    final active =
+        activeSoundChannelId ?? NotificationChannels.forecastSoundChannelId;
     return channelId != active;
   }
 
@@ -461,14 +389,16 @@ class NotificationService {
   @visibleForTesting
   static int notificationIdForEpoch(int scheduleEpochMillis) {
     var id = scheduleEpochMillis & 0x7fffffff;
-    if (id <= persistentNotificationId) id += persistentNotificationId + 1;
+    if (id <= NotificationChannels.persistentNotificationId) {
+      id += NotificationChannels.persistentNotificationId + 1;
+    }
     return id;
   }
 
   /// Stable positive notification id for [slot] (UTC epoch of the forecast hour).
   ///
   /// Uses [scheduleEpochMillis] so the same wall-clock hour on different calendar
-  /// days keeps distinct ids. Stays above [persistentNotificationId].
+  /// days keeps distinct ids. Stays above [NotificationChannels.persistentNotificationId].
   @visibleForTesting
   static int notificationIdFor(WeatherNotificationSlot slot) {
     return notificationIdForEpoch(slot.scheduleEpochMillis);
@@ -545,7 +475,9 @@ class NotificationService {
     final pending = await flutterLocalNotificationsPlugin
         .pendingNotificationRequests();
     for (final notification in pending) {
-      if (notification.id == persistentNotificationId) continue;
+      if (notification.id == NotificationChannels.persistentNotificationId) {
+        continue;
+      }
       await flutterLocalNotificationsPlugin.cancel(id: notification.id);
     }
   }
@@ -573,7 +505,7 @@ class NotificationService {
 
   Future<void> cancelAll() => flutterLocalNotificationsPlugin.cancelAll();
 
-  /// Android details for a forecast alert; sound uses [forecastSoundChannelId].
+  /// Android details for a forecast alert; sound uses [NotificationChannels.forecastSoundChannelId].
   @visibleForTesting
   static AndroidNotificationDetails forecastAndroidDetails(
     String imagePath, {

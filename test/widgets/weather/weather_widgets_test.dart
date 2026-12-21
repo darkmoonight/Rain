@@ -4,6 +4,9 @@ import '../../helpers/widget_test_harness.dart';
 
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:rain/core/weather/status_data.dart';
+import 'package:rain/core/weather/unit_format.dart';
+import 'package:rain/core/weather/status_weather.dart';
 import 'package:rain/domain/entities/entities.dart';
 import 'package:rain/features/weather/presentation/widgets/desc/desc.dart';
 import 'package:rain/features/weather/presentation/widgets/desc/desc_container.dart';
@@ -72,7 +75,7 @@ void main() {
   });
 
   testWidgets('Now renders large layout when enabled', (tester) async {
-    ctx.bootstrap.settings.largeElement = true;
+    await ctx.patchSettings((s) => s.copyWith(largeElement: true));
 
     await pumpRainWidget(
       tester,
@@ -101,6 +104,13 @@ void main() {
         degree: card.temperature2M!.first,
         timeDay: card.sunrise!.first,
         timeNight: card.sunset!.first,
+        statusData: StatusData(
+          settings: const AppSettings(),
+          locale: const Locale('en'),
+          units: UnitFormat.fromSettings(const AppSettings()),
+        ),
+        statusWeather: StatusWeather(),
+        locale: const Locale('en'),
       ),
       bootstrap: ctx.bootstrap,
     );

@@ -2,12 +2,13 @@ import 'package:material_ui/material_ui.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:iconsax_plus/iconsax_plus.dart';
 import 'package:rain/core/constants/app_constants.dart';
-import 'package:rain/core/di/providers.dart';
+import 'package:rain/features/weather/application/main_cities_sync.dart';
+import 'package:rain/features/cities/application/cities_notifier.dart';
 import 'package:rain/core/utils/responsive_utils.dart';
 import 'package:rain/core/utils/show_snack_bar.dart';
 import 'package:rain/core/widgets/city_search_field.dart';
 import 'package:rain/domain/entities/city_search_result.dart';
-import 'package:rain/features/cities/domain/weather_card_validator.dart';
+import 'package:rain/domain/services/weather_card_validator.dart';
 import 'package:rain/i18n/tr.dart';
 
 /// Inline city search field shown in the weather tab app bar.
@@ -114,7 +115,7 @@ class _HomeWeatherTabSearchFieldState
                   focusNode: widget.focusNode,
                   textInputAction: TextInputAction.search,
                   style: Theme.of(context).textTheme.titleMedium
-                      ?.copyWith(fontWeight: FontWeight.w600, fontSize: 16),
+                      ?.copyWith(fontWeight: FontWeight.w600),
                   decoration: InputDecoration(
                     isDense: true,
                     contentPadding: const EdgeInsets.symmetric(vertical: 10),

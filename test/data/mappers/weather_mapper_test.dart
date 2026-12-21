@@ -1,6 +1,5 @@
 import 'package:flutter_test/flutter_test.dart';
 import 'package:rain/data/mappers/weather_mapper.dart';
-import 'package:rain/data/models/db.dart';
 import 'package:rain/data/models/weather_api.dart';
 
 WeatherDataApi _sampleApi() => WeatherDataApi(
@@ -52,26 +51,6 @@ void main() {
       expect(card.district, 'Moscow Oblast');
       expect(card.timezone, 'Europe/Moscow');
       expect(card.temperature2M, [20.0]);
-    });
-  });
-
-  group('WeatherMapper.copyWeatherCardFields', () {
-    test('copies forecast fields and refreshes timestamp', () {
-      final oldCard = WeatherCard(city: 'Old')..temperature2M = [1.0];
-      final updated = WeatherMapper.toWeatherCard(
-        _sampleApi(),
-        55.75,
-        37.62,
-        'New',
-        'District',
-      );
-
-      WeatherMapper.copyWeatherCardFields(oldCard, updated);
-
-      expect(oldCard.city, 'Old');
-      expect(oldCard.temperature2M, [20.0]);
-      expect(oldCard.timezone, 'Europe/Moscow');
-      expect(oldCard.timestamp, isNotNull);
     });
   });
 }

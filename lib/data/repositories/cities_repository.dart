@@ -4,7 +4,7 @@ import 'package:rain/data/mappers/domain_mapper.dart';
 import 'package:rain/data/models/db.dart';
 import 'package:rain/domain/entities/saved_place.dart';
 import 'package:rain/domain/repositories/cities_repository.dart';
-import 'package:rain/features/cities/domain/weather_card_validator.dart';
+import 'package:rain/domain/services/weather_card_validator.dart';
 
 /// Isar + remote implementation of [CitiesRepository].
 class IsarCitiesRepository implements CitiesRepository {
@@ -18,6 +18,12 @@ class IsarCitiesRepository implements CitiesRepository {
     await repairIndices();
     final cards = await _isar.weatherCards.where().sortByIndex().findAll();
     return cards.map(DomainMapper.cardToDomain).toList();
+  }
+
+  @override
+  Future<SavedPlace?> getById(int id) async {
+    final card = await _isar.weatherCards.get(id);
+    return card == null ? null : DomainMapper.cardToDomain(card);
   }
 
   @override

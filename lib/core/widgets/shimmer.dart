@@ -13,10 +13,6 @@ class MyShimmer extends StatelessWidget {
   /// Opaque mask color for shimmer shapes; the gradient supplies visible tones.
   static Color shimmerMaskColor(BuildContext context) => Colors.white;
 
-  /// Muted skeleton fill that contrasts with the app background.
-  static Color placeholderFillColor(BuildContext context) =>
-      shimmerMaskColor(context);
-
   /// Skeleton tone slightly above [cardColor] / scaffold for the current theme.
   static Color _surfaceTone(
     BuildContext context, {

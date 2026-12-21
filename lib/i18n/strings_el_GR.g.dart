@@ -47,7 +47,6 @@ class TranslationsElGr extends Translations with BaseTranslations<AppLocale, Tra
 	@override String get discard => 'Απόρριψη';
 	@override String get east => 'Ανατολικά';
 	@override String get time_end => 'Ώρα λήξης';
-	@override String get search_method => 'Χρήση αναζήτησης ή γεωγραφικής τοποθεσίας';
 	@override String get hourly_variables => 'Ωριαίες μεταβλητές καιρού';
 	@override String get uv_index => 'Δείκτης UV';
 	@override String get clear_sky => 'Αίθριος ουρανός';
@@ -394,6 +393,8 @@ class TranslationsElGr extends Translations with BaseTranslations<AppLocale, Tra
 	@override String get drop_pin_hint => 'Αναζήτηση ή παρατεταμένο πάτημα στον χάρτη';
 	@override String get location_permission_denied => 'Άρνηση άδειας τοποθεσίας';
 	@override String get location_permission_denied_forever => 'Μόνιμη άρνηση άδειας τοποθεσίας. Ενεργοποιήστε από τις ρυθμίσεις.';
+	@override String get radar_palette_default => 'Καθολικό μπλε';
+	@override String get alpha => 'Α';
 }
 
 /// The flat map containing all translations for locale <el-GR>.
@@ -412,7 +413,6 @@ extension on TranslationsElGr {
 			'discard' => 'Απόρριψη',
 			'east' => 'Ανατολικά',
 			'time_end' => 'Ώρα λήξης',
-			'search_method' => 'Χρήση αναζήτησης ή γεωγραφικής τοποθεσίας',
 			'hourly_variables' => 'Ωριαίες μεταβλητές καιρού',
 			'uv_index' => 'Δείκτης UV',
 			'clear_sky' => 'Αίθριος ουρανός',
@@ -759,6 +759,8 @@ extension on TranslationsElGr {
 			'drop_pin_hint' => 'Αναζήτηση ή παρατεταμένο πάτημα στον χάρτη',
 			'location_permission_denied' => 'Άρνηση άδειας τοποθεσίας',
 			'location_permission_denied_forever' => 'Μόνιμη άρνηση άδειας τοποθεσίας. Ενεργοποιήστε από τις ρυθμίσεις.',
+			'radar_palette_default' => 'Καθολικό μπλε',
+			'alpha' => 'Α',
 			_ => null,
 		};
 	}

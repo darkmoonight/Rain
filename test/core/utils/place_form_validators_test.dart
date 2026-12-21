@@ -18,6 +18,8 @@ void main() {
       );
       expect(PlaceFormValidators.latitude('-90'), isNull);
       expect(PlaceFormValidators.latitude('45.5'), isNull);
+      expect(PlaceFormValidators.latitude('NaN'), isNotNull);
+      expect(PlaceFormValidators.longitude('Infinity'), isNotNull);
     });
 
     test('longitude rejects empty and out-of-range values', () {

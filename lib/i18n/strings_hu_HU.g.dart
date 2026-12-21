@@ -47,7 +47,6 @@ class TranslationsHuHu extends Translations with BaseTranslations<AppLocale, Tra
 	@override String get discard => 'Elvetés';
 	@override String get east => 'Kelet';
 	@override String get time_end => 'Befejezési idő';
-	@override String get search_method => 'Használja a keresést vagy a földrajzi helyet';
 	@override String get hourly_variables => 'Óránkénti időjárási változók';
 	@override String get uv_index => 'UV-index';
 	@override String get clear_sky => 'Tiszta ég';
@@ -194,7 +193,7 @@ class TranslationsHuHu extends Translations with BaseTranslations<AppLocale, Tra
 	@override String get open_meteo => 'Adatok az Open-Meteo-tól (CC-BY 4.0)';
 	@override String get open_street_map_contributors => 'OpenStreetMap közreműködők';
 	@override String get radar => 'Radar';
-	@override String get radar_nowcast => 'Nowcast';
+	@override String get radar_nowcast => 'Azonnali előrejelzés';
 	@override String get radar_attribution => 'LibreWXR radar (CC-BY 4.0)';
 	@override String get radar_layers => 'Rétegek';
 	@override String get radar_play => 'Lejátszás';
@@ -394,6 +393,8 @@ class TranslationsHuHu extends Translations with BaseTranslations<AppLocale, Tra
 	@override String get drop_pin_hint => 'Keressen vagy tartsa lenyomva a térképet';
 	@override String get location_permission_denied => 'Helymeghatározási engedély megtagadva';
 	@override String get location_permission_denied_forever => 'Helymeghatározás véglegesen megtagadva. Engedélyezze a beállításokban.';
+	@override String get radar_palette_default => 'Univerzális kék';
+	@override String get alpha => 'A';
 }
 
 /// The flat map containing all translations for locale <hu-HU>.
@@ -412,7 +413,6 @@ extension on TranslationsHuHu {
 			'discard' => 'Elvetés',
 			'east' => 'Kelet',
 			'time_end' => 'Befejezési idő',
-			'search_method' => 'Használja a keresést vagy a földrajzi helyet',
 			'hourly_variables' => 'Óránkénti időjárási változók',
 			'uv_index' => 'UV-index',
 			'clear_sky' => 'Tiszta ég',
@@ -559,7 +559,7 @@ extension on TranslationsHuHu {
 			'open_meteo' => 'Adatok az Open-Meteo-tól (CC-BY 4.0)',
 			'open_street_map_contributors' => 'OpenStreetMap közreműködők',
 			'radar' => 'Radar',
-			'radar_nowcast' => 'Nowcast',
+			'radar_nowcast' => 'Azonnali előrejelzés',
 			'radar_attribution' => 'LibreWXR radar (CC-BY 4.0)',
 			'radar_layers' => 'Rétegek',
 			'radar_play' => 'Lejátszás',
@@ -759,6 +759,8 @@ extension on TranslationsHuHu {
 			'drop_pin_hint' => 'Keressen vagy tartsa lenyomva a térképet',
 			'location_permission_denied' => 'Helymeghatározási engedély megtagadva',
 			'location_permission_denied_forever' => 'Helymeghatározás véglegesen megtagadva. Engedélyezze a beállításokban.',
+			'radar_palette_default' => 'Univerzális kék',
+			'alpha' => 'A',
 			_ => null,
 		};
 	}

@@ -6,7 +6,7 @@ import 'package:rain/core/constants/app_constants.dart';
 import 'package:rain/core/theme/theme_text.dart';
 import 'package:rain/core/utils/color_converter.dart';
 import 'package:rain/core/widgets/checkerboard_painter.dart';
-import 'package:rain/features/settings/presentation/widgets/settings_card_shape.dart';
+import 'package:rain/core/widgets/settings_card_shape.dart';
 import 'package:rain/i18n/tr.dart';
 
 /// Bordered panel that groups widget color controls inside settings dialogs.
@@ -397,7 +397,7 @@ class WidgetColorAlphaSlider extends StatelessWidget {
           padding: const EdgeInsets.only(bottom: AppConstants.spacingS),
           child: Row(
             children: [
-              Text('A', style: labelStyle),
+              Text('alpha'.tr, style: labelStyle),
               const Spacer(),
               Text('$alpha', style: valueStyle),
             ],

@@ -22,6 +22,18 @@ void main() {
     expect(results, isEmpty);
   });
 
+  test('mapLimited isolates thrown errors as false', () async {
+    final results = await ParallelRunner.mapLimited(
+      items: [1, 2, 3],
+      concurrency: 2,
+      run: (item) async {
+        if (item == 2) throw StateError('fail');
+        return true;
+      },
+    );
+    expect(results, [true, false, true]);
+  });
+
   test('mapLimited captures false results from failed runs', () async {
     final results = await ParallelRunner.mapLimited(
       items: [1, 2, 3],

@@ -1,25 +1,34 @@
 import 'dart:convert';
 
 import 'package:home_widget/home_widget.dart';
-import 'package:isar_community/isar.dart';
 import 'package:rain/core/utils/debug_log.dart';
 import 'package:rain/core/config/widget_registry.dart';
+import 'package:rain/core/di/provider_refs.dart';
 import 'package:rain/core/services/asset_cache_service.dart';
 import 'package:rain/core/services/widget_background_service.dart';
 import 'package:rain/core/utils/location_label.dart';
 import 'package:rain/core/weather/unit_converter.dart';
 import 'package:rain/core/weather/status_weather.dart';
 import 'package:rain/core/weather/time_index_helper.dart';
-import 'package:rain/data/mappers/domain_mapper.dart';
-import 'package:rain/data/models/db.dart';
 import 'package:rain/domain/entities/app_settings.dart';
 import 'package:rain/domain/entities/saved_place.dart';
+import 'package:rain/domain/repositories/cities_repository.dart';
+import 'package:rain/domain/repositories/location_cache_repository.dart';
+import 'package:rain/domain/repositories/weather_repository.dart';
 
 /// Pushes current weather and styling into native home screen widgets.
 class HomeWidgetService {
-  HomeWidgetService(this._assets);
+  HomeWidgetService(
+    this._assets, {
+    this.weatherRepository,
+    this.citiesRepository,
+    this.locationCacheRepository,
+  });
 
   final AssetCacheService _assets;
+  final WeatherRepository? weatherRepository;
+  final CitiesRepository? citiesRepository;
+  final LocationCacheRepository? locationCacheRepository;
 
   /// Formats [temp] for widget display using user unit preferences.
   String _widgetTemperature(double temp, AppSettings settings) {
@@ -28,38 +37,41 @@ class HomeWidgetService {
     return '$converted${UnitConverter.temperatureSuffix(settings)}';
   }
 
-  /// Reads Isar and writes widget data for all registered widget providers.
-  Future<bool> updateFromIsar(Isar isar, {AppSettings? settings}) async {
+  /// Writes widget data for [settings] and the selected [place], or the main cache.
+  Future<bool> update(AppSettings settings, SavedPlace? place) async {
     try {
-      final resolved =
-          settings ??
-          DomainMapper.settingsToDomain(
-            await isar.settings.where().findFirst() ?? Settings(),
-          );
-      final bundle = await _buildWidgetBundle(isar, resolved);
+      final bundle = await _buildWidgetBundle(settings, place);
 
       final dataResults = await Future.wait<bool?>([
         if (bundle != null)
           HomeWidget.saveWidgetData('widget_bundle', jsonEncode(bundle))
         else
           HomeWidget.saveWidgetData<String>('widget_bundle', null),
-        HomeWidget.saveWidgetData('timeformat', resolved.timeformat),
-        HomeWidget.saveWidgetData('widget_theme_mode', resolved.theme),
-        ..._colorSaveTasks(resolved),
+        HomeWidget.saveWidgetData('timeformat', settings.timeformat),
+        HomeWidget.saveWidgetData('widget_theme_mode', settings.theme),
+        ..._colorSaveTasks(settings),
       ]);
       if (dataResults.contains(false)) return false;
 
       final updateResults = await Future.wait<bool?>(
         rainWidgetRegistry.map(
-          (widget) => HomeWidget.updateWidget(
-            androidName: widget.androidName,
-            qualifiedAndroidName: widget.qualifiedAndroidName,
-          ),
+          (widget) =>
+              HomeWidget.updateWidget(
+                androidName: widget.androidName,
+                qualifiedAndroidName: widget.qualifiedAndroidName,
+              ).catchError((Object error, StackTrace stackTrace) {
+                debugLogError(
+                  'HomeWidgetService.updateWidget',
+                  error,
+                  stackTrace,
+                );
+                return false;
+              }),
         ),
       );
       return !updateResults.contains(false);
     } catch (e, st) {
-      debugLogError('HomeWidgetService.updateFromIsar', e, st);
+      debugLogError('HomeWidgetService.update', e, st);
       return false;
     }
   }
@@ -83,46 +95,53 @@ class HomeWidgetService {
 
   /// Builds the JSON payload from the selected city or main weather cache.
   Future<Map<String, dynamic>?> _buildWidgetBundle(
-    Isar isar,
     AppSettings settings,
+    SavedPlace? place,
   ) async {
-    final placeId = settings.widgetPlaceId;
-    if (placeId != null) {
-      final card = await isar.weatherCards.get(placeId);
-      if (card != null) {
-        final place = DomainMapper.cardToDomain(card);
-        final fromPlace = await _bundleFromPlace(place, settings);
-        if (fromPlace != null) return fromPlace;
-      }
+    final selected = place ?? await _selectedPlace(settings);
+    if (selected != null) {
+      final fromPlace = await _bundleFromPlace(selected, settings);
+      if (fromPlace != null) return fromPlace;
     }
-    return _bundleFromMain(isar, settings);
+    return _bundleFromMain(settings);
   }
 
-  Future<Map<String, dynamic>?> _bundleFromMain(
-    Isar isar,
-    AppSettings settings,
-  ) async {
-    final isarCache = await isar.mainWeatherCaches.where().findFirst();
-    if (isarCache == null ||
-        isarCache.time == null ||
-        isarCache.time!.isEmpty ||
-        isarCache.timezone == null ||
-        isarCache.weathercode == null ||
-        isarCache.temperature2M == null) {
+  Future<SavedPlace?> _selectedPlace(AppSettings settings) async {
+    final placeId = settings.widgetPlaceId;
+    final cities = citiesRepository;
+    if (placeId == null || cities == null) return null;
+    return cities.getById(placeId);
+  }
+
+  Future<Map<String, dynamic>?> _bundleFromMain(AppSettings settings) async {
+    final weather = weatherRepository;
+    final locations = locationCacheRepository;
+    if (weather == null || locations == null) return null;
+    final cached = await weather.readCache();
+    final cache = cached.weather;
+    if (cache == null) return null;
+    final time = cache.time;
+    final weathercode = cache.weathercode;
+    final temperature2M = cache.temperature2M;
+    if (time == null ||
+        time.isEmpty ||
+        cache.timezone == null ||
+        weathercode == null ||
+        temperature2M == null ||
+        !cache.hasConsistentHourly) {
       return null;
     }
-    final cache = DomainMapper.forecastToDomain(isarCache);
-    final location = await isar.locationCaches.where().findFirst();
-    final locationName = location?.displayLabel ?? '';
+    final location = cached.location ?? await locations.read();
+    final locationName = location.displayLabel;
     final clock = LocationClock.fromMainWeather(
       cache,
       settingsClockSkewSeconds: settings.clockSkewSeconds,
     );
     return _bundleFromFields(
-      time: cache.time!,
+      time: time,
       timeDaily: cache.timeDaily,
-      weathercode: cache.weathercode!,
-      temperature2M: cache.temperature2M!,
+      weathercode: weathercode,
+      temperature2M: temperature2M,
       sunrise: cache.sunrise,
       sunset: cache.sunset,
       locationName: locationName,
@@ -135,10 +154,14 @@ class HomeWidgetService {
     SavedPlace place,
     AppSettings settings,
   ) async {
-    if (place.time == null ||
-        place.time!.isEmpty ||
-        place.weathercode == null ||
-        place.temperature2M == null) {
+    final time = place.time;
+    final weathercode = place.weathercode;
+    final temperature2M = place.temperature2M;
+    if (time == null ||
+        time.isEmpty ||
+        weathercode == null ||
+        temperature2M == null ||
+        !place.hasConsistentHourly) {
       return null;
     }
     final clock = LocationClock.fromSavedPlace(
@@ -146,10 +169,10 @@ class HomeWidgetService {
       settingsClockSkewSeconds: settings.clockSkewSeconds,
     );
     return _bundleFromFields(
-      time: place.time!,
+      time: time,
       timeDaily: place.timeDaily,
-      weathercode: place.weathercode!,
-      temperature2M: place.temperature2M!,
+      weathercode: weathercode,
+      temperature2M: temperature2M,
       sunrise: place.sunrise,
       sunset: place.sunset,
       locationName: formatLocationLabel(place.city, place.district),
@@ -211,7 +234,14 @@ class HomeWidgetService {
   }
 
   /// Background entry point: refreshes stale cache and updates widgets from disk.
-  static Future<bool> updateFromDisk() => runWidgetBackgroundRefresh(
-    (isar) => HomeWidgetService(AssetCacheService()).updateFromIsar(isar),
-  );
+  ///
+  /// Pass [fetchIfStale] false on foreground launch so widgets update from the
+  /// current cache while UI notifiers and Workmanager own the network refresh.
+  static Future<bool> updateFromDisk({bool fetchIfStale = true}) =>
+      runWidgetBackgroundRefresh((container) async {
+        final settings = await container
+            .read(settingsRepositoryProvider)
+            .getSettings();
+        return container.read(homeWidgetServiceProvider).update(settings, null);
+      }, fetchIfStale: fetchIfStale);
 }

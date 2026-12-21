@@ -26,11 +26,4 @@ void main() {
       expect(appLocaleFromFlutterLocale(const Locale('de')), AppLocale.deDe);
     });
   });
-
-  group('languageCodeFromAppLocale', () {
-    test('serializes with country or language only', () {
-      expect(languageCodeFromAppLocale(AppLocale.enUs), 'en_US');
-      expect(languageCodeFromAppLocale(AppLocale.deDe), 'de_DE');
-    });
-  });
 }

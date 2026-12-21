@@ -96,7 +96,8 @@ class NotificationScheduler {
         return AndroidScheduleMode.alarmClock;
       }
       return AndroidScheduleMode.inexactAllowWhileIdle;
-    } catch (_) {
+    } catch (e, st) {
+      debugLogError('NotificationScheduler.scheduleMode', e, st);
       return AndroidScheduleMode.inexactAllowWhileIdle;
     }
   }

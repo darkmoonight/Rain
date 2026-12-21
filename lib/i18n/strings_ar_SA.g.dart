@@ -47,7 +47,6 @@ class TranslationsArSa extends Translations with BaseTranslations<AppLocale, Tra
 	@override String get discard => 'تجاهل';
 	@override String get east => 'شرق';
 	@override String get time_end => 'وقت النهاية';
-	@override String get search_method => 'استخدم البحث أو تحديد الموقع الجغرافي';
 	@override String get hourly_variables => 'متغيرات الطقس بالساعة';
 	@override String get uv_index => 'مؤشر الأشعة فوق البنفسجية';
 	@override String get clear_sky => 'سماء صافية';
@@ -394,6 +393,8 @@ class TranslationsArSa extends Translations with BaseTranslations<AppLocale, Tra
 	@override String get drop_pin_hint => 'ابحث أو اضغط مطولاً على الخريطة';
 	@override String get location_permission_denied => 'تم رفض إذن الموقع';
 	@override String get location_permission_denied_forever => 'تم رفض إذن الموقع نهائياً. فعّله من الإعدادات.';
+	@override String get radar_palette_default => 'أزرق عام';
+	@override String get alpha => 'ش';
 }
 
 /// The flat map containing all translations for locale <ar-SA>.
@@ -412,7 +413,6 @@ extension on TranslationsArSa {
 			'discard' => 'تجاهل',
 			'east' => 'شرق',
 			'time_end' => 'وقت النهاية',
-			'search_method' => 'استخدم البحث أو تحديد الموقع الجغرافي',
 			'hourly_variables' => 'متغيرات الطقس بالساعة',
 			'uv_index' => 'مؤشر الأشعة فوق البنفسجية',
 			'clear_sky' => 'سماء صافية',
@@ -759,6 +759,8 @@ extension on TranslationsArSa {
 			'drop_pin_hint' => 'ابحث أو اضغط مطولاً على الخريطة',
 			'location_permission_denied' => 'تم رفض إذن الموقع',
 			'location_permission_denied_forever' => 'تم رفض إذن الموقع نهائياً. فعّله من الإعدادات.',
+			'radar_palette_default' => 'أزرق عام',
+			'alpha' => 'ش',
 			_ => null,
 		};
 	}

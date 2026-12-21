@@ -7,7 +7,6 @@
   "discard": "نادیده گرفتن",
   "east": "شرق",
   "timeEnd": "زمان پایان",
-  "searchMethod": "از جستجو یا موقعیت جغرافیایی استفاده کنید",
   "hourlyVariables": "متغیرهای ساعتی هواشناسی",
   "uvIndex": "شاخص اشعه ماوراء بنفش",
   "clear_sky": "آسمان صاف",
@@ -353,5 +352,7 @@
   "editDetails": "ویرایش جزئیات",
   "dropPinHint": "جستجو کنید یا نقشه را لمس طولانی کنید",
   "location_permission_denied": "مجوز موقعیت رد شد",
-  "location_permission_denied_forever": "مجوز موقعیت برای همیشه رد شده است. در تنظیمات فعال کنید."
+  "location_permission_denied_forever": "مجوز موقعیت برای همیشه رد شده است. در تنظیمات فعال کنید.",
+  "radarPaletteDefault": "آبی جهانی",
+  "alpha": "ش"
 }

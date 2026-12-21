@@ -7,7 +7,6 @@
   "discard": "रद्द करा",
   "east": "पूर्व",
   "timeEnd": "शेवटची वेळ",
-  "searchMethod": "शोध किंवा भौगोलिक स्थान वापरा",
   "hourlyVariables": "तासाभराचे हवामान चल",
   "uvIndex": "यूव्ही निर्देशांक",
   "clear_sky": "स्वच्छ आकाश",
@@ -353,5 +352,7 @@
   "editDetails": "तपशील संपादित करा",
   "dropPinHint": "शोधा किंवा नकाशावर दीर्घकाळ दाबा",
   "location_permission_denied": "स्थान परवानगी नाकारली",
-  "location_permission_denied_forever": "स्थान परवानगी कायमची नाकारली. सेटिंग्जमध्ये परवानगी द्या."
+  "location_permission_denied_forever": "स्थान परवानगी कायमची नाकारली. सेटिंग्जमध्ये परवानगी द्या.",
+  "radarPaletteDefault": "सार्वत्रिक निळा",
+  "alpha": "अ"
 }

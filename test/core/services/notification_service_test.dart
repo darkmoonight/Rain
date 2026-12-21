@@ -8,6 +8,7 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:rain/core/services/asset_cache_service.dart';
 import 'package:rain/core/services/forecast_notification_time.dart';
 import 'package:rain/core/services/notification_reschedule_guard.dart';
+import 'package:rain/core/services/notification_channels.dart';
 import 'package:rain/core/services/notification_service.dart';
 import 'package:rain/core/services/notification_sound_schedule.dart';
 import 'package:rain/core/settings/app_settings_state.dart';
@@ -73,7 +74,7 @@ void main() {
     tearDown(() async {
       resetForecastRescheduleGuardTestDependencies();
       resetNotificationSoundScheduleTestDependencies();
-      NotificationService.resetActiveForecastSoundChannelId();
+      NotificationChannels.resetActiveForecastSoundChannelId();
       if (await tempDir.exists()) {
         await tempDir.delete(recursive: true);
       }
@@ -107,7 +108,7 @@ void main() {
 
       final id = NotificationService.notificationIdFor(slot);
 
-      expect(id, greaterThan(NotificationService.persistentNotificationId));
+      expect(id, greaterThan(NotificationChannels.persistentNotificationId));
       expect(NotificationService.notificationIdFor(slot), id);
 
       final updated = WeatherNotificationSlot(
@@ -159,7 +160,7 @@ void main() {
     test(
       'forecastNotificationIdsToCancel keeps plan ids and skips persistent',
       () {
-        const persistent = NotificationService.persistentNotificationId;
+        const persistent = NotificationChannels.persistentNotificationId;
         final toCancel = NotificationService.forecastNotificationIdsToCancel(
           candidateIds: [persistent, 10, 20, 30],
           keepIds: {20},
@@ -172,7 +173,7 @@ void main() {
     );
 
     test('olderActiveForecastIdsToCancel keeps only the newest id', () {
-      const persistent = NotificationService.persistentNotificationId;
+      const persistent = NotificationChannels.persistentNotificationId;
 
       expect(NotificationService.olderActiveForecastIdsToCancel([10, 20, 30]), {
         10,
@@ -196,13 +197,13 @@ void main() {
     test(
       'isForecastActiveNotification filters by channel and skips persistent',
       () {
-        const persistent = NotificationService.persistentNotificationId;
+        const persistent = NotificationChannels.persistentNotificationId;
 
         expect(
           NotificationService.isForecastActiveNotification(
             const ActiveNotification(
               id: 10,
-              channelId: NotificationService.forecastChannelId,
+              channelId: NotificationChannels.forecastChannelId,
             ),
           ),
           isTrue,
@@ -211,7 +212,7 @@ void main() {
           NotificationService.isForecastActiveNotification(
             ActiveNotification(
               id: 11,
-              channelId: NotificationService.forecastSoundChannelId,
+              channelId: NotificationChannels.forecastSoundChannelId,
             ),
           ),
           isTrue,
@@ -220,7 +221,7 @@ void main() {
           NotificationService.isForecastActiveNotification(
             const ActiveNotification(
               id: 14,
-              channelId: NotificationService.legacyForecastSoundChannelId,
+              channelId: NotificationChannels.legacyForecastSoundChannelId,
             ),
           ),
           isTrue,
@@ -229,7 +230,7 @@ void main() {
           NotificationService.isForecastActiveNotification(
             const ActiveNotification(
               id: 15,
-              channelId: NotificationService.legacyForecastSoundChannelIdV2,
+              channelId: NotificationChannels.legacyForecastSoundChannelIdV2,
             ),
           ),
           isTrue,
@@ -238,7 +239,7 @@ void main() {
           NotificationService.isForecastActiveNotification(
             const ActiveNotification(
               id: 16,
-              channelId: NotificationService.forecastSoundChannelIdFallback,
+              channelId: NotificationChannels.forecastSoundChannelIdFallback,
             ),
           ),
           isTrue,
@@ -247,7 +248,7 @@ void main() {
           NotificationService.isForecastActiveNotification(
             const ActiveNotification(
               id: 17,
-              channelId: NotificationService.legacyForecastChannelId,
+              channelId: NotificationChannels.legacyForecastChannelId,
             ),
           ),
           isTrue,
@@ -256,7 +257,7 @@ void main() {
           NotificationService.isForecastActiveNotification(
             const ActiveNotification(
               id: 18,
-              channelId: NotificationService.legacyPreSplitSoundChannelId,
+              channelId: NotificationChannels.legacyPreSplitSoundChannelId,
             ),
           ),
           isTrue,
@@ -265,7 +266,7 @@ void main() {
           NotificationService.isForecastActiveNotification(
             const ActiveNotification(
               id: persistent,
-              channelId: NotificationService.persistentChannelId,
+              channelId: NotificationChannels.persistentChannelId,
             ),
           ),
           isFalse,
@@ -274,7 +275,7 @@ void main() {
           NotificationService.isForecastActiveNotification(
             const ActiveNotification(
               id: 12,
-              channelId: NotificationService.persistentChannelId,
+              channelId: NotificationChannels.persistentChannelId,
             ),
           ),
           isFalse,
@@ -292,15 +293,15 @@ void main() {
       'sound channel is V3 and sound details use URI + notification usage',
       () {
         expect(
-          NotificationService.forecastSoundChannelId,
-          NotificationService.forecastSoundChannelIdPrimary,
+          NotificationChannels.forecastSoundChannelId,
+          NotificationChannels.forecastSoundChannelIdPrimary,
         );
         expect(
-          NotificationService.legacyForecastSoundChannelId,
+          NotificationChannels.legacyForecastSoundChannelId,
           'RainForecastSound',
         );
         expect(
-          NotificationService.legacyForecastSoundChannelIdV2,
+          NotificationChannels.legacyForecastSoundChannelIdV2,
           'RainForecastSoundV2',
         );
 
@@ -308,7 +309,7 @@ void main() {
           '/tmp/icon.png',
           playSound: true,
         );
-        expect(details.channelId, NotificationService.forecastSoundChannelId);
+        expect(details.channelId, NotificationChannels.forecastSoundChannelId);
         expect(details.playSound, isTrue);
         expect(details.audioAttributesUsage, AudioAttributesUsage.notification);
         expect(
@@ -316,7 +317,7 @@ void main() {
           isA<UriAndroidNotificationSound>().having(
             (s) => s.sound,
             'sound',
-            NotificationService.defaultNotificationSoundUri,
+            NotificationChannels.defaultNotificationSoundUri,
           ),
         );
 
@@ -324,7 +325,7 @@ void main() {
           '/tmp/icon.png',
           playSound: false,
         );
-        expect(silent.channelId, NotificationService.forecastChannelId);
+        expect(silent.channelId, NotificationChannels.forecastChannelId);
         expect(silent.playSound, isFalse);
       },
     );

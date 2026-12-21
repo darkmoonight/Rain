@@ -2,6 +2,7 @@ import 'package:flutter/foundation.dart';
 import 'package:geocoding/geocoding.dart';
 import 'package:geolocator/geolocator.dart';
 import 'package:rain/core/services/location_permission_failure.dart';
+import 'package:rain/core/utils/debug_log.dart';
 import 'package:rain/core/utils/location_label.dart';
 
 /// Wraps Geolocator and geocoding — the only layer that talks to platform GPS APIs.
@@ -58,8 +59,8 @@ class LocationService {
           .timeout(const Duration(seconds: 5));
       final place = parsePlaceFromPlacemarks(position, placemarks);
       if (place != null) return place;
-    } catch (_) {
-      // Platform geocoder failed; network fallback may still resolve labels.
+    } catch (e, st) {
+      debugLogError('LocationService.geocoder', e, st);
     }
 
     if (resolveLabels != null) {
@@ -78,8 +79,8 @@ class LocationService {
             district: labels.district,
           );
         }
-      } catch (_) {
-        // Ignore fallback failures; use coordinate label below.
+      } catch (e, st) {
+        debugLogError('LocationService.reverseGeocode', e, st);
       }
     }
 

@@ -26,5 +26,11 @@ void main() {
         throwsA(isA<Exception>()),
       );
     });
+
+    test('ignores non-https and hostless urls', () async {
+      await expectLater(openUrl('http://example.com'), completes);
+      await expectLater(openUrl('https://'), completes);
+      await expectLater(openUrl('  javascript:alert(1)'), completes);
+    });
   });
 }

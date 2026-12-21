@@ -2,7 +2,7 @@ import 'package:material_ui/material_ui.dart';
 import 'package:rain/core/constants/app_constants.dart';
 import 'package:rain/core/utils/navigation_helper.dart';
 import 'package:rain/core/utils/responsive_utils.dart';
-import 'package:rain/features/settings/presentation/widgets/settings_list_dialog_shell.dart';
+import 'package:rain/core/widgets/settings_list_dialog_shell.dart';
 import 'package:rain/i18n/tr.dart';
 import 'package:iconsax_plus/iconsax_plus.dart';
 

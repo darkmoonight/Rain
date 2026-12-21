@@ -1,5 +1,4 @@
 import 'fake_services.dart';
-import 'isar_test_helper.dart';
 
 import 'package:flutter_test/flutter_test.dart';
 import 'package:rain/core/settings/app_settings_state.dart';
@@ -52,11 +51,10 @@ void main() {
   });
 
   group('FakeHomeWidgetService', () {
-    test('updateFromIsar increments counter', () async {
+    test('update increments counter', () async {
       final service = FakeHomeWidgetService();
-      final isarContext = await openTestIsar();
 
-      expect(await service.updateFromIsar(isarContext.isar), isTrue);
+      expect(await service.update(const AppSettings(), null), isTrue);
       expect(service.updateCalls, 1);
     });
   });

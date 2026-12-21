@@ -5,8 +5,8 @@ import 'package:rain/core/theme/app_font.dart';
 import 'package:rain/core/theme/color_palette.dart';
 import 'package:rain/core/constants/app_constants.dart';
 
-final ThemeData baseLight = ThemeData.light(useMaterial3: true);
-final ThemeData baseDark = ThemeData.dark(useMaterial3: true);
+final ThemeData baseLight = ThemeData.light();
+final ThemeData baseDark = ThemeData.dark();
 
 /// Disables Material ink splash and press/hover/focus overlays app-wide.
 const _noSplashFactory = NoSplash.splashFactory;
@@ -20,8 +20,6 @@ ButtonStyle _noSplashButtonStyle() => const ButtonStyle(
 
 // Colors
 
-const Color lightColor = Colors.white;
-const Color darkColor = Color.fromRGBO(30, 30, 30, 1);
 const Color oledColor = Colors.black;
 
 ColorScheme colorSchemeLight = AppColorPalette.of(null).lightScheme();

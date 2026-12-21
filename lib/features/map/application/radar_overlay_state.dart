@@ -1,5 +1,5 @@
 import 'package:rain/core/constants/app_constants.dart';
-import 'package:rain/data/models/librewxr_weather_maps.dart';
+import 'package:rain/domain/entities/radar.dart';
 
 /// Session state for the LibreWXR map overlay stack.
 class RadarOverlayState {

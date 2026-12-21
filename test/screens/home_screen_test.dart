@@ -10,6 +10,8 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:iconsax_plus/iconsax_plus.dart';
 import 'package:rain/core/di/providers.dart';
+import 'package:rain/features/weather/application/main_weather_notifier.dart';
+import 'package:rain/features/cities/application/cities_notifier.dart';
 import 'package:rain/features/cities/presentation/view/place_list.dart';
 import 'package:rain/features/map/presentation/map_screen.dart';
 import 'package:rain/features/settings/presentation/view/settings.dart';
@@ -20,7 +22,7 @@ void main() {
 
   setUp(() async {
     ctx = await createTestBootstrap();
-    ctx.bootstrap.settings.hideMap = true;
+    await ctx.patchSettings((s) => s.copyWith(hideMap: true));
   });
 
   Future<void> pumpHome(WidgetTester tester) async {
@@ -141,7 +143,7 @@ void main() {
 
     testWidgets('switches to map tab when map is enabled', (tester) async {
       usePhoneViewport(tester);
-      ctx.bootstrap.settings.hideMap = false;
+      await ctx.patchSettings((s) => s.copyWith(hideMap: false));
 
       await pumpRainWidget(
         tester,
@@ -216,9 +218,9 @@ void main() {
       final container = ProviderScope.containerOf(
         tester.element(find.byType(HomeScreen)),
       );
-      // Sync notifier after in-place bootstrap mutate (avoids Isar write mid-UI).
-      ctx.bootstrap.settings.hideMap = false;
-      container.read(settingsProvider.notifier).syncFromBootstrap();
+      await container
+          .read(settingsProvider.notifier)
+          .apply((s) => s.copyWith(hideMap: false));
       await tester.pump();
       await tester.pump(const Duration(milliseconds: 100));
 

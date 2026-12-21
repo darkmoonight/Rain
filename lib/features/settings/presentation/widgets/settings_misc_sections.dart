@@ -36,7 +36,7 @@ class _SettingsMiscSectionsState
 
   @override
   Widget build(BuildContext context) {
-    final settings = ref.watch(settingsProvider);
+    final hideMap = ref.watch(settingsProvider.select((s) => s.hideMap));
     final currentLanguage = appLanguages
         .firstWhere(
           (option) => option.locale == locale,
@@ -73,7 +73,7 @@ class _SettingsMiscSectionsState
             SettingsSwitchTile(
               leading: const Icon(IconsaxPlusLinear.location_slash),
               title: 'hideMap',
-              value: settings.hideMap,
+              value: hideMap,
               onChanged: actions.saveHideMapToggle,
             ),
             SettingsTile(

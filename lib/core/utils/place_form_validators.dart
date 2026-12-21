@@ -11,7 +11,7 @@ class PlaceFormValidators {
       return 'validateValue'.tr;
     }
     final numericValue = double.tryParse(value);
-    if (numericValue == null) {
+    if (numericValue == null || !numericValue.isFinite) {
       return 'validateNumber'.tr;
     }
     if (numericValue < AppConstants.minLatitude ||
@@ -27,7 +27,7 @@ class PlaceFormValidators {
       return 'validateValue'.tr;
     }
     final numericValue = double.tryParse(value);
-    if (numericValue == null) {
+    if (numericValue == null || !numericValue.isFinite) {
       return 'validateNumber'.tr;
     }
     if (numericValue < AppConstants.minLongitude ||

@@ -7,7 +7,7 @@ import 'package:iconsax_plus/iconsax_plus.dart';
 import 'package:rain/core/bootstrap/background_bootstrap.dart';
 import 'package:rain/core/constants/app_constants.dart';
 import 'package:rain/core/di/providers.dart';
-import 'package:rain/core/settings/app_settings_state.dart';
+import 'package:rain/features/weather/application/main_weather_notifier.dart';
 import 'package:rain/core/utils/app_time_picker.dart';
 import 'package:rain/core/weather/time_index_helper.dart';
 import 'package:rain/core/widgets/confirmation_dialog.dart';
@@ -32,26 +32,38 @@ class SettingsFunctionsSection extends ConsumerStatefulWidget {
 
 class _SettingsFunctionsSectionState
     extends SettingsSectionConsumerState<SettingsFunctionsSection> {
-  AppSettings get settings => ref.watch(settingsProvider);
-
-  AppSettingsState get appSettings => ref.watch(appSettingsProvider);
-
-  String _safeFormatTime(String? timeStr) {
+  String _safeFormatTime(String? timeStr, String timeformat) {
     if (timeStr == null || timeStr.isEmpty) return 'timeUnavailable'.tr;
     return TimeIndexHelper.formatTime(
       timeStr,
-      ref.watch(settingsProvider),
+      AppSettings(timeformat: timeformat),
       ref.watch(localeProvider).languageCode,
     );
   }
 
-  String _notificationWeekdaysLabel() => formatNotificationWeekdaysSummary(
-    mask: settings.notificationWeekdaysMask,
-    languageCode: ref.watch(localeProvider).languageCode,
-  );
+  String _notificationWeekdaysLabel(int? mask) =>
+      formatNotificationWeekdaysSummary(
+        mask: mask,
+        languageCode: ref.watch(localeProvider).languageCode,
+      );
 
   @override
   Widget build(BuildContext context) {
+    final functions = ref.watch(
+      settingsProvider.select(
+        (s) => (
+          location: s.location,
+          notifications: s.notifications,
+          persistentNotification: s.persistentNotification,
+          notificationSound: s.notificationSound,
+          timeStart: s.timeStart,
+          timeEnd: s.timeEnd,
+          notificationWeekdaysMask: s.notificationWeekdaysMask,
+          timeformat: s.timeformat,
+          timeRange: s.timeRange,
+        ),
+      ),
+    );
     return SettingsSection(
       title: 'functions',
       icon: IconsaxPlusBold.code_1,
@@ -59,27 +71,27 @@ class _SettingsFunctionsSectionState
         SettingsSwitchTile(
           leading: const Icon(IconsaxPlusLinear.map),
           title: 'location',
-          value: settings.location,
+          value: functions.location,
           onChanged: (value) => _onLocationChanged(value, context),
         ),
         SettingsSwitchTile(
           leading: const Icon(IconsaxPlusLinear.notification_1),
           title: 'notifications',
-          value: settings.notifications,
+          value: functions.notifications,
           onChanged: _onNotificationsChanged,
         ),
         if (Platform.isAndroid)
           SettingsSwitchTile(
             leading: const Icon(IconsaxPlusLinear.notification_bing),
             title: 'persistentNotification',
-            value: settings.persistentNotification,
+            value: functions.persistentNotification,
             onChanged: _onPersistentNotificationChanged,
           ),
-        if (settings.notifications) ...[
+        if (functions.notifications) ...[
           SettingsSwitchTile(
             leading: const Icon(IconsaxPlusLinear.volume_high),
             title: 'notificationSound',
-            value: settings.notificationSound,
+            value: functions.notificationSound,
             onChanged: (value) async {
               await actions.saveWithForecastReschedule(
                 mutate: (s) => s.copyWith(notificationSound: value),
@@ -89,14 +101,15 @@ class _SettingsFunctionsSectionState
           SettingsTile(
             leading: const Icon(IconsaxPlusLinear.notification_status),
             title: 'timeRange',
-            value: '${appSettings.timeRange}',
-            onTap: () => _showTimeRangeDialog(context),
+            value: '${functions.timeRange}',
+            onTap: () => _showTimeRangeDialog(context, functions.timeRange),
           ),
           SettingsTile(
             leading: const Icon(IconsaxPlusLinear.timer_start),
             title: 'timeStart',
             value: _safeFormatTime(
-              settings.timeStart ?? AppConstants.defaultNotificationTimeStart,
+              functions.timeStart ?? AppConstants.defaultNotificationTimeStart,
+              functions.timeformat,
             ),
             onTap: () => _showTimeStartPicker(context),
           ),
@@ -104,14 +117,17 @@ class _SettingsFunctionsSectionState
             leading: const Icon(IconsaxPlusLinear.timer_pause),
             title: 'timeEnd',
             value: _safeFormatTime(
-              settings.timeEnd ?? AppConstants.defaultNotificationTimeEnd,
+              functions.timeEnd ?? AppConstants.defaultNotificationTimeEnd,
+              functions.timeformat,
             ),
             onTap: () => _showTimeEndPicker(context),
           ),
           SettingsTile(
             leading: const Icon(IconsaxPlusLinear.calendar_1),
             title: 'notificationWeekdays',
-            subtitleText: _notificationWeekdaysLabel(),
+            subtitleText: _notificationWeekdaysLabel(
+              functions.notificationWeekdaysMask,
+            ),
             onTap: () => _showNotificationWeekdaysDialog(context),
           ),
         ],
@@ -119,7 +135,7 @@ class _SettingsFunctionsSectionState
     );
   }
 
-  void _showTimeRangeDialog(BuildContext context) {
+  void _showTimeRangeDialog(BuildContext context, int? timeRange) {
     showSelectionDialog<String>(
       context: context,
       title: 'timeRange'.tr,
@@ -132,7 +148,8 @@ class _SettingsFunctionsSectionState
         )
           '$i',
       ],
-      currentValue: '${appSettings.timeRange}',
+      currentValue:
+          '${timeRange ?? AppConstants.defaultNotificationIntervalHours}',
       itemBuilder: (value) => value,
       onSelected: (value) async {
         await actions.saveWithForecastReschedule(
@@ -145,7 +162,7 @@ class _SettingsFunctionsSectionState
   Future<void> _showNotificationWeekdaysDialog(BuildContext context) async {
     final result = await showNotificationWeekdaysDialog(
       context: context,
-      currentMask: settings.notificationWeekdaysMask,
+      currentMask: ref.read(settingsProvider).notificationWeekdaysMask,
       languageCode: ref.read(localeProvider).languageCode,
     );
     if (result == null || !mounted) return;
@@ -210,7 +227,7 @@ class _SettingsFunctionsSectionState
   Future<void> _showTimeStartPicker(BuildContext context) async {
     await _pickNotificationWindowTime(
       context: context,
-      stored: settings.timeStart,
+      stored: ref.read(settingsProvider).timeStart,
       defaultTime: AppConstants.defaultNotificationTimeStart,
       apply: (s, value) => s.copyWith(timeStart: value),
     );
@@ -219,7 +236,7 @@ class _SettingsFunctionsSectionState
   Future<void> _showTimeEndPicker(BuildContext context) async {
     await _pickNotificationWindowTime(
       context: context,
-      stored: settings.timeEnd,
+      stored: ref.read(settingsProvider).timeEnd,
       defaultTime: AppConstants.defaultNotificationTimeEnd,
       apply: (s, value) => s.copyWith(timeEnd: value),
     );

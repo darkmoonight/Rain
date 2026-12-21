@@ -4,7 +4,7 @@ import 'package:rain/core/constants/app_constants.dart';
 import 'package:rain/core/theme/theme_text.dart';
 import 'package:rain/core/utils/navigation_helper.dart';
 import 'package:rain/core/utils/responsive_utils.dart';
-import 'package:rain/features/settings/presentation/widgets/settings_card_shape.dart';
+import 'package:rain/core/widgets/settings_card_shape.dart';
 import 'package:rain/i18n/tr.dart';
 
 /// Shared shell for settings-style modal dialogs.
@@ -40,7 +40,7 @@ class SettingsListDialogShell extends StatelessWidget {
       child: Container(
         constraints: BoxConstraints(
           maxWidth: isMobile ? double.infinity : AppConstants.maxDialogWidth,
-          maxHeight: MediaQuery.of(context).size.height * maxHeightFraction,
+          maxHeight: MediaQuery.sizeOf(context).height * maxHeightFraction,
         ),
         child: Card(
           elevation: 0,

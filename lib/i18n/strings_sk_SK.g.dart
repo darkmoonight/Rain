@@ -47,7 +47,6 @@ class TranslationsSkSk extends Translations with BaseTranslations<AppLocale, Tra
 	@override String get discard => 'Zrušiť';
 	@override String get east => 'Východ';
 	@override String get time_end => 'Čas ukončenia';
-	@override String get search_method => 'Použite vyhľadávanie alebo geolokáciu';
 	@override String get hourly_variables => 'Hodinové meteorologické premenné';
 	@override String get uv_index => 'UV index';
 	@override String get clear_sky => 'Jasno';
@@ -194,7 +193,7 @@ class TranslationsSkSk extends Translations with BaseTranslations<AppLocale, Tra
 	@override String get open_meteo => 'Údaje od Open-Meteo (CC-BY 4.0)';
 	@override String get open_street_map_contributors => 'Prispievatelia OpenStreetMap';
 	@override String get radar => 'Radar';
-	@override String get radar_nowcast => 'Nowcast';
+	@override String get radar_nowcast => 'Okamžitá predpoveď';
 	@override String get radar_attribution => 'Radar LibreWXR (CC-BY 4.0)';
 	@override String get radar_layers => 'Vrstvy';
 	@override String get radar_play => 'Prehrať';
@@ -394,6 +393,8 @@ class TranslationsSkSk extends Translations with BaseTranslations<AppLocale, Tra
 	@override String get drop_pin_hint => 'Hľadajte alebo dlho stlačte mapu';
 	@override String get location_permission_denied => 'Povolenie polohy zamietnuté';
 	@override String get location_permission_denied_forever => 'Povolenie polohy trvalo zamietnuté. Povoľte ho v nastaveniach.';
+	@override String get radar_palette_default => 'Univerzálna modrá';
+	@override String get alpha => 'A';
 }
 
 /// The flat map containing all translations for locale <sk-SK>.
@@ -412,7 +413,6 @@ extension on TranslationsSkSk {
 			'discard' => 'Zrušiť',
 			'east' => 'Východ',
 			'time_end' => 'Čas ukončenia',
-			'search_method' => 'Použite vyhľadávanie alebo geolokáciu',
 			'hourly_variables' => 'Hodinové meteorologické premenné',
 			'uv_index' => 'UV index',
 			'clear_sky' => 'Jasno',
@@ -559,7 +559,7 @@ extension on TranslationsSkSk {
 			'open_meteo' => 'Údaje od Open-Meteo (CC-BY 4.0)',
 			'open_street_map_contributors' => 'Prispievatelia OpenStreetMap',
 			'radar' => 'Radar',
-			'radar_nowcast' => 'Nowcast',
+			'radar_nowcast' => 'Okamžitá predpoveď',
 			'radar_attribution' => 'Radar LibreWXR (CC-BY 4.0)',
 			'radar_layers' => 'Vrstvy',
 			'radar_play' => 'Prehrať',
@@ -759,6 +759,8 @@ extension on TranslationsSkSk {
 			'drop_pin_hint' => 'Hľadajte alebo dlho stlačte mapu',
 			'location_permission_denied' => 'Povolenie polohy zamietnuté',
 			'location_permission_denied_forever' => 'Povolenie polohy trvalo zamietnuté. Povoľte ho v nastaveniach.',
+			'radar_palette_default' => 'Univerzálna modrá',
+			'alpha' => 'A',
 			_ => null,
 		};
 	}

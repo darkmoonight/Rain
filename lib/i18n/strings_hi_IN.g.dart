@@ -47,7 +47,6 @@ class TranslationsHiIn extends Translations with BaseTranslations<AppLocale, Tra
 	@override String get discard => 'छोड़ें';
 	@override String get east => 'पूर्व';
 	@override String get time_end => 'समाप्ति समय';
-	@override String get search_method => 'खोज या स्थानगति का उपयोग करें';
 	@override String get hourly_variables => 'घंटेवार मौसम चर';
 	@override String get uv_index => 'यूवी-सूचकांक';
 	@override String get clear_sky => 'साफ आकाश';
@@ -394,6 +393,8 @@ class TranslationsHiIn extends Translations with BaseTranslations<AppLocale, Tra
 	@override String get drop_pin_hint => 'खोजें या मानचित्र को देर तक दबाएँ';
 	@override String get location_permission_denied => 'स्थान अनुमति अस्वीकृत';
 	@override String get location_permission_denied_forever => 'स्थान अनुमति स्थायी रूप से अस्वीकृत। सेटिंग्स में अनुमति दें।';
+	@override String get radar_palette_default => 'सार्वभौमिक नीला';
+	@override String get alpha => 'अ';
 }
 
 /// The flat map containing all translations for locale <hi-IN>.
@@ -412,7 +413,6 @@ extension on TranslationsHiIn {
 			'discard' => 'छोड़ें',
 			'east' => 'पूर्व',
 			'time_end' => 'समाप्ति समय',
-			'search_method' => 'खोज या स्थानगति का उपयोग करें',
 			'hourly_variables' => 'घंटेवार मौसम चर',
 			'uv_index' => 'यूवी-सूचकांक',
 			'clear_sky' => 'साफ आकाश',
@@ -759,6 +759,8 @@ extension on TranslationsHiIn {
 			'drop_pin_hint' => 'खोजें या मानचित्र को देर तक दबाएँ',
 			'location_permission_denied' => 'स्थान अनुमति अस्वीकृत',
 			'location_permission_denied_forever' => 'स्थान अनुमति स्थायी रूप से अस्वीकृत। सेटिंग्स में अनुमति दें।',
+			'radar_palette_default' => 'सार्वभौमिक नीला',
+			'alpha' => 'अ',
 			_ => null,
 		};
 	}

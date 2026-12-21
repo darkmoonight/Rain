@@ -1,3 +1,4 @@
+import 'package:rain/core/utils/list_safe_at.dart';
 import 'package:rain/core/weather/aqi_helper.dart';
 import 'package:rain/core/weather/status_data.dart';
 import 'package:rain/core/weather/unit_converter.dart';
@@ -41,7 +42,7 @@ class HourlyChartSeries {
     return [
       for (final i in indices)
         HourlyChartPoint(
-          timeIso: card.time![i],
+          timeIso: card.time.at(i) ?? '',
           value: _rawValue(card, metric, i, settings),
         ),
     ];

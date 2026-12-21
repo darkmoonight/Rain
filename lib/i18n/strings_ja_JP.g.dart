@@ -47,7 +47,6 @@ class TranslationsJaJp extends Translations with BaseTranslations<AppLocale, Tra
 	@override String get discard => '破棄';
 	@override String get east => '東';
 	@override String get time_end => '終了時刻';
-	@override String get search_method => '検索または現在地';
 	@override String get hourly_variables => '時間別気象変数';
 	@override String get uv_index => 'UV指数';
 	@override String get clear_sky => '快晴';
@@ -394,6 +393,8 @@ class TranslationsJaJp extends Translations with BaseTranslations<AppLocale, Tra
 	@override String get drop_pin_hint => '検索するか地図を長押し';
 	@override String get location_permission_denied => '位置情報の許可が拒否されました';
 	@override String get location_permission_denied_forever => '位置情報が永久に拒否されています。設定で許可してください。';
+	@override String get radar_palette_default => 'ユニバーサルブルー';
+	@override String get alpha => '不透明度';
 }
 
 /// The flat map containing all translations for locale <ja-JP>.
@@ -412,7 +413,6 @@ extension on TranslationsJaJp {
 			'discard' => '破棄',
 			'east' => '東',
 			'time_end' => '終了時刻',
-			'search_method' => '検索または現在地',
 			'hourly_variables' => '時間別気象変数',
 			'uv_index' => 'UV指数',
 			'clear_sky' => '快晴',
@@ -759,6 +759,8 @@ extension on TranslationsJaJp {
 			'drop_pin_hint' => '検索するか地図を長押し',
 			'location_permission_denied' => '位置情報の許可が拒否されました',
 			'location_permission_denied_forever' => '位置情報が永久に拒否されています。設定で許可してください。',
+			'radar_palette_default' => 'ユニバーサルブルー',
+			'alpha' => '不透明度',
 			_ => null,
 		};
 	}

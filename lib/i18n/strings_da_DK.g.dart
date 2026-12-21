@@ -47,7 +47,6 @@ class TranslationsDaDk extends Translations with BaseTranslations<AppLocale, Tra
 	@override String get discard => 'Kassér';
 	@override String get east => 'Øst';
 	@override String get time_end => 'Slut tid';
-	@override String get search_method => 'Brug søgning eller geolokation';
 	@override String get hourly_variables => 'Timevise vejrfaktorer';
 	@override String get uv_index => 'UV-indeks';
 	@override String get clear_sky => 'Skyfri himmel';
@@ -194,7 +193,7 @@ class TranslationsDaDk extends Translations with BaseTranslations<AppLocale, Tra
 	@override String get open_meteo => 'Data fra Open-Meteo (CC-BY 4.0)';
 	@override String get open_street_map_contributors => 'OpenStreetMap-bidragydere';
 	@override String get radar => 'Radar';
-	@override String get radar_nowcast => 'Nowcast';
+	@override String get radar_nowcast => 'Korttidsprognose';
 	@override String get radar_attribution => 'Radar fra LibreWXR (CC-BY 4.0)';
 	@override String get radar_layers => 'Lag';
 	@override String get radar_play => 'Afspil';
@@ -394,6 +393,8 @@ class TranslationsDaDk extends Translations with BaseTranslations<AppLocale, Tra
 	@override String get drop_pin_hint => 'Søg eller tryk længe på kortet';
 	@override String get location_permission_denied => 'Placeringstilladelse nægtet';
 	@override String get location_permission_denied_forever => 'Placeringstilladelse permanent nægtet. Tillad i indstillinger.';
+	@override String get radar_palette_default => 'Universel blå';
+	@override String get alpha => 'A';
 }
 
 /// The flat map containing all translations for locale <da-DK>.
@@ -412,7 +413,6 @@ extension on TranslationsDaDk {
 			'discard' => 'Kassér',
 			'east' => 'Øst',
 			'time_end' => 'Slut tid',
-			'search_method' => 'Brug søgning eller geolokation',
 			'hourly_variables' => 'Timevise vejrfaktorer',
 			'uv_index' => 'UV-indeks',
 			'clear_sky' => 'Skyfri himmel',
@@ -559,7 +559,7 @@ extension on TranslationsDaDk {
 			'open_meteo' => 'Data fra Open-Meteo (CC-BY 4.0)',
 			'open_street_map_contributors' => 'OpenStreetMap-bidragydere',
 			'radar' => 'Radar',
-			'radar_nowcast' => 'Nowcast',
+			'radar_nowcast' => 'Korttidsprognose',
 			'radar_attribution' => 'Radar fra LibreWXR (CC-BY 4.0)',
 			'radar_layers' => 'Lag',
 			'radar_play' => 'Afspil',
@@ -759,6 +759,8 @@ extension on TranslationsDaDk {
 			'drop_pin_hint' => 'Søg eller tryk længe på kortet',
 			'location_permission_denied' => 'Placeringstilladelse nægtet',
 			'location_permission_denied_forever' => 'Placeringstilladelse permanent nægtet. Tillad i indstillinger.',
+			'radar_palette_default' => 'Universel blå',
+			'alpha' => 'A',
 			_ => null,
 		};
 	}

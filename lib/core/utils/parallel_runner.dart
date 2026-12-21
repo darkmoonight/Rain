@@ -1,3 +1,5 @@
+import 'package:rain/core/utils/debug_log.dart';
+
 /// Runs async work over a list with a bounded concurrency limit.
 class ParallelRunner {
   const ParallelRunner._();
@@ -16,7 +18,14 @@ class ParallelRunner {
           ? items.length
           : start + concurrency;
       final batch = items.sublist(start, end);
-      final batchResults = await Future.wait(batch.map(run));
+      final batchResults = await Future.wait(
+        batch.map(
+          (item) => run(item).catchError((Object error, StackTrace stackTrace) {
+            debugLogError('ParallelRunner', error, stackTrace);
+            return false;
+          }),
+        ),
+      );
       for (var i = 0; i < batchResults.length; i++) {
         results[start + i] = batchResults[i];
       }

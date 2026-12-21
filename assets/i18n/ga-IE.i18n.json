@@ -7,7 +7,6 @@
   "discard": "Caith",
   "east": "Thoir",
   "timeEnd": "Críoch Am",
-  "searchMethod": "Úsáid ceangal nó geolocáid",
   "hourlyVariables": "Athrógacha aimsire uaireanta",
   "uvIndex": "Indéacs UV",
   "clear_sky": "Spéir Ghlán",
@@ -154,7 +153,7 @@
   "openMeteo": "Sonraí ó Open-Meteo (CC-BY 4.0)",
   "openStreetMapContributors": "Rannpháirtithe OpenStreetMap",
   "radar": "Radar",
-  "radarNowcast": "Nowcast",
+  "radarNowcast": "Réamhaisnéis láithreach",
   "radarAttribution": "Radar le LibreWXR (CC-BY 4.0)",
   "radarLayers": "Sraitheanna",
   "radarPlay": "Seinn",
@@ -353,5 +352,7 @@
   "editDetails": "Cuir sonraí in eagar",
   "dropPinHint": "Cuardaigh nó brúigh an léarscáil go fada",
   "location_permission_denied": "Cead suímh diúltaithe",
-  "location_permission_denied_forever": "Cead suímh diúltaithe go buan. Cumasaigh sna socruithe."
+  "location_permission_denied_forever": "Cead suímh diúltaithe go buan. Cumasaigh sna socruithe.",
+  "radarPaletteDefault": "Gorm uilíoch",
+  "alpha": "A"
 }

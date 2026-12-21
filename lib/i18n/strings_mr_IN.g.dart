@@ -47,7 +47,6 @@ class TranslationsMrIn extends Translations with BaseTranslations<AppLocale, Tra
 	@override String get discard => 'रद्द करा';
 	@override String get east => 'पूर्व';
 	@override String get time_end => 'शेवटची वेळ';
-	@override String get search_method => 'शोध किंवा भौगोलिक स्थान वापरा';
 	@override String get hourly_variables => 'तासाभराचे हवामान चल';
 	@override String get uv_index => 'यूव्ही निर्देशांक';
 	@override String get clear_sky => 'स्वच्छ आकाश';
@@ -394,6 +393,8 @@ class TranslationsMrIn extends Translations with BaseTranslations<AppLocale, Tra
 	@override String get drop_pin_hint => 'शोधा किंवा नकाशावर दीर्घकाळ दाबा';
 	@override String get location_permission_denied => 'स्थान परवानगी नाकारली';
 	@override String get location_permission_denied_forever => 'स्थान परवानगी कायमची नाकारली. सेटिंग्जमध्ये परवानगी द्या.';
+	@override String get radar_palette_default => 'सार्वत्रिक निळा';
+	@override String get alpha => 'अ';
 }
 
 /// The flat map containing all translations for locale <mr-IN>.
@@ -412,7 +413,6 @@ extension on TranslationsMrIn {
 			'discard' => 'रद्द करा',
 			'east' => 'पूर्व',
 			'time_end' => 'शेवटची वेळ',
-			'search_method' => 'शोध किंवा भौगोलिक स्थान वापरा',
 			'hourly_variables' => 'तासाभराचे हवामान चल',
 			'uv_index' => 'यूव्ही निर्देशांक',
 			'clear_sky' => 'स्वच्छ आकाश',
@@ -759,6 +759,8 @@ extension on TranslationsMrIn {
 			'drop_pin_hint' => 'शोधा किंवा नकाशावर दीर्घकाळ दाबा',
 			'location_permission_denied' => 'स्थान परवानगी नाकारली',
 			'location_permission_denied_forever' => 'स्थान परवानगी कायमची नाकारली. सेटिंग्जमध्ये परवानगी द्या.',
+			'radar_palette_default' => 'सार्वत्रिक निळा',
+			'alpha' => 'अ',
 			_ => null,
 		};
 	}

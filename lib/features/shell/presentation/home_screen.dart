@@ -4,8 +4,11 @@ import 'dart:io';
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:iconsax_plus/iconsax_plus.dart';
+import 'package:rain/core/constants/app_constants.dart';
 import 'package:rain/core/di/providers.dart';
-import 'package:rain/core/utils/debug_log.dart';
+import 'package:rain/features/weather/application/main_weather_notifier.dart';
+import 'package:rain/features/cities/application/cities_notifier.dart';
+import 'package:rain/core/utils/fire_and_forget.dart';
 import 'package:rain/core/utils/responsive_utils.dart';
 import 'package:rain/i18n/tr.dart';
 import 'package:rain/core/navigation/app_router.dart';
@@ -40,19 +43,9 @@ class _HomeScreenState extends ConsumerState<HomeScreen>
   void initState() {
     super.initState();
     WidgetsBinding.instance.addObserver(this);
-    unawaited(
-      _initData().catchError(
-        (Object e, StackTrace st) =>
-            debugLogError('HomeScreen._initData', e, st),
-      ),
-    );
+    fireAndForget(_initData(), 'HomeScreen._initData');
     _setupTabController(pageCount: ref.read(settingsProvider).hideMap ? 3 : 4);
-    unawaited(
-      _checkGeoPlace().catchError(
-        (Object e, StackTrace st) =>
-            debugLogError('HomeScreen._checkGeoPlace', e, st),
-      ),
-    );
+    fireAndForget(_checkGeoPlace(), 'HomeScreen._checkGeoPlace');
     _startPersistentNotificationTimer();
   }
 
@@ -71,24 +64,33 @@ class _HomeScreenState extends ConsumerState<HomeScreen>
   void _startPersistentNotificationTimer() {
     if (!Platform.isAndroid) return;
     _persistentNotificationTimer?.cancel();
-    _persistentNotificationTimer = Timer.periodic(const Duration(minutes: 1), (
-      _,
-    ) {
-      if (!mounted) return;
-      if (!ref.read(settingsProvider).persistentNotification) return;
-      unawaited(
-        ref
-            .read(mainWeatherNotifierProvider.notifier)
-            .refreshPersistentNotification(),
-      );
-    });
+    _persistentNotificationTimer = Timer.periodic(
+      AppConstants.persistentNotificationInterval,
+      (_) {
+        if (!mounted) return;
+        if (!ref.read(settingsProvider).persistentNotification) return;
+        fireAndForget(
+          ref
+              .read(mainWeatherNotifierProvider.notifier)
+              .refreshPersistentNotification(),
+          'HomeScreen.persistentNotification',
+        );
+      },
+    );
   }
 
   @override
   void didChangeAppLifecycleState(AppLifecycleState state) {
     if (state == AppLifecycleState.resumed) {
-      unawaited(ref.read(citiesNotifierProvider.notifier).refreshIfStale());
-      unawaited(ref.read(mainWeatherNotifierProvider.notifier).onAppResumed());
+      if (!mounted) return;
+      fireAndForget(
+        ref.read(citiesNotifierProvider.notifier).refreshIfStale(),
+        'HomeScreen.refreshCities',
+      );
+      fireAndForget(
+        ref.read(mainWeatherNotifierProvider.notifier).onAppResumed(),
+        'HomeScreen.resume',
+      );
     }
   }
 

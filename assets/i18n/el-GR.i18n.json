@@ -7,7 +7,6 @@
   "discard": "Απόρριψη",
   "east": "Ανατολικά",
   "timeEnd": "Ώρα λήξης",
-  "searchMethod": "Χρήση αναζήτησης ή γεωγραφικής τοποθεσίας",
   "hourlyVariables": "Ωριαίες μεταβλητές καιρού",
   "uvIndex": "Δείκτης UV",
   "clear_sky": "Αίθριος ουρανός",
@@ -353,5 +352,7 @@
   "editDetails": "Επεξεργασία λεπτομερειών",
   "dropPinHint": "Αναζήτηση ή παρατεταμένο πάτημα στον χάρτη",
   "location_permission_denied": "Άρνηση άδειας τοποθεσίας",
-  "location_permission_denied_forever": "Μόνιμη άρνηση άδειας τοποθεσίας. Ενεργοποιήστε από τις ρυθμίσεις."
+  "location_permission_denied_forever": "Μόνιμη άρνηση άδειας τοποθεσίας. Ενεργοποιήστε από τις ρυθμίσεις.",
+  "radarPaletteDefault": "Καθολικό μπλε",
+  "alpha": "Α"
 }

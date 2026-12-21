@@ -1,3 +1,6 @@
+import 'dart:async';
+
+import '../../helpers/fake_home_widget.dart';
 import '../../helpers/fake_path_provider.dart';
 
 import '../../helpers/fixtures.dart';
@@ -6,6 +9,8 @@ import '../../helpers/isar_test_helper.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:rain/core/constants/app_constants.dart';
+import 'package:rain/core/di/provider_refs.dart';
+import 'package:rain/core/services/background_refresh_log.dart';
 import 'package:rain/core/services/widget_background_service.dart';
 import 'package:rain/data/datasources/weather_local_datasource.dart';
 
@@ -26,6 +31,7 @@ void main() {
   setUpAll(() {
     installFakePathProvider();
     installFakeFlutterTimezone();
+    installFakeHomeWidget();
   });
 
   late TestIsarContext ctx;
@@ -78,9 +84,9 @@ void main() {
       await closeSharedTestIsar();
 
       var callbackInvoked = false;
-      final result = await runWidgetBackgroundRefresh((isar) async {
+      final result = await runWidgetBackgroundRefresh((container) async {
         callbackInvoked = true;
-        expect(isar.isOpen, isTrue);
+        expect(container.read(isarProvider).isOpen, isTrue);
         return true;
       });
 
@@ -90,9 +96,9 @@ void main() {
 
     test('reuses an already open Isar instance without closing it', () async {
       var callbackInvoked = false;
-      final result = await runWidgetBackgroundRefresh((isar) async {
+      final result = await runWidgetBackgroundRefresh((container) async {
         callbackInvoked = true;
-        expect(identical(isar, ctx.isar), isTrue);
+        expect(identical(container.read(isarProvider), ctx.isar), isTrue);
         return true;
       });
 
@@ -105,7 +111,7 @@ void main() {
       await closeSharedTestIsar();
 
       var callbackInvoked = false;
-      final result = await runWidgetBackgroundRefresh((isar) async {
+      final result = await runWidgetBackgroundRefresh((container) async {
         callbackInvoked = true;
         return true;
       }, refreshStaleWeather: (_) async => throw StateError('offline'));
@@ -113,5 +119,48 @@ void main() {
       expect(callbackInvoked, isTrue);
       expect(result, isTrue);
     });
+
+    test('cache-only launch refresh skips the stale weather fetch', () async {
+      await closeSharedTestIsar();
+
+      var fetchInvoked = false;
+      var callbackInvoked = false;
+      final result = await runWidgetBackgroundRefresh(
+        (container) async {
+          callbackInvoked = true;
+          return true;
+        },
+        fetchIfStale: false,
+        refreshStaleWeather: (_) async {
+          fetchInvoked = true;
+        },
+      );
+
+      expect(fetchInvoked, isFalse);
+      expect(callbackInvoked, isTrue);
+      expect(result, isTrue);
+    });
+
+    test(
+      'records weather timeout even when widgets refresh from cache',
+      () async {
+        await closeSharedTestIsar();
+
+        var callbackInvoked = false;
+        final result = await runWidgetBackgroundRefresh(
+          (container) async {
+            callbackInvoked = true;
+            return true;
+          },
+          refreshStaleWeather: (_) async {
+            throw TimeoutException('Request deadline exceeded');
+          },
+        );
+
+        expect(callbackInvoked, isTrue);
+        expect(result, isTrue);
+        expect(await readLastBackgroundRefreshError(), 'timeout');
+      },
+    );
   });
 }

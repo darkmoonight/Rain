@@ -5,7 +5,7 @@ import 'package:iconsax_plus/iconsax_plus.dart';
 import 'package:rain/core/constants/app_constants.dart';
 import 'package:rain/core/theme/theme_text.dart';
 import 'package:rain/core/utils/navigation_helper.dart';
-import 'package:rain/features/settings/presentation/widgets/settings_list_dialog_shell.dart';
+import 'package:rain/core/widgets/settings_list_dialog_shell.dart';
 import 'package:rain/i18n/tr.dart';
 
 /// Opens a searchable or plain single-choice settings dialog.
@@ -94,7 +94,7 @@ class _SelectionDialogState<T> extends State<SelectionDialog<T>> {
   @override
   Widget build(BuildContext context) {
     final colorScheme = Theme.of(context).colorScheme;
-    final maxListHeight = MediaQuery.of(context).size.height * 0.45;
+    final maxListHeight = MediaQuery.sizeOf(context).height * 0.45;
 
     return SettingsListDialogShell(
       header: SettingsListDialogHeader(title: widget.title, icon: widget.icon),

@@ -62,9 +62,36 @@ abstract class WeatherForecast with _$WeatherForecast {
       timeDaily != null &&
       timeDaily!.isNotEmpty;
 
+  /// Hourly series used by tiles share one length.
+  bool get hasConsistentHourly {
+    final times = time;
+    final codes = weathercode;
+    final temps = temperature2M;
+    if (times == null || codes == null || temps == null) return false;
+    if (times.isEmpty) return false;
+    return codes.length == times.length && temps.length == times.length;
+  }
+
+  /// Daily series used by tiles share one length.
+  bool get hasConsistentDaily {
+    final days = timeDaily;
+    final rises = sunrise;
+    final sets = sunset;
+    if (days == null || rises == null || sets == null) return false;
+    if (days.isEmpty) return false;
+    if (rises.length != days.length || sets.length != days.length) return false;
+    final maxes = temperature2MMax;
+    final mins = temperature2MMin;
+    if (maxes != null && maxes.length != days.length) return false;
+    if (mins != null && mins.length != days.length) return false;
+    return true;
+  }
+
   /// Enough fields to render the main weather detail view.
   bool get hasDisplayableForecast =>
       hasSeriesData &&
+      hasConsistentHourly &&
+      hasConsistentDaily &&
       sunrise != null &&
       sunset != null &&
       temperature2M != null &&

@@ -1,5 +1,8 @@
+import 'dart:async';
+
 import 'package:dio/dio.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:rain/core/network/rain_dio.dart';
 import 'package:rain/data/datasources/air_quality_remote_datasource.dart';
 
 void main() {
@@ -55,6 +58,127 @@ void main() {
 
       expect(result, isNull);
     });
+
+    test('fetchAirQuality defaults to the shared 15s HTTP timeout', () {
+      final datasource = AirQualityRemoteDatasource(dio: Dio());
+      expect(datasource.timeout, rainHttpTimeout);
+    });
+
+    test(
+      'fetchAirQuality succeeds when the response arrives within the timeout',
+      () async {
+        final dio = Dio()
+          ..interceptors.add(
+            InterceptorsWrapper(
+              onRequest: (options, handler) async {
+                await Future<void>.delayed(const Duration(milliseconds: 50));
+                handler.resolve(
+                  Response(
+                    requestOptions: options,
+                    data: {
+                      'hourly': {
+                        'time': ['2026-06-05T00:00'],
+                        'european_aqi': [28],
+                        'us_aqi': [45],
+                        'pm2_5': [8.4],
+                        'pm10': [12.0],
+                        'ozone': [60.0],
+                        'carbon_monoxide': [200.0],
+                        'nitrogen_dioxide': [10.0],
+                        'sulphur_dioxide': [2.0],
+                      },
+                    },
+                    statusCode: 200,
+                  ),
+                );
+              },
+            ),
+          );
+
+        final datasource = AirQualityRemoteDatasource(
+          dio: dio,
+          timeout: rainHttpTimeout,
+        );
+        final result = await datasource.fetchAirQuality(55.75, 37.62);
+
+        expect(result, isNotNull);
+        expect(result!.hourly.europeanAqi, [28]);
+      },
+    );
+
+    test('fetchAirQuality returns null when the deadline expires', () async {
+      final hang = Completer<void>();
+      addTearDown(() {
+        if (!hang.isCompleted) hang.complete();
+      });
+      final dio = Dio()
+        ..interceptors.add(
+          InterceptorsWrapper(
+            onRequest: (options, handler) async {
+              await hang.future;
+              handler.resolve(
+                Response(
+                  requestOptions: options,
+                  data: {'hourly': <String, dynamic>{}},
+                  statusCode: 200,
+                ),
+              );
+            },
+          ),
+        );
+
+      final datasource = AirQualityRemoteDatasource(
+        dio: dio,
+        timeout: const Duration(milliseconds: 50),
+      );
+      final result = await datasource.fetchAirQuality(55.75, 37.62);
+
+      expect(result, isNull);
+    });
+
+    test(
+      'concurrent fetchAirQuality calls share one in-flight request',
+      () async {
+        var calls = 0;
+        final dio = Dio()
+          ..interceptors.add(
+            InterceptorsWrapper(
+              onRequest: (options, handler) {
+                calls++;
+                handler.resolve(
+                  Response(
+                    requestOptions: options,
+                    data: {
+                      'hourly': {
+                        'time': ['2026-06-05T00:00'],
+                        'european_aqi': [28],
+                        'us_aqi': [45],
+                        'pm2_5': [8.4],
+                        'pm10': [12.0],
+                        'ozone': [60.0],
+                        'carbon_monoxide': [200.0],
+                        'nitrogen_dioxide': [10.0],
+                        'sulphur_dioxide': [2.0],
+                      },
+                    },
+                    statusCode: 200,
+                  ),
+                );
+              },
+            ),
+          );
+
+        final datasource = AirQualityRemoteDatasource(dio: dio);
+        final results = await Future.wait([
+          datasource.fetchAirQuality(55.75, 37.62),
+          datasource.fetchAirQuality(55.75, 37.62),
+        ]);
+
+        expect(results, hasLength(2));
+        expect(results.first, isNotNull);
+        expect(calls, 1);
+      },
+    );
 
     test('fetchAirQuality returns null on malformed payload', () async {
       final dio = Dio()

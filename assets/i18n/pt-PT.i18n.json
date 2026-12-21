@@ -7,7 +7,6 @@
   "discard": "Descartar",
   "east": "Este",
   "timeEnd": "Hora de fim",
-  "searchMethod": "Utilize a pesquisa ou a geolocalização",
   "hourlyVariables": "Variáveis meteorológicas horárias",
   "uvIndex": "Índice UV",
   "clear_sky": "Céu limpo",
@@ -154,7 +153,7 @@
   "openMeteo": "Dados fornecidos por Open-Meteo (CC-BY 4.0)",
   "openStreetMapContributors": "Contribuidores do OpenStreetMap",
   "radar": "Radar",
-  "radarNowcast": "Nowcast",
+  "radarNowcast": "Previsão imediata",
   "radarAttribution": "Radar por LibreWXR (CC-BY 4.0)",
   "radarLayers": "Camadas",
   "radarPlay": "Reproduzir",
@@ -353,5 +352,7 @@
   "editDetails": "Editar detalhes",
   "dropPinHint": "Pesquise ou prima longamente o mapa",
   "location_permission_denied": "Permissão de localização negada",
-  "location_permission_denied_forever": "Permissão de localização negada permanentemente. Ative nas definições."
+  "location_permission_denied_forever": "Permissão de localização negada permanentemente. Ative nas definições.",
+  "radarPaletteDefault": "Azul universal",
+  "alpha": "A"
 }

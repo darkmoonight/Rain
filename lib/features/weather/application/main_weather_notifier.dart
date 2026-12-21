@@ -6,12 +6,12 @@ import 'package:rain/core/constants/app_constants.dart';
 import 'package:rain/core/di/provider_refs.dart';
 import 'package:rain/core/settings/clock_skew_persistence.dart';
 import 'package:rain/core/navigation/app_router.dart';
-import 'package:rain/core/services/connectivity_service.dart';
 import 'package:rain/core/services/location_permission_failure.dart';
 import 'package:rain/core/services/network_cache_handler.dart';
 import 'package:rain/core/settings/app_settings_notifier.dart';
 import 'package:rain/core/utils/async_queue.dart';
 import 'package:rain/core/utils/debug_log.dart';
+import 'package:rain/core/utils/fire_and_forget.dart';
 import 'package:rain/core/utils/location_label.dart';
 import 'package:rain/core/utils/geo_coordinates.dart';
 import 'package:rain/core/weather/aqi_series.dart';
@@ -131,7 +131,7 @@ abstract class _MainWeatherNotifierCore extends Notifier<MainWeatherState> {
   @override
   MainWeatherState build() {
     ref.onDispose(_queue.cancel);
-    unawaited(
+    fireAndForget(
       Future.microtask(() async {
         try {
           await _init();
@@ -139,6 +139,7 @@ abstract class _MainWeatherNotifierCore extends Notifier<MainWeatherState> {
           debugLogError('MainWeatherNotifier._init', e, st);
         }
       }),
+      'MainWeatherNotifier.init',
     );
     return MainWeatherState();
   }
@@ -159,7 +160,7 @@ abstract class _MainWeatherNotifierCore extends Notifier<MainWeatherState> {
   /// Cancels notifications when online and the main weather cache is empty, then resolves location.
   Future<void> _init() async {
     if (!ref.mounted || _queue.isCancelled) return;
-    if (await ConnectivityService.hasInternet() &&
+    if (await ref.read(connectivityServiceProvider).hasInternet() &&
         await ref.read(weatherRepositoryProvider).isMainWeatherEmpty() &&
         !ref.read(settingsProvider).notifications) {
       if (!ref.mounted || _queue.isCancelled) return;
@@ -206,7 +207,10 @@ abstract class _MainWeatherNotifierCore extends Notifier<MainWeatherState> {
       return;
     }
     _setState(state.copyWith(hourOfDay: indices.hour, dayOfNow: indices.day));
-    unawaited(refreshPersistentNotification());
+    fireAndForget(
+      refreshPersistentNotification(),
+      'MainWeatherNotifier.persistent',
+    );
   }
 
   /// Resume refresh: open Isar only; skip full widget-background path.

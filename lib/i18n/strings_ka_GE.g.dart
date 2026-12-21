@@ -47,7 +47,6 @@ class TranslationsKaGe extends Translations with BaseTranslations<AppLocale, Tra
 	@override String get discard => 'გაუქმება';
 	@override String get east => 'აღმოსავლეთი';
 	@override String get time_end => 'დასრულების დრო';
-	@override String get search_method => 'გამოიყენეთ ძებნა ან გეოლოკაცია';
 	@override String get hourly_variables => 'საათობრივი ამინდის ცვლადები';
 	@override String get uv_index => 'UV-ინდექსი';
 	@override String get clear_sky => 'წმინდა ცა';
@@ -394,6 +393,8 @@ class TranslationsKaGe extends Translations with BaseTranslations<AppLocale, Tra
 	@override String get drop_pin_hint => 'მოძებნეთ ან ხანგრძლივად დააჭირეთ რუკას';
 	@override String get location_permission_denied => 'მდებარეობის ნებართვა უარყოფილია';
 	@override String get location_permission_denied_forever => 'მდებარეობის ნებართვა სამუდამოდ უარყოფილია. ჩართეთ პარამეტრებში.';
+	@override String get radar_palette_default => 'უნივერსალური ლურჯი';
+	@override String get alpha => 'ა';
 }
 
 /// The flat map containing all translations for locale <ka-GE>.
@@ -412,7 +413,6 @@ extension on TranslationsKaGe {
 			'discard' => 'გაუქმება',
 			'east' => 'აღმოსავლეთი',
 			'time_end' => 'დასრულების დრო',
-			'search_method' => 'გამოიყენეთ ძებნა ან გეოლოკაცია',
 			'hourly_variables' => 'საათობრივი ამინდის ცვლადები',
 			'uv_index' => 'UV-ინდექსი',
 			'clear_sky' => 'წმინდა ცა',
@@ -759,6 +759,8 @@ extension on TranslationsKaGe {
 			'drop_pin_hint' => 'მოძებნეთ ან ხანგრძლივად დააჭირეთ რუკას',
 			'location_permission_denied' => 'მდებარეობის ნებართვა უარყოფილია',
 			'location_permission_denied_forever' => 'მდებარეობის ნებართვა სამუდამოდ უარყოფილია. ჩართეთ პარამეტრებში.',
+			'radar_palette_default' => 'უნივერსალური ლურჯი',
+			'alpha' => 'ა',
 			_ => null,
 		};
 	}

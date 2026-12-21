@@ -1,4 +1,6 @@
-import 'package:isar_community/isar.dart';
+import 'package:rain/data/mappers/forecast_mapper.dart' as forecast;
+import 'package:rain/data/mappers/place_mapper.dart' as place;
+import 'package:rain/data/mappers/settings_mapper.dart' as settings;
 import 'package:rain/data/models/db.dart';
 import 'package:rain/domain/entities/entities.dart';
 
@@ -6,358 +8,37 @@ import 'package:rain/domain/entities/entities.dart';
 class DomainMapper {
   DomainMapper._();
 
-  static AppSettings settingsToDomain(Settings s) => AppSettings(
-    onboard: s.onboard,
-    theme: s.theme,
-    location: s.location,
-    notifications: s.notifications,
-    notificationSound: s.notificationSound,
-    notificationWeekdaysMask: s.notificationWeekdaysMask,
-    persistentNotification: s.persistentNotification,
-    materialColor: s.materialColor,
-    colorPalette: s.colorPalette,
-    amoledTheme: s.amoledTheme,
-    roundDegree: s.roundDegree,
-    largeElement: s.largeElement,
-    hideMap: s.hideMap,
-    hideWeatherCharts: s.hideWeatherCharts,
-    radarEnabled: s.radarEnabled,
-    radarColorSchemeId: s.radarColorSchemeId,
-    radarSmooth: s.radarSmooth,
-    radarSnow: s.radarSnow,
-    radarArrows: s.radarArrows,
-    radarCells: s.radarCells,
-    radarLightning: s.radarLightning,
-    radarAlerts: s.radarAlerts,
-    radarSatellite: s.radarSatellite,
-    radarCoverage: s.radarCoverage,
-    radarAutoplay: s.radarAutoplay,
-    widgetPlaceId: s.widgetPlaceId,
-    widgetBackgroundColor: s.widgetBackgroundColor,
-    widgetTextColor: s.widgetTextColor,
-    widgetBackgroundColorLight: s.widgetBackgroundColorLight,
-    widgetBackgroundColorDark: s.widgetBackgroundColorDark,
-    widgetTextColorLight: s.widgetTextColorLight,
-    widgetTextColorDark: s.widgetTextColorDark,
-    measurements: s.measurements,
-    degrees: s.degrees,
-    wind: s.wind,
-    pressure: s.pressure,
-    timeformat: s.timeformat,
-    appFont: s.appFont,
-    weatherIconTheme: s.weatherIconTheme,
-    aqiStandard: s.aqiStandard,
-    language: s.language,
-    timeRange: s.timeRange,
-    timeStart: s.timeStart,
-    timeEnd: s.timeEnd,
-    weatherCacheVersion: s.weatherCacheVersion,
-    notificationChannelVersion: s.notificationChannelVersion,
-    clockSkewSeconds: s.clockSkewSeconds,
-  );
+  static AppSettings settingsToDomain(Settings s) =>
+      settings.settingsToDomain(s);
 
-  static void applySettingsToIsar(AppSettings e, Settings s) {
-    s.onboard = e.onboard;
-    s.theme = e.theme;
-    s.location = e.location;
-    s.notifications = e.notifications;
-    s.notificationSound = e.notificationSound;
-    s.notificationWeekdaysMask = e.notificationWeekdaysMask;
-    s.persistentNotification = e.persistentNotification;
-    s.materialColor = e.materialColor;
-    s.colorPalette = e.colorPalette;
-    s.amoledTheme = e.amoledTheme;
-    s.roundDegree = e.roundDegree;
-    s.largeElement = e.largeElement;
-    s.hideMap = e.hideMap;
-    s.hideWeatherCharts = e.hideWeatherCharts;
-    s.radarEnabled = e.radarEnabled;
-    s.radarColorSchemeId = e.radarColorSchemeId;
-    s.radarSmooth = e.radarSmooth;
-    s.radarSnow = e.radarSnow;
-    s.radarArrows = e.radarArrows;
-    s.radarCells = e.radarCells;
-    s.radarLightning = e.radarLightning;
-    s.radarAlerts = e.radarAlerts;
-    s.radarSatellite = e.radarSatellite;
-    s.radarCoverage = e.radarCoverage;
-    s.radarAutoplay = e.radarAutoplay;
-    s.widgetPlaceId = e.widgetPlaceId;
-    s.widgetBackgroundColor = e.widgetBackgroundColor;
-    s.widgetTextColor = e.widgetTextColor;
-    s.widgetBackgroundColorLight = e.widgetBackgroundColorLight;
-    s.widgetBackgroundColorDark = e.widgetBackgroundColorDark;
-    s.widgetTextColorLight = e.widgetTextColorLight;
-    s.widgetTextColorDark = e.widgetTextColorDark;
-    s.measurements = e.measurements;
-    s.degrees = e.degrees;
-    s.wind = e.wind;
-    s.pressure = e.pressure;
-    s.timeformat = e.timeformat;
-    s.appFont = e.appFont;
-    s.weatherIconTheme = e.weatherIconTheme;
-    s.aqiStandard = e.aqiStandard;
-    s.language = e.language;
-    s.timeRange = e.timeRange;
-    s.timeStart = e.timeStart;
-    s.timeEnd = e.timeEnd;
-    s.weatherCacheVersion = e.weatherCacheVersion;
-    s.notificationChannelVersion = e.notificationChannelVersion;
-    s.clockSkewSeconds = e.clockSkewSeconds;
-  }
+  static void applySettingsToIsar(AppSettings e, Settings s) =>
+      settings.applySettingsToIsar(e, s);
 
-  static Settings settingsToIsar(AppSettings e, {Settings? existing}) {
-    final s = existing ?? Settings();
-    applySettingsToIsar(e, s);
-    return s;
-  }
+  static Settings settingsToIsar(AppSettings e, {Settings? existing}) =>
+      settings.settingsToIsar(e, existing: existing);
 
   static WeatherForecast forecastToDomain(MainWeatherCache c) =>
-      WeatherForecast(
-        time: c.time,
-        weathercode: c.weathercode,
-        temperature2M: c.temperature2M,
-        apparentTemperature: c.apparentTemperature,
-        relativehumidity2M: c.relativehumidity2M,
-        precipitation: c.precipitation,
-        rain: c.rain,
-        surfacePressure: c.surfacePressure,
-        visibility: c.visibility,
-        evapotranspiration: c.evapotranspiration,
-        windspeed10M: c.windspeed10M,
-        winddirection10M: c.winddirection10M,
-        windgusts10M: c.windgusts10M,
-        cloudcover: c.cloudcover,
-        uvIndex: c.uvIndex,
-        dewpoint2M: c.dewpoint2M,
-        precipitationProbability: c.precipitationProbability,
-        shortwaveRadiation: c.shortwaveRadiation,
-        europeanAqi: c.europeanAqi,
-        usAqi: c.usAqi,
-        pm25: c.pm25,
-        pm10: c.pm10,
-        ozone: c.ozone,
-        co: c.co,
-        no2: c.no2,
-        so2: c.so2,
-        timeDaily: c.timeDaily,
-        weathercodeDaily: c.weathercodeDaily,
-        temperature2MMax: c.temperature2MMax,
-        temperature2MMin: c.temperature2MMin,
-        apparentTemperatureMax: c.apparentTemperatureMax,
-        apparentTemperatureMin: c.apparentTemperatureMin,
-        sunrise: c.sunrise,
-        sunset: c.sunset,
-        precipitationSum: c.precipitationSum,
-        precipitationProbabilityMax: c.precipitationProbabilityMax,
-        windspeed10MMax: c.windspeed10MMax,
-        windgusts10MMax: c.windgusts10MMax,
-        uvIndexMax: c.uvIndexMax,
-        rainSum: c.rainSum,
-        winddirection10MDominant: c.winddirection10MDominant,
-        timezone: c.timezone,
-        utcOffsetSeconds: c.utcOffsetSeconds,
-        clockSkewSeconds: c.clockSkewSeconds,
-        timestamp: c.timestamp,
-      );
+      forecast.forecastToDomain(c);
 
   static MainWeatherCache forecastToIsar(
     WeatherForecast e, {
     MainWeatherCache? existing,
-  }) {
-    final c = existing ?? MainWeatherCache();
-    c.time = e.time;
-    c.weathercode = e.weathercode;
-    c.temperature2M = e.temperature2M;
-    c.apparentTemperature = e.apparentTemperature;
-    c.relativehumidity2M = e.relativehumidity2M;
-    c.precipitation = e.precipitation;
-    c.rain = e.rain;
-    c.surfacePressure = e.surfacePressure;
-    c.visibility = e.visibility;
-    c.evapotranspiration = e.evapotranspiration;
-    c.windspeed10M = e.windspeed10M;
-    c.winddirection10M = e.winddirection10M;
-    c.windgusts10M = e.windgusts10M;
-    c.cloudcover = e.cloudcover;
-    c.uvIndex = e.uvIndex;
-    c.dewpoint2M = e.dewpoint2M;
-    c.precipitationProbability = e.precipitationProbability;
-    c.shortwaveRadiation = e.shortwaveRadiation;
-    c.europeanAqi = e.europeanAqi;
-    c.usAqi = e.usAqi;
-    c.pm25 = e.pm25;
-    c.pm10 = e.pm10;
-    c.ozone = e.ozone;
-    c.co = e.co;
-    c.no2 = e.no2;
-    c.so2 = e.so2;
-    c.timeDaily = e.timeDaily;
-    c.weathercodeDaily = e.weathercodeDaily;
-    c.temperature2MMax = e.temperature2MMax;
-    c.temperature2MMin = e.temperature2MMin;
-    c.apparentTemperatureMax = e.apparentTemperatureMax;
-    c.apparentTemperatureMin = e.apparentTemperatureMin;
-    c.sunrise = e.sunrise;
-    c.sunset = e.sunset;
-    c.precipitationSum = e.precipitationSum;
-    c.precipitationProbabilityMax = e.precipitationProbabilityMax;
-    c.windspeed10MMax = e.windspeed10MMax;
-    c.windgusts10MMax = e.windgusts10MMax;
-    c.uvIndexMax = e.uvIndexMax;
-    c.rainSum = e.rainSum;
-    c.winddirection10MDominant = e.winddirection10MDominant;
-    c.timezone = e.timezone;
-    c.utcOffsetSeconds = e.utcOffsetSeconds;
-    c.clockSkewSeconds = e.clockSkewSeconds;
-    c.timestamp = e.timestamp;
-    return c;
-  }
+  }) => forecast.forecastToIsar(e, existing: existing);
 
-  static GeoPlace placeToDomain(LocationCache c) =>
-      GeoPlace(lat: c.lat, lon: c.lon, city: c.city, district: c.district);
+  static GeoPlace placeToDomain(LocationCache c) => place.placeToDomain(c);
 
-  static LocationCache placeToIsar(GeoPlace e, {LocationCache? existing}) {
-    final c = existing ?? LocationCache();
-    c.lat = e.lat;
-    c.lon = e.lon;
-    c.city = e.city;
-    c.district = e.district;
-    return c;
-  }
+  static LocationCache placeToIsar(GeoPlace e, {LocationCache? existing}) =>
+      place.placeToIsar(e, existing: existing);
 
-  static void applyPlaceToIsar(GeoPlace e, LocationCache c) {
-    c.lat = e.lat;
-    c.lon = e.lon;
-    c.city = e.city;
-    c.district = e.district;
-  }
+  static void applyPlaceToIsar(GeoPlace e, LocationCache c) =>
+      place.applyPlaceToIsar(e, c);
 
-  static SavedPlace cardToDomain(WeatherCard c) => SavedPlace(
-    time: c.time,
-    weathercode: c.weathercode,
-    temperature2M: c.temperature2M,
-    apparentTemperature: c.apparentTemperature,
-    relativehumidity2M: c.relativehumidity2M,
-    precipitation: c.precipitation,
-    rain: c.rain,
-    surfacePressure: c.surfacePressure,
-    visibility: c.visibility,
-    evapotranspiration: c.evapotranspiration,
-    windspeed10M: c.windspeed10M,
-    winddirection10M: c.winddirection10M,
-    windgusts10M: c.windgusts10M,
-    cloudcover: c.cloudcover,
-    uvIndex: c.uvIndex,
-    dewpoint2M: c.dewpoint2M,
-    precipitationProbability: c.precipitationProbability,
-    shortwaveRadiation: c.shortwaveRadiation,
-    europeanAqi: c.europeanAqi,
-    usAqi: c.usAqi,
-    pm25: c.pm25,
-    pm10: c.pm10,
-    ozone: c.ozone,
-    co: c.co,
-    no2: c.no2,
-    so2: c.so2,
-    timeDaily: c.timeDaily,
-    weathercodeDaily: c.weathercodeDaily,
-    temperature2MMax: c.temperature2MMax,
-    temperature2MMin: c.temperature2MMin,
-    apparentTemperatureMax: c.apparentTemperatureMax,
-    apparentTemperatureMin: c.apparentTemperatureMin,
-    sunrise: c.sunrise,
-    sunset: c.sunset,
-    precipitationSum: c.precipitationSum,
-    precipitationProbabilityMax: c.precipitationProbabilityMax,
-    windspeed10MMax: c.windspeed10MMax,
-    windgusts10MMax: c.windgusts10MMax,
-    uvIndexMax: c.uvIndexMax,
-    rainSum: c.rainSum,
-    winddirection10MDominant: c.winddirection10MDominant,
-    timezone: c.timezone,
-    utcOffsetSeconds: c.utcOffsetSeconds,
-    clockSkewSeconds: c.clockSkewSeconds,
-    timestamp: c.timestamp,
-    lat: c.lat,
-    lon: c.lon,
-    city: c.city,
-    district: c.district,
-    index: c.index,
-    id: c.id == Isar.autoIncrement ? null : c.id,
-  );
+  static SavedPlace cardToDomain(WeatherCard c) => forecast.cardToDomain(c);
 
-  static WeatherCard cardToIsar(SavedPlace e, {WeatherCard? existing}) {
-    final c = existing ?? WeatherCard();
-    c.time = e.time;
-    c.weathercode = e.weathercode;
-    c.temperature2M = e.temperature2M;
-    c.apparentTemperature = e.apparentTemperature;
-    c.relativehumidity2M = e.relativehumidity2M;
-    c.precipitation = e.precipitation;
-    c.rain = e.rain;
-    c.surfacePressure = e.surfacePressure;
-    c.visibility = e.visibility;
-    c.evapotranspiration = e.evapotranspiration;
-    c.windspeed10M = e.windspeed10M;
-    c.winddirection10M = e.winddirection10M;
-    c.windgusts10M = e.windgusts10M;
-    c.cloudcover = e.cloudcover;
-    c.uvIndex = e.uvIndex;
-    c.dewpoint2M = e.dewpoint2M;
-    c.precipitationProbability = e.precipitationProbability;
-    c.shortwaveRadiation = e.shortwaveRadiation;
-    c.europeanAqi = e.europeanAqi;
-    c.usAqi = e.usAqi;
-    c.pm25 = e.pm25;
-    c.pm10 = e.pm10;
-    c.ozone = e.ozone;
-    c.co = e.co;
-    c.no2 = e.no2;
-    c.so2 = e.so2;
-    c.timeDaily = e.timeDaily;
-    c.weathercodeDaily = e.weathercodeDaily;
-    c.temperature2MMax = e.temperature2MMax;
-    c.temperature2MMin = e.temperature2MMin;
-    c.apparentTemperatureMax = e.apparentTemperatureMax;
-    c.apparentTemperatureMin = e.apparentTemperatureMin;
-    c.sunrise = e.sunrise;
-    c.sunset = e.sunset;
-    c.precipitationSum = e.precipitationSum;
-    c.precipitationProbabilityMax = e.precipitationProbabilityMax;
-    c.windspeed10MMax = e.windspeed10MMax;
-    c.windgusts10MMax = e.windgusts10MMax;
-    c.uvIndexMax = e.uvIndexMax;
-    c.rainSum = e.rainSum;
-    c.winddirection10MDominant = e.winddirection10MDominant;
-    c.timezone = e.timezone;
-    c.utcOffsetSeconds = e.utcOffsetSeconds;
-    c.clockSkewSeconds = e.clockSkewSeconds;
-    c.timestamp = e.timestamp;
-    c.lat = e.lat;
-    c.lon = e.lon;
-    c.city = e.city;
-    c.district = e.district;
-    c.index = e.index;
-    if (e.id != null) c.id = e.id!;
-    return c;
-  }
-
-  static SavedPlace savedFromForecast(
-    WeatherForecast forecast, {
-    double? lat,
-    double? lon,
-    String? city,
-    String? district,
-  }) => SavedPlace.fromForecast(
-    forecast,
-    lat: lat,
-    lon: lon,
-    city: city,
-    district: district,
-  );
+  static WeatherCard cardToIsar(SavedPlace e, {WeatherCard? existing}) =>
+      forecast.cardToIsar(e, existing: existing);
 
   /// Builds a [WeatherForecast] from forecast fields on a [SavedPlace].
   static WeatherForecast forecastFromSavedPlace(SavedPlace place) =>
-      place.toForecast();
+      forecast.forecastFromSavedPlace(place);
 }

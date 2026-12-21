@@ -1,4 +1,4 @@
-import 'package:rain/core/services/connectivity_service.dart';
+import 'package:rain/core/utils/debug_log.dart';
 
 /// Chooses between a network fetch and falling back to cached data.
 class NetworkCacheHandler {
@@ -8,12 +8,11 @@ class NetworkCacheHandler {
   static Future<bool> fetchOrKeepCache({
     required Future<void> Function() onNetworkFetch,
     required Future<void> Function() onUseCache,
-    Future<bool> Function()? hasInternet,
+    required Future<bool> Function() hasInternet,
     void Function()? onOffline,
     void Function()? onError,
   }) async {
-    final checkInternet = hasInternet ?? ConnectivityService.hasInternet;
-    if (!await checkInternet()) {
+    if (!await hasInternet()) {
       onOffline?.call();
       await onUseCache();
       return false;
@@ -21,7 +20,8 @@ class NetworkCacheHandler {
     try {
       await onNetworkFetch();
       return true;
-    } catch (_) {
+    } catch (e, st) {
+      debugLogError('NetworkCacheHandler', e, st);
       onError?.call();
       await onUseCache();
       return false;

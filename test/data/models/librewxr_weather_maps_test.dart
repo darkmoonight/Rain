@@ -1,12 +1,13 @@
 import 'package:flutter_test/flutter_test.dart';
 import 'package:rain/core/constants/app_constants.dart';
 import 'package:rain/data/datasources/librewxr_remote_datasource.dart';
-import 'package:rain/data/models/librewxr_weather_maps.dart';
+import 'package:rain/data/mappers/librewxr_mapper.dart';
+import 'package:rain/domain/entities/radar.dart';
 
 void main() {
   group('LibreWxrWeatherMaps.fromJson', () {
     test('parses host, past, nowcast, schemes, and satellite', () {
-      final maps = LibreWxrWeatherMaps.fromJson({
+      final maps = radarMapsFromJson({
         'host': 'https://tile.librewxr.net/',
         'radar': {
           'past': [
@@ -40,20 +41,35 @@ void main() {
     });
 
     test('defaults to empty frames when radar is missing', () {
-      final maps = LibreWxrWeatherMaps.fromJson({
-        'host': 'https://example.com',
-      });
+      final maps = radarMapsFromJson({'host': 'https://example.com'});
+      expect(maps.host, AppConstants.libreWxrDefaultTileHost);
       expect(maps.past, isEmpty);
       expect(maps.nowcast, isEmpty);
       expect(maps.colorSchemes, isEmpty);
       expect(maps.satelliteInfrared, isEmpty);
       expect(maps.defaultFrameIndex, 0);
     });
+
+    test('rejects unsafe host and frame paths', () {
+      final maps = radarMapsFromJson({
+        'host': 'https://evil.example',
+        'radar': {
+          'past': [
+            {'time': 1, 'path': '/v2/radar/1'},
+            {'time': 2, 'path': '/v2/../secret'},
+            {'time': '3', 'path': '/v2/radar/3'},
+          ],
+        },
+      });
+      expect(maps.host, AppConstants.libreWxrDefaultTileHost);
+      expect(maps.past, hasLength(1));
+      expect(maps.past.single.path, '/v2/radar/1');
+    });
   });
 
   group('LibreWxrAlertFeature', () {
     test('parses GeoJSON FeatureCollection polygons', () {
-      final alerts = LibreWxrAlertFeature.listFromGeoJson({
+      final alerts = radarAlertsFromGeoJson({
         'type': 'FeatureCollection',
         'features': [
           {
@@ -105,7 +121,7 @@ void main() {
     });
 
     test('expands MultiPolygon into one alert per outer ring', () {
-      final alerts = LibreWxrAlertFeature.listFromGeoJson({
+      final alerts = radarAlertsFromGeoJson({
         'type': 'FeatureCollection',
         'features': [
           {
@@ -146,7 +162,7 @@ void main() {
     });
 
     test('infers marine hazard and expected status', () {
-      const alert = LibreWxrAlertFeature(
+      final alert = LibreWxrAlertFeature(
         title:
             'Small Craft Advisory issued December 18 at 2:46AM AST '
             'until December 20 at 12:00AM AST by NWS San Juan PR',
@@ -169,7 +185,7 @@ void main() {
 
   group('LibreWxrLightningStrike / LibreWxrStormCell', () {
     test('parses lightning GeoJSON points', () {
-      final strikes = LibreWxrLightningStrike.listFromGeoJson({
+      final strikes = radarLightningFromGeoJson({
         'type': 'FeatureCollection',
         'features': [
           {
@@ -194,7 +210,7 @@ void main() {
     });
 
     test('parses storm-cell GeoJSON points', () {
-      final cells = LibreWxrStormCell.listFromGeoJson({
+      final cells = radarStormCellsFromGeoJson({
         'type': 'FeatureCollection',
         'features': [
           {

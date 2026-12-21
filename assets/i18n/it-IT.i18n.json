@@ -7,7 +7,6 @@
   "discard": "Annulla",
   "east": "Est",
   "timeEnd": "Ora di fine",
-  "searchMethod": "Utilizza la ricerca o la geolocalizzazione",
   "hourlyVariables": "Variabili meteorologiche orarie",
   "uvIndex": "Indice UV",
   "clear_sky": "Sereno",
@@ -154,7 +153,7 @@
   "openMeteo": "Dati da Open-Meteo (CC-BY 4.0)",
   "openStreetMapContributors": "Collaboratori di OpenStreetMap",
   "radar": "Radar",
-  "radarNowcast": "Nowcast",
+  "radarNowcast": "Previsione immediata",
   "radarAttribution": "Radar di LibreWXR (CC-BY 4.0)",
   "radarLayers": "Livelli",
   "radarPlay": "Riproduci",
@@ -162,7 +161,7 @@
   "radarCells": "Celle temporalesche",
   "radarLightning": "Fulmini",
   "radarAlerts": "Allerte meteo",
-  "radarSatellite": "Satellite",
+  "radarSatellite": "Satellitare",
   "radarCoverage": "Copertura radar",
   "radarPalette": "Palette radar",
   "radarSmooth": "Radar uniformato",
@@ -353,5 +352,7 @@
   "editDetails": "Modifica dettagli",
   "dropPinHint": "Cerca o tieni premuto sulla mappa",
   "location_permission_denied": "Autorizzazione posizione negata",
-  "location_permission_denied_forever": "Autorizzazione posizione negata in modo permanente. Abilitala nelle impostazioni."
+  "location_permission_denied_forever": "Autorizzazione posizione negata in modo permanente. Abilitala nelle impostazioni.",
+  "radarPaletteDefault": "Blu universale",
+  "alpha": "A"
 }

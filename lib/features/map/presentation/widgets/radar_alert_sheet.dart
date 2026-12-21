@@ -4,7 +4,8 @@ import 'package:intl/intl.dart';
 import 'package:rain/core/constants/app_constants.dart';
 import 'package:rain/core/utils/url_launcher_util.dart';
 import 'package:rain/core/widgets/button.dart';
-import 'package:rain/data/models/librewxr_weather_maps.dart';
+import 'package:rain/domain/entities/radar.dart';
+import 'package:rain/features/map/presentation/widgets/radar_alert_chip.dart';
 import 'package:rain/i18n/tr.dart';
 
 /// Compact LibreWXR weather-alert bottom sheet.
@@ -37,7 +38,7 @@ class _RadarAlertSheetState extends State<RadarAlertSheet> {
       setState(() => _detailsExpanded = !_detailsExpanded);
       return;
     }
-    if (alert.hasOpenableUri) openUrl(alert.uri!);
+    if (alert.hasOpenableUri) openUrl(alert.uri!.trim());
   }
 
   @override
@@ -109,12 +110,12 @@ class _RadarAlertSheetState extends State<RadarAlertSheet> {
                         runSpacing: AppConstants.spacingS,
                         children: [
                           if (alert.severity.isNotEmpty)
-                            _AlertChip(
+                            RadarAlertChip(
                               label: alert.severity.toUpperCase(),
                               background: scheme.primary,
                               foreground: scheme.onPrimary,
                             ),
-                          _AlertChip(
+                          RadarAlertChip(
                             label: _statusLabel(status).toUpperCase(),
                             background: scheme.onSurface,
                             foreground: scheme.surface,
@@ -161,7 +162,7 @@ class _RadarAlertSheetState extends State<RadarAlertSheet> {
                           runSpacing: AppConstants.spacingS,
                           children: [
                             for (final label in hazards)
-                              _AlertChip(
+                              RadarAlertChip(
                                 label: label,
                                 background: scheme.surfaceContainerHighest,
                                 foreground: scheme.onSurface,
@@ -196,7 +197,7 @@ class _RadarAlertSheetState extends State<RadarAlertSheet> {
                           Align(
                             alignment: Alignment.centerLeft,
                             child: TextButton.icon(
-                              onPressed: () => openUrl(alert.uri!),
+                              onPressed: () => openUrl(alert.uri!.trim()),
                               icon: const Icon(
                                 Icons.open_in_new_rounded,
                                 size: 18,
@@ -238,42 +239,4 @@ class _RadarAlertSheetState extends State<RadarAlertSheet> {
     LibreWxrAlertStatus.active => 'radarAlertStatusActive'.tr,
     LibreWxrAlertStatus.expired => 'radarAlertStatusExpired'.tr,
   };
-}
-
-class _AlertChip extends StatelessWidget {
-  const _AlertChip({
-    required this.label,
-    required this.background,
-    required this.foreground,
-    this.pill = false,
-  });
-
-  final String label;
-  final Color background;
-  final Color foreground;
-  final bool pill;
-
-  @override
-  Widget build(BuildContext context) {
-    return Container(
-      padding: EdgeInsets.symmetric(
-        horizontal: AppConstants.spacingM,
-        vertical: pill ? AppConstants.spacingXS + 2 : AppConstants.spacingXS,
-      ),
-      decoration: BoxDecoration(
-        color: background,
-        borderRadius: BorderRadius.circular(
-          pill ? 999 : AppConstants.borderRadiusSmall,
-        ),
-      ),
-      child: Text(
-        label,
-        style: Theme.of(context).textTheme.labelMedium?.copyWith(
-          color: foreground,
-          fontWeight: FontWeight.w700,
-          letterSpacing: 0.2,
-        ),
-      ),
-    );
-  }
 }

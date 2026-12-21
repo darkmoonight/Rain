@@ -19,18 +19,18 @@ class AppConstants {
   static const double borderRadiusXLarge = 20.0;
   static const double borderRadiusXXLarge = 24.0;
   static const double mapBorderRadius = 20.0;
-  static const double mapHeight = 0.3;
   static const double mapInitialCenterLat = 55.7522;
   static const double mapInitialCenterLon = 37.6156;
   static const double mapInitialZoom = 3.0;
   static const double mapSearchZoom = 14.0;
   static const double mapDefaultZoom = 8.0;
+  static const double mapMarkerWidth = 100.0;
+  static const double mapMarkerHeight = 50.0;
 
   // --- Elevation ---
 
   static const double elevationLow = 1.0;
   static const double elevationMedium = 6.0;
-  static const double elevationHigh = 8.0;
   static const double cardElevation = 4.0;
 
   // --- Spacing ---
@@ -58,20 +58,12 @@ class AppConstants {
   // --- Layout constraints ---
 
   static const double maxDialogWidth = 400.0;
-  static const double maxDesktopWidth = 1200.0;
   static const double maxModalWidth = 500.0;
-
-  // --- Opacity ---
-
-  static const double opacityLight = 0.3;
-  static const double opacityMedium = 0.5;
-  static const double opacityHeavy = 0.8;
 
   // --- Border width ---
 
   static const double borderWidthThin = 1.0;
   static const double borderWidthMedium = 1.5;
-  static const double borderWidthThick = 2.0;
 
   // --- Input debounce ---
 
@@ -99,7 +91,6 @@ class AppConstants {
   // --- Home-screen widget UI ---
 
   static const double buttonHeight = 52.0;
-  static const double buttonHeightSmall = 48.0;
   static const double hourlyWidgetHeight = 135.0;
   static const double hourlySeparatorIndent = 40.0;
   static const double dailyCardMarginVertical = 12.0;
@@ -110,22 +101,13 @@ class AppConstants {
   static const double cardPaddingHorizontal = 10.0;
   static const double cardPaddingVertical = 5.0;
 
-  /// Common horizontal inset used by list screens and weather cards.
-  static const double screenInsetHorizontal = 10.0;
-
   /// Trailing inset for swipe-to-delete affordances on city cards.
   static const double dismissIconInset = 15.0;
-
-  /// Extra bottom inset below map FAB when a card overlay is visible.
-  static const double mapCardFabClearance = 20.0;
 
   /// Hides the widget shape layer on Android when saved as a custom background.
   static const String transparentWidgetColorHex = '#00000000';
 
   // --- Weather detail grid ---
-
-  /// Desc grid cell width inside [DescContainer].
-  static const double descGridItemWidth = 100.0;
 
   /// Desc grid spacing inside [DescContainer].
   static const double descGridSpacing = 8.0;
@@ -133,17 +115,13 @@ class AppConstants {
   /// Desc grid row height inside [DescContainer].
   static const double descGridRowHeight = 90.0;
 
-  // --- Typography scale ---
-
-  static const double fontSizeSmall = 14.0;
-  static const double fontSizeMedium = 16.0;
-  static const double fontSizeLarge = 18.0;
-  static const double fontSizeXLarge = 20.0;
-
   // --- Time & background work ---
 
   static const Duration scrollDuration = Duration(seconds: 2);
   static const Duration workManagerMinInterval = Duration(minutes: 15);
+  static const Duration clockTickInterval = Duration(seconds: 30);
+  static const Duration persistentNotificationInterval = Duration(minutes: 1);
+  static const Duration restartDelay = Duration(milliseconds: 500);
 
   // --- Coordinates ---
 

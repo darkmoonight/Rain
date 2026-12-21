@@ -10,8 +10,6 @@ void main() {
     });
 
     test('palette constants are defined', () {
-      expect(lightColor, Colors.white);
-      expect(darkColor, const Color.fromRGBO(30, 30, 30, 1));
       expect(oledColor, Colors.black);
     });
 

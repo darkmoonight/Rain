@@ -1,4 +1,3 @@
-import 'package:isar_community/isar.dart';
 import 'package:rain/core/services/asset_cache_service.dart';
 import 'package:rain/core/services/home_widget_service.dart';
 import 'package:rain/core/services/location_service.dart';
@@ -102,7 +101,7 @@ class FakeHomeWidgetService extends HomeWidgetService {
   int updateCalls = 0;
 
   @override
-  Future<bool> updateFromIsar(Isar isar, {AppSettings? settings}) async {
+  Future<bool> update(AppSettings settings, SavedPlace? place) async {
     updateCalls++;
     return true;
   }

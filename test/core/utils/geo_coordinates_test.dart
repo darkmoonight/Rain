@@ -19,4 +19,13 @@ void main() {
       expect(GeoCoordinates.same(1, null, 1, 1), isFalse);
     });
   });
+
+  group('GeoCoordinates.isValid', () {
+    test('accepts finite WGS84 coordinates and rejects NaN', () {
+      expect(GeoCoordinates.isValid(55.75, 37.62), isTrue);
+      expect(GeoCoordinates.isValid(double.nan, 1), isFalse);
+      expect(GeoCoordinates.isValid(1, double.infinity), isFalse);
+      expect(GeoCoordinates.isValid(91, 0), isFalse);
+    });
+  });
 }

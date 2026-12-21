@@ -7,7 +7,6 @@
   "discard": "રદ્દ",
   "east": "પૂર્વ",
   "timeEnd": "અંતનો સમય",
-  "searchMethod": "શોધ અથવા જીઓલોકેશનનો ઉપયોગ કરો",
   "hourlyVariables": "કલાકવાર હવામાન ચલો",
   "uvIndex": "યુવી ઇન્ડેક્સ",
   "clear_sky": "સ્વચ્છ આકાશ",
@@ -353,5 +352,7 @@
   "editDetails": "વિગતો સંપાદિત કરો",
   "dropPinHint": "શોધો અથવા નકશા પર લાંબા સમય સુધી દબાવો",
   "location_permission_denied": "સ્થાન પરવાનગી નકારી",
-  "location_permission_denied_forever": "સ્થાન પરવાનગી કાયમી રીતે નકારી. સેટિંગ્સમાં મંજૂરી આપો."
+  "location_permission_denied_forever": "સ્થાન પરવાનગી કાયમી રીતે નકારી. સેટિંગ્સમાં મંજૂરી આપો.",
+  "radarPaletteDefault": "સાર્વત્રિક વાદળી",
+  "alpha": "અ"
 }

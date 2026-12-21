@@ -17,3 +17,10 @@
 -keepclassmembers class * {
   native <methods>;
 }
+
+# Strip verbose/debug/info Android logs from release builds.
+-assumenosideeffects class android.util.Log {
+    public static *** v(...);
+    public static *** d(...);
+    public static *** i(...);
+}

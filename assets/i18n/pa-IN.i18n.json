@@ -7,7 +7,6 @@
   "discard": "ਰੱਦ ਕਰੋ",
   "east": "ਪੂਰਬ",
   "timeEnd": "ਅੰਤ ਦਾ ਸਮਾਂ",
-  "searchMethod": "ਖੋਜ ਜਾਂ ਭੂਗੋਲਿਕ ਸਥਾਨ ਦੀ ਵਰਤੋਂ ਕਰੋ",
   "hourlyVariables": "ਘੰਟੇਵਾਰ ਮੌਸਮੀ ਵੇਰੀਏਬਲ",
   "uvIndex": "ਯੂਵੀ ਸੂਚਕਾਂਕ",
   "clear_sky": "ਸਾਫ਼ ਅਸਮਾਨ",
@@ -353,5 +352,7 @@
   "editDetails": "ਵੇਰਵੇ ਸੰਪਾਦਿਤ ਕਰੋ",
   "dropPinHint": "ਖੋਜੋ ਜਾਂ ਨਕਸ਼ੇ ਨੂੰ ਦੇਰ ਤੱਕ ਦਬਾਓ",
   "location_permission_denied": "ਟਿਕਾਣਾ ਇਜਾਜ਼ਤ ਅਸਵੀਕਾਰ",
-  "location_permission_denied_forever": "ਟਿਕਾਣਾ ਇਜਾਜ਼ਤ ਪੱਕੀ ਤਰ੍ਹਾਂ ਅਸਵੀਕਾਰ। ਸੈਟਿੰਗਾਂ ਵਿੱਚ ਆਗਿਆ ਦਿਓ।"
+  "location_permission_denied_forever": "ਟਿਕਾਣਾ ਇਜਾਜ਼ਤ ਪੱਕੀ ਤਰ੍ਹਾਂ ਅਸਵੀਕਾਰ। ਸੈਟਿੰਗਾਂ ਵਿੱਚ ਆਗਿਆ ਦਿਓ।",
+  "radarPaletteDefault": "ਸਰਬਵਿਆਪੀ ਨੀਲਾ",
+  "alpha": "ਅ"
 }

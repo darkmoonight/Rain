@@ -2,9 +2,12 @@ import 'package:rain/core/services/forecast_notification_time.dart';
 import 'package:rain/core/services/notification_weekdays.dart';
 import 'package:rain/core/settings/app_settings_state.dart';
 import 'package:rain/core/weather/status_data.dart';
+import 'package:rain/core/weather/unit_format.dart';
+import 'package:rain/i18n/tr.dart';
 import 'package:rain/core/weather/status_weather.dart';
 import 'package:rain/core/weather/time_index_helper.dart';
 import 'package:rain/core/weather/weather_cache_validator.dart';
+import 'package:rain/core/utils/list_safe_at.dart';
 import 'package:rain/domain/entities/entities.dart';
 
 class WeatherNotificationSlot {
@@ -50,7 +53,11 @@ typedef ForecastNotificationPlan = ({
   AppSettings settings,
 ) => (
   weather: StatusWeather.forTheme(settings.weatherIconTheme),
-  data: StatusData(settings: settings),
+  data: StatusData(
+    settings: settings,
+    locale: LocaleSettings.instance.currentLocale.flutterLocale,
+    units: UnitFormat.fromSettings(settings),
+  ),
 );
 
 String _weatherNotificationTitle(
@@ -66,10 +73,10 @@ String _weatherNotificationIcon({
   required int dayIndex,
   String? dayNightTime,
 }) => weather.getImageNotification(
-  cache.weathercode![hourIndex],
-  dayNightTime ?? cache.time![hourIndex],
-  cache.sunrise![dayIndex],
-  cache.sunset![dayIndex],
+  cache.weathercode.at(hourIndex) ?? 0,
+  dayNightTime ?? cache.time.at(hourIndex) ?? '',
+  cache.sunrise.at(dayIndex) ?? '',
+  cache.sunset.at(dayIndex) ?? '',
 );
 
 WeatherNotificationSlot _buildNotificationSlot({
@@ -87,10 +94,10 @@ WeatherNotificationSlot _buildNotificationSlot({
     title: _weatherNotificationTitle(
       cityLabel,
       data,
-      cache.temperature2M![hourIndex],
+      cache.temperature2M.at(hourIndex),
     ),
     body:
-        '${weather.getText(cache.weathercode![hourIndex])} · ${data.formatForecastSlotLabel(notificationTime, wallNow)}',
+        '${weather.getText(cache.weathercode.at(hourIndex) ?? 0)} · ${data.formatForecastSlotLabel(notificationTime, wallNow)}',
     time: notificationTime,
     icon: _weatherNotificationIcon(
       weather: weather,
@@ -124,10 +131,12 @@ List<WeatherNotificationSlot> buildWeatherNotificationSlots({
   final slots = <WeatherNotificationSlot>[];
   final seenScheduleEpochs = <int>{};
 
-  for (var i = 0; i < cache.time!.length; i += appSettings.timeRange) {
-    final notificationTime = TimeIndexHelper.parseForecastDateTime(
-      cache.time![i],
-    );
+  final times = cache.time;
+  if (times == null) return [];
+  for (var i = 0; i < times.length; i += appSettings.timeRange) {
+    final slotTime = times.at(i);
+    if (slotTime == null) continue;
+    final notificationTime = TimeIndexHelper.parseForecastDateTime(slotTime);
     if (!isForecastNotificationInFuture(
       notificationTime,
       cache.timezone,
@@ -152,9 +161,11 @@ List<WeatherNotificationSlot> buildWeatherNotificationSlots({
       continue;
     }
 
+    final daily = cache.timeDaily;
+    if (daily == null) continue;
     final dayIndex = TimeIndexHelper.indexOfCalendarDay(
-      cache.timeDaily!,
-      TimeIndexHelper.parseForecastDate(cache.time![i]),
+      daily,
+      TimeIndexHelper.parseForecastDate(slotTime),
     );
     if (dayIndex < 0) continue;
     if (!seenScheduleEpochs.add(scheduleEpochMillis)) continue;
@@ -203,22 +214,27 @@ PersistentNotificationContent? buildPersistentNotificationContent({
   if (!WeatherCacheValidator.hasPersistentNotificationData(cache)) return null;
 
   final alarm = forecastAlarmContext(cache, settings);
+  final times = cache.time;
+  final daily = cache.timeDaily;
+  if (times == null || times.isEmpty || daily == null || daily.isEmpty) {
+    return null;
+  }
   final indices = TimeIndexHelper.currentIndices(
-    hourly: cache.time!,
-    daily: cache.timeDaily!,
+    hourly: times,
+    daily: daily,
     clock: alarm.clock,
   );
-  final hourIndex = indices.hour.clamp(0, cache.time!.length - 1);
-  final day = indices.day.clamp(0, cache.timeDaily!.length - 1);
+  final hourIndex = indices.hour.clamp(0, times.length - 1);
+  final day = indices.day.clamp(0, daily.length - 1);
   final formatters = _notificationFormatters(settings);
 
   return PersistentNotificationContent(
     title: _weatherNotificationTitle(
       cityLabel,
       formatters.data,
-      cache.temperature2M![hourIndex],
+      cache.temperature2M.at(hourIndex),
     ),
-    body: formatters.weather.getText(cache.weathercode![hourIndex]),
+    body: formatters.weather.getText(cache.weathercode.at(hourIndex) ?? 0),
     icon: _weatherNotificationIcon(
       weather: formatters.weather,
       cache: cache,

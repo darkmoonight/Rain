@@ -47,7 +47,6 @@ class TranslationsPlPl extends Translations with BaseTranslations<AppLocale, Tra
 	@override String get discard => 'Odrzuć';
 	@override String get east => 'Wschód';
 	@override String get time_end => 'Czas zakończenia';
-	@override String get search_method => 'Użyj wyszukiwania lub geolokalizacji';
 	@override String get hourly_variables => 'Godzinowe zmienne pogodowe';
 	@override String get uv_index => 'Indeks UV';
 	@override String get clear_sky => 'Czyste niebo';
@@ -194,7 +193,7 @@ class TranslationsPlPl extends Translations with BaseTranslations<AppLocale, Tra
 	@override String get open_meteo => 'Dane z Open-Meteo (CC-BY 4.0)';
 	@override String get open_street_map_contributors => 'Współtwórcy OpenStreetMap';
 	@override String get radar => 'Radar';
-	@override String get radar_nowcast => 'Nowcast';
+	@override String get radar_nowcast => 'Prognoza natychmiastowa';
 	@override String get radar_attribution => 'Radar LibreWXR (CC-BY 4.0)';
 	@override String get radar_layers => 'Warstwy';
 	@override String get radar_play => 'Odtwórz';
@@ -394,6 +393,8 @@ class TranslationsPlPl extends Translations with BaseTranslations<AppLocale, Tra
 	@override String get drop_pin_hint => 'Szukaj lub długo naciśnij mapę';
 	@override String get location_permission_denied => 'Odmowa dostępu do lokalizacji';
 	@override String get location_permission_denied_forever => 'Trwała odmowa lokalizacji. Włącz dostęp w ustawieniach.';
+	@override String get radar_palette_default => 'Uniwersalny niebieski';
+	@override String get alpha => 'A';
 }
 
 /// The flat map containing all translations for locale <pl-PL>.
@@ -412,7 +413,6 @@ extension on TranslationsPlPl {
 			'discard' => 'Odrzuć',
 			'east' => 'Wschód',
 			'time_end' => 'Czas zakończenia',
-			'search_method' => 'Użyj wyszukiwania lub geolokalizacji',
 			'hourly_variables' => 'Godzinowe zmienne pogodowe',
 			'uv_index' => 'Indeks UV',
 			'clear_sky' => 'Czyste niebo',
@@ -559,7 +559,7 @@ extension on TranslationsPlPl {
 			'open_meteo' => 'Dane z Open-Meteo (CC-BY 4.0)',
 			'open_street_map_contributors' => 'Współtwórcy OpenStreetMap',
 			'radar' => 'Radar',
-			'radar_nowcast' => 'Nowcast',
+			'radar_nowcast' => 'Prognoza natychmiastowa',
 			'radar_attribution' => 'Radar LibreWXR (CC-BY 4.0)',
 			'radar_layers' => 'Warstwy',
 			'radar_play' => 'Odtwórz',
@@ -759,6 +759,8 @@ extension on TranslationsPlPl {
 			'drop_pin_hint' => 'Szukaj lub długo naciśnij mapę',
 			'location_permission_denied' => 'Odmowa dostępu do lokalizacji',
 			'location_permission_denied_forever' => 'Trwała odmowa lokalizacji. Włącz dostęp w ustawieniach.',
+			'radar_palette_default' => 'Uniwersalny niebieski',
+			'alpha' => 'A',
 			_ => null,
 		};
 	}

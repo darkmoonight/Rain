@@ -47,7 +47,6 @@ class TranslationsOrIn extends Translations with BaseTranslations<AppLocale, Tra
 	@override String get discard => 'ବାତିଲ';
 	@override String get east => 'ପୂର୍ବ';
 	@override String get time_end => 'ଶେଷ ସମୟ';
-	@override String get search_method => 'ସନ୍ଧାନ କିମ୍ବା ଜିଓଲୋକେସନ୍ ବ୍ୟବହାର କରନ୍ତୁ';
 	@override String get hourly_variables => 'ଘଣ୍ଟାଭିତ୍ତିକ ପାଣିପାଗ ଭେରିଏବଲ୍';
 	@override String get uv_index => 'UV ସୂଚକାଙ୍କ';
 	@override String get clear_sky => 'ସ୍ୱଚ୍ଛ ଆକାଶ';
@@ -394,6 +393,8 @@ class TranslationsOrIn extends Translations with BaseTranslations<AppLocale, Tra
 	@override String get drop_pin_hint => 'ଖୋଜନ୍ତୁ କିମ୍ବା ମାନଚିତ୍ରରେ ଦୀର୍ଘ ସମୟ ଦବାନ୍ତୁ';
 	@override String get location_permission_denied => 'ଅବସ୍ଥାନ ଅନୁମତି ପ୍ରତ୍ୟାଖ୍ୟାନ';
 	@override String get location_permission_denied_forever => 'ଅବସ୍ଥାନ ଅନୁମତି ସ୍ଥାୟୀ ଭାବେ ପ୍ରତ୍ୟାଖ୍ୟାନ। ସେଟିଂରେ ଅନୁମତି ଦିଅନ୍ତୁ।';
+	@override String get radar_palette_default => 'ସାର୍ବଜନୀନ ନୀଳ';
+	@override String get alpha => 'ଅ';
 }
 
 /// The flat map containing all translations for locale <or-IN>.
@@ -412,7 +413,6 @@ extension on TranslationsOrIn {
 			'discard' => 'ବାତିଲ',
 			'east' => 'ପୂର୍ବ',
 			'time_end' => 'ଶେଷ ସମୟ',
-			'search_method' => 'ସନ୍ଧାନ କିମ୍ବା ଜିଓଲୋକେସନ୍ ବ୍ୟବହାର କରନ୍ତୁ',
 			'hourly_variables' => 'ଘଣ୍ଟାଭିତ୍ତିକ ପାଣିପାଗ ଭେରିଏବଲ୍',
 			'uv_index' => 'UV ସୂଚକାଙ୍କ',
 			'clear_sky' => 'ସ୍ୱଚ୍ଛ ଆକାଶ',
@@ -759,6 +759,8 @@ extension on TranslationsOrIn {
 			'drop_pin_hint' => 'ଖୋଜନ୍ତୁ କିମ୍ବା ମାନଚିତ୍ରରେ ଦୀର୍ଘ ସମୟ ଦବାନ୍ତୁ',
 			'location_permission_denied' => 'ଅବସ୍ଥାନ ଅନୁମତି ପ୍ରତ୍ୟାଖ୍ୟାନ',
 			'location_permission_denied_forever' => 'ଅବସ୍ଥାନ ଅନୁମତି ସ୍ଥାୟୀ ଭାବେ ପ୍ରତ୍ୟାଖ୍ୟାନ। ସେଟିଂରେ ଅନୁମତି ଦିଅନ୍ତୁ।',
+			'radar_palette_default' => 'ସାର୍ବଜନୀନ ନୀଳ',
+			'alpha' => 'ଅ',
 			_ => null,
 		};
 	}

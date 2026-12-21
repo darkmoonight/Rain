@@ -41,8 +41,7 @@ class _DailyCardState extends ConsumerState<DailyCard> {
   Widget build(BuildContext context) {
     _locale = ref.watch(localeProvider);
     final statusWeather = ref.watch(statusWeatherProvider);
-    ref.watch(settingsProvider.select((s) => (s.degrees, s.roundDegree)));
-    final statusData = StatusData(settings: ref.read(settingsProvider));
+    final statusData = ref.watch(statusDataProvider);
     if (widget.weathercodeDaily == null) {
       return Container();
     }
@@ -75,7 +74,7 @@ class _DailyCardState extends ConsumerState<DailyCard> {
         Text(
           '${statusData.getDegree(widget.temperature2MMax)} / ${statusData.getDegree(widget.temperature2MMin)}',
           style: Theme.of(context).textTheme.titleLarge
-              ?.copyWith(fontSize: 22, fontWeight: FontWeight.w600),
+              ?.copyWith(fontWeight: FontWeight.w600),
         ),
         _buildDateText(context),
         _buildWeatherDescription(context, statusWeather),

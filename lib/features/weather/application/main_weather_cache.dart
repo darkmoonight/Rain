@@ -20,8 +20,13 @@ mixin _MainWeatherCacheOps on _MainWeatherNotifierCore {
       return;
     }
 
-    var weather = cached.weather!;
-    final location = cached.location!;
+    final weatherOrNull = cached.weather;
+    final location = cached.location;
+    if (weatherOrNull == null || location == null) {
+      _setState(state.copyWith(isLoading: false));
+      return;
+    }
+    var weather = weatherOrNull;
     final repairedTimezone = LocationTimezoneHelper.resolve(
       cached: weather.timezone,
       lat: location.lat,
@@ -34,7 +39,7 @@ mixin _MainWeatherCacheOps on _MainWeatherNotifierCore {
     }
 
     if (WeatherCacheValidator.isLikelyFahrenheit(weather) &&
-        await ConnectivityService.hasInternet()) {
+        await ref.read(connectivityServiceProvider).hasInternet()) {
       if (!ref.mounted || _queue.isCancelled) return;
       if (location.lat != null && location.lon != null) {
         try {
@@ -45,21 +50,30 @@ mixin _MainWeatherCacheOps on _MainWeatherNotifierCore {
             location.city ?? '',
           );
           return;
-        } catch (_) {
-          // Keep showing the legacy cache when the migration fetch fails.
+        } catch (e, st) {
+          debugLogError('MainWeatherCache.fahrenheitRefetch', e, st);
         }
       }
     }
 
     if (!ref.mounted || _queue.isCancelled) return;
+    final hourly = weather.time;
+    final daily = weather.timeDaily;
+    if (hourly == null || hourly.isEmpty || daily == null || daily.isEmpty) {
+      _setState(state.copyWith(isLoading: false));
+      return;
+    }
     final clock = _mainClock(weather);
     final indices = TimeIndexHelper.currentIndices(
-      hourly: weather.time!,
-      daily: weather.timeDaily!,
+      hourly: hourly,
+      daily: daily,
       clock: clock,
     );
     if (Platform.isAndroid) {
-      unawaited(ensureWidgetBackgroundTaskScheduled());
+      fireAndForget(
+        ensureWidgetBackgroundTaskScheduled(),
+        'MainWeatherCache.widgetSchedule',
+      );
     }
     _followCurrentTime = true;
     _shouldScrollToCurrentHour = true;
@@ -74,9 +88,12 @@ mixin _MainWeatherCacheOps on _MainWeatherNotifierCore {
     );
     if (!ref.mounted) return;
     _scheduleAqiBackfillIfNeeded(weather, location);
-    syncBootstrapLocationCache(ref, location);
+    fireAndForget(
+      syncBootstrapLocationCache(ref, location),
+      'MainWeatherCache.location',
+    );
     // Widget and notification sync can load many assets; keep off the UI thread.
-    unawaited(_sideEffects.updateHomeWidgets());
+    fireAndForget(_sideEffects.updateHomeWidgets(), 'MainWeatherCache.widgets');
     final settings = ref.read(settingsProvider);
     if (settings.notifications) {
       final bootstrap = ref.read(bootstrapProvider);
@@ -85,16 +102,20 @@ mixin _MainWeatherCacheOps on _MainWeatherNotifierCore {
           !_channelMigrationRescheduleDone;
       if (migrateReschedule) _channelMigrationRescheduleDone = true;
 
-      unawaited(
+      fireAndForget(
         _syncForecastNotifications(
           cache: weather,
           cityLabel: location.displayLabel,
           reschedulePending: rescheduleNotifications || migrateReschedule,
         ),
+        'MainWeatherCache.notifications',
       );
     }
     if (Platform.isAndroid) {
-      unawaited(refreshPersistentNotification(force: true));
+      fireAndForget(
+        refreshPersistentNotification(force: true),
+        'MainWeatherCache.persistent',
+      );
     }
   }
 
@@ -111,7 +132,10 @@ mixin _MainWeatherCacheOps on _MainWeatherNotifierCore {
     final key = '$lat,$lon';
     if (_aqiBackfillKey == key) return;
     _aqiBackfillKey = key;
-    unawaited(_backfillMainAirQuality(lat, lon));
+    fireAndForget(
+      _backfillMainAirQuality(lat, lon),
+      'MainWeatherCache.aqiBackfill',
+    );
   }
 
   Future<void> _backfillMainAirQuality(double lat, double lon) async {

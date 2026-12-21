@@ -7,7 +7,6 @@
   "discard": "تجاهل",
   "east": "شرق",
   "timeEnd": "وقت النهاية",
-  "searchMethod": "استخدم البحث أو تحديد الموقع الجغرافي",
   "hourlyVariables": "متغيرات الطقس بالساعة",
   "uvIndex": "مؤشر الأشعة فوق البنفسجية",
   "clear_sky": "سماء صافية",
@@ -353,5 +352,7 @@
   "editDetails": "تعديل التفاصيل",
   "dropPinHint": "ابحث أو اضغط مطولاً على الخريطة",
   "location_permission_denied": "تم رفض إذن الموقع",
-  "location_permission_denied_forever": "تم رفض إذن الموقع نهائياً. فعّله من الإعدادات."
+  "location_permission_denied_forever": "تم رفض إذن الموقع نهائياً. فعّله من الإعدادات.",
+  "radarPaletteDefault": "أزرق عام",
+  "alpha": "ش"
 }

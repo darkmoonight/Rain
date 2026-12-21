@@ -7,7 +7,6 @@
   "discard": "ತ್ಯಜಿಸಿ",
   "east": "ಪೂರ್ವ",
   "timeEnd": "ಅಂತ್ಯ ಸಮಯ",
-  "searchMethod": "ಹುಡುಕಾಟ ಅಥವಾ ಜಿಯೋಲೊಕೇಶನ್ ಬಳಸಿ",
   "hourlyVariables": "ಗಂಟೆಯ ಹವಾಮಾನ ಅಸ್ಥಿರಗಳು",
   "uvIndex": "UV ಸೂಚ್ಯಂಕ",
   "clear_sky": "ಸ್ಪಷ್ಟ ಆಕಾಶ",
@@ -353,5 +352,7 @@
   "editDetails": "ವಿವರಗಳನ್ನು ಸಂಪಾದಿಸಿ",
   "dropPinHint": "ಹುಡುಕಿ ಅಥವಾ ನಕ್ಷೆಯನ್ನು ದೀರ್ಘವಾಗಿ ಒತ್ತಿ",
   "location_permission_denied": "ಸ್ಥಳ ಅನುಮತಿ ನಿರಾಕರಿಸಲಾಗಿದೆ",
-  "location_permission_denied_forever": "ಸ್ಥಳ ಅನುಮತಿ ಶಾಶ್ವತವಾಗಿ ನಿರಾಕರಿಸಲಾಗಿದೆ. ಸೆಟ್ಟಿಂಗ್‌ಗಳಲ್ಲಿ ಅನುಮತಿಸಿ."
+  "location_permission_denied_forever": "ಸ್ಥಳ ಅನುಮತಿ ಶಾಶ್ವತವಾಗಿ ನಿರಾಕರಿಸಲಾಗಿದೆ. ಸೆಟ್ಟಿಂಗ್‌ಗಳಲ್ಲಿ ಅನುಮತಿಸಿ.",
+  "radarPaletteDefault": "ಸಾರ್ವತ್ರಿಕ ನೀಲಿ",
+  "alpha": "ಅ"
 }

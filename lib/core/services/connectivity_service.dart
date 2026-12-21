@@ -3,62 +3,67 @@ import 'dart:async';
 import 'package:connectivity_plus/connectivity_plus.dart';
 import 'package:flutter/foundation.dart';
 import 'package:internet_connection_checker_plus/internet_connection_checker_plus.dart';
+import 'package:rain/core/utils/debug_log.dart';
 
-/// Tracks device connectivity and exposes a shared online status notifier.
+/// Tracks device connectivity and exposes the current online status.
 class ConnectivityService {
-  static final ValueNotifier<Future<bool>> isOnline = ValueNotifier(
-    InternetConnection().hasInternetAccess,
-  );
-
-  static StreamSubscription<List<ConnectivityResult>>? _subscription;
-
-  static Stream<List<ConnectivityResult>> Function()?
-  _connectivityStreamFactory;
-  static Future<bool> Function()? _internetChecker;
-
-  /// Overrides platform connectivity sources for tests.
-  @visibleForTesting
-  static void setTestDependencies({
+  ConnectivityService({
+    @visibleForTesting
     Stream<List<ConnectivityResult>> Function()? connectivityStreamFactory,
-    Future<bool> Function()? internetChecker,
-  }) {
-    _connectivityStreamFactory = connectivityStreamFactory;
-    _internetChecker = internetChecker;
-  }
+    @visibleForTesting Future<bool> Function()? internetChecker,
+  }) : _connectivityStreamFactory =
+           connectivityStreamFactory ??
+           (() => Connectivity().onConnectivityChanged),
+       _internetChecker =
+           internetChecker ?? (() => InternetConnection().hasInternetAccess),
+       _isOnline = Future.value(true);
 
-  /// Resets test overrides to production defaults.
-  @visibleForTesting
-  static void resetTestDependencies() {
-    unawaited(dispose());
-    _connectivityStreamFactory = null;
-    _internetChecker = null;
-  }
+  final Stream<List<ConnectivityResult>> Function() _connectivityStreamFactory;
+  final Future<bool> Function() _internetChecker;
 
-  /// Starts listening for connectivity changes and updates [isOnline].
-  static void setup() {
+  Future<bool> _isOnline;
+  StreamSubscription<List<ConnectivityResult>>? _subscription;
+  final _onlineController = StreamController<bool>.broadcast();
+
+  /// Latest online probe.
+  Future<bool> get isOnline => _isOnline;
+
+  /// Emits online status after connectivity changes.
+  Stream<bool> get onlineChanges => _onlineController.stream;
+
+  /// Starts listening for connectivity changes.
+  void setup() {
     unawaited(dispose());
-    final stream =
-        (_connectivityStreamFactory ??
-        () => Connectivity().onConnectivityChanged)();
-    _subscription = stream.listen((result) {
-      isOnline.value = result.contains(ConnectivityResult.none)
-          ? Future.value(false)
-          : (_internetChecker ??
-                () => InternetConnection().hasInternetAccess)();
-    });
+    _subscription = _connectivityStreamFactory().listen(
+      (result) {
+        final next = result.contains(ConnectivityResult.none)
+            ? Future.value(false)
+            : _internetChecker();
+        _isOnline = next;
+        unawaited(
+          next.then((online) {
+            if (!_onlineController.isClosed) _onlineController.add(online);
+          }),
+        );
+      },
+      onError: (Object error, StackTrace stackTrace) {
+        debugLogError('ConnectivityService', error, stackTrace);
+      },
+    );
   }
 
   /// Cancels the connectivity subscription.
-  static Future<void> dispose() async {
+  Future<void> dispose() async {
     await _subscription?.cancel();
     _subscription = null;
   }
 
   /// Online check with a short timeout; probe failure is treated as online.
-  static Future<bool> hasInternet() async {
+  Future<bool> hasInternet() async {
     try {
-      return await isOnline.value.timeout(const Duration(seconds: 3));
-    } catch (_) {
+      return await _isOnline.timeout(const Duration(seconds: 3));
+    } catch (e, st) {
+      debugLogError('ConnectivityService.hasInternet', e, st);
       return true;
     }
   }

@@ -1,4 +1,3 @@
-import 'dart:async';
 import 'dart:io';
 import 'dart:ui';
 
@@ -10,40 +9,56 @@ import 'package:home_widget/home_widget.dart';
 import 'package:isar_community/isar.dart';
 import 'package:rain/core/bootstrap/app_bootstrap.dart';
 import 'package:path_provider/path_provider.dart';
-import 'package:rain/core/database/cities_main_backfill_migration.dart';
-import 'package:rain/core/database/isar_schemas.dart';
-import 'package:rain/core/database/notification_channel_migration.dart';
-import 'package:rain/core/database/weather_cache_migration.dart';
-import 'package:rain/core/database/widget_color_migration.dart';
+import 'package:rain/data/migrations/cities_main_backfill_migration.dart';
+import 'package:rain/data/migrations/isar_schemas.dart';
+import 'package:rain/data/migrations/notification_channel_migration.dart';
+import 'package:rain/data/migrations/weather_cache_migration.dart';
+import 'package:rain/data/migrations/widget_color_migration.dart';
 import 'package:rain/core/config/app_config.dart';
 import 'package:rain/i18n/locale_utils.dart';
-import 'package:rain/core/services/connectivity_service.dart';
 import 'package:rain/core/services/home_widget_service.dart';
 import 'package:rain/core/services/widget_background_service.dart';
 import 'package:rain/core/utils/device_info.dart';
+import 'package:rain/core/utils/fire_and_forget.dart';
+import 'package:rain/data/mappers/domain_mapper.dart';
 import 'package:rain/data/models/db.dart';
+import 'package:rain/domain/entities/device_feature_info.dart';
 import 'package:workmanager/workmanager.dart';
 
 /// One-time startup: DB, locale, notifications, widgets, and platform hooks.
 class AppInitializer {
   /// Runs all bootstrap steps and returns the loaded [AppBootstrap].
   static Future<AppBootstrap> initialize() async {
-    ConnectivityService.setup();
     await initializeAppTimeZone();
     final bootstrap = await _initializeIsar();
     await initializeNotificationsPlugin();
     if (Platform.isAndroid) {
       await _setOptimalDisplayMode();
-      unawaited(Workmanager().initialize(callbackDispatcher));
+      fireAndForget(
+        Workmanager().initialize(callbackDispatcher),
+        'AppInitializer.workmanager',
+      );
       await ensureWidgetBackgroundTaskScheduled();
       registerWidgetBootUpdateTask();
-      unawaited(Future.microtask(HomeWidgetService.updateFromDisk));
+      fireAndForget(
+        Future.microtask(
+          () => HomeWidgetService.updateFromDisk(fetchIfStale: false),
+        ),
+        'AppInitializer.widgetUpdate',
+      );
     }
     if (Platform.isIOS) {
-      unawaited(HomeWidget.setAppGroupId(appGroupId));
+      fireAndForget(
+        HomeWidget.setAppGroupId(appGroupId),
+        'AppInitializer.appGroup',
+      );
     }
     await DeviceFeature().init();
-    return bootstrap;
+    return bootstrap.copyWith(
+      device: DeviceFeatureInfo(
+        edgeToEdgeAvailable: DeviceFeature().isEdgeToEdgeAvailable(),
+      ),
+    );
   }
 
   /// Opens Isar, seeds default settings, and applies the stored locale.
@@ -86,8 +101,8 @@ class AppInitializer {
 
     return AppBootstrap(
       isar: isar,
-      settings: settings,
-      locationCache: locationCache,
+      settings: DomainMapper.settingsToDomain(settings),
+      locationCache: DomainMapper.placeToDomain(locationCache),
       rescheduleForecastNotifications: channelMigration.reschedule,
     );
   }

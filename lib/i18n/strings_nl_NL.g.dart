@@ -47,7 +47,6 @@ class TranslationsNlNl extends Translations with BaseTranslations<AppLocale, Tra
 	@override String get discard => 'Negeren';
 	@override String get east => 'Oost';
 	@override String get time_end => 'Eindtijd';
-	@override String get search_method => 'Gebruik zoeken of geolocatie';
 	@override String get hourly_variables => 'Uurlijkse weervariabelen';
 	@override String get uv_index => 'UV-index';
 	@override String get clear_sky => 'Heldere lucht';
@@ -194,7 +193,7 @@ class TranslationsNlNl extends Translations with BaseTranslations<AppLocale, Tra
 	@override String get open_meteo => 'Gegevens van Open-Meteo (CC-BY 4.0)';
 	@override String get open_street_map_contributors => 'OpenStreetMap-bijdragers';
 	@override String get radar => 'Radar';
-	@override String get radar_nowcast => 'Nowcast';
+	@override String get radar_nowcast => 'Korte-termijnvoorspelling';
 	@override String get radar_attribution => 'Radar door LibreWXR (CC-BY 4.0)';
 	@override String get radar_layers => 'Lagen';
 	@override String get radar_play => 'Afspelen';
@@ -394,6 +393,8 @@ class TranslationsNlNl extends Translations with BaseTranslations<AppLocale, Tra
 	@override String get drop_pin_hint => 'Zoek of houd de kaart ingedrukt';
 	@override String get location_permission_denied => 'Locatietoestemming geweigerd';
 	@override String get location_permission_denied_forever => 'Locatietoestemming permanent geweigerd. Schakel in via instellingen.';
+	@override String get radar_palette_default => 'Universeel blauw';
+	@override String get alpha => 'A';
 }
 
 /// The flat map containing all translations for locale <nl-NL>.
@@ -412,7 +413,6 @@ extension on TranslationsNlNl {
 			'discard' => 'Negeren',
 			'east' => 'Oost',
 			'time_end' => 'Eindtijd',
-			'search_method' => 'Gebruik zoeken of geolocatie',
 			'hourly_variables' => 'Uurlijkse weervariabelen',
 			'uv_index' => 'UV-index',
 			'clear_sky' => 'Heldere lucht',
@@ -559,7 +559,7 @@ extension on TranslationsNlNl {
 			'open_meteo' => 'Gegevens van Open-Meteo (CC-BY 4.0)',
 			'open_street_map_contributors' => 'OpenStreetMap-bijdragers',
 			'radar' => 'Radar',
-			'radar_nowcast' => 'Nowcast',
+			'radar_nowcast' => 'Korte-termijnvoorspelling',
 			'radar_attribution' => 'Radar door LibreWXR (CC-BY 4.0)',
 			'radar_layers' => 'Lagen',
 			'radar_play' => 'Afspelen',
@@ -759,6 +759,8 @@ extension on TranslationsNlNl {
 			'drop_pin_hint' => 'Zoek of houd de kaart ingedrukt',
 			'location_permission_denied' => 'Locatietoestemming geweigerd',
 			'location_permission_denied_forever' => 'Locatietoestemming permanent geweigerd. Schakel in via instellingen.',
+			'radar_palette_default' => 'Universeel blauw',
+			'alpha' => 'A',
 			_ => null,
 		};
 	}

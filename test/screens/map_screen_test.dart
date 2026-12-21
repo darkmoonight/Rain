@@ -7,6 +7,8 @@ import 'package:material_ui/material_ui.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:iconsax_plus/iconsax_plus.dart';
 import 'package:rain/core/di/providers.dart';
+import 'package:rain/features/weather/application/main_weather_notifier.dart';
+import 'package:rain/features/cities/application/cities_notifier.dart';
 import 'package:rain/core/widgets/city_search_field.dart';
 import 'package:rain/domain/entities/entities.dart';
 import 'package:rain/features/map/presentation/map_screen.dart';

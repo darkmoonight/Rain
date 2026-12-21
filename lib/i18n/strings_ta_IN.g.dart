@@ -47,7 +47,6 @@ class TranslationsTaIn extends Translations with BaseTranslations<AppLocale, Tra
 	@override String get discard => 'நிராகரி';
 	@override String get east => 'கிழக்கு';
 	@override String get time_end => 'முடிவு நேரம்';
-	@override String get search_method => 'தேடல் அல்லது புவியிடத்தைப் பயன்படுத்தவும்';
 	@override String get hourly_variables => 'மணிநேர வானிலை மாறிகள்';
 	@override String get uv_index => 'யுவி குறியீடு';
 	@override String get clear_sky => 'தெளிவான வானம்';
@@ -394,6 +393,8 @@ class TranslationsTaIn extends Translations with BaseTranslations<AppLocale, Tra
 	@override String get drop_pin_hint => 'தேடுங்கள் அல்லது வரைபடத்தை நீண்ட நேரம் அழுத்துங்கள்';
 	@override String get location_permission_denied => 'இட அனுமதி மறுக்கப்பட்டது';
 	@override String get location_permission_denied_forever => 'இட அனுமதி நிரந்தரமாக மறுக்கப்பட்டது. அமைப்புகளில் அனுமதிக்கவும்.';
+	@override String get radar_palette_default => 'பொது நீலம்';
+	@override String get alpha => 'அ';
 }
 
 /// The flat map containing all translations for locale <ta-IN>.
@@ -412,7 +413,6 @@ extension on TranslationsTaIn {
 			'discard' => 'நிராகரி',
 			'east' => 'கிழக்கு',
 			'time_end' => 'முடிவு நேரம்',
-			'search_method' => 'தேடல் அல்லது புவியிடத்தைப் பயன்படுத்தவும்',
 			'hourly_variables' => 'மணிநேர வானிலை மாறிகள்',
 			'uv_index' => 'யுவி குறியீடு',
 			'clear_sky' => 'தெளிவான வானம்',
@@ -759,6 +759,8 @@ extension on TranslationsTaIn {
 			'drop_pin_hint' => 'தேடுங்கள் அல்லது வரைபடத்தை நீண்ட நேரம் அழுத்துங்கள்',
 			'location_permission_denied' => 'இட அனுமதி மறுக்கப்பட்டது',
 			'location_permission_denied_forever' => 'இட அனுமதி நிரந்தரமாக மறுக்கப்பட்டது. அமைப்புகளில் அனுமதிக்கவும்.',
+			'radar_palette_default' => 'பொது நீலம்',
+			'alpha' => 'அ',
 			_ => null,
 		};
 	}

@@ -2,7 +2,7 @@ import 'package:material_ui/material_ui.dart';
 import 'package:rain/i18n/tr.dart';
 import 'package:rain/core/theme/theme_text.dart';
 import 'package:rain/core/utils/responsive_utils.dart';
-import 'package:rain/core/weather/daily_display_helper.dart';
+import 'package:rain/features/weather/presentation/widgets/daily/daily_forecast_anchor.dart';
 import 'package:rain/core/widgets/app_back_button.dart';
 import 'package:rain/features/weather/presentation/widgets/daily/daily_card.dart';
 import 'package:rain/domain/entities/entities.dart';

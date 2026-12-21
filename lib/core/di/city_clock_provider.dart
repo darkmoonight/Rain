@@ -1,4 +1,5 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:rain/core/constants/app_constants.dart';
 
 /// Shared wall-clock tick for city cards (avoids per-card 1 Hz streams).
 ///
@@ -7,7 +8,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 final cityWallClockTickProvider = StreamProvider<DateTime>((ref) async* {
   yield DateTime.now();
   yield* Stream<DateTime>.periodic(
-    const Duration(seconds: 30),
+    AppConstants.clockTickInterval,
     (_) => DateTime.now(),
   );
 });

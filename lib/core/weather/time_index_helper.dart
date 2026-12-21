@@ -1,5 +1,6 @@
 import 'package:material_ui/material_ui.dart';
 import 'package:intl/intl.dart';
+import 'package:rain/core/i18n/cached_date_format.dart';
 import 'package:rain/core/i18n/locale_format_helper.dart';
 import 'package:timezone/timezone.dart' as tz;
 import 'package:rain/domain/entities/entities.dart';
@@ -195,16 +196,6 @@ class TimeIndexHelper {
     return utc.toLocal();
   }
 
-  /// Parses an Open-Meteo daily `YYYY-MM-DD` string as a calendar date.
-  static DateTime parseCalendarDate(String value) {
-    final parts = value.split('T').first.split('-');
-    return DateTime(
-      int.parse(parts[0]),
-      int.parse(parts[1]),
-      int.parse(parts[2]),
-    );
-  }
-
   /// Calendar date from an Open-Meteo hourly ISO string (location-local).
   static DateTime parseForecastDate(String iso) {
     final parts = _parseIsoParts(iso);
@@ -291,9 +282,9 @@ class TimeIndexHelper {
   /// Returns the [DateFormat] for app time display in [languageCode].
   static DateFormat appTimeFormat(AppSettings settings, String languageCode) {
     if (is12HourFormat(settings)) {
-      return DateFormat('h:mm a', languageCode);
+      return cachedDateFormat('h:mm a', languageCode);
     }
-    return DateFormat('HH:mm', languageCode);
+    return cachedDateFormat('HH:mm', languageCode);
   }
 
   /// Formats [dateTime] using the user's 12/24-hour preference.
@@ -319,10 +310,6 @@ class TimeIndexHelper {
   /// Whether [a] and [b] are the same location calendar day (year/month/day).
   static bool isSameCalendarDay(DateTime a, DateTime b) =>
       a.year == b.year && a.month == b.month && a.day == b.day;
-
-  /// Start of a location wall-clock hour (minutes and below cleared).
-  static DateTime wallClockHourStart(DateTime wallClock) =>
-      DateTime(wallClock.year, wallClock.month, wallClock.day, wallClock.hour);
 
   /// Formats a forecast slot for notifications: time only today, date + time otherwise.
   static String formatForecastSlotLabel({

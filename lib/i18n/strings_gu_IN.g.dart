@@ -47,7 +47,6 @@ class TranslationsGuIn extends Translations with BaseTranslations<AppLocale, Tra
 	@override String get discard => 'રદ્દ';
 	@override String get east => 'પૂર્વ';
 	@override String get time_end => 'અંતનો સમય';
-	@override String get search_method => 'શોધ અથવા જીઓલોકેશનનો ઉપયોગ કરો';
 	@override String get hourly_variables => 'કલાકવાર હવામાન ચલો';
 	@override String get uv_index => 'યુવી ઇન્ડેક્સ';
 	@override String get clear_sky => 'સ્વચ્છ આકાશ';
@@ -394,6 +393,8 @@ class TranslationsGuIn extends Translations with BaseTranslations<AppLocale, Tra
 	@override String get drop_pin_hint => 'શોધો અથવા નકશા પર લાંબા સમય સુધી દબાવો';
 	@override String get location_permission_denied => 'સ્થાન પરવાનગી નકારી';
 	@override String get location_permission_denied_forever => 'સ્થાન પરવાનગી કાયમી રીતે નકારી. સેટિંગ્સમાં મંજૂરી આપો.';
+	@override String get radar_palette_default => 'સાર્વત્રિક વાદળી';
+	@override String get alpha => 'અ';
 }
 
 /// The flat map containing all translations for locale <gu-IN>.
@@ -412,7 +413,6 @@ extension on TranslationsGuIn {
 			'discard' => 'રદ્દ',
 			'east' => 'પૂર્વ',
 			'time_end' => 'અંતનો સમય',
-			'search_method' => 'શોધ અથવા જીઓલોકેશનનો ઉપયોગ કરો',
 			'hourly_variables' => 'કલાકવાર હવામાન ચલો',
 			'uv_index' => 'યુવી ઇન્ડેક્સ',
 			'clear_sky' => 'સ્વચ્છ આકાશ',
@@ -759,6 +759,8 @@ extension on TranslationsGuIn {
 			'drop_pin_hint' => 'શોધો અથવા નકશા પર લાંબા સમય સુધી દબાવો',
 			'location_permission_denied' => 'સ્થાન પરવાનગી નકારી',
 			'location_permission_denied_forever' => 'સ્થાન પરવાનગી કાયમી રીતે નકારી. સેટિંગ્સમાં મંજૂરી આપો.',
+			'radar_palette_default' => 'સાર્વત્રિક વાદળી',
+			'alpha' => 'અ',
 			_ => null,
 		};
 	}

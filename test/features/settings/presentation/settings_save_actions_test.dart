@@ -58,12 +58,17 @@ void main() {
       ],
     );
 
-    ctx.bootstrap.settings.degrees = 'fahrenheit';
-    await actions.saveSettings(afterSave: () async => afterSaveRan = true);
+    await actions.saveSettings(
+      mutate: (s) => s.copyWith(degrees: 'fahrenheit'),
+      afterSave: () async => afterSaveRan = true,
+    );
 
     expect(saveCalls, 1);
     expect(afterSaveRan, isTrue);
-    expect(ctx.bootstrap.settings.degrees, 'fahrenheit');
+    final container = ProviderScope.containerOf(
+      tester.element(find.byType(_ActionsProbe)),
+    );
+    expect(container.read(settingsProvider).degrees, 'fahrenheit');
   });
 
   testWidgets('afterSaveForEnumPicker resolves widget and notification sync', (

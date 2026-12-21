@@ -1,4 +1,7 @@
 import 'package:material_ui/material_ui.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:rain/core/di/provider_refs.dart';
+import 'package:rain/core/settings/app_settings_notifier.dart';
 import 'package:rain/core/utils/responsive_utils.dart';
 import 'package:rain/core/weather/time_index_helper.dart';
 import 'package:rain/features/weather/presentation/widgets/charts/hourly_charts_card.dart';
@@ -9,13 +12,14 @@ import 'package:rain/features/weather/presentation/widgets/hourly_strip.dart';
 import 'package:rain/features/weather/presentation/widgets/now.dart';
 import 'package:rain/features/weather/presentation/widgets/sunset_sunrise.dart';
 import 'package:scrollable_positioned_list/scrollable_positioned_list.dart';
+import 'package:rain/core/utils/list_safe_at.dart';
 import 'package:rain/domain/entities/entities.dart';
 
 /// Scrollable weather detail layout shared by the main and city detail screens.
 ///
 /// Phone: single column. Tablet+: one row with two stacks
 /// (conditions + AQI + variables | daily + charts).
-class WeatherDetailView extends StatelessWidget {
+class WeatherDetailView extends ConsumerWidget {
   const WeatherDetailView({
     super.key,
     required this.weatherCard,
@@ -36,25 +40,33 @@ class WeatherDetailView extends StatelessWidget {
   final VoidCallback? showDailyTap;
 
   @override
-  Widget build(BuildContext context) {
-    final sunrise = weatherCard.sunrise![dayIndex];
-    final sunset = weatherCard.sunset![dayIndex];
-    final tempMax = weatherCard.temperature2MMax![dayIndex]!;
-    final tempMin = weatherCard.temperature2MMin![dayIndex]!;
+  Widget build(BuildContext context, WidgetRef ref) {
+    final times = weatherCard.time;
+    final timeDaily = weatherCard.timeDaily;
+    if (times == null ||
+        times.isEmpty ||
+        timeDaily == null ||
+        timeDaily.isEmpty) {
+      return const SizedBox.shrink();
+    }
+    final sunrise = weatherCard.sunrise.at(dayIndex) ?? '';
+    final sunset = weatherCard.sunset.at(dayIndex) ?? '';
+    final tempMax = weatherCard.temperature2MMax.at(dayIndex) ?? 0;
+    final tempMin = weatherCard.temperature2MMin.at(dayIndex) ?? 0;
     final clock = LocationClock.fromSavedPlace(weatherCard);
     final viewingCurrent = TimeIndexHelper.isCurrentTimeSlot(
-      hourly: weatherCard.time!,
-      daily: weatherCard.timeDaily!,
+      hourly: times,
+      daily: timeDaily,
       clock: clock,
       hourIndex: hourIndex,
       dayIndex: dayIndex,
     );
 
     final now = Now(
-      time: weatherCard.time![hourIndex],
-      weather: weatherCard.weathercode![hourIndex],
-      degree: weatherCard.temperature2M![hourIndex],
-      feels: weatherCard.apparentTemperature![hourIndex]!,
+      time: times.at(hourIndex) ?? '',
+      weather: weatherCard.weathercode.at(hourIndex) ?? 0,
+      degree: weatherCard.temperature2M.at(hourIndex) ?? 0,
+      feels: weatherCard.apparentTemperature.at(hourIndex) ?? 0,
       timeDay: sunrise,
       timeNight: sunset,
       tempMax: tempMax,
@@ -65,25 +77,31 @@ class WeatherDetailView extends StatelessWidget {
           : null,
     );
 
+    final statusData = ref.watch(statusDataProvider);
+    final statusWeather = ref.watch(statusWeatherProvider);
+    final locale = ref.watch(localeProvider);
     final hourlyStrip = HourlyStripCard(
       child: ScrollablePositionedList.separated(
         key: const PageStorageKey('hourly'),
         separatorBuilder: (_, _) => const HourlyStripSeparator(),
         scrollDirection: Axis.horizontal,
         itemScrollController: itemScrollController,
-        itemCount: weatherCard.time!.length,
+        itemCount: times.length,
         itemBuilder: (ctx, i) {
           final day = (i / 24).floor();
           return HourlyStripTile(
-            key: ValueKey('hour-$i-$hourIndex'),
+            key: ValueKey(i),
             selected: i == hourIndex,
             onTap: () => onHourSelected(i, day),
             child: Hourly(
-              time: weatherCard.time![i],
-              weather: weatherCard.weathercode![i],
-              degree: weatherCard.temperature2M![i],
-              timeDay: weatherCard.sunrise![day],
-              timeNight: weatherCard.sunset![day],
+              time: times.at(i) ?? '',
+              weather: weatherCard.weathercode.at(i) ?? 0,
+              degree: weatherCard.temperature2M.at(i) ?? 0,
+              timeDay: weatherCard.sunrise.at(day) ?? '',
+              timeNight: weatherCard.sunset.at(day) ?? '',
+              statusData: statusData,
+              statusWeather: statusWeather,
+              locale: locale,
             ),
           );
         },

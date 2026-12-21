@@ -1,6 +1,6 @@
 import 'package:flutter_test/flutter_test.dart';
 import 'package:rain/domain/entities/entities.dart';
-import 'package:rain/features/cities/domain/weather_card_validator.dart';
+import 'package:rain/domain/services/weather_card_validator.dart';
 
 SavedPlace _completeCard({DateTime? timestamp, int? index}) => SavedPlace(
   time: ['2026-06-05T12:00'],

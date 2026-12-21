@@ -47,7 +47,6 @@ class TranslationsHeIl extends Translations with BaseTranslations<AppLocale, Tra
 	@override String get discard => 'בטל';
 	@override String get east => 'מזרח';
 	@override String get time_end => 'זמן סיום';
-	@override String get search_method => 'השתמש בחיפוש או במיקום גיאוגרפי';
 	@override String get hourly_variables => 'משתני מזג אויר שעתיים';
 	@override String get uv_index => 'מדד UV';
 	@override String get clear_sky => 'שמיים בהירים';
@@ -394,6 +393,8 @@ class TranslationsHeIl extends Translations with BaseTranslations<AppLocale, Tra
 	@override String get drop_pin_hint => 'חפש או לחץ לחיצה ארוכה על המפה';
 	@override String get location_permission_denied => 'הרשאת מיקום נדחתה';
 	@override String get location_permission_denied_forever => 'הרשאת מיקום נדחתה לצמיתות. אפשר בהגדרות.';
+	@override String get radar_palette_default => 'כחול אוניברסלי';
+	@override String get alpha => 'א';
 }
 
 /// The flat map containing all translations for locale <he-IL>.
@@ -412,7 +413,6 @@ extension on TranslationsHeIl {
 			'discard' => 'בטל',
 			'east' => 'מזרח',
 			'time_end' => 'זמן סיום',
-			'search_method' => 'השתמש בחיפוש או במיקום גיאוגרפי',
 			'hourly_variables' => 'משתני מזג אויר שעתיים',
 			'uv_index' => 'מדד UV',
 			'clear_sky' => 'שמיים בהירים',
@@ -759,6 +759,8 @@ extension on TranslationsHeIl {
 			'drop_pin_hint' => 'חפש או לחץ לחיצה ארוכה על המפה',
 			'location_permission_denied' => 'הרשאת מיקום נדחתה',
 			'location_permission_denied_forever' => 'הרשאת מיקום נדחתה לצמיתות. אפשר בהגדרות.',
+			'radar_palette_default' => 'כחול אוניברסלי',
+			'alpha' => 'א',
 			_ => null,
 		};
 	}

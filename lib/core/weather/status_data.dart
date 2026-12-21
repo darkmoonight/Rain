@@ -2,15 +2,27 @@ import 'package:material_ui/material_ui.dart';
 import 'package:rain/i18n/tr.dart';
 import 'package:rain/core/weather/time_index_helper.dart';
 import 'package:rain/core/weather/unit_converter.dart';
+import 'package:rain/core/weather/unit_format.dart';
 import 'package:rain/domain/entities/app_settings.dart';
 
 /// Formats cached weather values for display using [AppSettings] and locale.
 class StatusData {
-  StatusData({required this.settings, Locale? locale})
-    : _locale = locale ?? LocaleSettings.instance.currentLocale.flutterLocale;
+  StatusData({
+    required this.settings,
+    required this.locale,
+    required this.units,
+  });
 
   final AppSettings settings;
-  final Locale _locale;
+  final Locale locale;
+  final UnitFormat units;
+
+  AppSettings get _unitSettings => settings.copyWith(
+    degrees: units.degrees,
+    roundDegree: units.roundDegree,
+    timeformat: units.timeformat,
+    largeElement: units.largeElement,
+  );
 
   /// Looks up a dynamic i18n string by key.
   String _t(String key) => trDynamic(key);
@@ -39,64 +51,64 @@ class StatusData {
       TimeIndexHelper.formatForecastSlotLabel(
         notificationTime: notificationTime,
         wallNow: wallNow,
-        settings: settings,
-        languageCode: _locale.languageCode,
+        settings: _unitSettings,
+        languageCode: locale.languageCode,
       );
 
   /// Formats when forecast data was last saved on the device.
   String formatUpdatedAt(DateTime updatedAt) => TimeIndexHelper.formatUpdatedAt(
     updatedAt,
-    settings,
-    _locale.languageCode,
+    _unitSettings,
+    locale.languageCode,
   );
 
   /// Formats a location wall clock using the user's clock preference.
   String getWallClockFormat(DateTime wallClock) =>
       TimeIndexHelper.formatWallClock(
         wallClock,
-        settings,
-        _locale.languageCode,
+        _unitSettings,
+        locale.languageCode,
       );
 
   /// Converts a raw temperature value into a display string.
   String _formatDegree(dynamic degree) {
-    final converted = UnitConverter.convertTemperature(degree, settings);
+    final converted = UnitConverter.convertTemperature(degree, _unitSettings);
     if (converted == null) return '';
-    return '$converted${UnitConverter.temperatureSuffix(settings)}';
+    return '$converted${UnitConverter.temperatureSuffix(_unitSettings)}';
   }
 
   /// Converts a wind speed value into a display string with unit.
   String _formatSpeed(int? speed) {
-    final formatted = UnitConverter.formatWindSpeed(speed, settings);
+    final formatted = UnitConverter.formatWindSpeed(speed, _unitSettings);
     if (formatted == null) return '';
-    return '$formatted ${_t(UnitConverter.windSpeedUnitKey(settings))}';
+    return '$formatted ${_t(UnitConverter.windSpeedUnitKey(_unitSettings))}';
   }
 
   /// Converts a pressure value into a display string with unit.
   String _formatPressure(int? pressure) {
-    final formatted = UnitConverter.formatPressure(pressure, settings);
+    final formatted = UnitConverter.formatPressure(pressure, _unitSettings);
     if (formatted == null) return '';
-    return '$formatted ${_t(UnitConverter.pressureUnitKey(settings))}';
+    return '$formatted ${_t(UnitConverter.pressureUnitKey(_unitSettings))}';
   }
 
   /// Converts a visibility value into a display string with unit.
   String _formatVisibility(double? length) {
-    final formatted = UnitConverter.formatVisibility(length, settings);
+    final formatted = UnitConverter.formatVisibility(length, _unitSettings);
     if (formatted == null) return '';
-    return '$formatted ${_t(UnitConverter.visibilityUnitKey(settings))}';
+    return '$formatted ${_t(UnitConverter.visibilityUnitKey(_unitSettings))}';
   }
 
   /// Converts a precipitation value into a display string with unit.
   String _formatPrecipitation(double? precipitation) {
     final formatted = UnitConverter.formatPrecipitation(
       precipitation,
-      settings,
+      _unitSettings,
     );
     if (formatted == null) return '';
-    return '$formatted ${_t(UnitConverter.precipitationUnitKey(settings))}';
+    return '$formatted ${_t(UnitConverter.precipitationUnitKey(_unitSettings))}';
   }
 
   /// Formats an Open-Meteo ISO or clock string without device timezone shifts.
   String _formatTime(String time) =>
-      TimeIndexHelper.formatTime(time, settings, _locale.languageCode);
+      TimeIndexHelper.formatTime(time, _unitSettings, locale.languageCode);
 }

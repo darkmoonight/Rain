@@ -47,7 +47,6 @@ class TranslationsRuRu extends Translations with BaseTranslations<AppLocale, Tra
 	@override String get discard => 'Отменить';
 	@override String get east => 'Восток';
 	@override String get time_end => 'Время окончания';
-	@override String get search_method => 'Воспользуйтесь поиском или геолокацией';
 	@override String get hourly_variables => 'Почасовые погодные условия';
 	@override String get uv_index => 'УФ-индекс';
 	@override String get clear_sky => 'Чистое небо';
@@ -394,6 +393,8 @@ class TranslationsRuRu extends Translations with BaseTranslations<AppLocale, Tra
 	@override String get drop_pin_hint => 'Найдите город или зажмите карту';
 	@override String get location_permission_denied => 'Нет доступа к геолокации';
 	@override String get location_permission_denied_forever => 'Геолокация запрещена навсегда. Разрешите доступ в настройках.';
+	@override String get radar_palette_default => 'Универсальный синий';
+	@override String get alpha => 'А';
 }
 
 /// The flat map containing all translations for locale <ru-RU>.
@@ -412,7 +413,6 @@ extension on TranslationsRuRu {
 			'discard' => 'Отменить',
 			'east' => 'Восток',
 			'time_end' => 'Время окончания',
-			'search_method' => 'Воспользуйтесь поиском или геолокацией',
 			'hourly_variables' => 'Почасовые погодные условия',
 			'uv_index' => 'УФ-индекс',
 			'clear_sky' => 'Чистое небо',
@@ -759,6 +759,8 @@ extension on TranslationsRuRu {
 			'drop_pin_hint' => 'Найдите город или зажмите карту',
 			'location_permission_denied' => 'Нет доступа к геолокации',
 			'location_permission_denied_forever' => 'Геолокация запрещена навсегда. Разрешите доступ в настройках.',
+			'radar_palette_default' => 'Универсальный синий',
+			'alpha' => 'А',
 			_ => null,
 		};
 	}

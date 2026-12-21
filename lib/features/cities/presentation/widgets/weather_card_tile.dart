@@ -1,7 +1,7 @@
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:iconsax_plus/iconsax_plus.dart';
-import 'package:rain/core/di/providers.dart';
+import 'package:rain/features/cities/application/cities_notifier.dart';
 import 'package:rain/core/utils/location_label.dart';
 import 'package:rain/features/cities/presentation/widgets/place_card.dart';
 import 'package:rain/i18n/tr.dart';
