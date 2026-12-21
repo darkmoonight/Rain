@@ -413,8 +413,8 @@ class TranslationsNlNl extends Translations with BaseTranslations<AppLocale, Tra
 	@override String get widget_font_condensed => 'Smal';
 	@override String get widget_font_serif => 'Schreef';
 	@override String get widget_font_monospace => 'Vaste breedte';
-	@override String get moonrise => 'Maanopkomst';
-	@override String get moonset => 'Maanondergang';
+	@override String get moonrise => 'Opkomst';
+	@override String get moonset => 'Ondergang';
 	@override String moon_phase_label({required Object phase, required Object percent}) => '${phase}, ${percent}% verlicht';
 	@override String get moon_new => 'Nieuwe maan';
 	@override String get moon_waxing_crescent => 'Wassende sikkel';
@@ -810,8 +810,8 @@ extension on TranslationsNlNl {
 			'widget_font_condensed' => 'Smal',
 			'widget_font_serif' => 'Schreef',
 			'widget_font_monospace' => 'Vaste breedte',
-			'moonrise' => 'Maanopkomst',
-			'moonset' => 'Maanondergang',
+			'moonrise' => 'Opkomst',
+			'moonset' => 'Ondergang',
 			'moon_phase_label' => ({required Object phase, required Object percent}) => '${phase}, ${percent}% verlicht',
 			'moon_new' => 'Nieuwe maan',
 			'moon_waxing_crescent' => 'Wassende sikkel',

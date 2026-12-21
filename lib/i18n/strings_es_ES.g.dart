@@ -413,8 +413,8 @@ class TranslationsEsEs extends Translations with BaseTranslations<AppLocale, Tra
 	@override String get widget_font_condensed => 'Condensada';
 	@override String get widget_font_serif => 'Con remates';
 	@override String get widget_font_monospace => 'Monoespaciada';
-	@override String get moonrise => 'Salida de la luna';
-	@override String get moonset => 'Puesta de la luna';
+	@override String get moonrise => 'Salida';
+	@override String get moonset => 'Puesta';
 	@override String moon_phase_label({required Object phase, required Object percent}) => '${phase}, iluminada al ${percent} %';
 	@override String get moon_new => 'Luna nueva';
 	@override String get moon_waxing_crescent => 'Luna creciente';
@@ -810,8 +810,8 @@ extension on TranslationsEsEs {
 			'widget_font_condensed' => 'Condensada',
 			'widget_font_serif' => 'Con remates',
 			'widget_font_monospace' => 'Monoespaciada',
-			'moonrise' => 'Salida de la luna',
-			'moonset' => 'Puesta de la luna',
+			'moonrise' => 'Salida',
+			'moonset' => 'Puesta',
 			'moon_phase_label' => ({required Object phase, required Object percent}) => '${phase}, iluminada al ${percent} %',
 			'moon_new' => 'Luna nueva',
 			'moon_waxing_crescent' => 'Luna creciente',

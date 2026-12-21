@@ -413,8 +413,8 @@ class TranslationsPaIn extends Translations with BaseTranslations<AppLocale, Tra
 	@override String get widget_font_condensed => 'ਸੰਖੇਪ';
 	@override String get widget_font_serif => 'ਸੇਰਿਫ਼';
 	@override String get widget_font_monospace => 'ਮੋਨੋਸਪੇਸ';
-	@override String get moonrise => 'ਚੰਦ ਚੜ੍ਹਨਾ';
-	@override String get moonset => 'ਚੰਦ ਛਿਪਣਾ';
+	@override String get moonrise => 'ਚੜ੍ਹਨਾ';
+	@override String get moonset => 'ਛਿਪਣਾ';
 	@override String moon_phase_label({required Object phase, required Object percent}) => '${phase} · ਰੌਸ਼ਨ ${percent}%';
 	@override String get moon_new => 'ਮੱਸਿਆ';
 	@override String get moon_waxing_crescent => 'ਵਧਦਾ ਚੰਨ';
@@ -810,8 +810,8 @@ extension on TranslationsPaIn {
 			'widget_font_condensed' => 'ਸੰਖੇਪ',
 			'widget_font_serif' => 'ਸੇਰਿਫ਼',
 			'widget_font_monospace' => 'ਮੋਨੋਸਪੇਸ',
-			'moonrise' => 'ਚੰਦ ਚੜ੍ਹਨਾ',
-			'moonset' => 'ਚੰਦ ਛਿਪਣਾ',
+			'moonrise' => 'ਚੜ੍ਹਨਾ',
+			'moonset' => 'ਛਿਪਣਾ',
 			'moon_phase_label' => ({required Object phase, required Object percent}) => '${phase} · ਰੌਸ਼ਨ ${percent}%',
 			'moon_new' => 'ਮੱਸਿਆ',
 			'moon_waxing_crescent' => 'ਵਧਦਾ ਚੰਨ',

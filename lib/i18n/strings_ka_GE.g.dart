@@ -413,8 +413,8 @@ class TranslationsKaGe extends Translations with BaseTranslations<AppLocale, Tra
 	@override String get widget_font_condensed => 'შეკუმშული';
 	@override String get widget_font_serif => 'სერიფი';
 	@override String get widget_font_monospace => 'მონოსივრცე';
-	@override String get moonrise => 'მთვარის ამოსვლა';
-	@override String get moonset => 'მთვარის ჩასვლა';
+	@override String get moonrise => 'ამოსვლა';
+	@override String get moonset => 'ჩასვლა';
 	@override String moon_phase_label({required Object phase, required Object percent}) => '${phase} · განათება ${percent}%';
 	@override String get moon_new => 'ახალი მთვარე';
 	@override String get moon_waxing_crescent => 'მზარდი ნამგალი';
@@ -810,8 +810,8 @@ extension on TranslationsKaGe {
 			'widget_font_condensed' => 'შეკუმშული',
 			'widget_font_serif' => 'სერიფი',
 			'widget_font_monospace' => 'მონოსივრცე',
-			'moonrise' => 'მთვარის ამოსვლა',
-			'moonset' => 'მთვარის ჩასვლა',
+			'moonrise' => 'ამოსვლა',
+			'moonset' => 'ჩასვლა',
 			'moon_phase_label' => ({required Object phase, required Object percent}) => '${phase} · განათება ${percent}%',
 			'moon_new' => 'ახალი მთვარე',
 			'moon_waxing_crescent' => 'მზარდი ნამგალი',

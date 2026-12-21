@@ -413,8 +413,8 @@ class TranslationsPtBr extends Translations with BaseTranslations<AppLocale, Tra
 	@override String get widget_font_condensed => 'Condensada';
 	@override String get widget_font_serif => 'Serifada';
 	@override String get widget_font_monospace => 'Monoespaçada';
-	@override String get moonrise => 'Nascer da lua';
-	@override String get moonset => 'Pôr da lua';
+	@override String get moonrise => 'Nascer';
+	@override String get moonset => 'Pôr';
 	@override String moon_phase_label({required Object phase, required Object percent}) => '${phase}, iluminada em ${percent}%';
 	@override String get moon_new => 'Lua nova';
 	@override String get moon_waxing_crescent => 'Lua crescente';
@@ -810,8 +810,8 @@ extension on TranslationsPtBr {
 			'widget_font_condensed' => 'Condensada',
 			'widget_font_serif' => 'Serifada',
 			'widget_font_monospace' => 'Monoespaçada',
-			'moonrise' => 'Nascer da lua',
-			'moonset' => 'Pôr da lua',
+			'moonrise' => 'Nascer',
+			'moonset' => 'Pôr',
 			'moon_phase_label' => ({required Object phase, required Object percent}) => '${phase}, iluminada em ${percent}%',
 			'moon_new' => 'Lua nova',
 			'moon_waxing_crescent' => 'Lua crescente',

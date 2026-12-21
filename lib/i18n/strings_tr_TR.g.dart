@@ -413,8 +413,8 @@ class TranslationsTrTr extends Translations with BaseTranslations<AppLocale, Tra
 	@override String get widget_font_condensed => 'Dar';
 	@override String get widget_font_serif => 'Tırnaklı';
 	@override String get widget_font_monospace => 'Eş aralıklı';
-	@override String get moonrise => 'Ayın doğuşu';
-	@override String get moonset => 'Ayın batışı';
+	@override String get moonrise => 'Doğuş';
+	@override String get moonset => 'Batış';
 	@override String moon_phase_label({required Object phase, required Object percent}) => '${phase}, ${percent}% aydınlık';
 	@override String get moon_new => 'Yeni ay';
 	@override String get moon_waxing_crescent => 'Hilal';
@@ -810,8 +810,8 @@ extension on TranslationsTrTr {
 			'widget_font_condensed' => 'Dar',
 			'widget_font_serif' => 'Tırnaklı',
 			'widget_font_monospace' => 'Eş aralıklı',
-			'moonrise' => 'Ayın doğuşu',
-			'moonset' => 'Ayın batışı',
+			'moonrise' => 'Doğuş',
+			'moonset' => 'Batış',
 			'moon_phase_label' => ({required Object phase, required Object percent}) => '${phase}, ${percent}% aydınlık',
 			'moon_new' => 'Yeni ay',
 			'moon_waxing_crescent' => 'Hilal',

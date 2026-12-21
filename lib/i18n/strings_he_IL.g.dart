@@ -413,8 +413,8 @@ class TranslationsHeIl extends Translations with BaseTranslations<AppLocale, Tra
 	@override String get widget_font_condensed => 'צר';
 	@override String get widget_font_serif => 'עם תגים';
 	@override String get widget_font_monospace => 'ברוחב קבוע';
-	@override String get moonrise => 'זריחת הירח';
-	@override String get moonset => 'שקיעת הירח';
+	@override String get moonrise => 'זריחת ירח';
+	@override String get moonset => 'שקיעת ירח';
 	@override String moon_phase_label({required Object phase, required Object percent}) => '${phase} · מואר ${percent}%';
 	@override String get moon_new => 'מולד הירח';
 	@override String get moon_waxing_crescent => 'סהר מתמלא';
@@ -810,8 +810,8 @@ extension on TranslationsHeIl {
 			'widget_font_condensed' => 'צר',
 			'widget_font_serif' => 'עם תגים',
 			'widget_font_monospace' => 'ברוחב קבוע',
-			'moonrise' => 'זריחת הירח',
-			'moonset' => 'שקיעת הירח',
+			'moonrise' => 'זריחת ירח',
+			'moonset' => 'שקיעת ירח',
 			'moon_phase_label' => ({required Object phase, required Object percent}) => '${phase} · מואר ${percent}%',
 			'moon_new' => 'מולד הירח',
 			'moon_waxing_crescent' => 'סהר מתמלא',

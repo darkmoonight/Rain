@@ -413,8 +413,8 @@ class TranslationsArSa extends Translations with BaseTranslations<AppLocale, Tra
 	@override String get widget_font_condensed => 'مضغوط';
 	@override String get widget_font_serif => 'مذيل';
 	@override String get widget_font_monospace => 'ثابت العرض';
-	@override String get moonrise => 'شروق القمر';
-	@override String get moonset => 'غروب القمر';
+	@override String get moonrise => 'شروق';
+	@override String get moonset => 'غروب';
 	@override String moon_phase_label({required Object phase, required Object percent}) => '${phase} · إضاءة ${percent}%';
 	@override String get moon_new => 'محاق';
 	@override String get moon_waxing_crescent => 'هلال متزايد';
@@ -810,8 +810,8 @@ extension on TranslationsArSa {
 			'widget_font_condensed' => 'مضغوط',
 			'widget_font_serif' => 'مذيل',
 			'widget_font_monospace' => 'ثابت العرض',
-			'moonrise' => 'شروق القمر',
-			'moonset' => 'غروب القمر',
+			'moonrise' => 'شروق',
+			'moonset' => 'غروب',
 			'moon_phase_label' => ({required Object phase, required Object percent}) => '${phase} · إضاءة ${percent}%',
 			'moon_new' => 'محاق',
 			'moon_waxing_crescent' => 'هلال متزايد',

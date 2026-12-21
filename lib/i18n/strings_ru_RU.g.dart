@@ -413,8 +413,8 @@ class TranslationsRuRu extends Translations with BaseTranslations<AppLocale, Tra
 	@override String get location_permission_denied_forever => 'Геолокация запрещена навсегда. Разрешите доступ в настройках.';
 	@override String get radar_palette_default => 'Универсальный синий';
 	@override String get alpha => 'А';
-	@override String get moonrise => 'Восход Луны';
-	@override String get moonset => 'Заход Луны';
+	@override String get moonrise => 'Восход';
+	@override String get moonset => 'Заход';
 	@override String moon_phase_label({required Object phase, required Object percent}) => '${phase}, освещено ${percent}%';
 	@override String get moon_new => 'Новолуние';
 	@override String get moon_waxing_crescent => 'Растущий серп';
@@ -810,8 +810,8 @@ extension on TranslationsRuRu {
 			'location_permission_denied_forever' => 'Геолокация запрещена навсегда. Разрешите доступ в настройках.',
 			'radar_palette_default' => 'Универсальный синий',
 			'alpha' => 'А',
-			'moonrise' => 'Восход Луны',
-			'moonset' => 'Заход Луны',
+			'moonrise' => 'Восход',
+			'moonset' => 'Заход',
 			'moon_phase_label' => ({required Object phase, required Object percent}) => '${phase}, освещено ${percent}%',
 			'moon_new' => 'Новолуние',
 			'moon_waxing_crescent' => 'Растущий серп',

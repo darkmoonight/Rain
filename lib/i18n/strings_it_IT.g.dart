@@ -413,8 +413,8 @@ class TranslationsItIt extends Translations with BaseTranslations<AppLocale, Tra
 	@override String get widget_font_condensed => 'Condensato';
 	@override String get widget_font_serif => 'Graziato';
 	@override String get widget_font_monospace => 'Monospazio';
-	@override String get moonrise => 'Sorgere della luna';
-	@override String get moonset => 'Tramonto della luna';
+	@override String get moonrise => 'Sorge';
+	@override String get moonset => 'Cala';
 	@override String moon_phase_label({required Object phase, required Object percent}) => '${phase}, illuminata al ${percent}%';
 	@override String get moon_new => 'Luna nuova';
 	@override String get moon_waxing_crescent => 'Luna crescente';
@@ -810,8 +810,8 @@ extension on TranslationsItIt {
 			'widget_font_condensed' => 'Condensato',
 			'widget_font_serif' => 'Graziato',
 			'widget_font_monospace' => 'Monospazio',
-			'moonrise' => 'Sorgere della luna',
-			'moonset' => 'Tramonto della luna',
+			'moonrise' => 'Sorge',
+			'moonset' => 'Cala',
 			'moon_phase_label' => ({required Object phase, required Object percent}) => '${phase}, illuminata al ${percent}%',
 			'moon_new' => 'Luna nuova',
 			'moon_waxing_crescent' => 'Luna crescente',

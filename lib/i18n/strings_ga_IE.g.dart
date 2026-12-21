@@ -413,8 +413,8 @@ class TranslationsGaIe extends Translations with BaseTranslations<AppLocale, Tra
 	@override String get widget_font_condensed => 'Comhdhlúite';
 	@override String get widget_font_serif => 'Searaif';
 	@override String get widget_font_monospace => 'Aonspás';
-	@override String get moonrise => 'Éirí na gealaí';
-	@override String get moonset => 'Dul faoi na gealaí';
+	@override String get moonrise => 'Éirí';
+	@override String get moonset => 'Dul faoi';
 	@override String moon_phase_label({required Object phase, required Object percent}) => '${phase}, ${percent}% soilsithe';
 	@override String get moon_new => 'Gealach úr';
 	@override String get moon_waxing_crescent => 'Corrán ag fás';
@@ -810,8 +810,8 @@ extension on TranslationsGaIe {
 			'widget_font_condensed' => 'Comhdhlúite',
 			'widget_font_serif' => 'Searaif',
 			'widget_font_monospace' => 'Aonspás',
-			'moonrise' => 'Éirí na gealaí',
-			'moonset' => 'Dul faoi na gealaí',
+			'moonrise' => 'Éirí',
+			'moonset' => 'Dul faoi',
 			'moon_phase_label' => ({required Object phase, required Object percent}) => '${phase}, ${percent}% soilsithe',
 			'moon_new' => 'Gealach úr',
 			'moon_waxing_crescent' => 'Corrán ag fás',

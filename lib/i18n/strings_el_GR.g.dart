@@ -413,8 +413,8 @@ class TranslationsElGr extends Translations with BaseTranslations<AppLocale, Tra
 	@override String get widget_font_condensed => 'Συμπυκνωμένη';
 	@override String get widget_font_serif => 'Με πατούρες';
 	@override String get widget_font_monospace => 'Σταθερού πλάτους';
-	@override String get moonrise => 'Ανατολή σελήνης';
-	@override String get moonset => 'Δύση σελήνης';
+	@override String get moonrise => 'Ανατολή';
+	@override String get moonset => 'Δύση';
 	@override String moon_phase_label({required Object phase, required Object percent}) => '${phase}, φωτισμός ${percent}%';
 	@override String get moon_new => 'Νέα σελήνη';
 	@override String get moon_waxing_crescent => 'Αύξων μηνίσκος';
@@ -810,8 +810,8 @@ extension on TranslationsElGr {
 			'widget_font_condensed' => 'Συμπυκνωμένη',
 			'widget_font_serif' => 'Με πατούρες',
 			'widget_font_monospace' => 'Σταθερού πλάτους',
-			'moonrise' => 'Ανατολή σελήνης',
-			'moonset' => 'Δύση σελήνης',
+			'moonrise' => 'Ανατολή',
+			'moonset' => 'Δύση',
 			'moon_phase_label' => ({required Object phase, required Object percent}) => '${phase}, φωτισμός ${percent}%',
 			'moon_new' => 'Νέα σελήνη',
 			'moon_waxing_crescent' => 'Αύξων μηνίσκος',

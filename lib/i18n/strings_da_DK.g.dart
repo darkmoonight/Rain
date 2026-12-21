@@ -413,8 +413,8 @@ class TranslationsDaDk extends Translations with BaseTranslations<AppLocale, Tra
 	@override String get widget_font_condensed => 'Smal';
 	@override String get widget_font_serif => 'Serifskrift';
 	@override String get widget_font_monospace => 'Fast bredde';
-	@override String get moonrise => 'Måneopgang';
-	@override String get moonset => 'Månenedgang';
+	@override String get moonrise => 'Opgang';
+	@override String get moonset => 'Nedgang';
 	@override String moon_phase_label({required Object phase, required Object percent}) => '${phase}, ${percent} % belyst';
 	@override String get moon_new => 'Nymåne';
 	@override String get moon_waxing_crescent => 'Tiltagende segl';
@@ -810,8 +810,8 @@ extension on TranslationsDaDk {
 			'widget_font_condensed' => 'Smal',
 			'widget_font_serif' => 'Serifskrift',
 			'widget_font_monospace' => 'Fast bredde',
-			'moonrise' => 'Måneopgang',
-			'moonset' => 'Månenedgang',
+			'moonrise' => 'Opgang',
+			'moonset' => 'Nedgang',
 			'moon_phase_label' => ({required Object phase, required Object percent}) => '${phase}, ${percent} % belyst',
 			'moon_new' => 'Nymåne',
 			'moon_waxing_crescent' => 'Tiltagende segl',

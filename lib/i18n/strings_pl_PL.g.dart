@@ -413,8 +413,8 @@ class TranslationsPlPl extends Translations with BaseTranslations<AppLocale, Tra
 	@override String get widget_font_condensed => 'Wąska';
 	@override String get widget_font_serif => 'Szeryfowa';
 	@override String get widget_font_monospace => 'Stała szerokość';
-	@override String get moonrise => 'Wschód Księżyca';
-	@override String get moonset => 'Zachód Księżyca';
+	@override String get moonrise => 'Wschód';
+	@override String get moonset => 'Zachód';
 	@override String moon_phase_label({required Object phase, required Object percent}) => '${phase}, oświetlenie ${percent}%';
 	@override String get moon_new => 'Nów';
 	@override String get moon_waxing_crescent => 'Sierp przybywający';
@@ -810,8 +810,8 @@ extension on TranslationsPlPl {
 			'widget_font_condensed' => 'Wąska',
 			'widget_font_serif' => 'Szeryfowa',
 			'widget_font_monospace' => 'Stała szerokość',
-			'moonrise' => 'Wschód Księżyca',
-			'moonset' => 'Zachód Księżyca',
+			'moonrise' => 'Wschód',
+			'moonset' => 'Zachód',
 			'moon_phase_label' => ({required Object phase, required Object percent}) => '${phase}, oświetlenie ${percent}%',
 			'moon_new' => 'Nów',
 			'moon_waxing_crescent' => 'Sierp przybywający',

@@ -413,8 +413,8 @@ class TranslationsCsCz extends Translations with BaseTranslations<AppLocale, Tra
 	@override String get widget_font_condensed => 'Zúžené';
 	@override String get widget_font_serif => 'Patkové';
 	@override String get widget_font_monospace => 'Neproporcionální';
-	@override String get moonrise => 'Východ Měsíce';
-	@override String get moonset => 'Západ Měsíce';
+	@override String get moonrise => 'Východ';
+	@override String get moonset => 'Západ';
 	@override String moon_phase_label({required Object phase, required Object percent}) => '${phase}, osvětlení ${percent} %';
 	@override String get moon_new => 'Nov';
 	@override String get moon_waxing_crescent => 'Dorůstající srpek';
@@ -810,8 +810,8 @@ extension on TranslationsCsCz {
 			'widget_font_condensed' => 'Zúžené',
 			'widget_font_serif' => 'Patkové',
 			'widget_font_monospace' => 'Neproporcionální',
-			'moonrise' => 'Východ Měsíce',
-			'moonset' => 'Západ Měsíce',
+			'moonrise' => 'Východ',
+			'moonset' => 'Západ',
 			'moon_phase_label' => ({required Object phase, required Object percent}) => '${phase}, osvětlení ${percent} %',
 			'moon_new' => 'Nov',
 			'moon_waxing_crescent' => 'Dorůstající srpek',

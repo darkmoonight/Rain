@@ -413,8 +413,8 @@ class TranslationsUrPk extends Translations with BaseTranslations<AppLocale, Tra
 	@override String get widget_font_condensed => 'تنگ';
 	@override String get widget_font_serif => 'سیرف';
 	@override String get widget_font_monospace => 'مونو اسپیس';
-	@override String get moonrise => 'طلوعِ ماہتاب';
-	@override String get moonset => 'غروبِ ماہتاب';
+	@override String get moonrise => 'طلوع';
+	@override String get moonset => 'غروب';
 	@override String moon_phase_label({required Object phase, required Object percent}) => '${phase} · روشن ${percent}%';
 	@override String get moon_new => 'نیا چاند';
 	@override String get moon_waxing_crescent => 'بڑھتا ہلال';
@@ -810,8 +810,8 @@ extension on TranslationsUrPk {
 			'widget_font_condensed' => 'تنگ',
 			'widget_font_serif' => 'سیرف',
 			'widget_font_monospace' => 'مونو اسپیس',
-			'moonrise' => 'طلوعِ ماہتاب',
-			'moonset' => 'غروبِ ماہتاب',
+			'moonrise' => 'طلوع',
+			'moonset' => 'غروب',
 			'moon_phase_label' => ({required Object phase, required Object percent}) => '${phase} · روشن ${percent}%',
 			'moon_new' => 'نیا چاند',
 			'moon_waxing_crescent' => 'بڑھتا ہلال',

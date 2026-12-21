@@ -413,8 +413,8 @@ class TranslationsFrFr extends Translations with BaseTranslations<AppLocale, Tra
 	@override String get widget_font_condensed => 'Condensée';
 	@override String get widget_font_serif => 'Avec empattement';
 	@override String get widget_font_monospace => 'Chasse fixe';
-	@override String get moonrise => 'Lever de lune';
-	@override String get moonset => 'Coucher de lune';
+	@override String get moonrise => 'Lever';
+	@override String get moonset => 'Coucher';
 	@override String moon_phase_label({required Object phase, required Object percent}) => '${phase}, éclairée à ${percent} %';
 	@override String get moon_new => 'Nouvelle lune';
 	@override String get moon_waxing_crescent => 'Premier croissant';
@@ -810,8 +810,8 @@ extension on TranslationsFrFr {
 			'widget_font_condensed' => 'Condensée',
 			'widget_font_serif' => 'Avec empattement',
 			'widget_font_monospace' => 'Chasse fixe',
-			'moonrise' => 'Lever de lune',
-			'moonset' => 'Coucher de lune',
+			'moonrise' => 'Lever',
+			'moonset' => 'Coucher',
 			'moon_phase_label' => ({required Object phase, required Object percent}) => '${phase}, éclairée à ${percent} %',
 			'moon_new' => 'Nouvelle lune',
 			'moon_waxing_crescent' => 'Premier croissant',

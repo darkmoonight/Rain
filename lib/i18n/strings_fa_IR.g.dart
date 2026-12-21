@@ -413,8 +413,8 @@ class TranslationsFaIr extends Translations with BaseTranslations<AppLocale, Tra
 	@override String get widget_font_condensed => 'فشرده';
 	@override String get widget_font_serif => 'سریف';
 	@override String get widget_font_monospace => 'تک‌فاصله';
-	@override String get moonrise => 'طلوع ماه';
-	@override String get moonset => 'غروب ماه';
+	@override String get moonrise => 'طلوع';
+	@override String get moonset => 'غروب';
 	@override String moon_phase_label({required Object phase, required Object percent}) => '${phase} · روشنایی ${percent}%';
 	@override String get moon_new => 'ماه نو';
 	@override String get moon_waxing_crescent => 'هلال فزاینده';
@@ -810,8 +810,8 @@ extension on TranslationsFaIr {
 			'widget_font_condensed' => 'فشرده',
 			'widget_font_serif' => 'سریف',
 			'widget_font_monospace' => 'تک‌فاصله',
-			'moonrise' => 'طلوع ماه',
-			'moonset' => 'غروب ماه',
+			'moonrise' => 'طلوع',
+			'moonset' => 'غروب',
 			'moon_phase_label' => ({required Object phase, required Object percent}) => '${phase} · روشنایی ${percent}%',
 			'moon_new' => 'ماه نو',
 			'moon_waxing_crescent' => 'هلال فزاینده',

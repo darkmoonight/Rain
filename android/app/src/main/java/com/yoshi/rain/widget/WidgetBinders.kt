@@ -274,7 +274,7 @@ object WidgetBinders {
     }
 
     private fun scaleFor(actualDp: Int, baseDp: Float): Float =
-        (actualDp / baseDp).coerceIn(0.55f, 1.7f)
+        (actualDp / baseDp).coerceIn(1f, 1.7f)
 
     private fun clockScale(heightDp: Int): Float =
         (heightDp / 72f).coerceIn(0.7f, 1f)

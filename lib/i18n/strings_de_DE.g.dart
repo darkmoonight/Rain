@@ -413,8 +413,8 @@ class TranslationsDeDe extends Translations with BaseTranslations<AppLocale, Tra
 	@override String get widget_font_condensed => 'Schmal';
 	@override String get widget_font_serif => 'Serife';
 	@override String get widget_font_monospace => 'Feste Breite';
-	@override String get moonrise => 'Mondaufgang';
-	@override String get moonset => 'Monduntergang';
+	@override String get moonrise => 'Aufgang';
+	@override String get moonset => 'Untergang';
 	@override String moon_phase_label({required Object phase, required Object percent}) => '${phase}, zu ${percent} % beleuchtet';
 	@override String get moon_new => 'Neumond';
 	@override String get moon_waxing_crescent => 'Zunehmende Sichel';
@@ -810,8 +810,8 @@ extension on TranslationsDeDe {
 			'widget_font_condensed' => 'Schmal',
 			'widget_font_serif' => 'Serife',
 			'widget_font_monospace' => 'Feste Breite',
-			'moonrise' => 'Mondaufgang',
-			'moonset' => 'Monduntergang',
+			'moonrise' => 'Aufgang',
+			'moonset' => 'Untergang',
 			'moon_phase_label' => ({required Object phase, required Object percent}) => '${phase}, zu ${percent} % beleuchtet',
 			'moon_new' => 'Neumond',
 			'moon_waxing_crescent' => 'Zunehmende Sichel',

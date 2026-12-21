@@ -413,8 +413,8 @@ class TranslationsTaIn extends Translations with BaseTranslations<AppLocale, Tra
 	@override String get widget_font_condensed => 'சுருக்கமான';
 	@override String get widget_font_serif => 'செரிஃப்';
 	@override String get widget_font_monospace => 'சம இடைவெளி';
-	@override String get moonrise => 'நிலவு உதயம்';
-	@override String get moonset => 'நிலவு மறைவு';
+	@override String get moonrise => 'உதயம்';
+	@override String get moonset => 'மறைவு';
 	@override String moon_phase_label({required Object phase, required Object percent}) => '${phase} · ஒளி ${percent}%';
 	@override String get moon_new => 'அமாவாசை';
 	@override String get moon_waxing_crescent => 'வளர்பிறை';
@@ -810,8 +810,8 @@ extension on TranslationsTaIn {
 			'widget_font_condensed' => 'சுருக்கமான',
 			'widget_font_serif' => 'செரிஃப்',
 			'widget_font_monospace' => 'சம இடைவெளி',
-			'moonrise' => 'நிலவு உதயம்',
-			'moonset' => 'நிலவு மறைவு',
+			'moonrise' => 'உதயம்',
+			'moonset' => 'மறைவு',
 			'moon_phase_label' => ({required Object phase, required Object percent}) => '${phase} · ஒளி ${percent}%',
 			'moon_new' => 'அமாவாசை',
 			'moon_waxing_crescent' => 'வளர்பிறை',

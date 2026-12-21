@@ -38,7 +38,12 @@ class AstroTimeColumn extends StatelessWidget {
               crossAxisAlignment: CrossAxisAlignment.start,
               spacing: 2,
               children: [
-                Text(label, style: labelStyle, overflow: TextOverflow.ellipsis),
+                Text(
+                  label,
+                  style: labelStyle,
+                  maxLines: 1,
+                  overflow: TextOverflow.ellipsis,
+                ),
                 Text(time, style: timeStyle),
               ],
             ),

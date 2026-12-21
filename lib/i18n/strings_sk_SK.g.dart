@@ -413,8 +413,8 @@ class TranslationsSkSk extends Translations with BaseTranslations<AppLocale, Tra
 	@override String get widget_font_condensed => 'Zúžené';
 	@override String get widget_font_serif => 'Pätkové';
 	@override String get widget_font_monospace => 'Neproporcionálne';
-	@override String get moonrise => 'Východ Mesiaca';
-	@override String get moonset => 'Západ Mesiaca';
+	@override String get moonrise => 'Východ';
+	@override String get moonset => 'Západ';
 	@override String moon_phase_label({required Object phase, required Object percent}) => '${phase}, osvetlenie ${percent} %';
 	@override String get moon_new => 'Nov';
 	@override String get moon_waxing_crescent => 'Dorastajúci kosák';
@@ -810,8 +810,8 @@ extension on TranslationsSkSk {
 			'widget_font_condensed' => 'Zúžené',
 			'widget_font_serif' => 'Pätkové',
 			'widget_font_monospace' => 'Neproporcionálne',
-			'moonrise' => 'Východ Mesiaca',
-			'moonset' => 'Západ Mesiaca',
+			'moonrise' => 'Východ',
+			'moonset' => 'Západ',
 			'moon_phase_label' => ({required Object phase, required Object percent}) => '${phase}, osvetlenie ${percent} %',
 			'moon_new' => 'Nov',
 			'moon_waxing_crescent' => 'Dorastajúci kosák',

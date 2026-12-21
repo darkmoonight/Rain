@@ -413,8 +413,8 @@ class TranslationsRoRo extends Translations with BaseTranslations<AppLocale, Tra
 	@override String get widget_font_condensed => 'Condensat';
 	@override String get widget_font_serif => 'Cu serife';
 	@override String get widget_font_monospace => 'Monospațiat';
-	@override String get moonrise => 'Răsăritul Lunii';
-	@override String get moonset => 'Apusul Lunii';
+	@override String get moonrise => 'Răsăritul';
+	@override String get moonset => 'Apusul';
 	@override String moon_phase_label({required Object phase, required Object percent}) => '${phase}, iluminată ${percent}%';
 	@override String get moon_new => 'Lună nouă';
 	@override String get moon_waxing_crescent => 'Semilună în creștere';
@@ -810,8 +810,8 @@ extension on TranslationsRoRo {
 			'widget_font_condensed' => 'Condensat',
 			'widget_font_serif' => 'Cu serife',
 			'widget_font_monospace' => 'Monospațiat',
-			'moonrise' => 'Răsăritul Lunii',
-			'moonset' => 'Apusul Lunii',
+			'moonrise' => 'Răsăritul',
+			'moonset' => 'Apusul',
 			'moon_phase_label' => ({required Object phase, required Object percent}) => '${phase}, iluminată ${percent}%',
 			'moon_new' => 'Lună nouă',
 			'moon_waxing_crescent' => 'Semilună în creștere',
