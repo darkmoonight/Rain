@@ -208,6 +208,15 @@ class TranslationsCsCz extends Translations with BaseTranslations<AppLocale, Tra
 	@override String get radar_snow => 'Barvy sněhu';
 	@override String get radar_alert_expires => 'Vyprší';
 	@override String get radar_alert_hazards => 'Nebezpečí';
+	@override String get radar_hazard_marine => 'Mořské';
+	@override String get radar_hazard_flood => 'Povodeň';
+	@override String get radar_hazard_thunderstorm => 'Bouřka';
+	@override String get radar_hazard_winter => 'Zimní';
+	@override String get radar_hazard_wind => 'Vítr';
+	@override String get radar_hazard_fire => 'Požár';
+	@override String get radar_hazard_heat => 'Vedro';
+	@override String get radar_hazard_fog => 'Mlha';
+	@override String get radar_hazard_air_quality => 'Kvalita ovzduší';
 	@override String get radar_alert_status_expected => 'Očekávané';
 	@override String get radar_alert_status_active => 'Aktivní';
 	@override String get radar_alert_status_expired => 'Vypršelé';
@@ -395,6 +404,28 @@ class TranslationsCsCz extends Translations with BaseTranslations<AppLocale, Tra
 	@override String get location_permission_denied_forever => 'Oprávnění k poloze trvale zamítnuto. Povolte jej v nastavení.';
 	@override String get radar_palette_default => 'Univerzální modrá';
 	@override String get alpha => 'A';
+	@override String get widget_background_opacity => 'Neprůhlednost pozadí';
+	@override String get widget_padding => 'Odsazení widgetu';
+	@override String get widget_font => 'Písmo widgetu';
+	@override String get widget_font_system => 'Systémové';
+	@override String get widget_font_light => 'Tenké';
+	@override String get widget_font_medium => 'Střední';
+	@override String get widget_font_condensed => 'Zúžené';
+	@override String get widget_font_serif => 'Patkové';
+	@override String get widget_font_monospace => 'Neproporcionální';
+	@override String get moonrise => 'Východ Měsíce';
+	@override String get moonset => 'Západ Měsíce';
+	@override String moon_phase_label({required Object phase, required Object percent}) => '${phase}, osvětlení ${percent} %';
+	@override String get moon_new => 'Nov';
+	@override String get moon_waxing_crescent => 'Dorůstající srpek';
+	@override String get moon_first_quarter => 'První čtvrť';
+	@override String get moon_waxing_gibbous => 'Dorůstající Měsíc';
+	@override String get moon_full => 'Úplněk';
+	@override String get moon_waning_gibbous => 'Couvající Měsíc';
+	@override String get moon_last_quarter => 'Poslední čtvrť';
+	@override String get moon_waning_crescent => 'Couvající srpek';
+	@override String get widget_add => 'Přidat na plochu';
+	@override String get widget_updates => 'Aktualizace';
 }
 
 /// The flat map containing all translations for locale <cs-CZ>.
@@ -574,6 +605,15 @@ extension on TranslationsCsCz {
 			'radar_snow' => 'Barvy sněhu',
 			'radar_alert_expires' => 'Vyprší',
 			'radar_alert_hazards' => 'Nebezpečí',
+			'radar_hazard_marine' => 'Mořské',
+			'radar_hazard_flood' => 'Povodeň',
+			'radar_hazard_thunderstorm' => 'Bouřka',
+			'radar_hazard_winter' => 'Zimní',
+			'radar_hazard_wind' => 'Vítr',
+			'radar_hazard_fire' => 'Požár',
+			'radar_hazard_heat' => 'Vedro',
+			'radar_hazard_fog' => 'Mlha',
+			'radar_hazard_air_quality' => 'Kvalita ovzduší',
 			'radar_alert_status_expected' => 'Očekávané',
 			'radar_alert_status_active' => 'Aktivní',
 			'radar_alert_status_expired' => 'Vypršelé',
@@ -761,6 +801,28 @@ extension on TranslationsCsCz {
 			'location_permission_denied_forever' => 'Oprávnění k poloze trvale zamítnuto. Povolte jej v nastavení.',
 			'radar_palette_default' => 'Univerzální modrá',
 			'alpha' => 'A',
+			'widget_background_opacity' => 'Neprůhlednost pozadí',
+			'widget_padding' => 'Odsazení widgetu',
+			'widget_font' => 'Písmo widgetu',
+			'widget_font_system' => 'Systémové',
+			'widget_font_light' => 'Tenké',
+			'widget_font_medium' => 'Střední',
+			'widget_font_condensed' => 'Zúžené',
+			'widget_font_serif' => 'Patkové',
+			'widget_font_monospace' => 'Neproporcionální',
+			'moonrise' => 'Východ Měsíce',
+			'moonset' => 'Západ Měsíce',
+			'moon_phase_label' => ({required Object phase, required Object percent}) => '${phase}, osvětlení ${percent} %',
+			'moon_new' => 'Nov',
+			'moon_waxing_crescent' => 'Dorůstající srpek',
+			'moon_first_quarter' => 'První čtvrť',
+			'moon_waxing_gibbous' => 'Dorůstající Měsíc',
+			'moon_full' => 'Úplněk',
+			'moon_waning_gibbous' => 'Couvající Měsíc',
+			'moon_last_quarter' => 'Poslední čtvrť',
+			'moon_waning_crescent' => 'Couvající srpek',
+			'widget_add' => 'Přidat na plochu',
+			'widget_updates' => 'Aktualizace',
 			_ => null,
 		};
 	}

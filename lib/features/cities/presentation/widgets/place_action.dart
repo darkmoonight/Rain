@@ -58,7 +58,8 @@ class _PlaceActionState extends ConsumerState<PlaceAction>
   late final TextEditingController _districtController;
 
   late final AnimationController _animationController;
-  late final Animation<double> _fadeAnimation;
+  late final CurvedAnimation _fadeAnimation;
+  late final CurvedAnimation _slideCurve;
   late final Animation<Offset> _slideAnimation;
 
   late final PlaceActionEditingController _editingController;
@@ -103,14 +104,15 @@ class _PlaceActionState extends ConsumerState<PlaceAction>
       parent: _animationController,
       curve: Curves.easeInOut,
     );
+    _slideCurve = CurvedAnimation(
+      parent: _animationController,
+      curve: Curves.easeOutCubic,
+    );
 
-    _slideAnimation =
-        Tween<Offset>(begin: const Offset(0, 0.1), end: Offset.zero).animate(
-          CurvedAnimation(
-            parent: _animationController,
-            curve: Curves.easeOutCubic,
-          ),
-        );
+    _slideAnimation = Tween<Offset>(
+      begin: const Offset(0, 0.1),
+      end: Offset.zero,
+    ).animate(_slideCurve);
 
     _animationController.forward();
   }
@@ -135,6 +137,8 @@ class _PlaceActionState extends ConsumerState<PlaceAction>
     _districtController.dispose();
     _focusNode.dispose();
     _editingController.dispose();
+    _fadeAnimation.dispose();
+    _slideCurve.dispose();
     _animationController.dispose();
     super.dispose();
   }

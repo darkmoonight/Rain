@@ -208,6 +208,15 @@ class TranslationsHuHu extends Translations with BaseTranslations<AppLocale, Tra
 	@override String get radar_snow => 'Hószínek';
 	@override String get radar_alert_expires => 'Lejár';
 	@override String get radar_alert_hazards => 'Veszélyek';
+	@override String get radar_hazard_marine => 'Tengeri';
+	@override String get radar_hazard_flood => 'Árvíz';
+	@override String get radar_hazard_thunderstorm => 'Zivatar';
+	@override String get radar_hazard_winter => 'Téli';
+	@override String get radar_hazard_wind => 'Szél';
+	@override String get radar_hazard_fire => 'Tűz';
+	@override String get radar_hazard_heat => 'Hőség';
+	@override String get radar_hazard_fog => 'Köd';
+	@override String get radar_hazard_air_quality => 'Levegőminőség';
 	@override String get radar_alert_status_expected => 'Várható';
 	@override String get radar_alert_status_active => 'Aktív';
 	@override String get radar_alert_status_expired => 'Lejárt';
@@ -395,6 +404,28 @@ class TranslationsHuHu extends Translations with BaseTranslations<AppLocale, Tra
 	@override String get location_permission_denied_forever => 'Helymeghatározás véglegesen megtagadva. Engedélyezze a beállításokban.';
 	@override String get radar_palette_default => 'Univerzális kék';
 	@override String get alpha => 'A';
+	@override String get widget_background_opacity => 'Háttér átlátszatlansága';
+	@override String get widget_padding => 'Widget belső margója';
+	@override String get widget_font => 'Widget betűtípusa';
+	@override String get widget_font_system => 'Rendszer';
+	@override String get widget_font_light => 'Vékony';
+	@override String get widget_font_medium => 'Közepes';
+	@override String get widget_font_condensed => 'Keskeny';
+	@override String get widget_font_serif => 'Talpas';
+	@override String get widget_font_monospace => 'Azonos szélességű';
+	@override String get moonrise => 'Holdkelte';
+	@override String get moonset => 'Holdnyugta';
+	@override String moon_phase_label({required Object phase, required Object percent}) => '${phase}, megvilágítva ${percent}%';
+	@override String get moon_new => 'Újhold';
+	@override String get moon_waxing_crescent => 'Növekvő holdsarló';
+	@override String get moon_first_quarter => 'Első negyed';
+	@override String get moon_waxing_gibbous => 'Növekvő Hold';
+	@override String get moon_full => 'Telihold';
+	@override String get moon_waning_gibbous => 'Fogyó Hold';
+	@override String get moon_last_quarter => 'Utolsó negyed';
+	@override String get moon_waning_crescent => 'Fogyó holdsarló';
+	@override String get widget_add => 'Hozzáadás a kezdőképernyőhöz';
+	@override String get widget_updates => 'Frissítés';
 }
 
 /// The flat map containing all translations for locale <hu-HU>.
@@ -574,6 +605,15 @@ extension on TranslationsHuHu {
 			'radar_snow' => 'Hószínek',
 			'radar_alert_expires' => 'Lejár',
 			'radar_alert_hazards' => 'Veszélyek',
+			'radar_hazard_marine' => 'Tengeri',
+			'radar_hazard_flood' => 'Árvíz',
+			'radar_hazard_thunderstorm' => 'Zivatar',
+			'radar_hazard_winter' => 'Téli',
+			'radar_hazard_wind' => 'Szél',
+			'radar_hazard_fire' => 'Tűz',
+			'radar_hazard_heat' => 'Hőség',
+			'radar_hazard_fog' => 'Köd',
+			'radar_hazard_air_quality' => 'Levegőminőség',
 			'radar_alert_status_expected' => 'Várható',
 			'radar_alert_status_active' => 'Aktív',
 			'radar_alert_status_expired' => 'Lejárt',
@@ -761,6 +801,28 @@ extension on TranslationsHuHu {
 			'location_permission_denied_forever' => 'Helymeghatározás véglegesen megtagadva. Engedélyezze a beállításokban.',
 			'radar_palette_default' => 'Univerzális kék',
 			'alpha' => 'A',
+			'widget_background_opacity' => 'Háttér átlátszatlansága',
+			'widget_padding' => 'Widget belső margója',
+			'widget_font' => 'Widget betűtípusa',
+			'widget_font_system' => 'Rendszer',
+			'widget_font_light' => 'Vékony',
+			'widget_font_medium' => 'Közepes',
+			'widget_font_condensed' => 'Keskeny',
+			'widget_font_serif' => 'Talpas',
+			'widget_font_monospace' => 'Azonos szélességű',
+			'moonrise' => 'Holdkelte',
+			'moonset' => 'Holdnyugta',
+			'moon_phase_label' => ({required Object phase, required Object percent}) => '${phase}, megvilágítva ${percent}%',
+			'moon_new' => 'Újhold',
+			'moon_waxing_crescent' => 'Növekvő holdsarló',
+			'moon_first_quarter' => 'Első negyed',
+			'moon_waxing_gibbous' => 'Növekvő Hold',
+			'moon_full' => 'Telihold',
+			'moon_waning_gibbous' => 'Fogyó Hold',
+			'moon_last_quarter' => 'Utolsó negyed',
+			'moon_waning_crescent' => 'Fogyó holdsarló',
+			'widget_add' => 'Hozzáadás a kezdőképernyőhöz',
+			'widget_updates' => 'Frissítés',
 			_ => null,
 		};
 	}

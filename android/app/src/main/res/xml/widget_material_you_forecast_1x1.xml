@@ -7,7 +7,7 @@
     android:minHeight="@dimen/widget_grid_1"
     android:minResizeWidth="@dimen/widget_grid_1"
     android:minResizeHeight="@dimen/widget_grid_1"
-    android:resizeMode="none"
+    android:resizeMode="horizontal|vertical"
     android:targetCellWidth="1"
     android:targetCellHeight="1"
     android:updatePeriodMillis="1800000"

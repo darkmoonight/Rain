@@ -208,6 +208,15 @@ class TranslationsElGr extends Translations with BaseTranslations<AppLocale, Tra
 	@override String get radar_snow => 'Χρώματα χιονιού';
 	@override String get radar_alert_expires => 'Λήγει';
 	@override String get radar_alert_hazards => 'Κίνδυνοι';
+	@override String get radar_hazard_marine => 'Θαλάσσια';
+	@override String get radar_hazard_flood => 'Πλημμύρα';
+	@override String get radar_hazard_thunderstorm => 'Καταιγίδα';
+	@override String get radar_hazard_winter => 'Χειμερινά';
+	@override String get radar_hazard_wind => 'Άνεμος';
+	@override String get radar_hazard_fire => 'Πυρκαγιά';
+	@override String get radar_hazard_heat => 'Καύσωνας';
+	@override String get radar_hazard_fog => 'Ομίχλη';
+	@override String get radar_hazard_air_quality => 'Ποιότητα αέρα';
 	@override String get radar_alert_status_expected => 'Αναμενόμενο';
 	@override String get radar_alert_status_active => 'Ενεργό';
 	@override String get radar_alert_status_expired => 'Έληξε';
@@ -395,6 +404,28 @@ class TranslationsElGr extends Translations with BaseTranslations<AppLocale, Tra
 	@override String get location_permission_denied_forever => 'Μόνιμη άρνηση άδειας τοποθεσίας. Ενεργοποιήστε από τις ρυθμίσεις.';
 	@override String get radar_palette_default => 'Καθολικό μπλε';
 	@override String get alpha => 'Α';
+	@override String get widget_background_opacity => 'Αδιαφάνεια φόντου';
+	@override String get widget_padding => 'Περιθώριο γραφικού στοιχείου';
+	@override String get widget_font => 'Γραμματοσειρά γραφικού στοιχείου';
+	@override String get widget_font_system => 'Συστήματος';
+	@override String get widget_font_light => 'Λεπτή';
+	@override String get widget_font_medium => 'Μεσαία';
+	@override String get widget_font_condensed => 'Συμπυκνωμένη';
+	@override String get widget_font_serif => 'Με πατούρες';
+	@override String get widget_font_monospace => 'Σταθερού πλάτους';
+	@override String get moonrise => 'Ανατολή σελήνης';
+	@override String get moonset => 'Δύση σελήνης';
+	@override String moon_phase_label({required Object phase, required Object percent}) => '${phase}, φωτισμός ${percent}%';
+	@override String get moon_new => 'Νέα σελήνη';
+	@override String get moon_waxing_crescent => 'Αύξων μηνίσκος';
+	@override String get moon_first_quarter => 'Πρώτο τέταρτο';
+	@override String get moon_waxing_gibbous => 'Αύξουσα σελήνη';
+	@override String get moon_full => 'Πανσέληνος';
+	@override String get moon_waning_gibbous => 'Φθίνουσα σελήνη';
+	@override String get moon_last_quarter => 'Τελευταίο τέταρτο';
+	@override String get moon_waning_crescent => 'Φθίνων μηνίσκος';
+	@override String get widget_add => 'Προσθήκη στην αρχική οθόνη';
+	@override String get widget_updates => 'Ενημέρωση';
 }
 
 /// The flat map containing all translations for locale <el-GR>.
@@ -574,6 +605,15 @@ extension on TranslationsElGr {
 			'radar_snow' => 'Χρώματα χιονιού',
 			'radar_alert_expires' => 'Λήγει',
 			'radar_alert_hazards' => 'Κίνδυνοι',
+			'radar_hazard_marine' => 'Θαλάσσια',
+			'radar_hazard_flood' => 'Πλημμύρα',
+			'radar_hazard_thunderstorm' => 'Καταιγίδα',
+			'radar_hazard_winter' => 'Χειμερινά',
+			'radar_hazard_wind' => 'Άνεμος',
+			'radar_hazard_fire' => 'Πυρκαγιά',
+			'radar_hazard_heat' => 'Καύσωνας',
+			'radar_hazard_fog' => 'Ομίχλη',
+			'radar_hazard_air_quality' => 'Ποιότητα αέρα',
 			'radar_alert_status_expected' => 'Αναμενόμενο',
 			'radar_alert_status_active' => 'Ενεργό',
 			'radar_alert_status_expired' => 'Έληξε',
@@ -761,6 +801,28 @@ extension on TranslationsElGr {
 			'location_permission_denied_forever' => 'Μόνιμη άρνηση άδειας τοποθεσίας. Ενεργοποιήστε από τις ρυθμίσεις.',
 			'radar_palette_default' => 'Καθολικό μπλε',
 			'alpha' => 'Α',
+			'widget_background_opacity' => 'Αδιαφάνεια φόντου',
+			'widget_padding' => 'Περιθώριο γραφικού στοιχείου',
+			'widget_font' => 'Γραμματοσειρά γραφικού στοιχείου',
+			'widget_font_system' => 'Συστήματος',
+			'widget_font_light' => 'Λεπτή',
+			'widget_font_medium' => 'Μεσαία',
+			'widget_font_condensed' => 'Συμπυκνωμένη',
+			'widget_font_serif' => 'Με πατούρες',
+			'widget_font_monospace' => 'Σταθερού πλάτους',
+			'moonrise' => 'Ανατολή σελήνης',
+			'moonset' => 'Δύση σελήνης',
+			'moon_phase_label' => ({required Object phase, required Object percent}) => '${phase}, φωτισμός ${percent}%',
+			'moon_new' => 'Νέα σελήνη',
+			'moon_waxing_crescent' => 'Αύξων μηνίσκος',
+			'moon_first_quarter' => 'Πρώτο τέταρτο',
+			'moon_waxing_gibbous' => 'Αύξουσα σελήνη',
+			'moon_full' => 'Πανσέληνος',
+			'moon_waning_gibbous' => 'Φθίνουσα σελήνη',
+			'moon_last_quarter' => 'Τελευταίο τέταρτο',
+			'moon_waning_crescent' => 'Φθίνων μηνίσκος',
+			'widget_add' => 'Προσθήκη στην αρχική οθόνη',
+			'widget_updates' => 'Ενημέρωση',
 			_ => null,
 		};
 	}

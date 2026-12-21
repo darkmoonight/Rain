@@ -9,7 +9,6 @@ import 'package:rain/core/utils/debug_log.dart';
 import 'package:rain/core/utils/http_request.dart';
 import 'package:rain/data/datasources/json_isolate_parsers.dart';
 import 'package:rain/data/datasources/librewxr_alerts_bbox.dart';
-import 'package:rain/data/mappers/librewxr_mapper.dart';
 import 'package:rain/domain/entities/radar.dart';
 
 final _trailingSlash = RegExp(r'/$');
@@ -27,11 +26,15 @@ class LibreWxrRemoteDatasource {
       final response = await getWithDeadline(
         dio,
         AppConstants.libreWxrWeatherMapsUrl,
+        options: Options(responseType: ResponseType.plain),
       );
-      final json = asJsonMap(response.data);
-      final maps = radarMapsFromJson(json);
+      final raw = response.data;
+      if (raw is! String) {
+        throw const FormatException('Expected weather-maps JSON text');
+      }
+      final maps = await parseRadarMapsPayloadInIsolate(raw);
       _weatherMapsMemory = maps;
-      unawaited(_writeWeatherMapsDiskCache(json));
+      unawaited(_writeWeatherMapsDiskCache(raw));
       return maps;
     } catch (e, stackTrace) {
       debugLogError('LibreWxrRemoteDatasource.fetchWeatherMaps', e, stackTrace);
@@ -44,10 +47,12 @@ class LibreWxrRemoteDatasource {
   }
 
   /// Applies a WebSocket weather-maps payload without an HTTP round-trip.
-  LibreWxrWeatherMaps applyWeatherMapsJson(Map<String, dynamic> json) {
-    final maps = radarMapsFromJson(json);
+  Future<LibreWxrWeatherMaps> applyWeatherMapsJson(
+    Map<String, dynamic> json,
+  ) async {
+    final maps = await parseRadarMapsPayloadInIsolate(json);
     _weatherMapsMemory = maps;
-    unawaited(_writeWeatherMapsDiskCache(json));
+    unawaited(_writeWeatherMapsDiskCache(jsonEncode(json)));
     return maps;
   }
 
@@ -59,10 +64,10 @@ class LibreWxrRemoteDatasource {
     );
   }
 
-  Future<void> _writeWeatherMapsDiskCache(Map<String, dynamic> json) async {
+  Future<void> _writeWeatherMapsDiskCache(String json) async {
     try {
       final file = await _weatherMapsCacheFile();
-      await file.writeAsString(jsonEncode(json));
+      await file.writeAsString(json);
     } catch (e, st) {
       debugLogError(
         'LibreWxrRemoteDatasource._writeWeatherMapsDiskCache',
@@ -76,9 +81,8 @@ class LibreWxrRemoteDatasource {
     try {
       final file = await _weatherMapsCacheFile();
       if (!await file.exists()) return null;
-      final decoded = jsonDecode(await file.readAsString());
-      if (decoded is! Map<String, dynamic>) return null;
-      final maps = radarMapsFromJson(decoded);
+      final raw = await file.readAsString();
+      final maps = await parseRadarMapsPayloadInIsolate(raw);
       _weatherMapsMemory = maps;
       return maps;
     } catch (e, st) {
@@ -91,7 +95,7 @@ class LibreWxrRemoteDatasource {
     }
   }
 
-  Future<Map<String, dynamic>> _fetchBboxGeoJson({
+  Future<String> _fetchBboxGeoJson({
     required String url,
     required double west,
     required double south,
@@ -123,8 +127,13 @@ class LibreWxrRemoteDatasource {
         uri.toString(),
         timeout: AppConstants.libreWxrAlertsTimeout,
         cancelToken: cancelToken,
+        options: Options(responseType: ResponseType.plain),
       );
-      return asJsonMap(response.data);
+      final raw = response.data;
+      if (raw is! String) {
+        throw const FormatException('Expected GeoJSON text');
+      }
+      return raw;
     } on DioException catch (e, stackTrace) {
       if (CancelToken.isCancel(e)) rethrow;
       debugLogError(logTag, e, stackTrace);
@@ -159,7 +168,7 @@ class LibreWxrRemoteDatasource {
       cancelToken: cancelToken,
       logTag: 'LibreWxrRemoteDatasource.fetchAlerts',
     );
-    return radarAlertsFromGeoJson(json);
+    return parseRadarAlertsPayloadInIsolate(json);
   }
 
   Future<List<LibreWxrLightningStrike>> fetchLightning({
@@ -179,7 +188,7 @@ class LibreWxrRemoteDatasource {
       cancelToken: cancelToken,
       logTag: 'LibreWxrRemoteDatasource.fetchLightning',
     );
-    return radarLightningFromGeoJson(json);
+    return parseRadarLightningPayloadInIsolate(json);
   }
 
   Future<List<LibreWxrStormCell>> fetchStormCells({
@@ -198,7 +207,7 @@ class LibreWxrRemoteDatasource {
       cancelToken: cancelToken,
       logTag: 'LibreWxrRemoteDatasource.fetchStormCells',
     );
-    final cells = radarStormCellsFromGeoJson(json);
+    final cells = await parseRadarStormCellsPayloadInIsolate(json);
     if (cells.length <= AppConstants.libreWxrStormCellsLimit) return cells;
     return cells.sublist(0, AppConstants.libreWxrStormCellsLimit);
   }

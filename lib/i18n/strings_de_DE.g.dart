@@ -208,6 +208,15 @@ class TranslationsDeDe extends Translations with BaseTranslations<AppLocale, Tra
 	@override String get radar_snow => 'Schneefarben';
 	@override String get radar_alert_expires => 'Endet';
 	@override String get radar_alert_hazards => 'Gefahren';
+	@override String get radar_hazard_marine => 'Maritim';
+	@override String get radar_hazard_flood => 'Hochwasser';
+	@override String get radar_hazard_thunderstorm => 'Gewitter';
+	@override String get radar_hazard_winter => 'Winterwetter';
+	@override String get radar_hazard_wind => 'Sturm';
+	@override String get radar_hazard_fire => 'Feuer';
+	@override String get radar_hazard_heat => 'Hitze';
+	@override String get radar_hazard_fog => 'Nebel';
+	@override String get radar_hazard_air_quality => 'Luftqualität';
 	@override String get radar_alert_status_expected => 'Erwartet';
 	@override String get radar_alert_status_active => 'Aktiv';
 	@override String get radar_alert_status_expired => 'Abgelaufen';
@@ -395,6 +404,28 @@ class TranslationsDeDe extends Translations with BaseTranslations<AppLocale, Tra
 	@override String get location_permission_denied_forever => 'Standortberechtigung dauerhaft verweigert. Bitte in den Einstellungen erlauben.';
 	@override String get radar_palette_default => 'Universalblau';
 	@override String get alpha => 'A';
+	@override String get widget_background_opacity => 'Hintergrunddeckkraft';
+	@override String get widget_padding => 'Widget-Abstand';
+	@override String get widget_font => 'Widget-Schrift';
+	@override String get widget_font_system => 'Systemschrift';
+	@override String get widget_font_light => 'Leicht';
+	@override String get widget_font_medium => 'Mittel';
+	@override String get widget_font_condensed => 'Schmal';
+	@override String get widget_font_serif => 'Serife';
+	@override String get widget_font_monospace => 'Feste Breite';
+	@override String get moonrise => 'Mondaufgang';
+	@override String get moonset => 'Monduntergang';
+	@override String moon_phase_label({required Object phase, required Object percent}) => '${phase}, zu ${percent} % beleuchtet';
+	@override String get moon_new => 'Neumond';
+	@override String get moon_waxing_crescent => 'Zunehmende Sichel';
+	@override String get moon_first_quarter => 'Erstes Viertel';
+	@override String get moon_waxing_gibbous => 'Zunehmender Mond';
+	@override String get moon_full => 'Vollmond';
+	@override String get moon_waning_gibbous => 'Abnehmender Mond';
+	@override String get moon_last_quarter => 'Letztes Viertel';
+	@override String get moon_waning_crescent => 'Abnehmende Sichel';
+	@override String get widget_add => 'Zum Startbildschirm hinzufügen';
+	@override String get widget_updates => 'Aktualisierung';
 }
 
 /// The flat map containing all translations for locale <de-DE>.
@@ -574,6 +605,15 @@ extension on TranslationsDeDe {
 			'radar_snow' => 'Schneefarben',
 			'radar_alert_expires' => 'Endet',
 			'radar_alert_hazards' => 'Gefahren',
+			'radar_hazard_marine' => 'Maritim',
+			'radar_hazard_flood' => 'Hochwasser',
+			'radar_hazard_thunderstorm' => 'Gewitter',
+			'radar_hazard_winter' => 'Winterwetter',
+			'radar_hazard_wind' => 'Sturm',
+			'radar_hazard_fire' => 'Feuer',
+			'radar_hazard_heat' => 'Hitze',
+			'radar_hazard_fog' => 'Nebel',
+			'radar_hazard_air_quality' => 'Luftqualität',
 			'radar_alert_status_expected' => 'Erwartet',
 			'radar_alert_status_active' => 'Aktiv',
 			'radar_alert_status_expired' => 'Abgelaufen',
@@ -761,6 +801,28 @@ extension on TranslationsDeDe {
 			'location_permission_denied_forever' => 'Standortberechtigung dauerhaft verweigert. Bitte in den Einstellungen erlauben.',
 			'radar_palette_default' => 'Universalblau',
 			'alpha' => 'A',
+			'widget_background_opacity' => 'Hintergrunddeckkraft',
+			'widget_padding' => 'Widget-Abstand',
+			'widget_font' => 'Widget-Schrift',
+			'widget_font_system' => 'Systemschrift',
+			'widget_font_light' => 'Leicht',
+			'widget_font_medium' => 'Mittel',
+			'widget_font_condensed' => 'Schmal',
+			'widget_font_serif' => 'Serife',
+			'widget_font_monospace' => 'Feste Breite',
+			'moonrise' => 'Mondaufgang',
+			'moonset' => 'Monduntergang',
+			'moon_phase_label' => ({required Object phase, required Object percent}) => '${phase}, zu ${percent} % beleuchtet',
+			'moon_new' => 'Neumond',
+			'moon_waxing_crescent' => 'Zunehmende Sichel',
+			'moon_first_quarter' => 'Erstes Viertel',
+			'moon_waxing_gibbous' => 'Zunehmender Mond',
+			'moon_full' => 'Vollmond',
+			'moon_waning_gibbous' => 'Abnehmender Mond',
+			'moon_last_quarter' => 'Letztes Viertel',
+			'moon_waning_crescent' => 'Abnehmende Sichel',
+			'widget_add' => 'Zum Startbildschirm hinzufügen',
+			'widget_updates' => 'Aktualisierung',
 			_ => null,
 		};
 	}

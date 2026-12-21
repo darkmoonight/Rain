@@ -2,6 +2,7 @@ import 'package:material_ui/material_ui.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:gap/gap.dart';
 import 'package:rain/core/di/provider_refs.dart';
+import 'package:rain/core/utils/image_cache_size.dart';
 import 'package:rain/core/weather/time_index_helper.dart';
 import 'package:rain/core/settings/app_settings_notifier.dart';
 import 'package:rain/core/weather/status_data.dart';
@@ -61,7 +62,7 @@ class Now extends ConsumerWidget {
         mainAxisAlignment: MainAxisAlignment.center,
         children: [
           const Gap(15),
-          _buildWeatherImage(statusWeather, 200),
+          _buildWeatherImage(context, statusWeather, 200),
           _buildTemperatureText(context, statusData, degree),
           Text(
             statusWeather.getText(weather),
@@ -114,7 +115,7 @@ class Now extends ConsumerWidget {
                 ],
               ),
             ),
-            _buildWeatherImage(statusWeather, 140),
+            _buildWeatherImage(context, statusWeather, 140),
           ],
         ),
       ),
@@ -122,19 +123,21 @@ class Now extends ConsumerWidget {
   }
 
   /// Renders the weather icon for the current hour at [height].
-  Widget _buildWeatherImage(StatusWeather statusWeather, double height) =>
-      Image(
-        image: AssetImage(
-          statusWeather.getImageNow(
-            weather,
-            dayNightTime ?? time,
-            timeDay,
-            timeNight,
-          ),
-        ),
-        fit: BoxFit.fill,
-        height: height,
-      );
+  Widget _buildWeatherImage(
+    BuildContext context,
+    StatusWeather statusWeather,
+    double height,
+  ) => Image.asset(
+    statusWeather.getImageNow(
+      weather,
+      dayNightTime ?? time,
+      timeDay,
+      timeNight,
+    ),
+    fit: BoxFit.fill,
+    height: height,
+    cacheHeight: imageCachePixels(context, height),
+  );
 
   /// Formats and displays [value] as a large temperature label.
   Widget _buildTemperatureText(

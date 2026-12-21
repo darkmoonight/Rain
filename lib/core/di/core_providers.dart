@@ -38,12 +38,6 @@ final connectivityServiceProvider = Provider<ConnectivityService>((ref) {
   return service;
 });
 
-/// Latest online flag derived from [connectivityServiceProvider].
-final onlineProvider = StreamProvider<bool>((ref) {
-  final service = ref.watch(connectivityServiceProvider);
-  return service.onlineChanges;
-});
-
 /// Device capabilities captured during bootstrap.
 final deviceFeatureProvider = Provider<DeviceFeatureInfo>(
   (ref) => ref.watch(bootstrapProvider).device,

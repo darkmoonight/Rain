@@ -208,6 +208,15 @@ class TranslationsSkSk extends Translations with BaseTranslations<AppLocale, Tra
 	@override String get radar_snow => 'Farby snehu';
 	@override String get radar_alert_expires => 'Vyprší';
 	@override String get radar_alert_hazards => 'Nebezpečenstvá';
+	@override String get radar_hazard_marine => 'Morské';
+	@override String get radar_hazard_flood => 'Povodeň';
+	@override String get radar_hazard_thunderstorm => 'Búrka';
+	@override String get radar_hazard_winter => 'Zimné';
+	@override String get radar_hazard_wind => 'Vietor';
+	@override String get radar_hazard_fire => 'Požiar';
+	@override String get radar_hazard_heat => 'Horúčava';
+	@override String get radar_hazard_fog => 'Hmla';
+	@override String get radar_hazard_air_quality => 'Kvalita ovzdušia';
 	@override String get radar_alert_status_expected => 'Očakávané';
 	@override String get radar_alert_status_active => 'Aktívne';
 	@override String get radar_alert_status_expired => 'Vypršané';
@@ -395,6 +404,28 @@ class TranslationsSkSk extends Translations with BaseTranslations<AppLocale, Tra
 	@override String get location_permission_denied_forever => 'Povolenie polohy trvalo zamietnuté. Povoľte ho v nastaveniach.';
 	@override String get radar_palette_default => 'Univerzálna modrá';
 	@override String get alpha => 'A';
+	@override String get widget_background_opacity => 'Nepriehľadnosť pozadia';
+	@override String get widget_padding => 'Odsadenie widgetu';
+	@override String get widget_font => 'Písmo widgetu';
+	@override String get widget_font_system => 'Systémové';
+	@override String get widget_font_light => 'Tenké';
+	@override String get widget_font_medium => 'Stredné';
+	@override String get widget_font_condensed => 'Zúžené';
+	@override String get widget_font_serif => 'Pätkové';
+	@override String get widget_font_monospace => 'Neproporcionálne';
+	@override String get moonrise => 'Východ Mesiaca';
+	@override String get moonset => 'Západ Mesiaca';
+	@override String moon_phase_label({required Object phase, required Object percent}) => '${phase}, osvetlenie ${percent} %';
+	@override String get moon_new => 'Nov';
+	@override String get moon_waxing_crescent => 'Dorastajúci kosák';
+	@override String get moon_first_quarter => 'Prvá štvrť';
+	@override String get moon_waxing_gibbous => 'Dorastajúci Mesiac';
+	@override String get moon_full => 'Spln';
+	@override String get moon_waning_gibbous => 'Ubúdajúci Mesiac';
+	@override String get moon_last_quarter => 'Posledná štvrť';
+	@override String get moon_waning_crescent => 'Ubúdajúci kosák';
+	@override String get widget_add => 'Pridať na plochu';
+	@override String get widget_updates => 'Aktualizácia';
 }
 
 /// The flat map containing all translations for locale <sk-SK>.
@@ -574,6 +605,15 @@ extension on TranslationsSkSk {
 			'radar_snow' => 'Farby snehu',
 			'radar_alert_expires' => 'Vyprší',
 			'radar_alert_hazards' => 'Nebezpečenstvá',
+			'radar_hazard_marine' => 'Morské',
+			'radar_hazard_flood' => 'Povodeň',
+			'radar_hazard_thunderstorm' => 'Búrka',
+			'radar_hazard_winter' => 'Zimné',
+			'radar_hazard_wind' => 'Vietor',
+			'radar_hazard_fire' => 'Požiar',
+			'radar_hazard_heat' => 'Horúčava',
+			'radar_hazard_fog' => 'Hmla',
+			'radar_hazard_air_quality' => 'Kvalita ovzdušia',
 			'radar_alert_status_expected' => 'Očakávané',
 			'radar_alert_status_active' => 'Aktívne',
 			'radar_alert_status_expired' => 'Vypršané',
@@ -761,6 +801,28 @@ extension on TranslationsSkSk {
 			'location_permission_denied_forever' => 'Povolenie polohy trvalo zamietnuté. Povoľte ho v nastaveniach.',
 			'radar_palette_default' => 'Univerzálna modrá',
 			'alpha' => 'A',
+			'widget_background_opacity' => 'Nepriehľadnosť pozadia',
+			'widget_padding' => 'Odsadenie widgetu',
+			'widget_font' => 'Písmo widgetu',
+			'widget_font_system' => 'Systémové',
+			'widget_font_light' => 'Tenké',
+			'widget_font_medium' => 'Stredné',
+			'widget_font_condensed' => 'Zúžené',
+			'widget_font_serif' => 'Pätkové',
+			'widget_font_monospace' => 'Neproporcionálne',
+			'moonrise' => 'Východ Mesiaca',
+			'moonset' => 'Západ Mesiaca',
+			'moon_phase_label' => ({required Object phase, required Object percent}) => '${phase}, osvetlenie ${percent} %',
+			'moon_new' => 'Nov',
+			'moon_waxing_crescent' => 'Dorastajúci kosák',
+			'moon_first_quarter' => 'Prvá štvrť',
+			'moon_waxing_gibbous' => 'Dorastajúci Mesiac',
+			'moon_full' => 'Spln',
+			'moon_waning_gibbous' => 'Ubúdajúci Mesiac',
+			'moon_last_quarter' => 'Posledná štvrť',
+			'moon_waning_crescent' => 'Ubúdajúci kosák',
+			'widget_add' => 'Pridať na plochu',
+			'widget_updates' => 'Aktualizácia',
 			_ => null,
 		};
 	}

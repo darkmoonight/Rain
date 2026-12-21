@@ -133,47 +133,93 @@ Widget buildRainMapAttribution({
   Alignment alignment = Alignment.bottomLeft,
   bool includeLibreWxr = false,
   bool includeLightning = false,
-}) => ExpandableAttributionLayer(
+}) => _RainMapAttribution(
   alignment: alignment,
-  expandedBuilder: (context) {
-    final color = DefaultTextStyle.of(context).style.color;
-    final linkStyle = TextStyle(
-      decoration: TextDecoration.underline,
-      decorationColor: color,
-    );
-    return Text.rich(
-      TextSpan(
-        children: [
-          TextSpan(
-            text: 'openStreetMapContributors'.tr,
-            style: linkStyle,
-            recognizer: TapGestureRecognizer()
-              ..onTap = () => openUrl(AppConstants.openStreetMapCopyrightUrl),
-          ),
-          if (includeLibreWxr) ...[
-            const TextSpan(text: '\n'),
-            TextSpan(
-              text: 'radarAttribution'.tr,
-              style: linkStyle,
-              recognizer: TapGestureRecognizer()
-                ..onTap = () => openUrl(AppConstants.libreWxrSiteUrl),
-            ),
-            const TextSpan(text: '\n'),
-            TextSpan(
-              text: 'radarDataSources'.tr,
-              style: linkStyle,
-              recognizer: TapGestureRecognizer()
-                ..onTap = () => openUrl(AppConstants.libreWxrDataSourcesUrl),
-            ),
-            const TextSpan(text: '\n'),
-            TextSpan(text: 'radarDataSourcesNote'.tr),
-          ],
-          if (includeLightning) ...[
-            const TextSpan(text: '\n'),
-            TextSpan(text: 'radarLightningAttribution'.tr),
-          ],
-        ],
-      ),
-    );
-  },
+  includeLibreWxr: includeLibreWxr,
+  includeLightning: includeLightning,
 );
+
+class _RainMapAttribution extends StatefulWidget {
+  const _RainMapAttribution({
+    required this.alignment,
+    required this.includeLibreWxr,
+    required this.includeLightning,
+  });
+
+  final Alignment alignment;
+  final bool includeLibreWxr;
+  final bool includeLightning;
+
+  @override
+  State<_RainMapAttribution> createState() => _RainMapAttributionState();
+}
+
+class _RainMapAttributionState extends State<_RainMapAttribution> {
+  late final TapGestureRecognizer _osmRecognizer;
+  late final TapGestureRecognizer _radarRecognizer;
+  late final TapGestureRecognizer _sourcesRecognizer;
+
+  @override
+  void initState() {
+    super.initState();
+    _osmRecognizer = TapGestureRecognizer()
+      ..onTap = () => openUrl(AppConstants.openStreetMapCopyrightUrl);
+    _radarRecognizer = TapGestureRecognizer()
+      ..onTap = () => openUrl(AppConstants.libreWxrSiteUrl);
+    _sourcesRecognizer = TapGestureRecognizer()
+      ..onTap = () => openUrl(AppConstants.libreWxrDataSourcesUrl);
+  }
+
+  @override
+  void dispose() {
+    _osmRecognizer.dispose();
+    _radarRecognizer.dispose();
+    _sourcesRecognizer.dispose();
+    super.dispose();
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    return ExpandableAttributionLayer(
+      alignment: widget.alignment,
+      expandedBuilder: (context) {
+        final color = DefaultTextStyle.of(context).style.color;
+        final linkStyle = TextStyle(
+          decoration: TextDecoration.underline,
+          decorationColor: color,
+        );
+        return Text.rich(
+          TextSpan(
+            children: [
+              TextSpan(
+                text: 'openStreetMapContributors'.tr,
+                style: linkStyle,
+                recognizer: _osmRecognizer,
+              ),
+              if (widget.includeLibreWxr) ...[
+                const TextSpan(text: '\n'),
+                TextSpan(
+                  text: 'radarAttribution'.tr,
+                  style: linkStyle,
+                  recognizer: _radarRecognizer,
+                ),
+                const TextSpan(text: '\n'),
+                TextSpan(
+                  text: 'radarDataSources'.tr,
+                  style: linkStyle,
+                  recognizer: _sourcesRecognizer,
+                ),
+                const TextSpan(text: '\n'),
+                TextSpan(text: 'radarDataSourcesNote'.tr),
+              ],
+              if (widget.includeLightning) ...[
+                const TextSpan(text: '\n'),
+                TextSpan(text: 'radarLightningAttribution'.tr),
+              ],
+            ],
+          ),
+        );
+      },
+    );
+  }
+}

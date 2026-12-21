@@ -28,12 +28,9 @@ class ConnectivityService {
   /// Latest online probe.
   Future<bool> get isOnline => _isOnline;
 
-  /// Emits online status after connectivity changes.
-  Stream<bool> get onlineChanges => _onlineController.stream;
-
   /// Starts listening for connectivity changes.
   void setup() {
-    unawaited(dispose());
+    unawaited(_subscription?.cancel());
     _subscription = _connectivityStreamFactory().listen(
       (result) {
         final next = result.contains(ConnectivityResult.none)
@@ -41,9 +38,14 @@ class ConnectivityService {
             : _internetChecker();
         _isOnline = next;
         unawaited(
-          next.then((online) {
-            if (!_onlineController.isClosed) _onlineController.add(online);
-          }),
+          next.then(
+            (online) {
+              if (!_onlineController.isClosed) _onlineController.add(online);
+            },
+            onError: (Object error, StackTrace stackTrace) {
+              debugLogError('ConnectivityService.probe', error, stackTrace);
+            },
+          ),
         );
       },
       onError: (Object error, StackTrace stackTrace) {
@@ -52,10 +54,10 @@ class ConnectivityService {
     );
   }
 
-  /// Cancels the connectivity subscription.
   Future<void> dispose() async {
     await _subscription?.cancel();
     _subscription = null;
+    if (!_onlineController.isClosed) await _onlineController.close();
   }
 
   /// Online check with a short timeout; probe failure is treated as online.

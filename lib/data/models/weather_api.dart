@@ -75,6 +75,9 @@ abstract class Daily with _$Daily {
     @JsonKey(name: 'precipitation_sum') List<double?>? precipitationSum,
     List<String>? sunrise,
     List<String>? sunset,
+    List<String?>? moonrise,
+    List<String?>? moonset,
+    @JsonKey(name: 'moon_phase') List<double?>? moonPhase,
     @JsonKey(name: 'precipitation_probability_max')
     List<int?>? precipitationProbabilityMax,
     @JsonKey(name: 'windspeed_10m_max') List<double?>? windSpeed10MMax,

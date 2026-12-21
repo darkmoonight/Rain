@@ -1,5 +1,6 @@
 import 'package:flutter/widgets.dart';
 import 'package:rain/core/config/settings_catalog.dart';
+import 'package:rain/core/utils/image_cache_size.dart';
 
 /// Built-in weather icon pack choices (condition, metric, and sun-time PNG sets).
 ///
@@ -43,6 +44,13 @@ class WeatherIconTheme {
   static String previewAsset(String id) => asset(previewFile, themeId: id);
 
   /// Thumbnail widget for [id] in selection dialogs.
-  static Widget previewLeading(String id, {double size = 32}) =>
-      Image.asset(previewAsset(id), width: size, height: size);
+  static Widget previewLeading(String id, {double size = 32}) => Builder(
+    builder: (context) => Image.asset(
+      previewAsset(id),
+      width: size,
+      height: size,
+      cacheWidth: imageCachePixels(context, size),
+      cacheHeight: imageCachePixels(context, size),
+    ),
+  );
 }

@@ -208,6 +208,15 @@ class TranslationsGuIn extends Translations with BaseTranslations<AppLocale, Tra
 	@override String get radar_snow => 'બરફના રંગ';
 	@override String get radar_alert_expires => 'સમાપ્તિ';
 	@override String get radar_alert_hazards => 'જોખમો';
+	@override String get radar_hazard_marine => 'દરિયાઈ';
+	@override String get radar_hazard_flood => 'પૂર';
+	@override String get radar_hazard_thunderstorm => 'વાવાઝોડું';
+	@override String get radar_hazard_winter => 'શિયાળુ';
+	@override String get radar_hazard_wind => 'પવન';
+	@override String get radar_hazard_fire => 'આગ';
+	@override String get radar_hazard_heat => 'ગરમી';
+	@override String get radar_hazard_fog => 'ધુમ્મસ';
+	@override String get radar_hazard_air_quality => 'હવાની ગુણવત્તા';
 	@override String get radar_alert_status_expected => 'અપેક્ષિત';
 	@override String get radar_alert_status_active => 'સક્રિય';
 	@override String get radar_alert_status_expired => 'સમાપ્ત';
@@ -395,6 +404,28 @@ class TranslationsGuIn extends Translations with BaseTranslations<AppLocale, Tra
 	@override String get location_permission_denied_forever => 'સ્થાન પરવાનગી કાયમી રીતે નકારી. સેટિંગ્સમાં મંજૂરી આપો.';
 	@override String get radar_palette_default => 'સાર્વત્રિક વાદળી';
 	@override String get alpha => 'અ';
+	@override String get widget_background_opacity => 'પૃષ્ઠભૂમિની અપારદર્શકતા';
+	@override String get widget_padding => 'વિજેટ પેડિંગ';
+	@override String get widget_font => 'વિજેટ ફોન્ટ';
+	@override String get widget_font_system => 'સિસ્ટમ';
+	@override String get widget_font_light => 'હળવું';
+	@override String get widget_font_medium => 'મધ્યમ';
+	@override String get widget_font_condensed => 'સંકુચિત';
+	@override String get widget_font_serif => 'સેરિફ';
+	@override String get widget_font_monospace => 'મોનોસ્પેસ';
+	@override String get moonrise => 'ચંદ્રોદય';
+	@override String get moonset => 'ચંદ્રાસ્ત';
+	@override String moon_phase_label({required Object phase, required Object percent}) => '${phase} · પ્રકાશિત ${percent}%';
+	@override String get moon_new => 'અમાસ';
+	@override String get moon_waxing_crescent => 'વધતો ચંદ્રકળા';
+	@override String get moon_first_quarter => 'પ્રથમ ચરણ';
+	@override String get moon_waxing_gibbous => 'વધતો ચંદ્ર';
+	@override String get moon_full => 'પૂનમ';
+	@override String get moon_waning_gibbous => 'ઘટતો ચંદ્ર';
+	@override String get moon_last_quarter => 'છેલ્લું ચરણ';
+	@override String get moon_waning_crescent => 'ઘટતી ચંદ્રકળા';
+	@override String get widget_add => 'હોમ સ્ક્રીન પર ઉમેરો';
+	@override String get widget_updates => 'અપડેટ';
 }
 
 /// The flat map containing all translations for locale <gu-IN>.
@@ -574,6 +605,15 @@ extension on TranslationsGuIn {
 			'radar_snow' => 'બરફના રંગ',
 			'radar_alert_expires' => 'સમાપ્તિ',
 			'radar_alert_hazards' => 'જોખમો',
+			'radar_hazard_marine' => 'દરિયાઈ',
+			'radar_hazard_flood' => 'પૂર',
+			'radar_hazard_thunderstorm' => 'વાવાઝોડું',
+			'radar_hazard_winter' => 'શિયાળુ',
+			'radar_hazard_wind' => 'પવન',
+			'radar_hazard_fire' => 'આગ',
+			'radar_hazard_heat' => 'ગરમી',
+			'radar_hazard_fog' => 'ધુમ્મસ',
+			'radar_hazard_air_quality' => 'હવાની ગુણવત્તા',
 			'radar_alert_status_expected' => 'અપેક્ષિત',
 			'radar_alert_status_active' => 'સક્રિય',
 			'radar_alert_status_expired' => 'સમાપ્ત',
@@ -761,6 +801,28 @@ extension on TranslationsGuIn {
 			'location_permission_denied_forever' => 'સ્થાન પરવાનગી કાયમી રીતે નકારી. સેટિંગ્સમાં મંજૂરી આપો.',
 			'radar_palette_default' => 'સાર્વત્રિક વાદળી',
 			'alpha' => 'અ',
+			'widget_background_opacity' => 'પૃષ્ઠભૂમિની અપારદર્શકતા',
+			'widget_padding' => 'વિજેટ પેડિંગ',
+			'widget_font' => 'વિજેટ ફોન્ટ',
+			'widget_font_system' => 'સિસ્ટમ',
+			'widget_font_light' => 'હળવું',
+			'widget_font_medium' => 'મધ્યમ',
+			'widget_font_condensed' => 'સંકુચિત',
+			'widget_font_serif' => 'સેરિફ',
+			'widget_font_monospace' => 'મોનોસ્પેસ',
+			'moonrise' => 'ચંદ્રોદય',
+			'moonset' => 'ચંદ્રાસ્ત',
+			'moon_phase_label' => ({required Object phase, required Object percent}) => '${phase} · પ્રકાશિત ${percent}%',
+			'moon_new' => 'અમાસ',
+			'moon_waxing_crescent' => 'વધતો ચંદ્રકળા',
+			'moon_first_quarter' => 'પ્રથમ ચરણ',
+			'moon_waxing_gibbous' => 'વધતો ચંદ્ર',
+			'moon_full' => 'પૂનમ',
+			'moon_waning_gibbous' => 'ઘટતો ચંદ્ર',
+			'moon_last_quarter' => 'છેલ્લું ચરણ',
+			'moon_waning_crescent' => 'ઘટતી ચંદ્રકળા',
+			'widget_add' => 'હોમ સ્ક્રીન પર ઉમેરો',
+			'widget_updates' => 'અપડેટ',
 			_ => null,
 		};
 	}

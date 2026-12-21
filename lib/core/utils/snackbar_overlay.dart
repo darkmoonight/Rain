@@ -89,6 +89,8 @@ class _ToastOverlay extends StatefulWidget {
 class _ToastOverlayState extends State<_ToastOverlay>
     with SingleTickerProviderStateMixin {
   late AnimationController _controller;
+  late CurvedAnimation _fadeCurve;
+  late CurvedAnimation _slideCurve;
   late Animation<double> _fadeAnimation;
   late Animation<Offset> _slideAnimation;
 
@@ -106,15 +108,15 @@ class _ToastOverlayState extends State<_ToastOverlay>
       duration: _animationDuration,
     );
 
-    _fadeAnimation = Tween<double>(
-      begin: 0.0,
-      end: 1.0,
-    ).animate(CurvedAnimation(parent: _controller, curve: Curves.easeOut));
+    _fadeCurve = CurvedAnimation(parent: _controller, curve: Curves.easeOut);
+    _slideCurve = CurvedAnimation(parent: _controller, curve: Curves.easeOut);
+
+    _fadeAnimation = Tween<double>(begin: 0.0, end: 1.0).animate(_fadeCurve);
 
     _slideAnimation = Tween<Offset>(
       begin: const Offset(0, -1),
       end: Offset.zero,
-    ).animate(CurvedAnimation(parent: _controller, curve: Curves.easeOut));
+    ).animate(_slideCurve);
 
     _controller.forward();
 
@@ -142,6 +144,8 @@ class _ToastOverlayState extends State<_ToastOverlay>
   /// Disposes the animation controller.
   @override
   void dispose() {
+    _fadeCurve.dispose();
+    _slideCurve.dispose();
     _controller.dispose();
     super.dispose();
   }

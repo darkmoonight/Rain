@@ -34,6 +34,10 @@ void main() {
       expect(state.timeRange, AppConstants.defaultNotificationIntervalHours);
       expect(state.timeStart, AppConstants.defaultNotificationTimeStart);
       expect(state.timeEnd, AppConstants.defaultNotificationTimeEnd);
+      expect(
+        DomainMapper.settingsToDomain(Settings()).timeRange,
+        AppConstants.defaultNotificationIntervalHours,
+      );
     });
   });
 

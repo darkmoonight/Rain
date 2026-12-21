@@ -7,6 +7,9 @@ class WeatherMapper {
   /// Defensive copy so Isar models do not share list identity with freezed API objects.
   static List<T>? _copyList<T>(List<T>? list) => list?.toList(growable: false);
 
+  static List<String>? _copyMoonTimes(List<String?>? list) =>
+      list?.map((value) => value ?? '').toList(growable: false);
+
   /// Converts API forecast data into the main weather cache shape.
   static MainWeatherCache toMainWeatherCache(
     WeatherDataApi weatherData, {
@@ -43,6 +46,9 @@ class WeatherMapper {
       apparentTemperatureMin: _copyList(daily.apparentTemperatureMin),
       sunrise: _copyList(daily.sunrise),
       sunset: _copyList(daily.sunset),
+      moonrise: _copyMoonTimes(daily.moonrise),
+      moonset: _copyMoonTimes(daily.moonset),
+      moonPhase: _copyList(daily.moonPhase),
       precipitationSum: _copyList(daily.precipitationSum),
       precipitationProbabilityMax: _copyList(daily.precipitationProbabilityMax),
       windspeed10MMax: _copyList(daily.windSpeed10MMax),
@@ -99,6 +105,9 @@ class WeatherMapper {
       apparentTemperatureMin: _copyList(daily.apparentTemperatureMin),
       sunrise: _copyList(daily.sunrise),
       sunset: _copyList(daily.sunset),
+      moonrise: _copyMoonTimes(daily.moonrise),
+      moonset: _copyMoonTimes(daily.moonset),
+      moonPhase: _copyList(daily.moonPhase),
       precipitationSum: _copyList(daily.precipitationSum),
       precipitationProbabilityMax: _copyList(daily.precipitationProbabilityMax),
       windspeed10MMax: _copyList(daily.windSpeed10MMax),

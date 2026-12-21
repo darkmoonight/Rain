@@ -5,6 +5,7 @@ import 'dart:math' as math;
 
 import 'package:rain/core/constants/app_constants.dart';
 import 'package:rain/core/utils/debug_log.dart';
+import 'package:rain/data/datasources/json_isolate_parsers.dart';
 
 /// Callback for LibreWXR WebSocket topic payloads (`snapshot` / `update`).
 typedef LibreWxrWsPayloadHandler = void Function(
@@ -85,30 +86,50 @@ class LibreWxrWsClient {
     }
   }
 
+  /// Size limit for parsing a frame on the caller isolate.
+  static const int _uiJsonLimit = 2048;
+
   void _onMessage(dynamic raw) {
     if (raw is! String) return;
-    try {
-      final decoded = jsonDecode(raw);
-      if (decoded is! Map<String, dynamic>) return;
-      final type = decoded['type'] as String? ?? '';
-      switch (type) {
-        case 'snapshot':
-        case 'update':
-          final topic = decoded['topic'] as String? ?? '';
-          final data = decoded['data'];
-          if (topic.isEmpty || data is! Map<String, dynamic>) return;
-          onPayload(topic, data);
-        case 'error':
-          debugLogError(
-            'LibreWxrWsClient.serverError',
-            decoded['message'] ?? 'unknown',
-            StackTrace.current,
-          );
-        default:
-          break;
+    if (raw.length <= _uiJsonLimit) {
+      try {
+        final decoded = jsonDecode(raw);
+        if (decoded is Map) _dispatch(asJsonMap(decoded));
+      } catch (e, st) {
+        debugLogError('LibreWxrWsClient._onMessage', e, st);
       }
+      return;
+    }
+    unawaited(_handleMessage(raw));
+  }
+
+  Future<void> _handleMessage(String raw) async {
+    try {
+      final decoded = await decodeJsonMapInIsolate(raw);
+      if (_disposed || !_wanted) return;
+      _dispatch(decoded);
     } catch (e, st) {
       debugLogError('LibreWxrWsClient._onMessage', e, st);
+    }
+  }
+
+  void _dispatch(Map<String, dynamic> decoded) {
+    final type = decoded['type'] as String? ?? '';
+    switch (type) {
+      case 'snapshot':
+      case 'update':
+        final topic = decoded['topic'] as String? ?? '';
+        final data = decoded['data'];
+        if (topic.isEmpty || data is! Map) return;
+        onPayload(topic, Map<String, dynamic>.from(data));
+      case 'error':
+        debugLogError(
+          'LibreWxrWsClient.serverError',
+          decoded['message'] ?? 'unknown',
+          StackTrace.current,
+        );
+      default:
+        break;
     }
   }
 

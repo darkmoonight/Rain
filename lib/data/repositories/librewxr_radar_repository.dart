@@ -2,6 +2,7 @@ import 'dart:async';
 
 import 'package:dio/dio.dart';
 import 'package:rain/core/constants/app_constants.dart';
+import 'package:rain/core/utils/debug_log.dart';
 import 'package:rain/data/datasources/librewxr_remote_datasource.dart';
 import 'package:rain/data/datasources/librewxr_ws_client.dart';
 import 'package:rain/domain/entities/radar.dart';
@@ -14,6 +15,7 @@ class LibreWxrRadarRepository implements RadarRepository {
   final LibreWxrRemoteDatasource _remote;
   LibreWxrWsClient? _ws;
   StreamController<RadarMapsUpdate>? _live;
+  int _mapsGeneration = 0;
 
   Future<T> _guard<T>(Future<T> Function() run) async {
     try {
@@ -37,7 +39,7 @@ class LibreWxrRadarRepository implements RadarRepository {
   Future<LibreWxrWeatherMaps> fetchMaps() => _remote.fetchWeatherMaps();
 
   @override
-  LibreWxrWeatherMaps applyMapsJson(Map<String, dynamic> json) =>
+  Future<LibreWxrWeatherMaps> applyMapsJson(Map<String, dynamic> json) =>
       _remote.applyWeatherMapsJson(json);
 
   @override
@@ -100,11 +102,19 @@ class LibreWxrRadarRepository implements RadarRepository {
     _ws ??= LibreWxrWsClient(
       onPayload: (topic, data) {
         if (topic != 'weather-maps') return;
-        final maps = applyMapsJson(data);
-        final live = _live;
-        if (live != null && !live.isClosed) {
-          live.add(RadarMapsUpdate(maps));
-        }
+        final generation = ++_mapsGeneration;
+        unawaited(() async {
+          try {
+            final maps = await applyMapsJson(data);
+            if (generation != _mapsGeneration) return;
+            final live = _live;
+            if (live != null && !live.isClosed) {
+              live.add(RadarMapsUpdate(maps));
+            }
+          } catch (e, st) {
+            debugLogError('LibreWxrRadarRepository.applyMapsJson', e, st);
+          }
+        }());
       },
     );
     _ws!.start();
@@ -112,6 +122,7 @@ class LibreWxrRadarRepository implements RadarRepository {
 
   @override
   void stopLiveUpdates() {
+    _mapsGeneration++;
     _ws?.stop();
     final live = _live;
     _live = null;

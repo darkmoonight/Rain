@@ -74,8 +74,11 @@ class AppConstants {
   /// How long forecast and city-card data stay fresh before background refresh.
   static const Duration cacheExpiry = Duration(hours: 12);
 
+  /// Widget weather refresh interval.
+  static const Duration widgetRefreshInterval = Duration(minutes: 30);
+
   /// Incremented when forecast cache schema changes; triggers a re-save migration.
-  static const int weatherCacheSchemaVersion = 3;
+  static const int weatherCacheSchemaVersion = 4;
 
   /// Bumped when Android forecast notification channels change (requires reschedule).
   static const int notificationChannelSchemaVersion = 3;
@@ -106,6 +109,14 @@ class AppConstants {
 
   /// Hides the widget shape layer on Android when saved as a custom background.
   static const String transparentWidgetColorHex = '#00000000';
+
+  /// Widget background opacity.
+  static const int widgetOpacityMax = 100;
+  static const int widgetOpacityDefault = 100;
+
+  /// Widget content padding.
+  static const int widgetPaddingMax = 24;
+  static const int widgetPaddingDefault = 0;
 
   // --- Weather detail grid ---
 

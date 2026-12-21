@@ -208,6 +208,15 @@ class TranslationsPlPl extends Translations with BaseTranslations<AppLocale, Tra
 	@override String get radar_snow => 'Kolory śniegu';
 	@override String get radar_alert_expires => 'Wygasa';
 	@override String get radar_alert_hazards => 'Zagrożenia';
+	@override String get radar_hazard_marine => 'Morskie';
+	@override String get radar_hazard_flood => 'Powódź';
+	@override String get radar_hazard_thunderstorm => 'Burza';
+	@override String get radar_hazard_winter => 'Zimowe';
+	@override String get radar_hazard_wind => 'Wiatr';
+	@override String get radar_hazard_fire => 'Pożar';
+	@override String get radar_hazard_heat => 'Upał';
+	@override String get radar_hazard_fog => 'Mgła';
+	@override String get radar_hazard_air_quality => 'Jakość powietrza';
 	@override String get radar_alert_status_expected => 'Oczekiwany';
 	@override String get radar_alert_status_active => 'Aktywny';
 	@override String get radar_alert_status_expired => 'Wygasły';
@@ -395,6 +404,28 @@ class TranslationsPlPl extends Translations with BaseTranslations<AppLocale, Tra
 	@override String get location_permission_denied_forever => 'Trwała odmowa lokalizacji. Włącz dostęp w ustawieniach.';
 	@override String get radar_palette_default => 'Uniwersalny niebieski';
 	@override String get alpha => 'A';
+	@override String get widget_background_opacity => 'Krycie tła';
+	@override String get widget_padding => 'Odstęp widżetu';
+	@override String get widget_font => 'Czcionka widżetu';
+	@override String get widget_font_system => 'Systemowa';
+	@override String get widget_font_light => 'Lekka';
+	@override String get widget_font_medium => 'Średnia';
+	@override String get widget_font_condensed => 'Wąska';
+	@override String get widget_font_serif => 'Szeryfowa';
+	@override String get widget_font_monospace => 'Stała szerokość';
+	@override String get moonrise => 'Wschód Księżyca';
+	@override String get moonset => 'Zachód Księżyca';
+	@override String moon_phase_label({required Object phase, required Object percent}) => '${phase}, oświetlenie ${percent}%';
+	@override String get moon_new => 'Nów';
+	@override String get moon_waxing_crescent => 'Sierp przybywający';
+	@override String get moon_first_quarter => 'Pierwsza kwadra';
+	@override String get moon_waxing_gibbous => 'Księżyc przybywający';
+	@override String get moon_full => 'Pełnia';
+	@override String get moon_waning_gibbous => 'Księżyc ubywający';
+	@override String get moon_last_quarter => 'Ostatnia kwadra';
+	@override String get moon_waning_crescent => 'Sierp ubywający';
+	@override String get widget_add => 'Dodaj do ekranu głównego';
+	@override String get widget_updates => 'Aktualizacja';
 }
 
 /// The flat map containing all translations for locale <pl-PL>.
@@ -574,6 +605,15 @@ extension on TranslationsPlPl {
 			'radar_snow' => 'Kolory śniegu',
 			'radar_alert_expires' => 'Wygasa',
 			'radar_alert_hazards' => 'Zagrożenia',
+			'radar_hazard_marine' => 'Morskie',
+			'radar_hazard_flood' => 'Powódź',
+			'radar_hazard_thunderstorm' => 'Burza',
+			'radar_hazard_winter' => 'Zimowe',
+			'radar_hazard_wind' => 'Wiatr',
+			'radar_hazard_fire' => 'Pożar',
+			'radar_hazard_heat' => 'Upał',
+			'radar_hazard_fog' => 'Mgła',
+			'radar_hazard_air_quality' => 'Jakość powietrza',
 			'radar_alert_status_expected' => 'Oczekiwany',
 			'radar_alert_status_active' => 'Aktywny',
 			'radar_alert_status_expired' => 'Wygasły',
@@ -761,6 +801,28 @@ extension on TranslationsPlPl {
 			'location_permission_denied_forever' => 'Trwała odmowa lokalizacji. Włącz dostęp w ustawieniach.',
 			'radar_palette_default' => 'Uniwersalny niebieski',
 			'alpha' => 'A',
+			'widget_background_opacity' => 'Krycie tła',
+			'widget_padding' => 'Odstęp widżetu',
+			'widget_font' => 'Czcionka widżetu',
+			'widget_font_system' => 'Systemowa',
+			'widget_font_light' => 'Lekka',
+			'widget_font_medium' => 'Średnia',
+			'widget_font_condensed' => 'Wąska',
+			'widget_font_serif' => 'Szeryfowa',
+			'widget_font_monospace' => 'Stała szerokość',
+			'moonrise' => 'Wschód Księżyca',
+			'moonset' => 'Zachód Księżyca',
+			'moon_phase_label' => ({required Object phase, required Object percent}) => '${phase}, oświetlenie ${percent}%',
+			'moon_new' => 'Nów',
+			'moon_waxing_crescent' => 'Sierp przybywający',
+			'moon_first_quarter' => 'Pierwsza kwadra',
+			'moon_waxing_gibbous' => 'Księżyc przybywający',
+			'moon_full' => 'Pełnia',
+			'moon_waning_gibbous' => 'Księżyc ubywający',
+			'moon_last_quarter' => 'Ostatnia kwadra',
+			'moon_waning_crescent' => 'Sierp ubywający',
+			'widget_add' => 'Dodaj do ekranu głównego',
+			'widget_updates' => 'Aktualizacja',
 			_ => null,
 		};
 	}

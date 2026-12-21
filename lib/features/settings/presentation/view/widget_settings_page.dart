@@ -6,6 +6,7 @@ import 'package:intl/intl.dart';
 import 'package:home_widget/home_widget.dart';
 import 'package:iconsax_plus/iconsax_plus.dart';
 import 'package:rain/core/config/widget_color_sections.dart';
+import 'package:rain/core/config/widget_font.dart';
 import 'package:rain/core/config/widget_registry.dart';
 import 'package:rain/core/constants/app_constants.dart';
 import 'package:rain/core/di/providers.dart';
@@ -39,7 +40,6 @@ class _WidgetSettingsPageState extends ConsumerState<WidgetSettingsPage> {
   DateTime? _backgroundRefreshAt;
   String? _backgroundRefreshError;
   bool _backgroundRefreshLoaded = false;
-
   @override
   void initState() {
     super.initState();
@@ -123,6 +123,26 @@ class _WidgetSettingsPageState extends ConsumerState<WidgetSettingsPage> {
     );
     if (card == null) return 'widgetCityMain'.tr;
     return formatLocationLabel(card.city, card.district);
+  }
+
+  String _widgetFontSubtitle() =>
+      WidgetFont.label(ref.watch(settingsProvider.select((s) => s.widgetFont)));
+
+  Future<void> _pickWidgetFont() async {
+    final current = WidgetFont.resolve(ref.read(settingsProvider).widgetFont);
+    await showSelectionDialog<String>(
+      context: context,
+      title: 'widgetFont'.tr,
+      icon: IconsaxPlusLinear.text,
+      items: WidgetFont.choices,
+      currentValue: current,
+      itemBuilder: WidgetFont.label,
+      onSelected: (id) => _runWidgetAction(
+        () => _service.updateFont(id),
+        successKey: 'widgetFont',
+        showSuccess: false,
+      ),
+    );
   }
 
   Future<void> _pickWidgetCity() async {
@@ -232,6 +252,12 @@ class _WidgetSettingsPageState extends ConsumerState<WidgetSettingsPage> {
     final inset = ResponsiveUtils.isMobile(context)
         ? AppConstants.spacingL
         : ResponsiveUtils.getResponsivePadding(context);
+    final opacity = ref
+        .watch(settingsProvider.select((s) => s.widgetBackgroundOpacity))
+        .toDouble();
+    final padding = ref
+        .watch(settingsProvider.select((s) => s.widgetPadding))
+        .toDouble();
     return Scaffold(
       appBar: _buildAppBar(context),
       body: ResponsiveCenter(
@@ -244,8 +270,8 @@ class _WidgetSettingsPageState extends ConsumerState<WidgetSettingsPage> {
           child: Column(
             children: [
               SettingsSection(
-                title: 'widget',
-                icon: IconsaxPlusBold.setting_3,
+                title: 'data',
+                icon: IconsaxPlusBold.location,
                 children: [
                   SettingsTile(
                     leading: const Icon(IconsaxPlusLinear.location),
@@ -253,13 +279,26 @@ class _WidgetSettingsPageState extends ConsumerState<WidgetSettingsPage> {
                     subtitleText: _widgetCitySubtitle(),
                     onTap: _pickWidgetCity,
                   ),
-                  ...rainWidgetRegistry.map(
-                    (widget) => SettingsTile(
+                ],
+              ),
+              const SizedBox(height: AppConstants.spacingL),
+              SettingsSection(
+                title: 'widgetAdd',
+                icon: IconsaxPlusBold.add_square,
+                children: [
+                  for (final widget in rainWidgetRegistry)
+                    SettingsTile(
                       leading: const Icon(IconsaxPlusLinear.add_square),
                       title: widget.labelKey.tr,
                       onTap: () => _requestPinWidget(widget),
                     ),
-                  ),
+                ],
+              ),
+              const SizedBox(height: AppConstants.spacingL),
+              SettingsSection(
+                title: 'widgetUpdates',
+                icon: IconsaxPlusBold.refresh,
+                children: [
                   SettingsTile(
                     leading: const Icon(IconsaxPlusLinear.refresh),
                     title: 'reloadWidget',
@@ -280,6 +319,47 @@ class _WidgetSettingsPageState extends ConsumerState<WidgetSettingsPage> {
                     ),
                   ),
                   ..._backgroundRefreshTiles(),
+                ],
+              ),
+              const SizedBox(height: AppConstants.spacingL),
+              SettingsSection(
+                title: 'appearance',
+                icon: IconsaxPlusBold.setting_3,
+                children: [
+                  SettingsTile(
+                    leading: const Icon(IconsaxPlusLinear.text),
+                    title: 'widgetFont',
+                    subtitleText: _widgetFontSubtitle(),
+                    onTap: _pickWidgetFont,
+                  ),
+                  _WidgetSliderTile(
+                    icon: IconsaxPlusLinear.blend,
+                    titleKey: 'widgetBackgroundOpacity',
+                    value: opacity,
+                    min: 0,
+                    max: AppConstants.widgetOpacityMax.toDouble(),
+                    divisions: 20,
+                    valueLabel: (value) => '${value.round()}%',
+                    onChangeEnd: (value) => _runWidgetAction(
+                      () => _service.updateBackgroundOpacity(value.round()),
+                      successKey: 'widgetBackgroundOpacity',
+                      showSuccess: false,
+                    ),
+                  ),
+                  _WidgetSliderTile(
+                    icon: IconsaxPlusLinear.maximize_3,
+                    titleKey: 'widgetPadding',
+                    value: padding,
+                    min: 0,
+                    max: AppConstants.widgetPaddingMax.toDouble(),
+                    divisions: AppConstants.widgetPaddingMax,
+                    valueLabel: (value) => '${value.round()}',
+                    onChangeEnd: (value) => _runWidgetAction(
+                      () => _service.updatePadding(value.round()),
+                      successKey: 'widgetPadding',
+                      showSuccess: false,
+                    ),
+                  ),
                 ],
               ),
               const SizedBox(height: AppConstants.spacingL),
@@ -305,6 +385,75 @@ class _WidgetSettingsPageState extends ConsumerState<WidgetSettingsPage> {
             ],
           ),
         ),
+      ),
+    );
+  }
+}
+
+/// Slider with a local draft value.
+class _WidgetSliderTile extends StatefulWidget {
+  const _WidgetSliderTile({
+    required this.icon,
+    required this.titleKey,
+    required this.value,
+    required this.min,
+    required this.max,
+    required this.divisions,
+    required this.valueLabel,
+    required this.onChangeEnd,
+  });
+
+  final IconData icon;
+  final String titleKey;
+  final double value;
+  final double min;
+  final double max;
+  final int divisions;
+  final String Function(double value) valueLabel;
+  final Future<void> Function(double value) onChangeEnd;
+
+  @override
+  State<_WidgetSliderTile> createState() => _WidgetSliderTileState();
+}
+
+class _WidgetSliderTileState extends State<_WidgetSliderTile> {
+  double? _draft;
+
+  @override
+  Widget build(BuildContext context) {
+    final value = (_draft ?? widget.value).clamp(widget.min, widget.max);
+    final label = widget.valueLabel(value);
+    return Padding(
+      padding: const EdgeInsets.fromLTRB(
+        AppConstants.spacingL,
+        AppConstants.spacingXS,
+        AppConstants.spacingL,
+        AppConstants.spacingS,
+      ),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          Row(
+            children: [
+              Icon(widget.icon, size: AppConstants.iconSizeLarge),
+              const SizedBox(width: AppConstants.spacingL),
+              Expanded(child: Text(widget.titleKey.tr)),
+              Text(label),
+            ],
+          ),
+          Slider(
+            value: value,
+            min: widget.min,
+            max: widget.max,
+            divisions: widget.divisions,
+            label: label,
+            onChanged: (next) => setState(() => _draft = next),
+            onChangeEnd: (next) async {
+              await widget.onChangeEnd(next);
+              if (mounted) setState(() => _draft = null);
+            },
+          ),
+        ],
       ),
     );
   }

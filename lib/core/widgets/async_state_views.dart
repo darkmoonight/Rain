@@ -1,6 +1,7 @@
 import 'package:material_ui/material_ui.dart';
 import 'package:iconsax_plus/iconsax_plus.dart';
 import 'package:rain/core/constants/app_constants.dart';
+import 'package:rain/core/utils/image_cache_size.dart';
 import 'package:rain/core/theme/theme_text.dart';
 import 'package:rain/i18n/tr.dart';
 
@@ -81,7 +82,13 @@ class EmptyMessageStateView extends StatelessWidget {
     child: Column(
       mainAxisAlignment: MainAxisAlignment.center,
       children: [
-        Image.asset(imageAsset, scale: 6),
+        Image.asset(
+          imageAsset,
+          width: 2000 / 6,
+          height: 2000 / 6,
+          cacheWidth: imageCachePixels(context, 2000 / 6),
+          cacheHeight: imageCachePixels(context, 2000 / 6),
+        ),
         SizedBox(
           width: MediaQuery.sizeOf(context).width * 0.8,
           child: Text(

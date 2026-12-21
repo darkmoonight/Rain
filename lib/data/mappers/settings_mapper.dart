@@ -1,5 +1,33 @@
+import 'package:rain/core/config/widget_font.dart';
+import 'package:rain/core/constants/app_constants.dart';
 import 'package:rain/data/models/db.dart';
 import 'package:rain/domain/entities/app_settings.dart';
+
+/// Missing numeric widget settings from older rows.
+const _isarNullLong = -9223372036854775808;
+
+/// Restores a valid widget opacity.
+int normalizeWidgetBackgroundOpacity(int value) {
+  if (value == _isarNullLong ||
+      value < 0 ||
+      value > AppConstants.widgetOpacityMax) {
+    return AppConstants.widgetOpacityDefault;
+  }
+  return value;
+}
+
+/// Restores a valid widget padding.
+int normalizeWidgetPadding(int value) {
+  if (value == _isarNullLong ||
+      value < 0 ||
+      value > AppConstants.widgetPaddingMax) {
+    return AppConstants.widgetPaddingDefault;
+  }
+  return value;
+}
+
+/// Restores a known widget font.
+String normalizeWidgetFont(String value) => WidgetFont.resolve(value);
 
 /// Maps persisted [Settings] rows to domain [AppSettings].
 AppSettings settingsToDomain(Settings s) => AppSettings(
@@ -35,6 +63,11 @@ AppSettings settingsToDomain(Settings s) => AppSettings(
   widgetBackgroundColorDark: s.widgetBackgroundColorDark,
   widgetTextColorLight: s.widgetTextColorLight,
   widgetTextColorDark: s.widgetTextColorDark,
+  widgetBackgroundOpacity: normalizeWidgetBackgroundOpacity(
+    s.widgetBackgroundOpacity,
+  ),
+  widgetPadding: normalizeWidgetPadding(s.widgetPadding),
+  widgetFont: normalizeWidgetFont(s.widgetFont),
   measurements: s.measurements,
   degrees: s.degrees,
   wind: s.wind,
@@ -44,7 +77,7 @@ AppSettings settingsToDomain(Settings s) => AppSettings(
   weatherIconTheme: s.weatherIconTheme,
   aqiStandard: s.aqiStandard,
   language: s.language,
-  timeRange: s.timeRange,
+  timeRange: s.timeRange ?? AppConstants.defaultNotificationIntervalHours,
   timeStart: s.timeStart,
   timeEnd: s.timeEnd,
   weatherCacheVersion: s.weatherCacheVersion,
@@ -86,6 +119,11 @@ void applySettingsToIsar(AppSettings e, Settings s) {
   s.widgetBackgroundColorDark = e.widgetBackgroundColorDark;
   s.widgetTextColorLight = e.widgetTextColorLight;
   s.widgetTextColorDark = e.widgetTextColorDark;
+  s.widgetBackgroundOpacity = normalizeWidgetBackgroundOpacity(
+    e.widgetBackgroundOpacity,
+  );
+  s.widgetPadding = normalizeWidgetPadding(e.widgetPadding);
+  s.widgetFont = normalizeWidgetFont(e.widgetFont);
   s.measurements = e.measurements;
   s.degrees = e.degrees;
   s.wind = e.wind;
@@ -95,7 +133,7 @@ void applySettingsToIsar(AppSettings e, Settings s) {
   s.weatherIconTheme = e.weatherIconTheme;
   s.aqiStandard = e.aqiStandard;
   s.language = e.language;
-  s.timeRange = e.timeRange;
+  s.timeRange = e.timeRange ?? AppConstants.defaultNotificationIntervalHours;
   s.timeStart = e.timeStart;
   s.timeEnd = e.timeEnd;
   s.weatherCacheVersion = e.weatherCacheVersion;

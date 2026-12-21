@@ -6,6 +6,7 @@ import 'package:rain/core/navigation/app_routes.dart';
 import 'package:rain/core/constants/app_constants.dart';
 import 'package:rain/core/settings/settings_persistence.dart';
 import 'package:rain/i18n/tr.dart';
+import 'package:rain/core/utils/image_cache_size.dart';
 import 'package:rain/core/utils/responsive_utils.dart';
 
 /// One slide in the first-run onboarding carousel.
@@ -300,10 +301,15 @@ class _OnboardingImage extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final isMobile = ResponsiveUtils.isMobile(context);
+    final displayHeight = isMobile ? 240.0 : 280.0;
     final image = Image.asset(
       data.image,
-      height: expand ? null : (isMobile ? 240.0 : 280.0),
+      height: expand ? null : displayHeight,
       fit: BoxFit.contain,
+      cacheWidth: expand
+          ? imageCachePixels(context, MediaQuery.sizeOf(context).width)
+          : null,
+      cacheHeight: expand ? null : imageCachePixels(context, displayHeight),
     );
 
     if (!expand) return image;

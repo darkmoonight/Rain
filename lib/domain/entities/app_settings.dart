@@ -1,4 +1,6 @@
 import 'package:freezed_annotation/freezed_annotation.dart';
+import 'package:rain/core/config/widget_font.dart';
+import 'package:rain/core/constants/app_constants.dart';
 
 part 'app_settings.freezed.dart';
 
@@ -42,6 +44,9 @@ abstract class AppSettings with _$AppSettings {
     String? widgetBackgroundColorDark,
     String? widgetTextColorLight,
     String? widgetTextColorDark,
+    @Default(AppConstants.widgetOpacityDefault) int widgetBackgroundOpacity,
+    @Default(AppConstants.widgetPaddingDefault) int widgetPadding,
+    @Default(WidgetFont.defaultId) String widgetFont,
     @Default('metric') String measurements,
     @Default('celsius') String degrees,
     @Default('kph') String wind,

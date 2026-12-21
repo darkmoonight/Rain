@@ -1,6 +1,7 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:rain/core/di/provider_refs.dart';
 import 'package:rain/core/settings/settings_persistence.dart';
+import 'package:rain/data/mappers/settings_mapper.dart';
 import 'package:rain/domain/entities/app_settings.dart';
 
 /// Persists home-widget appearance settings and refreshes widget data.
@@ -73,4 +74,19 @@ class WidgetSettingsService {
   /// Sets which saved city widgets show; null = main location.
   Future<bool> updateWidgetPlaceId(int? placeId) =>
       _saveAndRefresh((settings) => settings.copyWith(widgetPlaceId: placeId));
+
+  Future<bool> updateBackgroundOpacity(int opacity) => _saveAndRefresh(
+    (settings) => settings.copyWith(
+      widgetBackgroundOpacity: normalizeWidgetBackgroundOpacity(opacity),
+    ),
+  );
+
+  Future<bool> updatePadding(int padding) => _saveAndRefresh(
+    (settings) =>
+        settings.copyWith(widgetPadding: normalizeWidgetPadding(padding)),
+  );
+
+  Future<bool> updateFont(String font) => _saveAndRefresh(
+    (settings) => settings.copyWith(widgetFont: normalizeWidgetFont(font)),
+  );
 }

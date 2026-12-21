@@ -208,6 +208,15 @@ class TranslationsBnIn extends Translations with BaseTranslations<AppLocale, Tra
 	@override String get radar_snow => 'বরফের রং';
 	@override String get radar_alert_expires => 'মেয়াদ শেষ';
 	@override String get radar_alert_hazards => 'বিপদ';
+	@override String get radar_hazard_marine => 'সামুদ্রিক';
+	@override String get radar_hazard_flood => 'বন্যা';
+	@override String get radar_hazard_thunderstorm => 'বজ্রঝড়';
+	@override String get radar_hazard_winter => 'শীতকালীন';
+	@override String get radar_hazard_wind => 'বাতাস';
+	@override String get radar_hazard_fire => 'আগুন';
+	@override String get radar_hazard_heat => 'তাপ';
+	@override String get radar_hazard_fog => 'কুয়াশা';
+	@override String get radar_hazard_air_quality => 'বায়ুর মান';
 	@override String get radar_alert_status_expected => 'প্রত্যাশিত';
 	@override String get radar_alert_status_active => 'সক্রিয়';
 	@override String get radar_alert_status_expired => 'মেয়াদোত্তীর্ণ';
@@ -395,6 +404,28 @@ class TranslationsBnIn extends Translations with BaseTranslations<AppLocale, Tra
 	@override String get location_permission_denied_forever => 'অবস্থানের অনুমতি স্থায়ীভাবে প্রত্যাখ্যান। সেটিংসে চালু করুন।';
 	@override String get radar_palette_default => 'সার্বজনীন নীল';
 	@override String get alpha => 'অ';
+	@override String get widget_background_opacity => 'পটভূমির অস্বচ্ছতা';
+	@override String get widget_padding => 'উইজেট প্যাডিং';
+	@override String get widget_font => 'উইজেট ফন্ট';
+	@override String get widget_font_system => 'সিস্টেম';
+	@override String get widget_font_light => 'হালকা';
+	@override String get widget_font_medium => 'মাঝারি';
+	@override String get widget_font_condensed => 'সংকুচিত';
+	@override String get widget_font_serif => 'সেরিফ';
+	@override String get widget_font_monospace => 'মনোস্পেস';
+	@override String get moonrise => 'চন্দ্রোদয়';
+	@override String get moonset => 'চন্দ্রাস্ত';
+	@override String moon_phase_label({required Object phase, required Object percent}) => '${phase} · আলোকিত ${percent}%';
+	@override String get moon_new => 'অমাবস্যা';
+	@override String get moon_waxing_crescent => 'বাড়ন্ত কাস্তে চাঁদ';
+	@override String get moon_first_quarter => 'প্রথম চতুর্থাংশ';
+	@override String get moon_waxing_gibbous => 'বাড়ন্ত চাঁদ';
+	@override String get moon_full => 'পূর্ণিমা';
+	@override String get moon_waning_gibbous => 'ক্ষয়িষ্ণু চাঁদ';
+	@override String get moon_last_quarter => 'শেষ চতুর্থাংশ';
+	@override String get moon_waning_crescent => 'ক্ষয়িষ্ণু কাস্তে চাঁদ';
+	@override String get widget_add => 'হোম স্ক্রিনে যোগ করুন';
+	@override String get widget_updates => 'আপডেট';
 }
 
 /// The flat map containing all translations for locale <bn-IN>.
@@ -574,6 +605,15 @@ extension on TranslationsBnIn {
 			'radar_snow' => 'বরফের রং',
 			'radar_alert_expires' => 'মেয়াদ শেষ',
 			'radar_alert_hazards' => 'বিপদ',
+			'radar_hazard_marine' => 'সামুদ্রিক',
+			'radar_hazard_flood' => 'বন্যা',
+			'radar_hazard_thunderstorm' => 'বজ্রঝড়',
+			'radar_hazard_winter' => 'শীতকালীন',
+			'radar_hazard_wind' => 'বাতাস',
+			'radar_hazard_fire' => 'আগুন',
+			'radar_hazard_heat' => 'তাপ',
+			'radar_hazard_fog' => 'কুয়াশা',
+			'radar_hazard_air_quality' => 'বায়ুর মান',
 			'radar_alert_status_expected' => 'প্রত্যাশিত',
 			'radar_alert_status_active' => 'সক্রিয়',
 			'radar_alert_status_expired' => 'মেয়াদোত্তীর্ণ',
@@ -761,6 +801,28 @@ extension on TranslationsBnIn {
 			'location_permission_denied_forever' => 'অবস্থানের অনুমতি স্থায়ীভাবে প্রত্যাখ্যান। সেটিংসে চালু করুন।',
 			'radar_palette_default' => 'সার্বজনীন নীল',
 			'alpha' => 'অ',
+			'widget_background_opacity' => 'পটভূমির অস্বচ্ছতা',
+			'widget_padding' => 'উইজেট প্যাডিং',
+			'widget_font' => 'উইজেট ফন্ট',
+			'widget_font_system' => 'সিস্টেম',
+			'widget_font_light' => 'হালকা',
+			'widget_font_medium' => 'মাঝারি',
+			'widget_font_condensed' => 'সংকুচিত',
+			'widget_font_serif' => 'সেরিফ',
+			'widget_font_monospace' => 'মনোস্পেস',
+			'moonrise' => 'চন্দ্রোদয়',
+			'moonset' => 'চন্দ্রাস্ত',
+			'moon_phase_label' => ({required Object phase, required Object percent}) => '${phase} · আলোকিত ${percent}%',
+			'moon_new' => 'অমাবস্যা',
+			'moon_waxing_crescent' => 'বাড়ন্ত কাস্তে চাঁদ',
+			'moon_first_quarter' => 'প্রথম চতুর্থাংশ',
+			'moon_waxing_gibbous' => 'বাড়ন্ত চাঁদ',
+			'moon_full' => 'পূর্ণিমা',
+			'moon_waning_gibbous' => 'ক্ষয়িষ্ণু চাঁদ',
+			'moon_last_quarter' => 'শেষ চতুর্থাংশ',
+			'moon_waning_crescent' => 'ক্ষয়িষ্ণু কাস্তে চাঁদ',
+			'widget_add' => 'হোম স্ক্রিনে যোগ করুন',
+			'widget_updates' => 'আপডেট',
 			_ => null,
 		};
 	}

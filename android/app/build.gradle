@@ -52,6 +52,10 @@ android {
         }
     }
 
+    buildFeatures {
+        buildConfig = true
+    }
+
     flavorDimensions += "deps"
     productFlavors {
         gms {

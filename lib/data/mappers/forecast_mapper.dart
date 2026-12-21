@@ -38,6 +38,9 @@ WeatherForecast forecastToDomain(MainWeatherCache c) => WeatherForecast(
   apparentTemperatureMin: c.apparentTemperatureMin,
   sunrise: c.sunrise,
   sunset: c.sunset,
+  moonrise: c.moonrise,
+  moonset: c.moonset,
+  moonPhase: c.moonPhase,
   precipitationSum: c.precipitationSum,
   precipitationProbabilityMax: c.precipitationProbabilityMax,
   windspeed10MMax: c.windspeed10MMax,
@@ -91,6 +94,9 @@ MainWeatherCache forecastToIsar(
   c.apparentTemperatureMin = e.apparentTemperatureMin;
   c.sunrise = e.sunrise;
   c.sunset = e.sunset;
+  c.moonrise = e.moonrise;
+  c.moonset = e.moonset;
+  c.moonPhase = e.moonPhase;
   c.precipitationSum = e.precipitationSum;
   c.precipitationProbabilityMax = e.precipitationProbabilityMax;
   c.windspeed10MMax = e.windspeed10MMax;
@@ -141,6 +147,9 @@ SavedPlace cardToDomain(WeatherCard c) => SavedPlace(
   apparentTemperatureMin: c.apparentTemperatureMin,
   sunrise: c.sunrise,
   sunset: c.sunset,
+  moonrise: c.moonrise,
+  moonset: c.moonset,
+  moonPhase: c.moonPhase,
   precipitationSum: c.precipitationSum,
   precipitationProbabilityMax: c.precipitationProbabilityMax,
   windspeed10MMax: c.windspeed10MMax,
@@ -197,6 +206,9 @@ WeatherCard cardToIsar(SavedPlace e, {WeatherCard? existing}) {
   c.apparentTemperatureMin = e.apparentTemperatureMin;
   c.sunrise = e.sunrise;
   c.sunset = e.sunset;
+  c.moonrise = e.moonrise;
+  c.moonset = e.moonset;
+  c.moonPhase = e.moonPhase;
   c.precipitationSum = e.precipitationSum;
   c.precipitationProbabilityMax = e.precipitationProbabilityMax;
   c.windspeed10MMax = e.windspeed10MMax;

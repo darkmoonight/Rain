@@ -208,6 +208,15 @@ class TranslationsNlNl extends Translations with BaseTranslations<AppLocale, Tra
 	@override String get radar_snow => 'Sneeuwkleuren';
 	@override String get radar_alert_expires => 'Verloopt';
 	@override String get radar_alert_hazards => 'Gevaren';
+	@override String get radar_hazard_marine => 'Maritiem';
+	@override String get radar_hazard_flood => 'Overstroming';
+	@override String get radar_hazard_thunderstorm => 'Onweer';
+	@override String get radar_hazard_winter => 'Winterweer';
+	@override String get radar_hazard_wind => 'Windstoten';
+	@override String get radar_hazard_fire => 'Brand';
+	@override String get radar_hazard_heat => 'Hitte';
+	@override String get radar_hazard_fog => 'Mist';
+	@override String get radar_hazard_air_quality => 'Luchtkwaliteit';
 	@override String get radar_alert_status_expected => 'Verwacht';
 	@override String get radar_alert_status_active => 'Actief';
 	@override String get radar_alert_status_expired => 'Verlopen';
@@ -395,6 +404,28 @@ class TranslationsNlNl extends Translations with BaseTranslations<AppLocale, Tra
 	@override String get location_permission_denied_forever => 'Locatietoestemming permanent geweigerd. Schakel in via instellingen.';
 	@override String get radar_palette_default => 'Universeel blauw';
 	@override String get alpha => 'A';
+	@override String get widget_background_opacity => 'Achtergronddekking';
+	@override String get widget_padding => 'Widget-opvulling';
+	@override String get widget_font => 'Widgetlettertype';
+	@override String get widget_font_system => 'Systeem';
+	@override String get widget_font_light => 'Licht';
+	@override String get widget_font_medium => 'Normaal';
+	@override String get widget_font_condensed => 'Smal';
+	@override String get widget_font_serif => 'Schreef';
+	@override String get widget_font_monospace => 'Vaste breedte';
+	@override String get moonrise => 'Maanopkomst';
+	@override String get moonset => 'Maanondergang';
+	@override String moon_phase_label({required Object phase, required Object percent}) => '${phase}, ${percent}% verlicht';
+	@override String get moon_new => 'Nieuwe maan';
+	@override String get moon_waxing_crescent => 'Wassende sikkel';
+	@override String get moon_first_quarter => 'Eerste kwartier';
+	@override String get moon_waxing_gibbous => 'Wassende maan';
+	@override String get moon_full => 'Volle maan';
+	@override String get moon_waning_gibbous => 'Afnemende maan';
+	@override String get moon_last_quarter => 'Laatste kwartier';
+	@override String get moon_waning_crescent => 'Afnemende sikkel';
+	@override String get widget_add => 'Toevoegen aan startscherm';
+	@override String get widget_updates => 'Bijwerken';
 }
 
 /// The flat map containing all translations for locale <nl-NL>.
@@ -574,6 +605,15 @@ extension on TranslationsNlNl {
 			'radar_snow' => 'Sneeuwkleuren',
 			'radar_alert_expires' => 'Verloopt',
 			'radar_alert_hazards' => 'Gevaren',
+			'radar_hazard_marine' => 'Maritiem',
+			'radar_hazard_flood' => 'Overstroming',
+			'radar_hazard_thunderstorm' => 'Onweer',
+			'radar_hazard_winter' => 'Winterweer',
+			'radar_hazard_wind' => 'Windstoten',
+			'radar_hazard_fire' => 'Brand',
+			'radar_hazard_heat' => 'Hitte',
+			'radar_hazard_fog' => 'Mist',
+			'radar_hazard_air_quality' => 'Luchtkwaliteit',
 			'radar_alert_status_expected' => 'Verwacht',
 			'radar_alert_status_active' => 'Actief',
 			'radar_alert_status_expired' => 'Verlopen',
@@ -761,6 +801,28 @@ extension on TranslationsNlNl {
 			'location_permission_denied_forever' => 'Locatietoestemming permanent geweigerd. Schakel in via instellingen.',
 			'radar_palette_default' => 'Universeel blauw',
 			'alpha' => 'A',
+			'widget_background_opacity' => 'Achtergronddekking',
+			'widget_padding' => 'Widget-opvulling',
+			'widget_font' => 'Widgetlettertype',
+			'widget_font_system' => 'Systeem',
+			'widget_font_light' => 'Licht',
+			'widget_font_medium' => 'Normaal',
+			'widget_font_condensed' => 'Smal',
+			'widget_font_serif' => 'Schreef',
+			'widget_font_monospace' => 'Vaste breedte',
+			'moonrise' => 'Maanopkomst',
+			'moonset' => 'Maanondergang',
+			'moon_phase_label' => ({required Object phase, required Object percent}) => '${phase}, ${percent}% verlicht',
+			'moon_new' => 'Nieuwe maan',
+			'moon_waxing_crescent' => 'Wassende sikkel',
+			'moon_first_quarter' => 'Eerste kwartier',
+			'moon_waxing_gibbous' => 'Wassende maan',
+			'moon_full' => 'Volle maan',
+			'moon_waning_gibbous' => 'Afnemende maan',
+			'moon_last_quarter' => 'Laatste kwartier',
+			'moon_waning_crescent' => 'Afnemende sikkel',
+			'widget_add' => 'Toevoegen aan startscherm',
+			'widget_updates' => 'Bijwerken',
 			_ => null,
 		};
 	}

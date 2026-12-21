@@ -11,6 +11,8 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:rain/core/network/rain_dio.dart';
 import 'package:rain/core/services/asset_cache_service.dart';
 import 'package:rain/core/services/home_widget_service.dart';
+import 'package:rain/core/weather/time_index_helper.dart';
+import 'package:timezone/timezone.dart' as tz;
 import 'package:rain/data/datasources/weather_local_datasource.dart';
 import 'package:rain/data/datasources/weather_remote_datasource.dart';
 import 'package:rain/data/repositories/cities_repository.dart';
@@ -65,9 +67,10 @@ void main() {
     });
 
     test('update writes condition into widget_bundle', () async {
+      final forecast = sampleFutureWeatherForecast();
       await seedWeatherForecast(
         ctx.isarContext.isar,
-        weather: sampleWeatherForecast(),
+        weather: forecast,
         location: sampleGeoPlace(),
       );
 
@@ -79,6 +82,20 @@ void main() {
       expect(current['condition'], isA<String>());
       expect((current['condition'] as String).isNotEmpty, isTrue);
       expect(current['temperature'], isNotNull);
+      final hourly = jsonDecode(raw)['hourly'] as List<dynamic>;
+      expect(hourly, hasLength(forecast.time!.length));
+      final firstLocal = TimeIndexHelper.parseForecastDateTime(
+        forecast.time!.first,
+      );
+      final expectedMs = tz.TZDateTime(
+        tz.getLocation(forecast.timezone!),
+        firstLocal.year,
+        firstLocal.month,
+        firstLocal.day,
+        firstLocal.hour,
+        firstLocal.minute,
+      ).millisecondsSinceEpoch;
+      expect(hourly.first['timeMs'], expectedMs);
     });
 
     test('update writes per-theme widget color prefs', () async {
@@ -88,6 +105,9 @@ void main() {
           widgetBackgroundColorDark: '#222222',
           widgetTextColorLight: '#333333',
           widgetTextColorDark: '#444444',
+          widgetBackgroundOpacity: 40,
+          widgetPadding: 8,
+          widgetFont: 'serif',
         ),
       );
 
@@ -97,6 +117,9 @@ void main() {
       expect(savedWidgetData['background_color_dark'], '#222222');
       expect(savedWidgetData['text_color_light'], '#333333');
       expect(savedWidgetData['text_color_dark'], '#444444');
+      expect(savedWidgetData['widget_background_opacity'], 40);
+      expect(savedWidgetData['widget_padding'], 8);
+      expect(savedWidgetData['widget_font'], 'serif');
     });
 
     test(

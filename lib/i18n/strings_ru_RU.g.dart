@@ -209,6 +209,15 @@ class TranslationsRuRu extends Translations with BaseTranslations<AppLocale, Tra
 	@override String get radar_snow => 'Цвета снега';
 	@override String get radar_alert_expires => 'Действует до';
 	@override String get radar_alert_hazards => 'Опасности';
+	@override String get radar_hazard_marine => 'Морские';
+	@override String get radar_hazard_flood => 'Паводок';
+	@override String get radar_hazard_thunderstorm => 'Гроза';
+	@override String get radar_hazard_winter => 'Зимние';
+	@override String get radar_hazard_wind => 'Ветер';
+	@override String get radar_hazard_fire => 'Пожар';
+	@override String get radar_hazard_heat => 'Жара';
+	@override String get radar_hazard_fog => 'Туман';
+	@override String get radar_hazard_air_quality => 'Качество воздуха';
 	@override String get radar_alert_status_expected => 'Ожидается';
 	@override String get radar_alert_status_active => 'Активно';
 	@override String get radar_alert_status_expired => 'Истекло';
@@ -383,6 +392,15 @@ class TranslationsRuRu extends Translations with BaseTranslations<AppLocale, Tra
 	@override String get weather_charts => 'Графики погоды';
 	@override String get widget_city => 'Город виджета';
 	@override String get widget_city_main => 'Текущее местоположение';
+	@override String get widget_background_opacity => 'Прозрачность фона';
+	@override String get widget_padding => 'Отступ виджета';
+	@override String get widget_font => 'Шрифт виджета';
+	@override String get widget_font_system => 'Системный';
+	@override String get widget_font_light => 'Лёгкий';
+	@override String get widget_font_medium => 'Средний';
+	@override String get widget_font_condensed => 'Узкий';
+	@override String get widget_font_serif => 'С засечками';
+	@override String get widget_font_monospace => 'Моноширинный';
 	@override String get notification_channel_forecast => 'Прогноз Rain';
 	@override String get notification_channel_forecast_desc => 'Уведомления о прогнозе без звука';
 	@override String get notification_channel_forecast_sound => 'Прогноз Rain (звук)';
@@ -395,6 +413,19 @@ class TranslationsRuRu extends Translations with BaseTranslations<AppLocale, Tra
 	@override String get location_permission_denied_forever => 'Геолокация запрещена навсегда. Разрешите доступ в настройках.';
 	@override String get radar_palette_default => 'Универсальный синий';
 	@override String get alpha => 'А';
+	@override String get moonrise => 'Восход Луны';
+	@override String get moonset => 'Заход Луны';
+	@override String moon_phase_label({required Object phase, required Object percent}) => '${phase}, освещено ${percent}%';
+	@override String get moon_new => 'Новолуние';
+	@override String get moon_waxing_crescent => 'Растущий серп';
+	@override String get moon_first_quarter => 'Первая четверть';
+	@override String get moon_waxing_gibbous => 'Растущая Луна';
+	@override String get moon_full => 'Полнолуние';
+	@override String get moon_waning_gibbous => 'Убывающая Луна';
+	@override String get moon_last_quarter => 'Последняя четверть';
+	@override String get moon_waning_crescent => 'Убывающий серп';
+	@override String get widget_add => 'Добавить на экран';
+	@override String get widget_updates => 'Обновление';
 }
 
 /// The flat map containing all translations for locale <ru-RU>.
@@ -575,6 +606,15 @@ extension on TranslationsRuRu {
 			'radar_snow' => 'Цвета снега',
 			'radar_alert_expires' => 'Действует до',
 			'radar_alert_hazards' => 'Опасности',
+			'radar_hazard_marine' => 'Морские',
+			'radar_hazard_flood' => 'Паводок',
+			'radar_hazard_thunderstorm' => 'Гроза',
+			'radar_hazard_winter' => 'Зимние',
+			'radar_hazard_wind' => 'Ветер',
+			'radar_hazard_fire' => 'Пожар',
+			'radar_hazard_heat' => 'Жара',
+			'radar_hazard_fog' => 'Туман',
+			'radar_hazard_air_quality' => 'Качество воздуха',
 			'radar_alert_status_expected' => 'Ожидается',
 			'radar_alert_status_active' => 'Активно',
 			'radar_alert_status_expired' => 'Истекло',
@@ -749,6 +789,15 @@ extension on TranslationsRuRu {
 			'weather_charts' => 'Графики погоды',
 			'widget_city' => 'Город виджета',
 			'widget_city_main' => 'Текущее местоположение',
+			'widget_background_opacity' => 'Прозрачность фона',
+			'widget_padding' => 'Отступ виджета',
+			'widget_font' => 'Шрифт виджета',
+			'widget_font_system' => 'Системный',
+			'widget_font_light' => 'Лёгкий',
+			'widget_font_medium' => 'Средний',
+			'widget_font_condensed' => 'Узкий',
+			'widget_font_serif' => 'С засечками',
+			'widget_font_monospace' => 'Моноширинный',
 			'notification_channel_forecast' => 'Прогноз Rain',
 			'notification_channel_forecast_desc' => 'Уведомления о прогнозе без звука',
 			'notification_channel_forecast_sound' => 'Прогноз Rain (звук)',
@@ -761,6 +810,19 @@ extension on TranslationsRuRu {
 			'location_permission_denied_forever' => 'Геолокация запрещена навсегда. Разрешите доступ в настройках.',
 			'radar_palette_default' => 'Универсальный синий',
 			'alpha' => 'А',
+			'moonrise' => 'Восход Луны',
+			'moonset' => 'Заход Луны',
+			'moon_phase_label' => ({required Object phase, required Object percent}) => '${phase}, освещено ${percent}%',
+			'moon_new' => 'Новолуние',
+			'moon_waxing_crescent' => 'Растущий серп',
+			'moon_first_quarter' => 'Первая четверть',
+			'moon_waxing_gibbous' => 'Растущая Луна',
+			'moon_full' => 'Полнолуние',
+			'moon_waning_gibbous' => 'Убывающая Луна',
+			'moon_last_quarter' => 'Последняя четверть',
+			'moon_waning_crescent' => 'Убывающий серп',
+			'widget_add' => 'Добавить на экран',
+			'widget_updates' => 'Обновление',
 			_ => null,
 		};
 	}

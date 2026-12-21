@@ -12,7 +12,7 @@ void main() {
   setUpAll(initTestEnvironment);
 
   group('seedDefaultSettings', () {
-    test('seeds language and theme when missing', () {
+    test('seeds language, theme, and notification interval when missing', () {
       final settings = Settings();
 
       final changed = seedDefaultSettings(settings, const Locale('de', 'DE'));
@@ -20,18 +20,32 @@ void main() {
       expect(changed, isTrue);
       expect(settings.language, 'de_DE');
       expect(settings.theme, 'system');
+      expect(settings.timeRange, AppConstants.defaultNotificationIntervalHours);
     });
 
     test('returns false when defaults already exist', () {
       final settings = Settings()
         ..language = 'en_US'
-        ..theme = 'dark';
+        ..theme = 'dark'
+        ..timeRange = AppConstants.defaultNotificationIntervalHours;
 
       final changed = seedDefaultSettings(settings, const Locale('de', 'DE'));
 
       expect(changed, isFalse);
       expect(settings.language, 'en_US');
       expect(settings.theme, 'dark');
+      expect(settings.timeRange, AppConstants.defaultNotificationIntervalHours);
+    });
+
+    test('seeds notification interval when it is missing', () {
+      final settings = Settings()
+        ..language = 'en_US'
+        ..theme = 'dark';
+
+      final changed = seedDefaultSettings(settings, const Locale('de', 'DE'));
+
+      expect(changed, isTrue);
+      expect(settings.timeRange, AppConstants.defaultNotificationIntervalHours);
     });
 
     test('applies locale from seeded language code', () async {
@@ -49,7 +63,7 @@ void main() {
   group('weather cache schema version', () {
     test('defaults to zero before first migration', () {
       expect(Settings().weatherCacheVersion, 0);
-      expect(AppConstants.weatherCacheSchemaVersion, 3);
+      expect(AppConstants.weatherCacheSchemaVersion, 4);
     });
   });
 }

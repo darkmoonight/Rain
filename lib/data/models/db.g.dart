@@ -199,27 +199,42 @@ const SettingsSchema = CollectionSchema(
       name: r'widgetBackgroundColorLight',
       type: IsarType.string,
     ),
-    r'widgetPlaceId': PropertySchema(
+    r'widgetBackgroundOpacity': PropertySchema(
       id: 42,
+      name: r'widgetBackgroundOpacity',
+      type: IsarType.long,
+    ),
+    r'widgetFont': PropertySchema(
+      id: 43,
+      name: r'widgetFont',
+      type: IsarType.string,
+    ),
+    r'widgetPadding': PropertySchema(
+      id: 44,
+      name: r'widgetPadding',
+      type: IsarType.long,
+    ),
+    r'widgetPlaceId': PropertySchema(
+      id: 45,
       name: r'widgetPlaceId',
       type: IsarType.long,
     ),
     r'widgetTextColor': PropertySchema(
-      id: 43,
+      id: 46,
       name: r'widgetTextColor',
       type: IsarType.string,
     ),
     r'widgetTextColorDark': PropertySchema(
-      id: 44,
+      id: 47,
       name: r'widgetTextColorDark',
       type: IsarType.string,
     ),
     r'widgetTextColorLight': PropertySchema(
-      id: 45,
+      id: 48,
       name: r'widgetTextColorLight',
       type: IsarType.string,
     ),
-    r'wind': PropertySchema(id: 46, name: r'wind', type: IsarType.string),
+    r'wind': PropertySchema(id: 49, name: r'wind', type: IsarType.string),
   },
 
   estimateSize: _settingsEstimateSize,
@@ -293,6 +308,7 @@ int _settingsEstimateSize(
       bytesCount += 3 + value.length * 3;
     }
   }
+  bytesCount += 3 + object.widgetFont.length * 3;
   {
     final value = object.widgetTextColor;
     if (value != null) {
@@ -363,11 +379,14 @@ void _settingsSerialize(
   writer.writeString(offsets[39], object.widgetBackgroundColor);
   writer.writeString(offsets[40], object.widgetBackgroundColorDark);
   writer.writeString(offsets[41], object.widgetBackgroundColorLight);
-  writer.writeLong(offsets[42], object.widgetPlaceId);
-  writer.writeString(offsets[43], object.widgetTextColor);
-  writer.writeString(offsets[44], object.widgetTextColorDark);
-  writer.writeString(offsets[45], object.widgetTextColorLight);
-  writer.writeString(offsets[46], object.wind);
+  writer.writeLong(offsets[42], object.widgetBackgroundOpacity);
+  writer.writeString(offsets[43], object.widgetFont);
+  writer.writeLong(offsets[44], object.widgetPadding);
+  writer.writeLong(offsets[45], object.widgetPlaceId);
+  writer.writeString(offsets[46], object.widgetTextColor);
+  writer.writeString(offsets[47], object.widgetTextColorDark);
+  writer.writeString(offsets[48], object.widgetTextColorLight);
+  writer.writeString(offsets[49], object.wind);
 }
 
 Settings _settingsDeserialize(
@@ -420,11 +439,14 @@ Settings _settingsDeserialize(
   object.widgetBackgroundColor = reader.readStringOrNull(offsets[39]);
   object.widgetBackgroundColorDark = reader.readStringOrNull(offsets[40]);
   object.widgetBackgroundColorLight = reader.readStringOrNull(offsets[41]);
-  object.widgetPlaceId = reader.readLongOrNull(offsets[42]);
-  object.widgetTextColor = reader.readStringOrNull(offsets[43]);
-  object.widgetTextColorDark = reader.readStringOrNull(offsets[44]);
-  object.widgetTextColorLight = reader.readStringOrNull(offsets[45]);
-  object.wind = reader.readString(offsets[46]);
+  object.widgetBackgroundOpacity = reader.readLong(offsets[42]);
+  object.widgetFont = reader.readString(offsets[43]);
+  object.widgetPadding = reader.readLong(offsets[44]);
+  object.widgetPlaceId = reader.readLongOrNull(offsets[45]);
+  object.widgetTextColor = reader.readStringOrNull(offsets[46]);
+  object.widgetTextColorDark = reader.readStringOrNull(offsets[47]);
+  object.widgetTextColorLight = reader.readStringOrNull(offsets[48]);
+  object.wind = reader.readString(offsets[49]);
   return object;
 }
 
@@ -520,14 +542,20 @@ P _settingsDeserializeProp<P>(
     case 41:
       return (reader.readStringOrNull(offset)) as P;
     case 42:
-      return (reader.readLongOrNull(offset)) as P;
+      return (reader.readLong(offset)) as P;
     case 43:
-      return (reader.readStringOrNull(offset)) as P;
+      return (reader.readString(offset)) as P;
     case 44:
-      return (reader.readStringOrNull(offset)) as P;
+      return (reader.readLong(offset)) as P;
     case 45:
-      return (reader.readStringOrNull(offset)) as P;
+      return (reader.readLongOrNull(offset)) as P;
     case 46:
+      return (reader.readStringOrNull(offset)) as P;
+    case 47:
+      return (reader.readStringOrNull(offset)) as P;
+    case 48:
+      return (reader.readStringOrNull(offset)) as P;
+    case 49:
       return (reader.readString(offset)) as P;
     default:
       throw IsarError('Unknown property with id $propertyId');
@@ -3600,6 +3628,268 @@ extension SettingsQueryFilter
   }
 
   QueryBuilder<Settings, Settings, QAfterFilterCondition>
+  widgetBackgroundOpacityEqualTo(int value) {
+    return QueryBuilder.apply(this, (query) {
+      return query.addFilterCondition(
+        FilterCondition.equalTo(
+          property: r'widgetBackgroundOpacity',
+          value: value,
+        ),
+      );
+    });
+  }
+
+  QueryBuilder<Settings, Settings, QAfterFilterCondition>
+  widgetBackgroundOpacityGreaterThan(int value, {bool include = false}) {
+    return QueryBuilder.apply(this, (query) {
+      return query.addFilterCondition(
+        FilterCondition.greaterThan(
+          include: include,
+          property: r'widgetBackgroundOpacity',
+          value: value,
+        ),
+      );
+    });
+  }
+
+  QueryBuilder<Settings, Settings, QAfterFilterCondition>
+  widgetBackgroundOpacityLessThan(int value, {bool include = false}) {
+    return QueryBuilder.apply(this, (query) {
+      return query.addFilterCondition(
+        FilterCondition.lessThan(
+          include: include,
+          property: r'widgetBackgroundOpacity',
+          value: value,
+        ),
+      );
+    });
+  }
+
+  QueryBuilder<Settings, Settings, QAfterFilterCondition>
+  widgetBackgroundOpacityBetween(
+    int lower,
+    int upper, {
+    bool includeLower = true,
+    bool includeUpper = true,
+  }) {
+    return QueryBuilder.apply(this, (query) {
+      return query.addFilterCondition(
+        FilterCondition.between(
+          property: r'widgetBackgroundOpacity',
+          lower: lower,
+          includeLower: includeLower,
+          upper: upper,
+          includeUpper: includeUpper,
+        ),
+      );
+    });
+  }
+
+  QueryBuilder<Settings, Settings, QAfterFilterCondition> widgetFontEqualTo(
+    String value, {
+    bool caseSensitive = true,
+  }) {
+    return QueryBuilder.apply(this, (query) {
+      return query.addFilterCondition(
+        FilterCondition.equalTo(
+          property: r'widgetFont',
+          value: value,
+          caseSensitive: caseSensitive,
+        ),
+      );
+    });
+  }
+
+  QueryBuilder<Settings, Settings, QAfterFilterCondition> widgetFontGreaterThan(
+    String value, {
+    bool include = false,
+    bool caseSensitive = true,
+  }) {
+    return QueryBuilder.apply(this, (query) {
+      return query.addFilterCondition(
+        FilterCondition.greaterThan(
+          include: include,
+          property: r'widgetFont',
+          value: value,
+          caseSensitive: caseSensitive,
+        ),
+      );
+    });
+  }
+
+  QueryBuilder<Settings, Settings, QAfterFilterCondition> widgetFontLessThan(
+    String value, {
+    bool include = false,
+    bool caseSensitive = true,
+  }) {
+    return QueryBuilder.apply(this, (query) {
+      return query.addFilterCondition(
+        FilterCondition.lessThan(
+          include: include,
+          property: r'widgetFont',
+          value: value,
+          caseSensitive: caseSensitive,
+        ),
+      );
+    });
+  }
+
+  QueryBuilder<Settings, Settings, QAfterFilterCondition> widgetFontBetween(
+    String lower,
+    String upper, {
+    bool includeLower = true,
+    bool includeUpper = true,
+    bool caseSensitive = true,
+  }) {
+    return QueryBuilder.apply(this, (query) {
+      return query.addFilterCondition(
+        FilterCondition.between(
+          property: r'widgetFont',
+          lower: lower,
+          includeLower: includeLower,
+          upper: upper,
+          includeUpper: includeUpper,
+          caseSensitive: caseSensitive,
+        ),
+      );
+    });
+  }
+
+  QueryBuilder<Settings, Settings, QAfterFilterCondition> widgetFontStartsWith(
+    String value, {
+    bool caseSensitive = true,
+  }) {
+    return QueryBuilder.apply(this, (query) {
+      return query.addFilterCondition(
+        FilterCondition.startsWith(
+          property: r'widgetFont',
+          value: value,
+          caseSensitive: caseSensitive,
+        ),
+      );
+    });
+  }
+
+  QueryBuilder<Settings, Settings, QAfterFilterCondition> widgetFontEndsWith(
+    String value, {
+    bool caseSensitive = true,
+  }) {
+    return QueryBuilder.apply(this, (query) {
+      return query.addFilterCondition(
+        FilterCondition.endsWith(
+          property: r'widgetFont',
+          value: value,
+          caseSensitive: caseSensitive,
+        ),
+      );
+    });
+  }
+
+  QueryBuilder<Settings, Settings, QAfterFilterCondition> widgetFontContains(
+    String value, {
+    bool caseSensitive = true,
+  }) {
+    return QueryBuilder.apply(this, (query) {
+      return query.addFilterCondition(
+        FilterCondition.contains(
+          property: r'widgetFont',
+          value: value,
+          caseSensitive: caseSensitive,
+        ),
+      );
+    });
+  }
+
+  QueryBuilder<Settings, Settings, QAfterFilterCondition> widgetFontMatches(
+    String pattern, {
+    bool caseSensitive = true,
+  }) {
+    return QueryBuilder.apply(this, (query) {
+      return query.addFilterCondition(
+        FilterCondition.matches(
+          property: r'widgetFont',
+          wildcard: pattern,
+          caseSensitive: caseSensitive,
+        ),
+      );
+    });
+  }
+
+  QueryBuilder<Settings, Settings, QAfterFilterCondition> widgetFontIsEmpty() {
+    return QueryBuilder.apply(this, (query) {
+      return query.addFilterCondition(
+        FilterCondition.equalTo(property: r'widgetFont', value: ''),
+      );
+    });
+  }
+
+  QueryBuilder<Settings, Settings, QAfterFilterCondition>
+  widgetFontIsNotEmpty() {
+    return QueryBuilder.apply(this, (query) {
+      return query.addFilterCondition(
+        FilterCondition.greaterThan(property: r'widgetFont', value: ''),
+      );
+    });
+  }
+
+  QueryBuilder<Settings, Settings, QAfterFilterCondition> widgetPaddingEqualTo(
+    int value,
+  ) {
+    return QueryBuilder.apply(this, (query) {
+      return query.addFilterCondition(
+        FilterCondition.equalTo(property: r'widgetPadding', value: value),
+      );
+    });
+  }
+
+  QueryBuilder<Settings, Settings, QAfterFilterCondition>
+  widgetPaddingGreaterThan(int value, {bool include = false}) {
+    return QueryBuilder.apply(this, (query) {
+      return query.addFilterCondition(
+        FilterCondition.greaterThan(
+          include: include,
+          property: r'widgetPadding',
+          value: value,
+        ),
+      );
+    });
+  }
+
+  QueryBuilder<Settings, Settings, QAfterFilterCondition> widgetPaddingLessThan(
+    int value, {
+    bool include = false,
+  }) {
+    return QueryBuilder.apply(this, (query) {
+      return query.addFilterCondition(
+        FilterCondition.lessThan(
+          include: include,
+          property: r'widgetPadding',
+          value: value,
+        ),
+      );
+    });
+  }
+
+  QueryBuilder<Settings, Settings, QAfterFilterCondition> widgetPaddingBetween(
+    int lower,
+    int upper, {
+    bool includeLower = true,
+    bool includeUpper = true,
+  }) {
+    return QueryBuilder.apply(this, (query) {
+      return query.addFilterCondition(
+        FilterCondition.between(
+          property: r'widgetPadding',
+          lower: lower,
+          includeLower: includeLower,
+          upper: upper,
+          includeUpper: includeUpper,
+        ),
+      );
+    });
+  }
+
+  QueryBuilder<Settings, Settings, QAfterFilterCondition>
   widgetPlaceIdIsNull() {
     return QueryBuilder.apply(this, (query) {
       return query.addFilterCondition(
@@ -4828,6 +5118,44 @@ extension SettingsQuerySortBy on QueryBuilder<Settings, Settings, QSortBy> {
     });
   }
 
+  QueryBuilder<Settings, Settings, QAfterSortBy>
+  sortByWidgetBackgroundOpacity() {
+    return QueryBuilder.apply(this, (query) {
+      return query.addSortBy(r'widgetBackgroundOpacity', Sort.asc);
+    });
+  }
+
+  QueryBuilder<Settings, Settings, QAfterSortBy>
+  sortByWidgetBackgroundOpacityDesc() {
+    return QueryBuilder.apply(this, (query) {
+      return query.addSortBy(r'widgetBackgroundOpacity', Sort.desc);
+    });
+  }
+
+  QueryBuilder<Settings, Settings, QAfterSortBy> sortByWidgetFont() {
+    return QueryBuilder.apply(this, (query) {
+      return query.addSortBy(r'widgetFont', Sort.asc);
+    });
+  }
+
+  QueryBuilder<Settings, Settings, QAfterSortBy> sortByWidgetFontDesc() {
+    return QueryBuilder.apply(this, (query) {
+      return query.addSortBy(r'widgetFont', Sort.desc);
+    });
+  }
+
+  QueryBuilder<Settings, Settings, QAfterSortBy> sortByWidgetPadding() {
+    return QueryBuilder.apply(this, (query) {
+      return query.addSortBy(r'widgetPadding', Sort.asc);
+    });
+  }
+
+  QueryBuilder<Settings, Settings, QAfterSortBy> sortByWidgetPaddingDesc() {
+    return QueryBuilder.apply(this, (query) {
+      return query.addSortBy(r'widgetPadding', Sort.desc);
+    });
+  }
+
   QueryBuilder<Settings, Settings, QAfterSortBy> sortByWidgetPlaceId() {
     return QueryBuilder.apply(this, (query) {
       return query.addSortBy(r'widgetPlaceId', Sort.asc);
@@ -5422,6 +5750,44 @@ extension SettingsQuerySortThenBy
     });
   }
 
+  QueryBuilder<Settings, Settings, QAfterSortBy>
+  thenByWidgetBackgroundOpacity() {
+    return QueryBuilder.apply(this, (query) {
+      return query.addSortBy(r'widgetBackgroundOpacity', Sort.asc);
+    });
+  }
+
+  QueryBuilder<Settings, Settings, QAfterSortBy>
+  thenByWidgetBackgroundOpacityDesc() {
+    return QueryBuilder.apply(this, (query) {
+      return query.addSortBy(r'widgetBackgroundOpacity', Sort.desc);
+    });
+  }
+
+  QueryBuilder<Settings, Settings, QAfterSortBy> thenByWidgetFont() {
+    return QueryBuilder.apply(this, (query) {
+      return query.addSortBy(r'widgetFont', Sort.asc);
+    });
+  }
+
+  QueryBuilder<Settings, Settings, QAfterSortBy> thenByWidgetFontDesc() {
+    return QueryBuilder.apply(this, (query) {
+      return query.addSortBy(r'widgetFont', Sort.desc);
+    });
+  }
+
+  QueryBuilder<Settings, Settings, QAfterSortBy> thenByWidgetPadding() {
+    return QueryBuilder.apply(this, (query) {
+      return query.addSortBy(r'widgetPadding', Sort.asc);
+    });
+  }
+
+  QueryBuilder<Settings, Settings, QAfterSortBy> thenByWidgetPaddingDesc() {
+    return QueryBuilder.apply(this, (query) {
+      return query.addSortBy(r'widgetPadding', Sort.desc);
+    });
+  }
+
   QueryBuilder<Settings, Settings, QAfterSortBy> thenByWidgetPlaceId() {
     return QueryBuilder.apply(this, (query) {
       return query.addSortBy(r'widgetPlaceId', Sort.asc);
@@ -5782,6 +6148,27 @@ extension SettingsQueryWhereDistinct
     });
   }
 
+  QueryBuilder<Settings, Settings, QDistinct>
+  distinctByWidgetBackgroundOpacity() {
+    return QueryBuilder.apply(this, (query) {
+      return query.addDistinctBy(r'widgetBackgroundOpacity');
+    });
+  }
+
+  QueryBuilder<Settings, Settings, QDistinct> distinctByWidgetFont({
+    bool caseSensitive = true,
+  }) {
+    return QueryBuilder.apply(this, (query) {
+      return query.addDistinctBy(r'widgetFont', caseSensitive: caseSensitive);
+    });
+  }
+
+  QueryBuilder<Settings, Settings, QDistinct> distinctByWidgetPadding() {
+    return QueryBuilder.apply(this, (query) {
+      return query.addDistinctBy(r'widgetPadding');
+    });
+  }
+
   QueryBuilder<Settings, Settings, QDistinct> distinctByWidgetPlaceId() {
     return QueryBuilder.apply(this, (query) {
       return query.addDistinctBy(r'widgetPlaceId');
@@ -6096,6 +6483,25 @@ extension SettingsQueryProperty
     });
   }
 
+  QueryBuilder<Settings, int, QQueryOperations>
+  widgetBackgroundOpacityProperty() {
+    return QueryBuilder.apply(this, (query) {
+      return query.addPropertyName(r'widgetBackgroundOpacity');
+    });
+  }
+
+  QueryBuilder<Settings, String, QQueryOperations> widgetFontProperty() {
+    return QueryBuilder.apply(this, (query) {
+      return query.addPropertyName(r'widgetFont');
+    });
+  }
+
+  QueryBuilder<Settings, int, QQueryOperations> widgetPaddingProperty() {
+    return QueryBuilder.apply(this, (query) {
+      return query.addPropertyName(r'widgetPadding');
+    });
+  }
+
   QueryBuilder<Settings, int?, QQueryOperations> widgetPlaceIdProperty() {
     return QueryBuilder.apply(this, (query) {
       return query.addPropertyName(r'widgetPlaceId');
@@ -6181,151 +6587,166 @@ const MainWeatherCacheSchema = CollectionSchema(
       name: r'evapotranspiration',
       type: IsarType.doubleList,
     ),
-    r'no2': PropertySchema(id: 9, name: r'no2', type: IsarType.doubleList),
-    r'ozone': PropertySchema(id: 10, name: r'ozone', type: IsarType.doubleList),
-    r'pm10': PropertySchema(id: 11, name: r'pm10', type: IsarType.doubleList),
-    r'pm25': PropertySchema(id: 12, name: r'pm25', type: IsarType.doubleList),
+    r'moonPhase': PropertySchema(
+      id: 9,
+      name: r'moonPhase',
+      type: IsarType.doubleList,
+    ),
+    r'moonrise': PropertySchema(
+      id: 10,
+      name: r'moonrise',
+      type: IsarType.stringList,
+    ),
+    r'moonset': PropertySchema(
+      id: 11,
+      name: r'moonset',
+      type: IsarType.stringList,
+    ),
+    r'no2': PropertySchema(id: 12, name: r'no2', type: IsarType.doubleList),
+    r'ozone': PropertySchema(id: 13, name: r'ozone', type: IsarType.doubleList),
+    r'pm10': PropertySchema(id: 14, name: r'pm10', type: IsarType.doubleList),
+    r'pm25': PropertySchema(id: 15, name: r'pm25', type: IsarType.doubleList),
     r'precipitation': PropertySchema(
-      id: 13,
+      id: 16,
       name: r'precipitation',
       type: IsarType.doubleList,
     ),
     r'precipitationProbability': PropertySchema(
-      id: 14,
+      id: 17,
       name: r'precipitationProbability',
       type: IsarType.longList,
     ),
     r'precipitationProbabilityMax': PropertySchema(
-      id: 15,
+      id: 18,
       name: r'precipitationProbabilityMax',
       type: IsarType.longList,
     ),
     r'precipitationSum': PropertySchema(
-      id: 16,
+      id: 19,
       name: r'precipitationSum',
       type: IsarType.doubleList,
     ),
-    r'rain': PropertySchema(id: 17, name: r'rain', type: IsarType.doubleList),
+    r'rain': PropertySchema(id: 20, name: r'rain', type: IsarType.doubleList),
     r'rainSum': PropertySchema(
-      id: 18,
+      id: 21,
       name: r'rainSum',
       type: IsarType.doubleList,
     ),
     r'relativehumidity2M': PropertySchema(
-      id: 19,
+      id: 22,
       name: r'relativehumidity2M',
       type: IsarType.longList,
     ),
     r'shortwaveRadiation': PropertySchema(
-      id: 20,
+      id: 23,
       name: r'shortwaveRadiation',
       type: IsarType.doubleList,
     ),
-    r'so2': PropertySchema(id: 21, name: r'so2', type: IsarType.doubleList),
+    r'so2': PropertySchema(id: 24, name: r'so2', type: IsarType.doubleList),
     r'sunrise': PropertySchema(
-      id: 22,
+      id: 25,
       name: r'sunrise',
       type: IsarType.stringList,
     ),
     r'sunset': PropertySchema(
-      id: 23,
+      id: 26,
       name: r'sunset',
       type: IsarType.stringList,
     ),
     r'surfacePressure': PropertySchema(
-      id: 24,
+      id: 27,
       name: r'surfacePressure',
       type: IsarType.doubleList,
     ),
     r'temperature2M': PropertySchema(
-      id: 25,
+      id: 28,
       name: r'temperature2M',
       type: IsarType.doubleList,
     ),
     r'temperature2MMax': PropertySchema(
-      id: 26,
+      id: 29,
       name: r'temperature2MMax',
       type: IsarType.doubleList,
     ),
     r'temperature2MMin': PropertySchema(
-      id: 27,
+      id: 30,
       name: r'temperature2MMin',
       type: IsarType.doubleList,
     ),
-    r'time': PropertySchema(id: 28, name: r'time', type: IsarType.stringList),
+    r'time': PropertySchema(id: 31, name: r'time', type: IsarType.stringList),
     r'timeDaily': PropertySchema(
-      id: 29,
+      id: 32,
       name: r'timeDaily',
       type: IsarType.dateTimeList,
     ),
     r'timestamp': PropertySchema(
-      id: 30,
+      id: 33,
       name: r'timestamp',
       type: IsarType.dateTime,
     ),
     r'timezone': PropertySchema(
-      id: 31,
+      id: 34,
       name: r'timezone',
       type: IsarType.string,
     ),
-    r'usAqi': PropertySchema(id: 32, name: r'usAqi', type: IsarType.doubleList),
+    r'usAqi': PropertySchema(id: 35, name: r'usAqi', type: IsarType.doubleList),
     r'utcOffsetSeconds': PropertySchema(
-      id: 33,
+      id: 36,
       name: r'utcOffsetSeconds',
       type: IsarType.long,
     ),
     r'uvIndex': PropertySchema(
-      id: 34,
+      id: 37,
       name: r'uvIndex',
       type: IsarType.doubleList,
     ),
     r'uvIndexMax': PropertySchema(
-      id: 35,
+      id: 38,
       name: r'uvIndexMax',
       type: IsarType.doubleList,
     ),
     r'visibility': PropertySchema(
-      id: 36,
+      id: 39,
       name: r'visibility',
       type: IsarType.doubleList,
     ),
     r'weathercode': PropertySchema(
-      id: 37,
+      id: 40,
       name: r'weathercode',
       type: IsarType.longList,
     ),
     r'weathercodeDaily': PropertySchema(
-      id: 38,
+      id: 41,
       name: r'weathercodeDaily',
       type: IsarType.longList,
     ),
     r'winddirection10M': PropertySchema(
-      id: 39,
+      id: 42,
       name: r'winddirection10M',
       type: IsarType.longList,
     ),
     r'winddirection10MDominant': PropertySchema(
-      id: 40,
+      id: 43,
       name: r'winddirection10MDominant',
       type: IsarType.longList,
     ),
     r'windgusts10M': PropertySchema(
-      id: 41,
+      id: 44,
       name: r'windgusts10M',
       type: IsarType.doubleList,
     ),
     r'windgusts10MMax': PropertySchema(
-      id: 42,
+      id: 45,
       name: r'windgusts10MMax',
       type: IsarType.doubleList,
     ),
     r'windspeed10M': PropertySchema(
-      id: 43,
+      id: 46,
       name: r'windspeed10M',
       type: IsarType.doubleList,
     ),
     r'windspeed10MMax': PropertySchema(
-      id: 44,
+      id: 47,
       name: r'windspeed10MMax',
       type: IsarType.doubleList,
     ),
@@ -6398,6 +6819,36 @@ int _mainWeatherCacheEstimateSize(
     final value = object.evapotranspiration;
     if (value != null) {
       bytesCount += 3 + value.length * 8;
+    }
+  }
+  {
+    final value = object.moonPhase;
+    if (value != null) {
+      bytesCount += 3 + value.length * 8;
+    }
+  }
+  {
+    final list = object.moonrise;
+    if (list != null) {
+      bytesCount += 3 + list.length * 3;
+      {
+        for (var i = 0; i < list.length; i++) {
+          final value = list[i];
+          bytesCount += value.length * 3;
+        }
+      }
+    }
+  }
+  {
+    final list = object.moonset;
+    if (list != null) {
+      bytesCount += 3 + list.length * 3;
+      {
+        for (var i = 0; i < list.length; i++) {
+          final value = list[i];
+          bytesCount += value.length * 3;
+        }
+      }
     }
   }
   {
@@ -6640,42 +7091,45 @@ void _mainWeatherCacheSerialize(
   writer.writeDoubleList(offsets[6], object.dewpoint2M);
   writer.writeDoubleList(offsets[7], object.europeanAqi);
   writer.writeDoubleList(offsets[8], object.evapotranspiration);
-  writer.writeDoubleList(offsets[9], object.no2);
-  writer.writeDoubleList(offsets[10], object.ozone);
-  writer.writeDoubleList(offsets[11], object.pm10);
-  writer.writeDoubleList(offsets[12], object.pm25);
-  writer.writeDoubleList(offsets[13], object.precipitation);
-  writer.writeLongList(offsets[14], object.precipitationProbability);
-  writer.writeLongList(offsets[15], object.precipitationProbabilityMax);
-  writer.writeDoubleList(offsets[16], object.precipitationSum);
-  writer.writeDoubleList(offsets[17], object.rain);
-  writer.writeDoubleList(offsets[18], object.rainSum);
-  writer.writeLongList(offsets[19], object.relativehumidity2M);
-  writer.writeDoubleList(offsets[20], object.shortwaveRadiation);
-  writer.writeDoubleList(offsets[21], object.so2);
-  writer.writeStringList(offsets[22], object.sunrise);
-  writer.writeStringList(offsets[23], object.sunset);
-  writer.writeDoubleList(offsets[24], object.surfacePressure);
-  writer.writeDoubleList(offsets[25], object.temperature2M);
-  writer.writeDoubleList(offsets[26], object.temperature2MMax);
-  writer.writeDoubleList(offsets[27], object.temperature2MMin);
-  writer.writeStringList(offsets[28], object.time);
-  writer.writeDateTimeList(offsets[29], object.timeDaily);
-  writer.writeDateTime(offsets[30], object.timestamp);
-  writer.writeString(offsets[31], object.timezone);
-  writer.writeDoubleList(offsets[32], object.usAqi);
-  writer.writeLong(offsets[33], object.utcOffsetSeconds);
-  writer.writeDoubleList(offsets[34], object.uvIndex);
-  writer.writeDoubleList(offsets[35], object.uvIndexMax);
-  writer.writeDoubleList(offsets[36], object.visibility);
-  writer.writeLongList(offsets[37], object.weathercode);
-  writer.writeLongList(offsets[38], object.weathercodeDaily);
-  writer.writeLongList(offsets[39], object.winddirection10M);
-  writer.writeLongList(offsets[40], object.winddirection10MDominant);
-  writer.writeDoubleList(offsets[41], object.windgusts10M);
-  writer.writeDoubleList(offsets[42], object.windgusts10MMax);
-  writer.writeDoubleList(offsets[43], object.windspeed10M);
-  writer.writeDoubleList(offsets[44], object.windspeed10MMax);
+  writer.writeDoubleList(offsets[9], object.moonPhase);
+  writer.writeStringList(offsets[10], object.moonrise);
+  writer.writeStringList(offsets[11], object.moonset);
+  writer.writeDoubleList(offsets[12], object.no2);
+  writer.writeDoubleList(offsets[13], object.ozone);
+  writer.writeDoubleList(offsets[14], object.pm10);
+  writer.writeDoubleList(offsets[15], object.pm25);
+  writer.writeDoubleList(offsets[16], object.precipitation);
+  writer.writeLongList(offsets[17], object.precipitationProbability);
+  writer.writeLongList(offsets[18], object.precipitationProbabilityMax);
+  writer.writeDoubleList(offsets[19], object.precipitationSum);
+  writer.writeDoubleList(offsets[20], object.rain);
+  writer.writeDoubleList(offsets[21], object.rainSum);
+  writer.writeLongList(offsets[22], object.relativehumidity2M);
+  writer.writeDoubleList(offsets[23], object.shortwaveRadiation);
+  writer.writeDoubleList(offsets[24], object.so2);
+  writer.writeStringList(offsets[25], object.sunrise);
+  writer.writeStringList(offsets[26], object.sunset);
+  writer.writeDoubleList(offsets[27], object.surfacePressure);
+  writer.writeDoubleList(offsets[28], object.temperature2M);
+  writer.writeDoubleList(offsets[29], object.temperature2MMax);
+  writer.writeDoubleList(offsets[30], object.temperature2MMin);
+  writer.writeStringList(offsets[31], object.time);
+  writer.writeDateTimeList(offsets[32], object.timeDaily);
+  writer.writeDateTime(offsets[33], object.timestamp);
+  writer.writeString(offsets[34], object.timezone);
+  writer.writeDoubleList(offsets[35], object.usAqi);
+  writer.writeLong(offsets[36], object.utcOffsetSeconds);
+  writer.writeDoubleList(offsets[37], object.uvIndex);
+  writer.writeDoubleList(offsets[38], object.uvIndexMax);
+  writer.writeDoubleList(offsets[39], object.visibility);
+  writer.writeLongList(offsets[40], object.weathercode);
+  writer.writeLongList(offsets[41], object.weathercodeDaily);
+  writer.writeLongList(offsets[42], object.winddirection10M);
+  writer.writeLongList(offsets[43], object.winddirection10MDominant);
+  writer.writeDoubleList(offsets[44], object.windgusts10M);
+  writer.writeDoubleList(offsets[45], object.windgusts10MMax);
+  writer.writeDoubleList(offsets[46], object.windspeed10M);
+  writer.writeDoubleList(offsets[47], object.windspeed10MMax);
 }
 
 MainWeatherCache _mainWeatherCacheDeserialize(
@@ -6694,42 +7148,45 @@ MainWeatherCache _mainWeatherCacheDeserialize(
     dewpoint2M: reader.readDoubleOrNullList(offsets[6]),
     europeanAqi: reader.readDoubleOrNullList(offsets[7]),
     evapotranspiration: reader.readDoubleOrNullList(offsets[8]),
-    no2: reader.readDoubleOrNullList(offsets[9]),
-    ozone: reader.readDoubleOrNullList(offsets[10]),
-    pm10: reader.readDoubleOrNullList(offsets[11]),
-    pm25: reader.readDoubleOrNullList(offsets[12]),
-    precipitation: reader.readDoubleOrNullList(offsets[13]),
-    precipitationProbability: reader.readLongOrNullList(offsets[14]),
-    precipitationProbabilityMax: reader.readLongOrNullList(offsets[15]),
-    precipitationSum: reader.readDoubleOrNullList(offsets[16]),
-    rain: reader.readDoubleOrNullList(offsets[17]),
-    rainSum: reader.readDoubleOrNullList(offsets[18]),
-    relativehumidity2M: reader.readLongOrNullList(offsets[19]),
-    shortwaveRadiation: reader.readDoubleOrNullList(offsets[20]),
-    so2: reader.readDoubleOrNullList(offsets[21]),
-    sunrise: reader.readStringList(offsets[22]),
-    sunset: reader.readStringList(offsets[23]),
-    surfacePressure: reader.readDoubleOrNullList(offsets[24]),
-    temperature2M: reader.readDoubleList(offsets[25]),
-    temperature2MMax: reader.readDoubleOrNullList(offsets[26]),
-    temperature2MMin: reader.readDoubleOrNullList(offsets[27]),
-    time: reader.readStringList(offsets[28]),
-    timeDaily: reader.readDateTimeList(offsets[29]),
-    timestamp: reader.readDateTimeOrNull(offsets[30]),
-    timezone: reader.readStringOrNull(offsets[31]),
-    usAqi: reader.readDoubleOrNullList(offsets[32]),
-    utcOffsetSeconds: reader.readLongOrNull(offsets[33]),
-    uvIndex: reader.readDoubleOrNullList(offsets[34]),
-    uvIndexMax: reader.readDoubleOrNullList(offsets[35]),
-    visibility: reader.readDoubleOrNullList(offsets[36]),
-    weathercode: reader.readLongList(offsets[37]),
-    weathercodeDaily: reader.readLongOrNullList(offsets[38]),
-    winddirection10M: reader.readLongOrNullList(offsets[39]),
-    winddirection10MDominant: reader.readLongOrNullList(offsets[40]),
-    windgusts10M: reader.readDoubleOrNullList(offsets[41]),
-    windgusts10MMax: reader.readDoubleOrNullList(offsets[42]),
-    windspeed10M: reader.readDoubleOrNullList(offsets[43]),
-    windspeed10MMax: reader.readDoubleOrNullList(offsets[44]),
+    moonPhase: reader.readDoubleOrNullList(offsets[9]),
+    moonrise: reader.readStringList(offsets[10]),
+    moonset: reader.readStringList(offsets[11]),
+    no2: reader.readDoubleOrNullList(offsets[12]),
+    ozone: reader.readDoubleOrNullList(offsets[13]),
+    pm10: reader.readDoubleOrNullList(offsets[14]),
+    pm25: reader.readDoubleOrNullList(offsets[15]),
+    precipitation: reader.readDoubleOrNullList(offsets[16]),
+    precipitationProbability: reader.readLongOrNullList(offsets[17]),
+    precipitationProbabilityMax: reader.readLongOrNullList(offsets[18]),
+    precipitationSum: reader.readDoubleOrNullList(offsets[19]),
+    rain: reader.readDoubleOrNullList(offsets[20]),
+    rainSum: reader.readDoubleOrNullList(offsets[21]),
+    relativehumidity2M: reader.readLongOrNullList(offsets[22]),
+    shortwaveRadiation: reader.readDoubleOrNullList(offsets[23]),
+    so2: reader.readDoubleOrNullList(offsets[24]),
+    sunrise: reader.readStringList(offsets[25]),
+    sunset: reader.readStringList(offsets[26]),
+    surfacePressure: reader.readDoubleOrNullList(offsets[27]),
+    temperature2M: reader.readDoubleList(offsets[28]),
+    temperature2MMax: reader.readDoubleOrNullList(offsets[29]),
+    temperature2MMin: reader.readDoubleOrNullList(offsets[30]),
+    time: reader.readStringList(offsets[31]),
+    timeDaily: reader.readDateTimeList(offsets[32]),
+    timestamp: reader.readDateTimeOrNull(offsets[33]),
+    timezone: reader.readStringOrNull(offsets[34]),
+    usAqi: reader.readDoubleOrNullList(offsets[35]),
+    utcOffsetSeconds: reader.readLongOrNull(offsets[36]),
+    uvIndex: reader.readDoubleOrNullList(offsets[37]),
+    uvIndexMax: reader.readDoubleOrNullList(offsets[38]),
+    visibility: reader.readDoubleOrNullList(offsets[39]),
+    weathercode: reader.readLongList(offsets[40]),
+    weathercodeDaily: reader.readLongOrNullList(offsets[41]),
+    winddirection10M: reader.readLongOrNullList(offsets[42]),
+    winddirection10MDominant: reader.readLongOrNullList(offsets[43]),
+    windgusts10M: reader.readDoubleOrNullList(offsets[44]),
+    windgusts10MMax: reader.readDoubleOrNullList(offsets[45]),
+    windspeed10M: reader.readDoubleOrNullList(offsets[46]),
+    windspeed10MMax: reader.readDoubleOrNullList(offsets[47]),
   );
   object.id = id;
   return object;
@@ -6763,74 +7220,80 @@ P _mainWeatherCacheDeserializeProp<P>(
     case 9:
       return (reader.readDoubleOrNullList(offset)) as P;
     case 10:
-      return (reader.readDoubleOrNullList(offset)) as P;
+      return (reader.readStringList(offset)) as P;
     case 11:
-      return (reader.readDoubleOrNullList(offset)) as P;
+      return (reader.readStringList(offset)) as P;
     case 12:
       return (reader.readDoubleOrNullList(offset)) as P;
     case 13:
       return (reader.readDoubleOrNullList(offset)) as P;
     case 14:
-      return (reader.readLongOrNullList(offset)) as P;
+      return (reader.readDoubleOrNullList(offset)) as P;
     case 15:
-      return (reader.readLongOrNullList(offset)) as P;
+      return (reader.readDoubleOrNullList(offset)) as P;
     case 16:
       return (reader.readDoubleOrNullList(offset)) as P;
     case 17:
-      return (reader.readDoubleOrNullList(offset)) as P;
-    case 18:
-      return (reader.readDoubleOrNullList(offset)) as P;
-    case 19:
       return (reader.readLongOrNullList(offset)) as P;
+    case 18:
+      return (reader.readLongOrNullList(offset)) as P;
+    case 19:
+      return (reader.readDoubleOrNullList(offset)) as P;
     case 20:
       return (reader.readDoubleOrNullList(offset)) as P;
     case 21:
       return (reader.readDoubleOrNullList(offset)) as P;
     case 22:
-      return (reader.readStringList(offset)) as P;
+      return (reader.readLongOrNullList(offset)) as P;
     case 23:
-      return (reader.readStringList(offset)) as P;
+      return (reader.readDoubleOrNullList(offset)) as P;
     case 24:
       return (reader.readDoubleOrNullList(offset)) as P;
     case 25:
-      return (reader.readDoubleList(offset)) as P;
+      return (reader.readStringList(offset)) as P;
     case 26:
-      return (reader.readDoubleOrNullList(offset)) as P;
+      return (reader.readStringList(offset)) as P;
     case 27:
       return (reader.readDoubleOrNullList(offset)) as P;
     case 28:
-      return (reader.readStringList(offset)) as P;
+      return (reader.readDoubleList(offset)) as P;
     case 29:
-      return (reader.readDateTimeList(offset)) as P;
+      return (reader.readDoubleOrNullList(offset)) as P;
     case 30:
-      return (reader.readDateTimeOrNull(offset)) as P;
+      return (reader.readDoubleOrNullList(offset)) as P;
     case 31:
-      return (reader.readStringOrNull(offset)) as P;
+      return (reader.readStringList(offset)) as P;
     case 32:
-      return (reader.readDoubleOrNullList(offset)) as P;
+      return (reader.readDateTimeList(offset)) as P;
     case 33:
-      return (reader.readLongOrNull(offset)) as P;
+      return (reader.readDateTimeOrNull(offset)) as P;
     case 34:
-      return (reader.readDoubleOrNullList(offset)) as P;
+      return (reader.readStringOrNull(offset)) as P;
     case 35:
       return (reader.readDoubleOrNullList(offset)) as P;
     case 36:
-      return (reader.readDoubleOrNullList(offset)) as P;
+      return (reader.readLongOrNull(offset)) as P;
     case 37:
-      return (reader.readLongList(offset)) as P;
+      return (reader.readDoubleOrNullList(offset)) as P;
     case 38:
-      return (reader.readLongOrNullList(offset)) as P;
+      return (reader.readDoubleOrNullList(offset)) as P;
     case 39:
-      return (reader.readLongOrNullList(offset)) as P;
+      return (reader.readDoubleOrNullList(offset)) as P;
     case 40:
-      return (reader.readLongOrNullList(offset)) as P;
+      return (reader.readLongList(offset)) as P;
     case 41:
-      return (reader.readDoubleOrNullList(offset)) as P;
+      return (reader.readLongOrNullList(offset)) as P;
     case 42:
-      return (reader.readDoubleOrNullList(offset)) as P;
+      return (reader.readLongOrNullList(offset)) as P;
     case 43:
-      return (reader.readDoubleOrNullList(offset)) as P;
+      return (reader.readLongOrNullList(offset)) as P;
     case 44:
+      return (reader.readDoubleOrNullList(offset)) as P;
+    case 45:
+      return (reader.readDoubleOrNullList(offset)) as P;
+    case 46:
+      return (reader.readDoubleOrNullList(offset)) as P;
+    case 47:
       return (reader.readDoubleOrNullList(offset)) as P;
     default:
       throw IsarError('Unknown property with id $propertyId');
@@ -8438,6 +8901,594 @@ extension MainWeatherCacheQueryFilter
           upper: upper,
           includeUpper: includeUpper,
         ),
+      );
+    });
+  }
+
+  QueryBuilder<MainWeatherCache, MainWeatherCache, QAfterFilterCondition>
+  moonPhaseIsNull() {
+    return QueryBuilder.apply(this, (query) {
+      return query.addFilterCondition(
+        const FilterCondition.isNull(property: r'moonPhase'),
+      );
+    });
+  }
+
+  QueryBuilder<MainWeatherCache, MainWeatherCache, QAfterFilterCondition>
+  moonPhaseIsNotNull() {
+    return QueryBuilder.apply(this, (query) {
+      return query.addFilterCondition(
+        const FilterCondition.isNotNull(property: r'moonPhase'),
+      );
+    });
+  }
+
+  QueryBuilder<MainWeatherCache, MainWeatherCache, QAfterFilterCondition>
+  moonPhaseElementIsNull() {
+    return QueryBuilder.apply(this, (query) {
+      return query.addFilterCondition(
+        const FilterCondition.elementIsNull(property: r'moonPhase'),
+      );
+    });
+  }
+
+  QueryBuilder<MainWeatherCache, MainWeatherCache, QAfterFilterCondition>
+  moonPhaseElementIsNotNull() {
+    return QueryBuilder.apply(this, (query) {
+      return query.addFilterCondition(
+        const FilterCondition.elementIsNotNull(property: r'moonPhase'),
+      );
+    });
+  }
+
+  QueryBuilder<MainWeatherCache, MainWeatherCache, QAfterFilterCondition>
+  moonPhaseElementEqualTo(double? value, {double epsilon = Query.epsilon}) {
+    return QueryBuilder.apply(this, (query) {
+      return query.addFilterCondition(
+        FilterCondition.equalTo(
+          property: r'moonPhase',
+          value: value,
+
+          epsilon: epsilon,
+        ),
+      );
+    });
+  }
+
+  QueryBuilder<MainWeatherCache, MainWeatherCache, QAfterFilterCondition>
+  moonPhaseElementGreaterThan(
+    double? value, {
+    bool include = false,
+    double epsilon = Query.epsilon,
+  }) {
+    return QueryBuilder.apply(this, (query) {
+      return query.addFilterCondition(
+        FilterCondition.greaterThan(
+          include: include,
+          property: r'moonPhase',
+          value: value,
+
+          epsilon: epsilon,
+        ),
+      );
+    });
+  }
+
+  QueryBuilder<MainWeatherCache, MainWeatherCache, QAfterFilterCondition>
+  moonPhaseElementLessThan(
+    double? value, {
+    bool include = false,
+    double epsilon = Query.epsilon,
+  }) {
+    return QueryBuilder.apply(this, (query) {
+      return query.addFilterCondition(
+        FilterCondition.lessThan(
+          include: include,
+          property: r'moonPhase',
+          value: value,
+
+          epsilon: epsilon,
+        ),
+      );
+    });
+  }
+
+  QueryBuilder<MainWeatherCache, MainWeatherCache, QAfterFilterCondition>
+  moonPhaseElementBetween(
+    double? lower,
+    double? upper, {
+    bool includeLower = true,
+    bool includeUpper = true,
+    double epsilon = Query.epsilon,
+  }) {
+    return QueryBuilder.apply(this, (query) {
+      return query.addFilterCondition(
+        FilterCondition.between(
+          property: r'moonPhase',
+          lower: lower,
+          includeLower: includeLower,
+          upper: upper,
+          includeUpper: includeUpper,
+
+          epsilon: epsilon,
+        ),
+      );
+    });
+  }
+
+  QueryBuilder<MainWeatherCache, MainWeatherCache, QAfterFilterCondition>
+  moonPhaseLengthEqualTo(int length) {
+    return QueryBuilder.apply(this, (query) {
+      return query.listLength(r'moonPhase', length, true, length, true);
+    });
+  }
+
+  QueryBuilder<MainWeatherCache, MainWeatherCache, QAfterFilterCondition>
+  moonPhaseIsEmpty() {
+    return QueryBuilder.apply(this, (query) {
+      return query.listLength(r'moonPhase', 0, true, 0, true);
+    });
+  }
+
+  QueryBuilder<MainWeatherCache, MainWeatherCache, QAfterFilterCondition>
+  moonPhaseIsNotEmpty() {
+    return QueryBuilder.apply(this, (query) {
+      return query.listLength(r'moonPhase', 0, false, 999999, true);
+    });
+  }
+
+  QueryBuilder<MainWeatherCache, MainWeatherCache, QAfterFilterCondition>
+  moonPhaseLengthLessThan(int length, {bool include = false}) {
+    return QueryBuilder.apply(this, (query) {
+      return query.listLength(r'moonPhase', 0, true, length, include);
+    });
+  }
+
+  QueryBuilder<MainWeatherCache, MainWeatherCache, QAfterFilterCondition>
+  moonPhaseLengthGreaterThan(int length, {bool include = false}) {
+    return QueryBuilder.apply(this, (query) {
+      return query.listLength(r'moonPhase', length, include, 999999, true);
+    });
+  }
+
+  QueryBuilder<MainWeatherCache, MainWeatherCache, QAfterFilterCondition>
+  moonPhaseLengthBetween(
+    int lower,
+    int upper, {
+    bool includeLower = true,
+    bool includeUpper = true,
+  }) {
+    return QueryBuilder.apply(this, (query) {
+      return query.listLength(
+        r'moonPhase',
+        lower,
+        includeLower,
+        upper,
+        includeUpper,
+      );
+    });
+  }
+
+  QueryBuilder<MainWeatherCache, MainWeatherCache, QAfterFilterCondition>
+  moonriseIsNull() {
+    return QueryBuilder.apply(this, (query) {
+      return query.addFilterCondition(
+        const FilterCondition.isNull(property: r'moonrise'),
+      );
+    });
+  }
+
+  QueryBuilder<MainWeatherCache, MainWeatherCache, QAfterFilterCondition>
+  moonriseIsNotNull() {
+    return QueryBuilder.apply(this, (query) {
+      return query.addFilterCondition(
+        const FilterCondition.isNotNull(property: r'moonrise'),
+      );
+    });
+  }
+
+  QueryBuilder<MainWeatherCache, MainWeatherCache, QAfterFilterCondition>
+  moonriseElementEqualTo(String value, {bool caseSensitive = true}) {
+    return QueryBuilder.apply(this, (query) {
+      return query.addFilterCondition(
+        FilterCondition.equalTo(
+          property: r'moonrise',
+          value: value,
+          caseSensitive: caseSensitive,
+        ),
+      );
+    });
+  }
+
+  QueryBuilder<MainWeatherCache, MainWeatherCache, QAfterFilterCondition>
+  moonriseElementGreaterThan(
+    String value, {
+    bool include = false,
+    bool caseSensitive = true,
+  }) {
+    return QueryBuilder.apply(this, (query) {
+      return query.addFilterCondition(
+        FilterCondition.greaterThan(
+          include: include,
+          property: r'moonrise',
+          value: value,
+          caseSensitive: caseSensitive,
+        ),
+      );
+    });
+  }
+
+  QueryBuilder<MainWeatherCache, MainWeatherCache, QAfterFilterCondition>
+  moonriseElementLessThan(
+    String value, {
+    bool include = false,
+    bool caseSensitive = true,
+  }) {
+    return QueryBuilder.apply(this, (query) {
+      return query.addFilterCondition(
+        FilterCondition.lessThan(
+          include: include,
+          property: r'moonrise',
+          value: value,
+          caseSensitive: caseSensitive,
+        ),
+      );
+    });
+  }
+
+  QueryBuilder<MainWeatherCache, MainWeatherCache, QAfterFilterCondition>
+  moonriseElementBetween(
+    String lower,
+    String upper, {
+    bool includeLower = true,
+    bool includeUpper = true,
+    bool caseSensitive = true,
+  }) {
+    return QueryBuilder.apply(this, (query) {
+      return query.addFilterCondition(
+        FilterCondition.between(
+          property: r'moonrise',
+          lower: lower,
+          includeLower: includeLower,
+          upper: upper,
+          includeUpper: includeUpper,
+          caseSensitive: caseSensitive,
+        ),
+      );
+    });
+  }
+
+  QueryBuilder<MainWeatherCache, MainWeatherCache, QAfterFilterCondition>
+  moonriseElementStartsWith(String value, {bool caseSensitive = true}) {
+    return QueryBuilder.apply(this, (query) {
+      return query.addFilterCondition(
+        FilterCondition.startsWith(
+          property: r'moonrise',
+          value: value,
+          caseSensitive: caseSensitive,
+        ),
+      );
+    });
+  }
+
+  QueryBuilder<MainWeatherCache, MainWeatherCache, QAfterFilterCondition>
+  moonriseElementEndsWith(String value, {bool caseSensitive = true}) {
+    return QueryBuilder.apply(this, (query) {
+      return query.addFilterCondition(
+        FilterCondition.endsWith(
+          property: r'moonrise',
+          value: value,
+          caseSensitive: caseSensitive,
+        ),
+      );
+    });
+  }
+
+  QueryBuilder<MainWeatherCache, MainWeatherCache, QAfterFilterCondition>
+  moonriseElementContains(String value, {bool caseSensitive = true}) {
+    return QueryBuilder.apply(this, (query) {
+      return query.addFilterCondition(
+        FilterCondition.contains(
+          property: r'moonrise',
+          value: value,
+          caseSensitive: caseSensitive,
+        ),
+      );
+    });
+  }
+
+  QueryBuilder<MainWeatherCache, MainWeatherCache, QAfterFilterCondition>
+  moonriseElementMatches(String pattern, {bool caseSensitive = true}) {
+    return QueryBuilder.apply(this, (query) {
+      return query.addFilterCondition(
+        FilterCondition.matches(
+          property: r'moonrise',
+          wildcard: pattern,
+          caseSensitive: caseSensitive,
+        ),
+      );
+    });
+  }
+
+  QueryBuilder<MainWeatherCache, MainWeatherCache, QAfterFilterCondition>
+  moonriseElementIsEmpty() {
+    return QueryBuilder.apply(this, (query) {
+      return query.addFilterCondition(
+        FilterCondition.equalTo(property: r'moonrise', value: ''),
+      );
+    });
+  }
+
+  QueryBuilder<MainWeatherCache, MainWeatherCache, QAfterFilterCondition>
+  moonriseElementIsNotEmpty() {
+    return QueryBuilder.apply(this, (query) {
+      return query.addFilterCondition(
+        FilterCondition.greaterThan(property: r'moonrise', value: ''),
+      );
+    });
+  }
+
+  QueryBuilder<MainWeatherCache, MainWeatherCache, QAfterFilterCondition>
+  moonriseLengthEqualTo(int length) {
+    return QueryBuilder.apply(this, (query) {
+      return query.listLength(r'moonrise', length, true, length, true);
+    });
+  }
+
+  QueryBuilder<MainWeatherCache, MainWeatherCache, QAfterFilterCondition>
+  moonriseIsEmpty() {
+    return QueryBuilder.apply(this, (query) {
+      return query.listLength(r'moonrise', 0, true, 0, true);
+    });
+  }
+
+  QueryBuilder<MainWeatherCache, MainWeatherCache, QAfterFilterCondition>
+  moonriseIsNotEmpty() {
+    return QueryBuilder.apply(this, (query) {
+      return query.listLength(r'moonrise', 0, false, 999999, true);
+    });
+  }
+
+  QueryBuilder<MainWeatherCache, MainWeatherCache, QAfterFilterCondition>
+  moonriseLengthLessThan(int length, {bool include = false}) {
+    return QueryBuilder.apply(this, (query) {
+      return query.listLength(r'moonrise', 0, true, length, include);
+    });
+  }
+
+  QueryBuilder<MainWeatherCache, MainWeatherCache, QAfterFilterCondition>
+  moonriseLengthGreaterThan(int length, {bool include = false}) {
+    return QueryBuilder.apply(this, (query) {
+      return query.listLength(r'moonrise', length, include, 999999, true);
+    });
+  }
+
+  QueryBuilder<MainWeatherCache, MainWeatherCache, QAfterFilterCondition>
+  moonriseLengthBetween(
+    int lower,
+    int upper, {
+    bool includeLower = true,
+    bool includeUpper = true,
+  }) {
+    return QueryBuilder.apply(this, (query) {
+      return query.listLength(
+        r'moonrise',
+        lower,
+        includeLower,
+        upper,
+        includeUpper,
+      );
+    });
+  }
+
+  QueryBuilder<MainWeatherCache, MainWeatherCache, QAfterFilterCondition>
+  moonsetIsNull() {
+    return QueryBuilder.apply(this, (query) {
+      return query.addFilterCondition(
+        const FilterCondition.isNull(property: r'moonset'),
+      );
+    });
+  }
+
+  QueryBuilder<MainWeatherCache, MainWeatherCache, QAfterFilterCondition>
+  moonsetIsNotNull() {
+    return QueryBuilder.apply(this, (query) {
+      return query.addFilterCondition(
+        const FilterCondition.isNotNull(property: r'moonset'),
+      );
+    });
+  }
+
+  QueryBuilder<MainWeatherCache, MainWeatherCache, QAfterFilterCondition>
+  moonsetElementEqualTo(String value, {bool caseSensitive = true}) {
+    return QueryBuilder.apply(this, (query) {
+      return query.addFilterCondition(
+        FilterCondition.equalTo(
+          property: r'moonset',
+          value: value,
+          caseSensitive: caseSensitive,
+        ),
+      );
+    });
+  }
+
+  QueryBuilder<MainWeatherCache, MainWeatherCache, QAfterFilterCondition>
+  moonsetElementGreaterThan(
+    String value, {
+    bool include = false,
+    bool caseSensitive = true,
+  }) {
+    return QueryBuilder.apply(this, (query) {
+      return query.addFilterCondition(
+        FilterCondition.greaterThan(
+          include: include,
+          property: r'moonset',
+          value: value,
+          caseSensitive: caseSensitive,
+        ),
+      );
+    });
+  }
+
+  QueryBuilder<MainWeatherCache, MainWeatherCache, QAfterFilterCondition>
+  moonsetElementLessThan(
+    String value, {
+    bool include = false,
+    bool caseSensitive = true,
+  }) {
+    return QueryBuilder.apply(this, (query) {
+      return query.addFilterCondition(
+        FilterCondition.lessThan(
+          include: include,
+          property: r'moonset',
+          value: value,
+          caseSensitive: caseSensitive,
+        ),
+      );
+    });
+  }
+
+  QueryBuilder<MainWeatherCache, MainWeatherCache, QAfterFilterCondition>
+  moonsetElementBetween(
+    String lower,
+    String upper, {
+    bool includeLower = true,
+    bool includeUpper = true,
+    bool caseSensitive = true,
+  }) {
+    return QueryBuilder.apply(this, (query) {
+      return query.addFilterCondition(
+        FilterCondition.between(
+          property: r'moonset',
+          lower: lower,
+          includeLower: includeLower,
+          upper: upper,
+          includeUpper: includeUpper,
+          caseSensitive: caseSensitive,
+        ),
+      );
+    });
+  }
+
+  QueryBuilder<MainWeatherCache, MainWeatherCache, QAfterFilterCondition>
+  moonsetElementStartsWith(String value, {bool caseSensitive = true}) {
+    return QueryBuilder.apply(this, (query) {
+      return query.addFilterCondition(
+        FilterCondition.startsWith(
+          property: r'moonset',
+          value: value,
+          caseSensitive: caseSensitive,
+        ),
+      );
+    });
+  }
+
+  QueryBuilder<MainWeatherCache, MainWeatherCache, QAfterFilterCondition>
+  moonsetElementEndsWith(String value, {bool caseSensitive = true}) {
+    return QueryBuilder.apply(this, (query) {
+      return query.addFilterCondition(
+        FilterCondition.endsWith(
+          property: r'moonset',
+          value: value,
+          caseSensitive: caseSensitive,
+        ),
+      );
+    });
+  }
+
+  QueryBuilder<MainWeatherCache, MainWeatherCache, QAfterFilterCondition>
+  moonsetElementContains(String value, {bool caseSensitive = true}) {
+    return QueryBuilder.apply(this, (query) {
+      return query.addFilterCondition(
+        FilterCondition.contains(
+          property: r'moonset',
+          value: value,
+          caseSensitive: caseSensitive,
+        ),
+      );
+    });
+  }
+
+  QueryBuilder<MainWeatherCache, MainWeatherCache, QAfterFilterCondition>
+  moonsetElementMatches(String pattern, {bool caseSensitive = true}) {
+    return QueryBuilder.apply(this, (query) {
+      return query.addFilterCondition(
+        FilterCondition.matches(
+          property: r'moonset',
+          wildcard: pattern,
+          caseSensitive: caseSensitive,
+        ),
+      );
+    });
+  }
+
+  QueryBuilder<MainWeatherCache, MainWeatherCache, QAfterFilterCondition>
+  moonsetElementIsEmpty() {
+    return QueryBuilder.apply(this, (query) {
+      return query.addFilterCondition(
+        FilterCondition.equalTo(property: r'moonset', value: ''),
+      );
+    });
+  }
+
+  QueryBuilder<MainWeatherCache, MainWeatherCache, QAfterFilterCondition>
+  moonsetElementIsNotEmpty() {
+    return QueryBuilder.apply(this, (query) {
+      return query.addFilterCondition(
+        FilterCondition.greaterThan(property: r'moonset', value: ''),
+      );
+    });
+  }
+
+  QueryBuilder<MainWeatherCache, MainWeatherCache, QAfterFilterCondition>
+  moonsetLengthEqualTo(int length) {
+    return QueryBuilder.apply(this, (query) {
+      return query.listLength(r'moonset', length, true, length, true);
+    });
+  }
+
+  QueryBuilder<MainWeatherCache, MainWeatherCache, QAfterFilterCondition>
+  moonsetIsEmpty() {
+    return QueryBuilder.apply(this, (query) {
+      return query.listLength(r'moonset', 0, true, 0, true);
+    });
+  }
+
+  QueryBuilder<MainWeatherCache, MainWeatherCache, QAfterFilterCondition>
+  moonsetIsNotEmpty() {
+    return QueryBuilder.apply(this, (query) {
+      return query.listLength(r'moonset', 0, false, 999999, true);
+    });
+  }
+
+  QueryBuilder<MainWeatherCache, MainWeatherCache, QAfterFilterCondition>
+  moonsetLengthLessThan(int length, {bool include = false}) {
+    return QueryBuilder.apply(this, (query) {
+      return query.listLength(r'moonset', 0, true, length, include);
+    });
+  }
+
+  QueryBuilder<MainWeatherCache, MainWeatherCache, QAfterFilterCondition>
+  moonsetLengthGreaterThan(int length, {bool include = false}) {
+    return QueryBuilder.apply(this, (query) {
+      return query.listLength(r'moonset', length, include, 999999, true);
+    });
+  }
+
+  QueryBuilder<MainWeatherCache, MainWeatherCache, QAfterFilterCondition>
+  moonsetLengthBetween(
+    int lower,
+    int upper, {
+    bool includeLower = true,
+    bool includeUpper = true,
+  }) {
+    return QueryBuilder.apply(this, (query) {
+      return query.listLength(
+        r'moonset',
+        lower,
+        includeLower,
+        upper,
+        includeUpper,
       );
     });
   }
@@ -14491,6 +15542,27 @@ extension MainWeatherCacheQueryWhereDistinct
     });
   }
 
+  QueryBuilder<MainWeatherCache, MainWeatherCache, QDistinct>
+  distinctByMoonPhase() {
+    return QueryBuilder.apply(this, (query) {
+      return query.addDistinctBy(r'moonPhase');
+    });
+  }
+
+  QueryBuilder<MainWeatherCache, MainWeatherCache, QDistinct>
+  distinctByMoonrise() {
+    return QueryBuilder.apply(this, (query) {
+      return query.addDistinctBy(r'moonrise');
+    });
+  }
+
+  QueryBuilder<MainWeatherCache, MainWeatherCache, QDistinct>
+  distinctByMoonset() {
+    return QueryBuilder.apply(this, (query) {
+      return query.addDistinctBy(r'moonset');
+    });
+  }
+
   QueryBuilder<MainWeatherCache, MainWeatherCache, QDistinct> distinctByNo2() {
     return QueryBuilder.apply(this, (query) {
       return query.addDistinctBy(r'no2');
@@ -14806,6 +15878,27 @@ extension MainWeatherCacheQueryProperty
   evapotranspirationProperty() {
     return QueryBuilder.apply(this, (query) {
       return query.addPropertyName(r'evapotranspiration');
+    });
+  }
+
+  QueryBuilder<MainWeatherCache, List<double?>?, QQueryOperations>
+  moonPhaseProperty() {
+    return QueryBuilder.apply(this, (query) {
+      return query.addPropertyName(r'moonPhase');
+    });
+  }
+
+  QueryBuilder<MainWeatherCache, List<String>?, QQueryOperations>
+  moonriseProperty() {
+    return QueryBuilder.apply(this, (query) {
+      return query.addPropertyName(r'moonrise');
+    });
+  }
+
+  QueryBuilder<MainWeatherCache, List<String>?, QQueryOperations>
+  moonsetProperty() {
+    return QueryBuilder.apply(this, (query) {
+      return query.addPropertyName(r'moonset');
     });
   }
 
@@ -16272,151 +17365,166 @@ const WeatherCardSchema = CollectionSchema(
     r'index': PropertySchema(id: 11, name: r'index', type: IsarType.long),
     r'lat': PropertySchema(id: 12, name: r'lat', type: IsarType.double),
     r'lon': PropertySchema(id: 13, name: r'lon', type: IsarType.double),
-    r'no2': PropertySchema(id: 14, name: r'no2', type: IsarType.doubleList),
-    r'ozone': PropertySchema(id: 15, name: r'ozone', type: IsarType.doubleList),
-    r'pm10': PropertySchema(id: 16, name: r'pm10', type: IsarType.doubleList),
-    r'pm25': PropertySchema(id: 17, name: r'pm25', type: IsarType.doubleList),
+    r'moonPhase': PropertySchema(
+      id: 14,
+      name: r'moonPhase',
+      type: IsarType.doubleList,
+    ),
+    r'moonrise': PropertySchema(
+      id: 15,
+      name: r'moonrise',
+      type: IsarType.stringList,
+    ),
+    r'moonset': PropertySchema(
+      id: 16,
+      name: r'moonset',
+      type: IsarType.stringList,
+    ),
+    r'no2': PropertySchema(id: 17, name: r'no2', type: IsarType.doubleList),
+    r'ozone': PropertySchema(id: 18, name: r'ozone', type: IsarType.doubleList),
+    r'pm10': PropertySchema(id: 19, name: r'pm10', type: IsarType.doubleList),
+    r'pm25': PropertySchema(id: 20, name: r'pm25', type: IsarType.doubleList),
     r'precipitation': PropertySchema(
-      id: 18,
+      id: 21,
       name: r'precipitation',
       type: IsarType.doubleList,
     ),
     r'precipitationProbability': PropertySchema(
-      id: 19,
+      id: 22,
       name: r'precipitationProbability',
       type: IsarType.longList,
     ),
     r'precipitationProbabilityMax': PropertySchema(
-      id: 20,
+      id: 23,
       name: r'precipitationProbabilityMax',
       type: IsarType.longList,
     ),
     r'precipitationSum': PropertySchema(
-      id: 21,
+      id: 24,
       name: r'precipitationSum',
       type: IsarType.doubleList,
     ),
-    r'rain': PropertySchema(id: 22, name: r'rain', type: IsarType.doubleList),
+    r'rain': PropertySchema(id: 25, name: r'rain', type: IsarType.doubleList),
     r'rainSum': PropertySchema(
-      id: 23,
+      id: 26,
       name: r'rainSum',
       type: IsarType.doubleList,
     ),
     r'relativehumidity2M': PropertySchema(
-      id: 24,
+      id: 27,
       name: r'relativehumidity2M',
       type: IsarType.longList,
     ),
     r'shortwaveRadiation': PropertySchema(
-      id: 25,
+      id: 28,
       name: r'shortwaveRadiation',
       type: IsarType.doubleList,
     ),
-    r'so2': PropertySchema(id: 26, name: r'so2', type: IsarType.doubleList),
+    r'so2': PropertySchema(id: 29, name: r'so2', type: IsarType.doubleList),
     r'sunrise': PropertySchema(
-      id: 27,
+      id: 30,
       name: r'sunrise',
       type: IsarType.stringList,
     ),
     r'sunset': PropertySchema(
-      id: 28,
+      id: 31,
       name: r'sunset',
       type: IsarType.stringList,
     ),
     r'surfacePressure': PropertySchema(
-      id: 29,
+      id: 32,
       name: r'surfacePressure',
       type: IsarType.doubleList,
     ),
     r'temperature2M': PropertySchema(
-      id: 30,
+      id: 33,
       name: r'temperature2M',
       type: IsarType.doubleList,
     ),
     r'temperature2MMax': PropertySchema(
-      id: 31,
+      id: 34,
       name: r'temperature2MMax',
       type: IsarType.doubleList,
     ),
     r'temperature2MMin': PropertySchema(
-      id: 32,
+      id: 35,
       name: r'temperature2MMin',
       type: IsarType.doubleList,
     ),
-    r'time': PropertySchema(id: 33, name: r'time', type: IsarType.stringList),
+    r'time': PropertySchema(id: 36, name: r'time', type: IsarType.stringList),
     r'timeDaily': PropertySchema(
-      id: 34,
+      id: 37,
       name: r'timeDaily',
       type: IsarType.dateTimeList,
     ),
     r'timestamp': PropertySchema(
-      id: 35,
+      id: 38,
       name: r'timestamp',
       type: IsarType.dateTime,
     ),
     r'timezone': PropertySchema(
-      id: 36,
+      id: 39,
       name: r'timezone',
       type: IsarType.string,
     ),
-    r'usAqi': PropertySchema(id: 37, name: r'usAqi', type: IsarType.doubleList),
+    r'usAqi': PropertySchema(id: 40, name: r'usAqi', type: IsarType.doubleList),
     r'utcOffsetSeconds': PropertySchema(
-      id: 38,
+      id: 41,
       name: r'utcOffsetSeconds',
       type: IsarType.long,
     ),
     r'uvIndex': PropertySchema(
-      id: 39,
+      id: 42,
       name: r'uvIndex',
       type: IsarType.doubleList,
     ),
     r'uvIndexMax': PropertySchema(
-      id: 40,
+      id: 43,
       name: r'uvIndexMax',
       type: IsarType.doubleList,
     ),
     r'visibility': PropertySchema(
-      id: 41,
+      id: 44,
       name: r'visibility',
       type: IsarType.doubleList,
     ),
     r'weathercode': PropertySchema(
-      id: 42,
+      id: 45,
       name: r'weathercode',
       type: IsarType.longList,
     ),
     r'weathercodeDaily': PropertySchema(
-      id: 43,
+      id: 46,
       name: r'weathercodeDaily',
       type: IsarType.longList,
     ),
     r'winddirection10M': PropertySchema(
-      id: 44,
+      id: 47,
       name: r'winddirection10M',
       type: IsarType.longList,
     ),
     r'winddirection10MDominant': PropertySchema(
-      id: 45,
+      id: 48,
       name: r'winddirection10MDominant',
       type: IsarType.longList,
     ),
     r'windgusts10M': PropertySchema(
-      id: 46,
+      id: 49,
       name: r'windgusts10M',
       type: IsarType.doubleList,
     ),
     r'windgusts10MMax': PropertySchema(
-      id: 47,
+      id: 50,
       name: r'windgusts10MMax',
       type: IsarType.doubleList,
     ),
     r'windspeed10M': PropertySchema(
-      id: 48,
+      id: 51,
       name: r'windspeed10M',
       type: IsarType.doubleList,
     ),
     r'windspeed10MMax': PropertySchema(
-      id: 49,
+      id: 52,
       name: r'windspeed10MMax',
       type: IsarType.doubleList,
     ),
@@ -16501,6 +17609,36 @@ int _weatherCardEstimateSize(
     final value = object.evapotranspiration;
     if (value != null) {
       bytesCount += 3 + value.length * 8;
+    }
+  }
+  {
+    final value = object.moonPhase;
+    if (value != null) {
+      bytesCount += 3 + value.length * 8;
+    }
+  }
+  {
+    final list = object.moonrise;
+    if (list != null) {
+      bytesCount += 3 + list.length * 3;
+      {
+        for (var i = 0; i < list.length; i++) {
+          final value = list[i];
+          bytesCount += value.length * 3;
+        }
+      }
+    }
+  }
+  {
+    final list = object.moonset;
+    if (list != null) {
+      bytesCount += 3 + list.length * 3;
+      {
+        for (var i = 0; i < list.length; i++) {
+          final value = list[i];
+          bytesCount += value.length * 3;
+        }
+      }
     }
   }
   {
@@ -16748,42 +17886,45 @@ void _weatherCardSerialize(
   writer.writeLong(offsets[11], object.index);
   writer.writeDouble(offsets[12], object.lat);
   writer.writeDouble(offsets[13], object.lon);
-  writer.writeDoubleList(offsets[14], object.no2);
-  writer.writeDoubleList(offsets[15], object.ozone);
-  writer.writeDoubleList(offsets[16], object.pm10);
-  writer.writeDoubleList(offsets[17], object.pm25);
-  writer.writeDoubleList(offsets[18], object.precipitation);
-  writer.writeLongList(offsets[19], object.precipitationProbability);
-  writer.writeLongList(offsets[20], object.precipitationProbabilityMax);
-  writer.writeDoubleList(offsets[21], object.precipitationSum);
-  writer.writeDoubleList(offsets[22], object.rain);
-  writer.writeDoubleList(offsets[23], object.rainSum);
-  writer.writeLongList(offsets[24], object.relativehumidity2M);
-  writer.writeDoubleList(offsets[25], object.shortwaveRadiation);
-  writer.writeDoubleList(offsets[26], object.so2);
-  writer.writeStringList(offsets[27], object.sunrise);
-  writer.writeStringList(offsets[28], object.sunset);
-  writer.writeDoubleList(offsets[29], object.surfacePressure);
-  writer.writeDoubleList(offsets[30], object.temperature2M);
-  writer.writeDoubleList(offsets[31], object.temperature2MMax);
-  writer.writeDoubleList(offsets[32], object.temperature2MMin);
-  writer.writeStringList(offsets[33], object.time);
-  writer.writeDateTimeList(offsets[34], object.timeDaily);
-  writer.writeDateTime(offsets[35], object.timestamp);
-  writer.writeString(offsets[36], object.timezone);
-  writer.writeDoubleList(offsets[37], object.usAqi);
-  writer.writeLong(offsets[38], object.utcOffsetSeconds);
-  writer.writeDoubleList(offsets[39], object.uvIndex);
-  writer.writeDoubleList(offsets[40], object.uvIndexMax);
-  writer.writeDoubleList(offsets[41], object.visibility);
-  writer.writeLongList(offsets[42], object.weathercode);
-  writer.writeLongList(offsets[43], object.weathercodeDaily);
-  writer.writeLongList(offsets[44], object.winddirection10M);
-  writer.writeLongList(offsets[45], object.winddirection10MDominant);
-  writer.writeDoubleList(offsets[46], object.windgusts10M);
-  writer.writeDoubleList(offsets[47], object.windgusts10MMax);
-  writer.writeDoubleList(offsets[48], object.windspeed10M);
-  writer.writeDoubleList(offsets[49], object.windspeed10MMax);
+  writer.writeDoubleList(offsets[14], object.moonPhase);
+  writer.writeStringList(offsets[15], object.moonrise);
+  writer.writeStringList(offsets[16], object.moonset);
+  writer.writeDoubleList(offsets[17], object.no2);
+  writer.writeDoubleList(offsets[18], object.ozone);
+  writer.writeDoubleList(offsets[19], object.pm10);
+  writer.writeDoubleList(offsets[20], object.pm25);
+  writer.writeDoubleList(offsets[21], object.precipitation);
+  writer.writeLongList(offsets[22], object.precipitationProbability);
+  writer.writeLongList(offsets[23], object.precipitationProbabilityMax);
+  writer.writeDoubleList(offsets[24], object.precipitationSum);
+  writer.writeDoubleList(offsets[25], object.rain);
+  writer.writeDoubleList(offsets[26], object.rainSum);
+  writer.writeLongList(offsets[27], object.relativehumidity2M);
+  writer.writeDoubleList(offsets[28], object.shortwaveRadiation);
+  writer.writeDoubleList(offsets[29], object.so2);
+  writer.writeStringList(offsets[30], object.sunrise);
+  writer.writeStringList(offsets[31], object.sunset);
+  writer.writeDoubleList(offsets[32], object.surfacePressure);
+  writer.writeDoubleList(offsets[33], object.temperature2M);
+  writer.writeDoubleList(offsets[34], object.temperature2MMax);
+  writer.writeDoubleList(offsets[35], object.temperature2MMin);
+  writer.writeStringList(offsets[36], object.time);
+  writer.writeDateTimeList(offsets[37], object.timeDaily);
+  writer.writeDateTime(offsets[38], object.timestamp);
+  writer.writeString(offsets[39], object.timezone);
+  writer.writeDoubleList(offsets[40], object.usAqi);
+  writer.writeLong(offsets[41], object.utcOffsetSeconds);
+  writer.writeDoubleList(offsets[42], object.uvIndex);
+  writer.writeDoubleList(offsets[43], object.uvIndexMax);
+  writer.writeDoubleList(offsets[44], object.visibility);
+  writer.writeLongList(offsets[45], object.weathercode);
+  writer.writeLongList(offsets[46], object.weathercodeDaily);
+  writer.writeLongList(offsets[47], object.winddirection10M);
+  writer.writeLongList(offsets[48], object.winddirection10MDominant);
+  writer.writeDoubleList(offsets[49], object.windgusts10M);
+  writer.writeDoubleList(offsets[50], object.windgusts10MMax);
+  writer.writeDoubleList(offsets[51], object.windspeed10M);
+  writer.writeDoubleList(offsets[52], object.windspeed10MMax);
 }
 
 WeatherCard _weatherCardDeserialize(
@@ -16807,42 +17948,45 @@ WeatherCard _weatherCardDeserialize(
     index: reader.readLongOrNull(offsets[11]),
     lat: reader.readDoubleOrNull(offsets[12]),
     lon: reader.readDoubleOrNull(offsets[13]),
-    no2: reader.readDoubleOrNullList(offsets[14]),
-    ozone: reader.readDoubleOrNullList(offsets[15]),
-    pm10: reader.readDoubleOrNullList(offsets[16]),
-    pm25: reader.readDoubleOrNullList(offsets[17]),
-    precipitation: reader.readDoubleOrNullList(offsets[18]),
-    precipitationProbability: reader.readLongOrNullList(offsets[19]),
-    precipitationProbabilityMax: reader.readLongOrNullList(offsets[20]),
-    precipitationSum: reader.readDoubleOrNullList(offsets[21]),
-    rain: reader.readDoubleOrNullList(offsets[22]),
-    rainSum: reader.readDoubleOrNullList(offsets[23]),
-    relativehumidity2M: reader.readLongOrNullList(offsets[24]),
-    shortwaveRadiation: reader.readDoubleOrNullList(offsets[25]),
-    so2: reader.readDoubleOrNullList(offsets[26]),
-    sunrise: reader.readStringList(offsets[27]),
-    sunset: reader.readStringList(offsets[28]),
-    surfacePressure: reader.readDoubleOrNullList(offsets[29]),
-    temperature2M: reader.readDoubleList(offsets[30]),
-    temperature2MMax: reader.readDoubleOrNullList(offsets[31]),
-    temperature2MMin: reader.readDoubleOrNullList(offsets[32]),
-    time: reader.readStringList(offsets[33]),
-    timeDaily: reader.readDateTimeList(offsets[34]),
-    timestamp: reader.readDateTimeOrNull(offsets[35]),
-    timezone: reader.readStringOrNull(offsets[36]),
-    usAqi: reader.readDoubleOrNullList(offsets[37]),
-    utcOffsetSeconds: reader.readLongOrNull(offsets[38]),
-    uvIndex: reader.readDoubleOrNullList(offsets[39]),
-    uvIndexMax: reader.readDoubleOrNullList(offsets[40]),
-    visibility: reader.readDoubleOrNullList(offsets[41]),
-    weathercode: reader.readLongList(offsets[42]),
-    weathercodeDaily: reader.readLongOrNullList(offsets[43]),
-    winddirection10M: reader.readLongOrNullList(offsets[44]),
-    winddirection10MDominant: reader.readLongOrNullList(offsets[45]),
-    windgusts10M: reader.readDoubleOrNullList(offsets[46]),
-    windgusts10MMax: reader.readDoubleOrNullList(offsets[47]),
-    windspeed10M: reader.readDoubleOrNullList(offsets[48]),
-    windspeed10MMax: reader.readDoubleOrNullList(offsets[49]),
+    moonPhase: reader.readDoubleOrNullList(offsets[14]),
+    moonrise: reader.readStringList(offsets[15]),
+    moonset: reader.readStringList(offsets[16]),
+    no2: reader.readDoubleOrNullList(offsets[17]),
+    ozone: reader.readDoubleOrNullList(offsets[18]),
+    pm10: reader.readDoubleOrNullList(offsets[19]),
+    pm25: reader.readDoubleOrNullList(offsets[20]),
+    precipitation: reader.readDoubleOrNullList(offsets[21]),
+    precipitationProbability: reader.readLongOrNullList(offsets[22]),
+    precipitationProbabilityMax: reader.readLongOrNullList(offsets[23]),
+    precipitationSum: reader.readDoubleOrNullList(offsets[24]),
+    rain: reader.readDoubleOrNullList(offsets[25]),
+    rainSum: reader.readDoubleOrNullList(offsets[26]),
+    relativehumidity2M: reader.readLongOrNullList(offsets[27]),
+    shortwaveRadiation: reader.readDoubleOrNullList(offsets[28]),
+    so2: reader.readDoubleOrNullList(offsets[29]),
+    sunrise: reader.readStringList(offsets[30]),
+    sunset: reader.readStringList(offsets[31]),
+    surfacePressure: reader.readDoubleOrNullList(offsets[32]),
+    temperature2M: reader.readDoubleList(offsets[33]),
+    temperature2MMax: reader.readDoubleOrNullList(offsets[34]),
+    temperature2MMin: reader.readDoubleOrNullList(offsets[35]),
+    time: reader.readStringList(offsets[36]),
+    timeDaily: reader.readDateTimeList(offsets[37]),
+    timestamp: reader.readDateTimeOrNull(offsets[38]),
+    timezone: reader.readStringOrNull(offsets[39]),
+    usAqi: reader.readDoubleOrNullList(offsets[40]),
+    utcOffsetSeconds: reader.readLongOrNull(offsets[41]),
+    uvIndex: reader.readDoubleOrNullList(offsets[42]),
+    uvIndexMax: reader.readDoubleOrNullList(offsets[43]),
+    visibility: reader.readDoubleOrNullList(offsets[44]),
+    weathercode: reader.readLongList(offsets[45]),
+    weathercodeDaily: reader.readLongOrNullList(offsets[46]),
+    winddirection10M: reader.readLongOrNullList(offsets[47]),
+    winddirection10MDominant: reader.readLongOrNullList(offsets[48]),
+    windgusts10M: reader.readDoubleOrNullList(offsets[49]),
+    windgusts10MMax: reader.readDoubleOrNullList(offsets[50]),
+    windspeed10M: reader.readDoubleOrNullList(offsets[51]),
+    windspeed10MMax: reader.readDoubleOrNullList(offsets[52]),
   );
   object.id = id;
   return object;
@@ -16886,74 +18030,80 @@ P _weatherCardDeserializeProp<P>(
     case 14:
       return (reader.readDoubleOrNullList(offset)) as P;
     case 15:
-      return (reader.readDoubleOrNullList(offset)) as P;
+      return (reader.readStringList(offset)) as P;
     case 16:
-      return (reader.readDoubleOrNullList(offset)) as P;
+      return (reader.readStringList(offset)) as P;
     case 17:
       return (reader.readDoubleOrNullList(offset)) as P;
     case 18:
       return (reader.readDoubleOrNullList(offset)) as P;
     case 19:
-      return (reader.readLongOrNullList(offset)) as P;
+      return (reader.readDoubleOrNullList(offset)) as P;
     case 20:
-      return (reader.readLongOrNullList(offset)) as P;
+      return (reader.readDoubleOrNullList(offset)) as P;
     case 21:
       return (reader.readDoubleOrNullList(offset)) as P;
     case 22:
-      return (reader.readDoubleOrNullList(offset)) as P;
-    case 23:
-      return (reader.readDoubleOrNullList(offset)) as P;
-    case 24:
       return (reader.readLongOrNullList(offset)) as P;
+    case 23:
+      return (reader.readLongOrNullList(offset)) as P;
+    case 24:
+      return (reader.readDoubleOrNullList(offset)) as P;
     case 25:
       return (reader.readDoubleOrNullList(offset)) as P;
     case 26:
       return (reader.readDoubleOrNullList(offset)) as P;
     case 27:
-      return (reader.readStringList(offset)) as P;
+      return (reader.readLongOrNullList(offset)) as P;
     case 28:
-      return (reader.readStringList(offset)) as P;
+      return (reader.readDoubleOrNullList(offset)) as P;
     case 29:
       return (reader.readDoubleOrNullList(offset)) as P;
     case 30:
-      return (reader.readDoubleList(offset)) as P;
+      return (reader.readStringList(offset)) as P;
     case 31:
-      return (reader.readDoubleOrNullList(offset)) as P;
+      return (reader.readStringList(offset)) as P;
     case 32:
       return (reader.readDoubleOrNullList(offset)) as P;
     case 33:
-      return (reader.readStringList(offset)) as P;
+      return (reader.readDoubleList(offset)) as P;
     case 34:
-      return (reader.readDateTimeList(offset)) as P;
+      return (reader.readDoubleOrNullList(offset)) as P;
     case 35:
-      return (reader.readDateTimeOrNull(offset)) as P;
+      return (reader.readDoubleOrNullList(offset)) as P;
     case 36:
-      return (reader.readStringOrNull(offset)) as P;
+      return (reader.readStringList(offset)) as P;
     case 37:
-      return (reader.readDoubleOrNullList(offset)) as P;
+      return (reader.readDateTimeList(offset)) as P;
     case 38:
-      return (reader.readLongOrNull(offset)) as P;
+      return (reader.readDateTimeOrNull(offset)) as P;
     case 39:
-      return (reader.readDoubleOrNullList(offset)) as P;
+      return (reader.readStringOrNull(offset)) as P;
     case 40:
       return (reader.readDoubleOrNullList(offset)) as P;
     case 41:
-      return (reader.readDoubleOrNullList(offset)) as P;
+      return (reader.readLongOrNull(offset)) as P;
     case 42:
-      return (reader.readLongList(offset)) as P;
+      return (reader.readDoubleOrNullList(offset)) as P;
     case 43:
-      return (reader.readLongOrNullList(offset)) as P;
+      return (reader.readDoubleOrNullList(offset)) as P;
     case 44:
-      return (reader.readLongOrNullList(offset)) as P;
+      return (reader.readDoubleOrNullList(offset)) as P;
     case 45:
-      return (reader.readLongOrNullList(offset)) as P;
+      return (reader.readLongList(offset)) as P;
     case 46:
-      return (reader.readDoubleOrNullList(offset)) as P;
+      return (reader.readLongOrNullList(offset)) as P;
     case 47:
-      return (reader.readDoubleOrNullList(offset)) as P;
+      return (reader.readLongOrNullList(offset)) as P;
     case 48:
-      return (reader.readDoubleOrNullList(offset)) as P;
+      return (reader.readLongOrNullList(offset)) as P;
     case 49:
+      return (reader.readDoubleOrNullList(offset)) as P;
+    case 50:
+      return (reader.readDoubleOrNullList(offset)) as P;
+    case 51:
+      return (reader.readDoubleOrNullList(offset)) as P;
+    case 52:
       return (reader.readDoubleOrNullList(offset)) as P;
     default:
       throw IsarError('Unknown property with id $propertyId');
@@ -19144,6 +20294,594 @@ extension WeatherCardQueryFilter
 
           epsilon: epsilon,
         ),
+      );
+    });
+  }
+
+  QueryBuilder<WeatherCard, WeatherCard, QAfterFilterCondition>
+  moonPhaseIsNull() {
+    return QueryBuilder.apply(this, (query) {
+      return query.addFilterCondition(
+        const FilterCondition.isNull(property: r'moonPhase'),
+      );
+    });
+  }
+
+  QueryBuilder<WeatherCard, WeatherCard, QAfterFilterCondition>
+  moonPhaseIsNotNull() {
+    return QueryBuilder.apply(this, (query) {
+      return query.addFilterCondition(
+        const FilterCondition.isNotNull(property: r'moonPhase'),
+      );
+    });
+  }
+
+  QueryBuilder<WeatherCard, WeatherCard, QAfterFilterCondition>
+  moonPhaseElementIsNull() {
+    return QueryBuilder.apply(this, (query) {
+      return query.addFilterCondition(
+        const FilterCondition.elementIsNull(property: r'moonPhase'),
+      );
+    });
+  }
+
+  QueryBuilder<WeatherCard, WeatherCard, QAfterFilterCondition>
+  moonPhaseElementIsNotNull() {
+    return QueryBuilder.apply(this, (query) {
+      return query.addFilterCondition(
+        const FilterCondition.elementIsNotNull(property: r'moonPhase'),
+      );
+    });
+  }
+
+  QueryBuilder<WeatherCard, WeatherCard, QAfterFilterCondition>
+  moonPhaseElementEqualTo(double? value, {double epsilon = Query.epsilon}) {
+    return QueryBuilder.apply(this, (query) {
+      return query.addFilterCondition(
+        FilterCondition.equalTo(
+          property: r'moonPhase',
+          value: value,
+
+          epsilon: epsilon,
+        ),
+      );
+    });
+  }
+
+  QueryBuilder<WeatherCard, WeatherCard, QAfterFilterCondition>
+  moonPhaseElementGreaterThan(
+    double? value, {
+    bool include = false,
+    double epsilon = Query.epsilon,
+  }) {
+    return QueryBuilder.apply(this, (query) {
+      return query.addFilterCondition(
+        FilterCondition.greaterThan(
+          include: include,
+          property: r'moonPhase',
+          value: value,
+
+          epsilon: epsilon,
+        ),
+      );
+    });
+  }
+
+  QueryBuilder<WeatherCard, WeatherCard, QAfterFilterCondition>
+  moonPhaseElementLessThan(
+    double? value, {
+    bool include = false,
+    double epsilon = Query.epsilon,
+  }) {
+    return QueryBuilder.apply(this, (query) {
+      return query.addFilterCondition(
+        FilterCondition.lessThan(
+          include: include,
+          property: r'moonPhase',
+          value: value,
+
+          epsilon: epsilon,
+        ),
+      );
+    });
+  }
+
+  QueryBuilder<WeatherCard, WeatherCard, QAfterFilterCondition>
+  moonPhaseElementBetween(
+    double? lower,
+    double? upper, {
+    bool includeLower = true,
+    bool includeUpper = true,
+    double epsilon = Query.epsilon,
+  }) {
+    return QueryBuilder.apply(this, (query) {
+      return query.addFilterCondition(
+        FilterCondition.between(
+          property: r'moonPhase',
+          lower: lower,
+          includeLower: includeLower,
+          upper: upper,
+          includeUpper: includeUpper,
+
+          epsilon: epsilon,
+        ),
+      );
+    });
+  }
+
+  QueryBuilder<WeatherCard, WeatherCard, QAfterFilterCondition>
+  moonPhaseLengthEqualTo(int length) {
+    return QueryBuilder.apply(this, (query) {
+      return query.listLength(r'moonPhase', length, true, length, true);
+    });
+  }
+
+  QueryBuilder<WeatherCard, WeatherCard, QAfterFilterCondition>
+  moonPhaseIsEmpty() {
+    return QueryBuilder.apply(this, (query) {
+      return query.listLength(r'moonPhase', 0, true, 0, true);
+    });
+  }
+
+  QueryBuilder<WeatherCard, WeatherCard, QAfterFilterCondition>
+  moonPhaseIsNotEmpty() {
+    return QueryBuilder.apply(this, (query) {
+      return query.listLength(r'moonPhase', 0, false, 999999, true);
+    });
+  }
+
+  QueryBuilder<WeatherCard, WeatherCard, QAfterFilterCondition>
+  moonPhaseLengthLessThan(int length, {bool include = false}) {
+    return QueryBuilder.apply(this, (query) {
+      return query.listLength(r'moonPhase', 0, true, length, include);
+    });
+  }
+
+  QueryBuilder<WeatherCard, WeatherCard, QAfterFilterCondition>
+  moonPhaseLengthGreaterThan(int length, {bool include = false}) {
+    return QueryBuilder.apply(this, (query) {
+      return query.listLength(r'moonPhase', length, include, 999999, true);
+    });
+  }
+
+  QueryBuilder<WeatherCard, WeatherCard, QAfterFilterCondition>
+  moonPhaseLengthBetween(
+    int lower,
+    int upper, {
+    bool includeLower = true,
+    bool includeUpper = true,
+  }) {
+    return QueryBuilder.apply(this, (query) {
+      return query.listLength(
+        r'moonPhase',
+        lower,
+        includeLower,
+        upper,
+        includeUpper,
+      );
+    });
+  }
+
+  QueryBuilder<WeatherCard, WeatherCard, QAfterFilterCondition>
+  moonriseIsNull() {
+    return QueryBuilder.apply(this, (query) {
+      return query.addFilterCondition(
+        const FilterCondition.isNull(property: r'moonrise'),
+      );
+    });
+  }
+
+  QueryBuilder<WeatherCard, WeatherCard, QAfterFilterCondition>
+  moonriseIsNotNull() {
+    return QueryBuilder.apply(this, (query) {
+      return query.addFilterCondition(
+        const FilterCondition.isNotNull(property: r'moonrise'),
+      );
+    });
+  }
+
+  QueryBuilder<WeatherCard, WeatherCard, QAfterFilterCondition>
+  moonriseElementEqualTo(String value, {bool caseSensitive = true}) {
+    return QueryBuilder.apply(this, (query) {
+      return query.addFilterCondition(
+        FilterCondition.equalTo(
+          property: r'moonrise',
+          value: value,
+          caseSensitive: caseSensitive,
+        ),
+      );
+    });
+  }
+
+  QueryBuilder<WeatherCard, WeatherCard, QAfterFilterCondition>
+  moonriseElementGreaterThan(
+    String value, {
+    bool include = false,
+    bool caseSensitive = true,
+  }) {
+    return QueryBuilder.apply(this, (query) {
+      return query.addFilterCondition(
+        FilterCondition.greaterThan(
+          include: include,
+          property: r'moonrise',
+          value: value,
+          caseSensitive: caseSensitive,
+        ),
+      );
+    });
+  }
+
+  QueryBuilder<WeatherCard, WeatherCard, QAfterFilterCondition>
+  moonriseElementLessThan(
+    String value, {
+    bool include = false,
+    bool caseSensitive = true,
+  }) {
+    return QueryBuilder.apply(this, (query) {
+      return query.addFilterCondition(
+        FilterCondition.lessThan(
+          include: include,
+          property: r'moonrise',
+          value: value,
+          caseSensitive: caseSensitive,
+        ),
+      );
+    });
+  }
+
+  QueryBuilder<WeatherCard, WeatherCard, QAfterFilterCondition>
+  moonriseElementBetween(
+    String lower,
+    String upper, {
+    bool includeLower = true,
+    bool includeUpper = true,
+    bool caseSensitive = true,
+  }) {
+    return QueryBuilder.apply(this, (query) {
+      return query.addFilterCondition(
+        FilterCondition.between(
+          property: r'moonrise',
+          lower: lower,
+          includeLower: includeLower,
+          upper: upper,
+          includeUpper: includeUpper,
+          caseSensitive: caseSensitive,
+        ),
+      );
+    });
+  }
+
+  QueryBuilder<WeatherCard, WeatherCard, QAfterFilterCondition>
+  moonriseElementStartsWith(String value, {bool caseSensitive = true}) {
+    return QueryBuilder.apply(this, (query) {
+      return query.addFilterCondition(
+        FilterCondition.startsWith(
+          property: r'moonrise',
+          value: value,
+          caseSensitive: caseSensitive,
+        ),
+      );
+    });
+  }
+
+  QueryBuilder<WeatherCard, WeatherCard, QAfterFilterCondition>
+  moonriseElementEndsWith(String value, {bool caseSensitive = true}) {
+    return QueryBuilder.apply(this, (query) {
+      return query.addFilterCondition(
+        FilterCondition.endsWith(
+          property: r'moonrise',
+          value: value,
+          caseSensitive: caseSensitive,
+        ),
+      );
+    });
+  }
+
+  QueryBuilder<WeatherCard, WeatherCard, QAfterFilterCondition>
+  moonriseElementContains(String value, {bool caseSensitive = true}) {
+    return QueryBuilder.apply(this, (query) {
+      return query.addFilterCondition(
+        FilterCondition.contains(
+          property: r'moonrise',
+          value: value,
+          caseSensitive: caseSensitive,
+        ),
+      );
+    });
+  }
+
+  QueryBuilder<WeatherCard, WeatherCard, QAfterFilterCondition>
+  moonriseElementMatches(String pattern, {bool caseSensitive = true}) {
+    return QueryBuilder.apply(this, (query) {
+      return query.addFilterCondition(
+        FilterCondition.matches(
+          property: r'moonrise',
+          wildcard: pattern,
+          caseSensitive: caseSensitive,
+        ),
+      );
+    });
+  }
+
+  QueryBuilder<WeatherCard, WeatherCard, QAfterFilterCondition>
+  moonriseElementIsEmpty() {
+    return QueryBuilder.apply(this, (query) {
+      return query.addFilterCondition(
+        FilterCondition.equalTo(property: r'moonrise', value: ''),
+      );
+    });
+  }
+
+  QueryBuilder<WeatherCard, WeatherCard, QAfterFilterCondition>
+  moonriseElementIsNotEmpty() {
+    return QueryBuilder.apply(this, (query) {
+      return query.addFilterCondition(
+        FilterCondition.greaterThan(property: r'moonrise', value: ''),
+      );
+    });
+  }
+
+  QueryBuilder<WeatherCard, WeatherCard, QAfterFilterCondition>
+  moonriseLengthEqualTo(int length) {
+    return QueryBuilder.apply(this, (query) {
+      return query.listLength(r'moonrise', length, true, length, true);
+    });
+  }
+
+  QueryBuilder<WeatherCard, WeatherCard, QAfterFilterCondition>
+  moonriseIsEmpty() {
+    return QueryBuilder.apply(this, (query) {
+      return query.listLength(r'moonrise', 0, true, 0, true);
+    });
+  }
+
+  QueryBuilder<WeatherCard, WeatherCard, QAfterFilterCondition>
+  moonriseIsNotEmpty() {
+    return QueryBuilder.apply(this, (query) {
+      return query.listLength(r'moonrise', 0, false, 999999, true);
+    });
+  }
+
+  QueryBuilder<WeatherCard, WeatherCard, QAfterFilterCondition>
+  moonriseLengthLessThan(int length, {bool include = false}) {
+    return QueryBuilder.apply(this, (query) {
+      return query.listLength(r'moonrise', 0, true, length, include);
+    });
+  }
+
+  QueryBuilder<WeatherCard, WeatherCard, QAfterFilterCondition>
+  moonriseLengthGreaterThan(int length, {bool include = false}) {
+    return QueryBuilder.apply(this, (query) {
+      return query.listLength(r'moonrise', length, include, 999999, true);
+    });
+  }
+
+  QueryBuilder<WeatherCard, WeatherCard, QAfterFilterCondition>
+  moonriseLengthBetween(
+    int lower,
+    int upper, {
+    bool includeLower = true,
+    bool includeUpper = true,
+  }) {
+    return QueryBuilder.apply(this, (query) {
+      return query.listLength(
+        r'moonrise',
+        lower,
+        includeLower,
+        upper,
+        includeUpper,
+      );
+    });
+  }
+
+  QueryBuilder<WeatherCard, WeatherCard, QAfterFilterCondition>
+  moonsetIsNull() {
+    return QueryBuilder.apply(this, (query) {
+      return query.addFilterCondition(
+        const FilterCondition.isNull(property: r'moonset'),
+      );
+    });
+  }
+
+  QueryBuilder<WeatherCard, WeatherCard, QAfterFilterCondition>
+  moonsetIsNotNull() {
+    return QueryBuilder.apply(this, (query) {
+      return query.addFilterCondition(
+        const FilterCondition.isNotNull(property: r'moonset'),
+      );
+    });
+  }
+
+  QueryBuilder<WeatherCard, WeatherCard, QAfterFilterCondition>
+  moonsetElementEqualTo(String value, {bool caseSensitive = true}) {
+    return QueryBuilder.apply(this, (query) {
+      return query.addFilterCondition(
+        FilterCondition.equalTo(
+          property: r'moonset',
+          value: value,
+          caseSensitive: caseSensitive,
+        ),
+      );
+    });
+  }
+
+  QueryBuilder<WeatherCard, WeatherCard, QAfterFilterCondition>
+  moonsetElementGreaterThan(
+    String value, {
+    bool include = false,
+    bool caseSensitive = true,
+  }) {
+    return QueryBuilder.apply(this, (query) {
+      return query.addFilterCondition(
+        FilterCondition.greaterThan(
+          include: include,
+          property: r'moonset',
+          value: value,
+          caseSensitive: caseSensitive,
+        ),
+      );
+    });
+  }
+
+  QueryBuilder<WeatherCard, WeatherCard, QAfterFilterCondition>
+  moonsetElementLessThan(
+    String value, {
+    bool include = false,
+    bool caseSensitive = true,
+  }) {
+    return QueryBuilder.apply(this, (query) {
+      return query.addFilterCondition(
+        FilterCondition.lessThan(
+          include: include,
+          property: r'moonset',
+          value: value,
+          caseSensitive: caseSensitive,
+        ),
+      );
+    });
+  }
+
+  QueryBuilder<WeatherCard, WeatherCard, QAfterFilterCondition>
+  moonsetElementBetween(
+    String lower,
+    String upper, {
+    bool includeLower = true,
+    bool includeUpper = true,
+    bool caseSensitive = true,
+  }) {
+    return QueryBuilder.apply(this, (query) {
+      return query.addFilterCondition(
+        FilterCondition.between(
+          property: r'moonset',
+          lower: lower,
+          includeLower: includeLower,
+          upper: upper,
+          includeUpper: includeUpper,
+          caseSensitive: caseSensitive,
+        ),
+      );
+    });
+  }
+
+  QueryBuilder<WeatherCard, WeatherCard, QAfterFilterCondition>
+  moonsetElementStartsWith(String value, {bool caseSensitive = true}) {
+    return QueryBuilder.apply(this, (query) {
+      return query.addFilterCondition(
+        FilterCondition.startsWith(
+          property: r'moonset',
+          value: value,
+          caseSensitive: caseSensitive,
+        ),
+      );
+    });
+  }
+
+  QueryBuilder<WeatherCard, WeatherCard, QAfterFilterCondition>
+  moonsetElementEndsWith(String value, {bool caseSensitive = true}) {
+    return QueryBuilder.apply(this, (query) {
+      return query.addFilterCondition(
+        FilterCondition.endsWith(
+          property: r'moonset',
+          value: value,
+          caseSensitive: caseSensitive,
+        ),
+      );
+    });
+  }
+
+  QueryBuilder<WeatherCard, WeatherCard, QAfterFilterCondition>
+  moonsetElementContains(String value, {bool caseSensitive = true}) {
+    return QueryBuilder.apply(this, (query) {
+      return query.addFilterCondition(
+        FilterCondition.contains(
+          property: r'moonset',
+          value: value,
+          caseSensitive: caseSensitive,
+        ),
+      );
+    });
+  }
+
+  QueryBuilder<WeatherCard, WeatherCard, QAfterFilterCondition>
+  moonsetElementMatches(String pattern, {bool caseSensitive = true}) {
+    return QueryBuilder.apply(this, (query) {
+      return query.addFilterCondition(
+        FilterCondition.matches(
+          property: r'moonset',
+          wildcard: pattern,
+          caseSensitive: caseSensitive,
+        ),
+      );
+    });
+  }
+
+  QueryBuilder<WeatherCard, WeatherCard, QAfterFilterCondition>
+  moonsetElementIsEmpty() {
+    return QueryBuilder.apply(this, (query) {
+      return query.addFilterCondition(
+        FilterCondition.equalTo(property: r'moonset', value: ''),
+      );
+    });
+  }
+
+  QueryBuilder<WeatherCard, WeatherCard, QAfterFilterCondition>
+  moonsetElementIsNotEmpty() {
+    return QueryBuilder.apply(this, (query) {
+      return query.addFilterCondition(
+        FilterCondition.greaterThan(property: r'moonset', value: ''),
+      );
+    });
+  }
+
+  QueryBuilder<WeatherCard, WeatherCard, QAfterFilterCondition>
+  moonsetLengthEqualTo(int length) {
+    return QueryBuilder.apply(this, (query) {
+      return query.listLength(r'moonset', length, true, length, true);
+    });
+  }
+
+  QueryBuilder<WeatherCard, WeatherCard, QAfterFilterCondition>
+  moonsetIsEmpty() {
+    return QueryBuilder.apply(this, (query) {
+      return query.listLength(r'moonset', 0, true, 0, true);
+    });
+  }
+
+  QueryBuilder<WeatherCard, WeatherCard, QAfterFilterCondition>
+  moonsetIsNotEmpty() {
+    return QueryBuilder.apply(this, (query) {
+      return query.listLength(r'moonset', 0, false, 999999, true);
+    });
+  }
+
+  QueryBuilder<WeatherCard, WeatherCard, QAfterFilterCondition>
+  moonsetLengthLessThan(int length, {bool include = false}) {
+    return QueryBuilder.apply(this, (query) {
+      return query.listLength(r'moonset', 0, true, length, include);
+    });
+  }
+
+  QueryBuilder<WeatherCard, WeatherCard, QAfterFilterCondition>
+  moonsetLengthGreaterThan(int length, {bool include = false}) {
+    return QueryBuilder.apply(this, (query) {
+      return query.listLength(r'moonset', length, include, 999999, true);
+    });
+  }
+
+  QueryBuilder<WeatherCard, WeatherCard, QAfterFilterCondition>
+  moonsetLengthBetween(
+    int lower,
+    int upper, {
+    bool includeLower = true,
+    bool includeUpper = true,
+  }) {
+    return QueryBuilder.apply(this, (query) {
+      return query.listLength(
+        r'moonset',
+        lower,
+        includeLower,
+        upper,
+        includeUpper,
       );
     });
   }
@@ -25323,6 +27061,24 @@ extension WeatherCardQueryWhereDistinct
     });
   }
 
+  QueryBuilder<WeatherCard, WeatherCard, QDistinct> distinctByMoonPhase() {
+    return QueryBuilder.apply(this, (query) {
+      return query.addDistinctBy(r'moonPhase');
+    });
+  }
+
+  QueryBuilder<WeatherCard, WeatherCard, QDistinct> distinctByMoonrise() {
+    return QueryBuilder.apply(this, (query) {
+      return query.addDistinctBy(r'moonrise');
+    });
+  }
+
+  QueryBuilder<WeatherCard, WeatherCard, QDistinct> distinctByMoonset() {
+    return QueryBuilder.apply(this, (query) {
+      return query.addDistinctBy(r'moonset');
+    });
+  }
+
   QueryBuilder<WeatherCard, WeatherCard, QDistinct> distinctByNo2() {
     return QueryBuilder.apply(this, (query) {
       return query.addDistinctBy(r'no2');
@@ -25652,6 +27408,26 @@ extension WeatherCardQueryProperty
   QueryBuilder<WeatherCard, double?, QQueryOperations> lonProperty() {
     return QueryBuilder.apply(this, (query) {
       return query.addPropertyName(r'lon');
+    });
+  }
+
+  QueryBuilder<WeatherCard, List<double?>?, QQueryOperations>
+  moonPhaseProperty() {
+    return QueryBuilder.apply(this, (query) {
+      return query.addPropertyName(r'moonPhase');
+    });
+  }
+
+  QueryBuilder<WeatherCard, List<String>?, QQueryOperations>
+  moonriseProperty() {
+    return QueryBuilder.apply(this, (query) {
+      return query.addPropertyName(r'moonrise');
+    });
+  }
+
+  QueryBuilder<WeatherCard, List<String>?, QQueryOperations> moonsetProperty() {
+    return QueryBuilder.apply(this, (query) {
+      return query.addPropertyName(r'moonset');
     });
   }
 

@@ -16,7 +16,6 @@ import 'package:rain/i18n/locale_utils.dart';
 import 'package:rain/i18n/strings.g.dart';
 import 'package:rain/data/datasources/weather_local_datasource.dart';
 import 'package:rain/data/datasources/weather_remote_datasource.dart';
-import 'package:rain/data/repositories/cities_repository.dart';
 import 'package:rain/data/repositories/location_cache_repository.dart';
 import 'package:rain/data/repositories/settings_repository.dart';
 import 'package:rain/data/repositories/weather_repository.dart';
@@ -93,7 +92,9 @@ Future<void> refreshMainWeatherIfStaleWith({
   final location = cached.location;
   if (location?.lat == null || location?.lon == null) return;
 
-  final staleAfter = AppConstants.weatherCacheExpiryThreshold();
+  final staleAfter = DateTime.now().subtract(
+    AppConstants.widgetRefreshInterval,
+  );
   if (!await weatherRepo.isCacheExpired(staleAfter)) return;
   if (!await hasBackgroundInternetAccess()) return;
 
@@ -102,17 +103,6 @@ Future<void> refreshMainWeatherIfStaleWith({
   if (weather.clockSkewSeconds != null) {
     await settingsRepo.persistClockSkew(weather.clockSkewSeconds!);
   }
-}
-
-/// Refreshes the saved city selected for home widgets when its cache is stale.
-Future<void> refreshWidgetPlaceIfStale(Isar isar) async {
-  await refreshWidgetPlaceIfStaleWith(
-    settingsRepo: IsarSettingsRepository(isar),
-    cities: IsarCitiesRepository(
-      isar,
-      WeatherRemoteDatasource(dio: createRainDio()),
-    ),
-  );
 }
 
 /// Refreshes the widget city through domain repositories.
@@ -127,7 +117,9 @@ Future<void> refreshWidgetPlaceIfStaleWith({
   final place = await cities.getById(placeId);
   if (place == null || place.lat == null || place.lon == null) return;
 
-  final staleAfter = AppConstants.weatherCacheExpiryThreshold();
+  final staleAfter = DateTime.now().subtract(
+    AppConstants.widgetRefreshInterval,
+  );
   if (!WeatherCardValidator.isExpired(place, staleAfter)) return;
   if (!await hasBackgroundInternetAccess()) return;
 

@@ -208,6 +208,15 @@ class TranslationsKaGe extends Translations with BaseTranslations<AppLocale, Tra
 	@override String get radar_snow => 'თოვლის ფერები';
 	@override String get radar_alert_expires => 'ამოიწურება';
 	@override String get radar_alert_hazards => 'საფრთხეები';
+	@override String get radar_hazard_marine => 'საზღვაო';
+	@override String get radar_hazard_flood => 'წყალდიდობა';
+	@override String get radar_hazard_thunderstorm => 'ჭექა-ქუხილი';
+	@override String get radar_hazard_winter => 'ზამთრის';
+	@override String get radar_hazard_wind => 'ქარი';
+	@override String get radar_hazard_fire => 'ხანძარი';
+	@override String get radar_hazard_heat => 'სიცხე';
+	@override String get radar_hazard_fog => 'ნისლი';
+	@override String get radar_hazard_air_quality => 'ჰაერის ხარისხი';
 	@override String get radar_alert_status_expected => 'მოსალოდნელი';
 	@override String get radar_alert_status_active => 'აქტიური';
 	@override String get radar_alert_status_expired => 'ამოიწურა';
@@ -395,6 +404,28 @@ class TranslationsKaGe extends Translations with BaseTranslations<AppLocale, Tra
 	@override String get location_permission_denied_forever => 'მდებარეობის ნებართვა სამუდამოდ უარყოფილია. ჩართეთ პარამეტრებში.';
 	@override String get radar_palette_default => 'უნივერსალური ლურჯი';
 	@override String get alpha => 'ა';
+	@override String get widget_background_opacity => 'ფონის გაუმჭვირვალობა';
+	@override String get widget_padding => 'ვიჯეტის დაშორება';
+	@override String get widget_font => 'ვიჯეტის შრიფტი';
+	@override String get widget_font_system => 'სისტემური';
+	@override String get widget_font_light => 'მსუბუქი';
+	@override String get widget_font_medium => 'საშუალო';
+	@override String get widget_font_condensed => 'შეკუმშული';
+	@override String get widget_font_serif => 'სერიფი';
+	@override String get widget_font_monospace => 'მონოსივრცე';
+	@override String get moonrise => 'მთვარის ამოსვლა';
+	@override String get moonset => 'მთვარის ჩასვლა';
+	@override String moon_phase_label({required Object phase, required Object percent}) => '${phase} · განათება ${percent}%';
+	@override String get moon_new => 'ახალი მთვარე';
+	@override String get moon_waxing_crescent => 'მზარდი ნამგალი';
+	@override String get moon_first_quarter => 'პირველი მეოთხედი';
+	@override String get moon_waxing_gibbous => 'მზარდი მთვარე';
+	@override String get moon_full => 'სავსე მთვარე';
+	@override String get moon_waning_gibbous => 'კლებადი მთვარე';
+	@override String get moon_last_quarter => 'ბოლო მეოთხედი';
+	@override String get moon_waning_crescent => 'კლებადი ნამგალი';
+	@override String get widget_add => 'მთავარ ეკრანზე დამატება';
+	@override String get widget_updates => 'განახლება';
 }
 
 /// The flat map containing all translations for locale <ka-GE>.
@@ -574,6 +605,15 @@ extension on TranslationsKaGe {
 			'radar_snow' => 'თოვლის ფერები',
 			'radar_alert_expires' => 'ამოიწურება',
 			'radar_alert_hazards' => 'საფრთხეები',
+			'radar_hazard_marine' => 'საზღვაო',
+			'radar_hazard_flood' => 'წყალდიდობა',
+			'radar_hazard_thunderstorm' => 'ჭექა-ქუხილი',
+			'radar_hazard_winter' => 'ზამთრის',
+			'radar_hazard_wind' => 'ქარი',
+			'radar_hazard_fire' => 'ხანძარი',
+			'radar_hazard_heat' => 'სიცხე',
+			'radar_hazard_fog' => 'ნისლი',
+			'radar_hazard_air_quality' => 'ჰაერის ხარისხი',
 			'radar_alert_status_expected' => 'მოსალოდნელი',
 			'radar_alert_status_active' => 'აქტიური',
 			'radar_alert_status_expired' => 'ამოიწურა',
@@ -761,6 +801,28 @@ extension on TranslationsKaGe {
 			'location_permission_denied_forever' => 'მდებარეობის ნებართვა სამუდამოდ უარყოფილია. ჩართეთ პარამეტრებში.',
 			'radar_palette_default' => 'უნივერსალური ლურჯი',
 			'alpha' => 'ა',
+			'widget_background_opacity' => 'ფონის გაუმჭვირვალობა',
+			'widget_padding' => 'ვიჯეტის დაშორება',
+			'widget_font' => 'ვიჯეტის შრიფტი',
+			'widget_font_system' => 'სისტემური',
+			'widget_font_light' => 'მსუბუქი',
+			'widget_font_medium' => 'საშუალო',
+			'widget_font_condensed' => 'შეკუმშული',
+			'widget_font_serif' => 'სერიფი',
+			'widget_font_monospace' => 'მონოსივრცე',
+			'moonrise' => 'მთვარის ამოსვლა',
+			'moonset' => 'მთვარის ჩასვლა',
+			'moon_phase_label' => ({required Object phase, required Object percent}) => '${phase} · განათება ${percent}%',
+			'moon_new' => 'ახალი მთვარე',
+			'moon_waxing_crescent' => 'მზარდი ნამგალი',
+			'moon_first_quarter' => 'პირველი მეოთხედი',
+			'moon_waxing_gibbous' => 'მზარდი მთვარე',
+			'moon_full' => 'სავსე მთვარე',
+			'moon_waning_gibbous' => 'კლებადი მთვარე',
+			'moon_last_quarter' => 'ბოლო მეოთხედი',
+			'moon_waning_crescent' => 'კლებადი ნამგალი',
+			'widget_add' => 'მთავარ ეკრანზე დამატება',
+			'widget_updates' => 'განახლება',
 			_ => null,
 		};
 	}

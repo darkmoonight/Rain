@@ -208,6 +208,15 @@ class TranslationsItIt extends Translations with BaseTranslations<AppLocale, Tra
 	@override String get radar_snow => 'Colori neve';
 	@override String get radar_alert_expires => 'Scade';
 	@override String get radar_alert_hazards => 'Pericoli';
+	@override String get radar_hazard_marine => 'Marino';
+	@override String get radar_hazard_flood => 'Alluvione';
+	@override String get radar_hazard_thunderstorm => 'Temporale';
+	@override String get radar_hazard_winter => 'Invernale';
+	@override String get radar_hazard_wind => 'Vento';
+	@override String get radar_hazard_fire => 'Incendio';
+	@override String get radar_hazard_heat => 'Caldo';
+	@override String get radar_hazard_fog => 'Nebbia';
+	@override String get radar_hazard_air_quality => 'Qualità dell\'aria';
 	@override String get radar_alert_status_expected => 'Previsto';
 	@override String get radar_alert_status_active => 'Attivo';
 	@override String get radar_alert_status_expired => 'Scaduto';
@@ -395,6 +404,28 @@ class TranslationsItIt extends Translations with BaseTranslations<AppLocale, Tra
 	@override String get location_permission_denied_forever => 'Autorizzazione posizione negata in modo permanente. Abilitala nelle impostazioni.';
 	@override String get radar_palette_default => 'Blu universale';
 	@override String get alpha => 'A';
+	@override String get widget_background_opacity => 'Opacità dello sfondo';
+	@override String get widget_padding => 'Spaziatura del widget';
+	@override String get widget_font => 'Carattere del widget';
+	@override String get widget_font_system => 'Sistema';
+	@override String get widget_font_light => 'Sottile';
+	@override String get widget_font_medium => 'Medio';
+	@override String get widget_font_condensed => 'Condensato';
+	@override String get widget_font_serif => 'Graziato';
+	@override String get widget_font_monospace => 'Monospazio';
+	@override String get moonrise => 'Sorgere della luna';
+	@override String get moonset => 'Tramonto della luna';
+	@override String moon_phase_label({required Object phase, required Object percent}) => '${phase}, illuminata al ${percent}%';
+	@override String get moon_new => 'Luna nuova';
+	@override String get moon_waxing_crescent => 'Luna crescente';
+	@override String get moon_first_quarter => 'Primo quarto';
+	@override String get moon_waxing_gibbous => 'Gibbosa crescente';
+	@override String get moon_full => 'Luna piena';
+	@override String get moon_waning_gibbous => 'Gibbosa calante';
+	@override String get moon_last_quarter => 'Ultimo quarto';
+	@override String get moon_waning_crescent => 'Luna calante';
+	@override String get widget_add => 'Aggiungi alla schermata Home';
+	@override String get widget_updates => 'Aggiornamento';
 }
 
 /// The flat map containing all translations for locale <it-IT>.
@@ -574,6 +605,15 @@ extension on TranslationsItIt {
 			'radar_snow' => 'Colori neve',
 			'radar_alert_expires' => 'Scade',
 			'radar_alert_hazards' => 'Pericoli',
+			'radar_hazard_marine' => 'Marino',
+			'radar_hazard_flood' => 'Alluvione',
+			'radar_hazard_thunderstorm' => 'Temporale',
+			'radar_hazard_winter' => 'Invernale',
+			'radar_hazard_wind' => 'Vento',
+			'radar_hazard_fire' => 'Incendio',
+			'radar_hazard_heat' => 'Caldo',
+			'radar_hazard_fog' => 'Nebbia',
+			'radar_hazard_air_quality' => 'Qualità dell\'aria',
 			'radar_alert_status_expected' => 'Previsto',
 			'radar_alert_status_active' => 'Attivo',
 			'radar_alert_status_expired' => 'Scaduto',
@@ -761,6 +801,28 @@ extension on TranslationsItIt {
 			'location_permission_denied_forever' => 'Autorizzazione posizione negata in modo permanente. Abilitala nelle impostazioni.',
 			'radar_palette_default' => 'Blu universale',
 			'alpha' => 'A',
+			'widget_background_opacity' => 'Opacità dello sfondo',
+			'widget_padding' => 'Spaziatura del widget',
+			'widget_font' => 'Carattere del widget',
+			'widget_font_system' => 'Sistema',
+			'widget_font_light' => 'Sottile',
+			'widget_font_medium' => 'Medio',
+			'widget_font_condensed' => 'Condensato',
+			'widget_font_serif' => 'Graziato',
+			'widget_font_monospace' => 'Monospazio',
+			'moonrise' => 'Sorgere della luna',
+			'moonset' => 'Tramonto della luna',
+			'moon_phase_label' => ({required Object phase, required Object percent}) => '${phase}, illuminata al ${percent}%',
+			'moon_new' => 'Luna nuova',
+			'moon_waxing_crescent' => 'Luna crescente',
+			'moon_first_quarter' => 'Primo quarto',
+			'moon_waxing_gibbous' => 'Gibbosa crescente',
+			'moon_full' => 'Luna piena',
+			'moon_waning_gibbous' => 'Gibbosa calante',
+			'moon_last_quarter' => 'Ultimo quarto',
+			'moon_waning_crescent' => 'Luna calante',
+			'widget_add' => 'Aggiungi alla schermata Home',
+			'widget_updates' => 'Aggiornamento',
 			_ => null,
 		};
 	}

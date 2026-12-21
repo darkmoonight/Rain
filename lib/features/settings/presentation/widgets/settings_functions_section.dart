@@ -101,7 +101,8 @@ class _SettingsFunctionsSectionState
           SettingsTile(
             leading: const Icon(IconsaxPlusLinear.notification_status),
             title: 'timeRange',
-            value: '${functions.timeRange}',
+            value:
+                '${functions.timeRange ?? AppConstants.defaultNotificationIntervalHours}',
             onTap: () => _showTimeRangeDialog(context, functions.timeRange),
           ),
           SettingsTile(

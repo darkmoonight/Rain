@@ -1,6 +1,7 @@
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:rain/core/constants/app_constants.dart';
+import 'package:rain/core/utils/image_cache_size.dart';
 import 'package:rain/core/i18n/locale_format_helper.dart';
 import 'package:rain/core/theme/theme_text.dart';
 import 'package:rain/core/weather/status_data.dart';
@@ -115,6 +116,15 @@ class _DailyCardState extends ConsumerState<DailyCard> {
   /// Large list icons ([StatusWeather.getImageNowDaily], not preview day/night assets).
   Widget _buildWeatherImage(StatusWeather statusWeather) => Image.asset(
     statusWeather.getImageNowDaily(widget.weathercodeDaily),
-    scale: AppConstants.dailyExtendedListIconScale,
+    width: 512 / AppConstants.dailyExtendedListIconScale,
+    height: 512 / AppConstants.dailyExtendedListIconScale,
+    cacheWidth: imageCachePixels(
+      context,
+      512 / AppConstants.dailyExtendedListIconScale,
+    ),
+    cacheHeight: imageCachePixels(
+      context,
+      512 / AppConstants.dailyExtendedListIconScale,
+    ),
   );
 }

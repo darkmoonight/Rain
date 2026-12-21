@@ -17,10 +17,6 @@ final Map<String, String> _packageLicenseTextCache = {};
 /// Drops cached license texts when the license screen closes.
 void clearPackageLicenseCaches() => _packageLicenseTextCache.clear();
 
-/// Clears in-memory license caches (tests only).
-@visibleForTesting
-void clearPackageLicenseCachesForTest() => clearPackageLicenseCaches();
-
 /// Plain text from [LicenseEntry] paragraphs.
 String licenseParagraphsText(Iterable<LicenseParagraph> paragraphs) =>
     paragraphs.map((paragraph) => paragraph.text).join('\n\n');

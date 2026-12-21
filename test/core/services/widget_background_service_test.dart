@@ -64,7 +64,7 @@ void main() {
       await local.saveMainWeather(
         sampleWeatherForecastIsar()
           ..timestamp = DateTime.now().subtract(
-            AppConstants.workManagerMinInterval + const Duration(minutes: 1),
+            AppConstants.widgetRefreshInterval + const Duration(minutes: 1),
           ),
         sampleGeoPlaceIsar(),
       );

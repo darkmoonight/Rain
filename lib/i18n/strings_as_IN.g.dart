@@ -208,6 +208,15 @@ class TranslationsAsIn extends Translations with BaseTranslations<AppLocale, Tra
 	@override String get radar_snow => 'হিমৰ ৰং';
 	@override String get radar_alert_expires => 'ম্যাদ উকলিব';
 	@override String get radar_alert_hazards => 'বিপদ';
+	@override String get radar_hazard_marine => 'সামুদ্ৰিক';
+	@override String get radar_hazard_flood => 'বান';
+	@override String get radar_hazard_thunderstorm => 'ধুমুহা';
+	@override String get radar_hazard_winter => 'শীতকালীন';
+	@override String get radar_hazard_wind => 'বতাহ';
+	@override String get radar_hazard_fire => 'জুই';
+	@override String get radar_hazard_heat => 'গৰম';
+	@override String get radar_hazard_fog => 'কুঁৱলী';
+	@override String get radar_hazard_air_quality => 'বায়ুৰ মান';
 	@override String get radar_alert_status_expected => 'আশা কৰা';
 	@override String get radar_alert_status_active => 'সক্ৰিয়';
 	@override String get radar_alert_status_expired => 'ম্যাদ উকলিছে';
@@ -395,6 +404,28 @@ class TranslationsAsIn extends Translations with BaseTranslations<AppLocale, Tra
 	@override String get location_permission_denied_forever => 'অৱস্থানৰ অনুমতি স্থায়ীভাৱে প্ৰত্যাখ্যান। ছেটিংছত সক্ষম কৰক।';
 	@override String get radar_palette_default => 'সাৰ্বজনীন নীলা';
 	@override String get alpha => 'অ';
+	@override String get widget_background_opacity => 'পটভূমিৰ অস্বচ্ছতা';
+	@override String get widget_padding => 'ৱিজেট পেডিং';
+	@override String get widget_font => 'ৱিজেট ফন্ট';
+	@override String get widget_font_system => 'ছিষ্টেম';
+	@override String get widget_font_light => 'পাতল';
+	@override String get widget_font_medium => 'মধ্যম';
+	@override String get widget_font_condensed => 'সংকুচিত';
+	@override String get widget_font_serif => 'চেৰিফ';
+	@override String get widget_font_monospace => 'মন\'স্পেচ';
+	@override String get moonrise => 'চন্দ্ৰোদয়';
+	@override String get moonset => 'চন্দ্ৰাস্ত';
+	@override String moon_phase_label({required Object phase, required Object percent}) => '${phase} · পোহৰ ${percent}%';
+	@override String get moon_new => 'আমৱস্যা';
+	@override String get moon_waxing_crescent => 'বাঢ়ি থকা জোন';
+	@override String get moon_first_quarter => 'প্ৰথম চতুৰ্থাংশ';
+	@override String get moon_waxing_gibbous => 'বাঢ়ি থকা চন্দ্ৰ';
+	@override String get moon_full => 'পূৰ্ণিমা';
+	@override String get moon_waning_gibbous => 'কমি থকা চন্দ্ৰ';
+	@override String get moon_last_quarter => 'শেষ চতুৰ্থাংশ';
+	@override String get moon_waning_crescent => 'কমি থকা জোন';
+	@override String get widget_add => 'হ\'ম স্ক্ৰীণত যোগ কৰক';
+	@override String get widget_updates => 'আপডেট';
 }
 
 /// The flat map containing all translations for locale <as-IN>.
@@ -574,6 +605,15 @@ extension on TranslationsAsIn {
 			'radar_snow' => 'হিমৰ ৰং',
 			'radar_alert_expires' => 'ম্যাদ উকলিব',
 			'radar_alert_hazards' => 'বিপদ',
+			'radar_hazard_marine' => 'সামুদ্ৰিক',
+			'radar_hazard_flood' => 'বান',
+			'radar_hazard_thunderstorm' => 'ধুমুহা',
+			'radar_hazard_winter' => 'শীতকালীন',
+			'radar_hazard_wind' => 'বতাহ',
+			'radar_hazard_fire' => 'জুই',
+			'radar_hazard_heat' => 'গৰম',
+			'radar_hazard_fog' => 'কুঁৱলী',
+			'radar_hazard_air_quality' => 'বায়ুৰ মান',
 			'radar_alert_status_expected' => 'আশা কৰা',
 			'radar_alert_status_active' => 'সক্ৰিয়',
 			'radar_alert_status_expired' => 'ম্যাদ উকলিছে',
@@ -761,6 +801,28 @@ extension on TranslationsAsIn {
 			'location_permission_denied_forever' => 'অৱস্থানৰ অনুমতি স্থায়ীভাৱে প্ৰত্যাখ্যান। ছেটিংছত সক্ষম কৰক।',
 			'radar_palette_default' => 'সাৰ্বজনীন নীলা',
 			'alpha' => 'অ',
+			'widget_background_opacity' => 'পটভূমিৰ অস্বচ্ছতা',
+			'widget_padding' => 'ৱিজেট পেডিং',
+			'widget_font' => 'ৱিজেট ফন্ট',
+			'widget_font_system' => 'ছিষ্টেম',
+			'widget_font_light' => 'পাতল',
+			'widget_font_medium' => 'মধ্যম',
+			'widget_font_condensed' => 'সংকুচিত',
+			'widget_font_serif' => 'চেৰিফ',
+			'widget_font_monospace' => 'মন\'স্পেচ',
+			'moonrise' => 'চন্দ্ৰোদয়',
+			'moonset' => 'চন্দ্ৰাস্ত',
+			'moon_phase_label' => ({required Object phase, required Object percent}) => '${phase} · পোহৰ ${percent}%',
+			'moon_new' => 'আমৱস্যা',
+			'moon_waxing_crescent' => 'বাঢ়ি থকা জোন',
+			'moon_first_quarter' => 'প্ৰথম চতুৰ্থাংশ',
+			'moon_waxing_gibbous' => 'বাঢ়ি থকা চন্দ্ৰ',
+			'moon_full' => 'পূৰ্ণিমা',
+			'moon_waning_gibbous' => 'কমি থকা চন্দ্ৰ',
+			'moon_last_quarter' => 'শেষ চতুৰ্থাংশ',
+			'moon_waning_crescent' => 'কমি থকা জোন',
+			'widget_add' => 'হ\'ম স্ক্ৰীণত যোগ কৰক',
+			'widget_updates' => 'আপডেট',
 			_ => null,
 		};
 	}

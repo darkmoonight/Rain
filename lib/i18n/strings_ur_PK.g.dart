@@ -208,6 +208,15 @@ class TranslationsUrPk extends Translations with BaseTranslations<AppLocale, Tra
 	@override String get radar_snow => 'برف کے رنگ';
 	@override String get radar_alert_expires => 'ختم';
 	@override String get radar_alert_hazards => 'خطرات';
+	@override String get radar_hazard_marine => 'سمندری';
+	@override String get radar_hazard_flood => 'سیلاب';
+	@override String get radar_hazard_thunderstorm => 'گرج چمک';
+	@override String get radar_hazard_winter => 'سرمائی';
+	@override String get radar_hazard_wind => 'ہوا';
+	@override String get radar_hazard_fire => 'آگ';
+	@override String get radar_hazard_heat => 'گرمی';
+	@override String get radar_hazard_fog => 'دھند';
+	@override String get radar_hazard_air_quality => 'ہوا کا معیار';
 	@override String get radar_alert_status_expected => 'متوقع';
 	@override String get radar_alert_status_active => 'فعال';
 	@override String get radar_alert_status_expired => 'ختم شدہ';
@@ -395,6 +404,28 @@ class TranslationsUrPk extends Translations with BaseTranslations<AppLocale, Tra
 	@override String get location_permission_denied_forever => 'مقام کی اجازت مستقل طور پر مسترد۔ سیٹنگز میں فعال کریں۔';
 	@override String get radar_palette_default => 'عالمی نیلا';
 	@override String get alpha => 'ا';
+	@override String get widget_background_opacity => 'پس منظر کی دھندلاپن';
+	@override String get widget_padding => 'وجٹ پیڈنگ';
+	@override String get widget_font => 'وجٹ فونٹ';
+	@override String get widget_font_system => 'سسٹم';
+	@override String get widget_font_light => 'ہلکا';
+	@override String get widget_font_medium => 'درمیانہ';
+	@override String get widget_font_condensed => 'تنگ';
+	@override String get widget_font_serif => 'سیرف';
+	@override String get widget_font_monospace => 'مونو اسپیس';
+	@override String get moonrise => 'طلوعِ ماہتاب';
+	@override String get moonset => 'غروبِ ماہتاب';
+	@override String moon_phase_label({required Object phase, required Object percent}) => '${phase} · روشن ${percent}%';
+	@override String get moon_new => 'نیا چاند';
+	@override String get moon_waxing_crescent => 'بڑھتا ہلال';
+	@override String get moon_first_quarter => 'پہلی چوتھائی';
+	@override String get moon_waxing_gibbous => 'بڑھتا چاند';
+	@override String get moon_full => 'پورا چاند';
+	@override String get moon_waning_gibbous => 'گھٹتا چاند';
+	@override String get moon_last_quarter => 'آخری چوتھائی';
+	@override String get moon_waning_crescent => 'گھٹتا ہلال';
+	@override String get widget_add => 'ہوم اسکرین پر شامل کریں';
+	@override String get widget_updates => 'اپ ڈیٹ';
 }
 
 /// The flat map containing all translations for locale <ur-PK>.
@@ -574,6 +605,15 @@ extension on TranslationsUrPk {
 			'radar_snow' => 'برف کے رنگ',
 			'radar_alert_expires' => 'ختم',
 			'radar_alert_hazards' => 'خطرات',
+			'radar_hazard_marine' => 'سمندری',
+			'radar_hazard_flood' => 'سیلاب',
+			'radar_hazard_thunderstorm' => 'گرج چمک',
+			'radar_hazard_winter' => 'سرمائی',
+			'radar_hazard_wind' => 'ہوا',
+			'radar_hazard_fire' => 'آگ',
+			'radar_hazard_heat' => 'گرمی',
+			'radar_hazard_fog' => 'دھند',
+			'radar_hazard_air_quality' => 'ہوا کا معیار',
 			'radar_alert_status_expected' => 'متوقع',
 			'radar_alert_status_active' => 'فعال',
 			'radar_alert_status_expired' => 'ختم شدہ',
@@ -761,6 +801,28 @@ extension on TranslationsUrPk {
 			'location_permission_denied_forever' => 'مقام کی اجازت مستقل طور پر مسترد۔ سیٹنگز میں فعال کریں۔',
 			'radar_palette_default' => 'عالمی نیلا',
 			'alpha' => 'ا',
+			'widget_background_opacity' => 'پس منظر کی دھندلاپن',
+			'widget_padding' => 'وجٹ پیڈنگ',
+			'widget_font' => 'وجٹ فونٹ',
+			'widget_font_system' => 'سسٹم',
+			'widget_font_light' => 'ہلکا',
+			'widget_font_medium' => 'درمیانہ',
+			'widget_font_condensed' => 'تنگ',
+			'widget_font_serif' => 'سیرف',
+			'widget_font_monospace' => 'مونو اسپیس',
+			'moonrise' => 'طلوعِ ماہتاب',
+			'moonset' => 'غروبِ ماہتاب',
+			'moon_phase_label' => ({required Object phase, required Object percent}) => '${phase} · روشن ${percent}%',
+			'moon_new' => 'نیا چاند',
+			'moon_waxing_crescent' => 'بڑھتا ہلال',
+			'moon_first_quarter' => 'پہلی چوتھائی',
+			'moon_waxing_gibbous' => 'بڑھتا چاند',
+			'moon_full' => 'پورا چاند',
+			'moon_waning_gibbous' => 'گھٹتا چاند',
+			'moon_last_quarter' => 'آخری چوتھائی',
+			'moon_waning_crescent' => 'گھٹتا ہلال',
+			'widget_add' => 'ہوم اسکرین پر شامل کریں',
+			'widget_updates' => 'اپ ڈیٹ',
 			_ => null,
 		};
 	}

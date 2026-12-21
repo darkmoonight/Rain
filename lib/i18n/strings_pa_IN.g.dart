@@ -208,6 +208,15 @@ class TranslationsPaIn extends Translations with BaseTranslations<AppLocale, Tra
 	@override String get radar_snow => 'ਬਰਫ਼ ਰੰਗ';
 	@override String get radar_alert_expires => 'ਖਤਮ';
 	@override String get radar_alert_hazards => 'ਖ਼ਤਰੇ';
+	@override String get radar_hazard_marine => 'ਸਮੁੰਦਰੀ';
+	@override String get radar_hazard_flood => 'ਹੜ੍ਹ';
+	@override String get radar_hazard_thunderstorm => 'ਗਰਜ';
+	@override String get radar_hazard_winter => 'ਸਰਦੀਆਂ';
+	@override String get radar_hazard_wind => 'ਹਵਾ';
+	@override String get radar_hazard_fire => 'ਅੱਗ';
+	@override String get radar_hazard_heat => 'ਗਰਮੀ';
+	@override String get radar_hazard_fog => 'ਧੁੰਦ';
+	@override String get radar_hazard_air_quality => 'ਹਵਾ ਦੀ ਗੁਣਵੱਤਾ';
 	@override String get radar_alert_status_expected => 'ਉਮੀਦਵਾਰ';
 	@override String get radar_alert_status_active => 'ਸਰਗਰਮ';
 	@override String get radar_alert_status_expired => 'ਖਤਮ ਹੋਈ';
@@ -395,6 +404,28 @@ class TranslationsPaIn extends Translations with BaseTranslations<AppLocale, Tra
 	@override String get location_permission_denied_forever => 'ਟਿਕਾਣਾ ਇਜਾਜ਼ਤ ਪੱਕੀ ਤਰ੍ਹਾਂ ਅਸਵੀਕਾਰ। ਸੈਟਿੰਗਾਂ ਵਿੱਚ ਆਗਿਆ ਦਿਓ।';
 	@override String get radar_palette_default => 'ਸਰਬਵਿਆਪੀ ਨੀਲਾ';
 	@override String get alpha => 'ਅ';
+	@override String get widget_background_opacity => 'ਪਿਛੋਕੜ ਦੀ ਅਪਾਰਦਰਸ਼ਤਾ';
+	@override String get widget_padding => 'ਵਿਜਟ ਪੈਡਿੰਗ';
+	@override String get widget_font => 'ਵਿਜਟ ਫੌਂਟ';
+	@override String get widget_font_system => 'ਸਿਸਟਮ';
+	@override String get widget_font_light => 'ਹਲਕਾ';
+	@override String get widget_font_medium => 'ਮੱਧਮ';
+	@override String get widget_font_condensed => 'ਸੰਖੇਪ';
+	@override String get widget_font_serif => 'ਸੇਰਿਫ਼';
+	@override String get widget_font_monospace => 'ਮੋਨੋਸਪੇਸ';
+	@override String get moonrise => 'ਚੰਦ ਚੜ੍ਹਨਾ';
+	@override String get moonset => 'ਚੰਦ ਛਿਪਣਾ';
+	@override String moon_phase_label({required Object phase, required Object percent}) => '${phase} · ਰੌਸ਼ਨ ${percent}%';
+	@override String get moon_new => 'ਮੱਸਿਆ';
+	@override String get moon_waxing_crescent => 'ਵਧਦਾ ਚੰਨ';
+	@override String get moon_first_quarter => 'ਪਹਿਲੀ ਚੌਥਾਈ';
+	@override String get moon_waxing_gibbous => 'ਵਧਦਾ ਚੰਦਰਮਾ';
+	@override String get moon_full => 'ਪੂਰਨਮਾਸ਼ੀ';
+	@override String get moon_waning_gibbous => 'ਘਟਦਾ ਚੰਦਰਮਾ';
+	@override String get moon_last_quarter => 'ਆਖਰੀ ਚੌਥਾਈ';
+	@override String get moon_waning_crescent => 'ਘਟਦਾ ਚੰਨ';
+	@override String get widget_add => 'ਹੋਮ ਸਕ੍ਰੀਨ ਵਿੱਚ ਸ਼ਾਮਲ ਕਰੋ';
+	@override String get widget_updates => 'ਅੱਪਡੇਟ';
 }
 
 /// The flat map containing all translations for locale <pa-IN>.
@@ -574,6 +605,15 @@ extension on TranslationsPaIn {
 			'radar_snow' => 'ਬਰਫ਼ ਰੰਗ',
 			'radar_alert_expires' => 'ਖਤਮ',
 			'radar_alert_hazards' => 'ਖ਼ਤਰੇ',
+			'radar_hazard_marine' => 'ਸਮੁੰਦਰੀ',
+			'radar_hazard_flood' => 'ਹੜ੍ਹ',
+			'radar_hazard_thunderstorm' => 'ਗਰਜ',
+			'radar_hazard_winter' => 'ਸਰਦੀਆਂ',
+			'radar_hazard_wind' => 'ਹਵਾ',
+			'radar_hazard_fire' => 'ਅੱਗ',
+			'radar_hazard_heat' => 'ਗਰਮੀ',
+			'radar_hazard_fog' => 'ਧੁੰਦ',
+			'radar_hazard_air_quality' => 'ਹਵਾ ਦੀ ਗੁਣਵੱਤਾ',
 			'radar_alert_status_expected' => 'ਉਮੀਦਵਾਰ',
 			'radar_alert_status_active' => 'ਸਰਗਰਮ',
 			'radar_alert_status_expired' => 'ਖਤਮ ਹੋਈ',
@@ -761,6 +801,28 @@ extension on TranslationsPaIn {
 			'location_permission_denied_forever' => 'ਟਿਕਾਣਾ ਇਜਾਜ਼ਤ ਪੱਕੀ ਤਰ੍ਹਾਂ ਅਸਵੀਕਾਰ। ਸੈਟਿੰਗਾਂ ਵਿੱਚ ਆਗਿਆ ਦਿਓ।',
 			'radar_palette_default' => 'ਸਰਬਵਿਆਪੀ ਨੀਲਾ',
 			'alpha' => 'ਅ',
+			'widget_background_opacity' => 'ਪਿਛੋਕੜ ਦੀ ਅਪਾਰਦਰਸ਼ਤਾ',
+			'widget_padding' => 'ਵਿਜਟ ਪੈਡਿੰਗ',
+			'widget_font' => 'ਵਿਜਟ ਫੌਂਟ',
+			'widget_font_system' => 'ਸਿਸਟਮ',
+			'widget_font_light' => 'ਹਲਕਾ',
+			'widget_font_medium' => 'ਮੱਧਮ',
+			'widget_font_condensed' => 'ਸੰਖੇਪ',
+			'widget_font_serif' => 'ਸੇਰਿਫ਼',
+			'widget_font_monospace' => 'ਮੋਨੋਸਪੇਸ',
+			'moonrise' => 'ਚੰਦ ਚੜ੍ਹਨਾ',
+			'moonset' => 'ਚੰਦ ਛਿਪਣਾ',
+			'moon_phase_label' => ({required Object phase, required Object percent}) => '${phase} · ਰੌਸ਼ਨ ${percent}%',
+			'moon_new' => 'ਮੱਸਿਆ',
+			'moon_waxing_crescent' => 'ਵਧਦਾ ਚੰਨ',
+			'moon_first_quarter' => 'ਪਹਿਲੀ ਚੌਥਾਈ',
+			'moon_waxing_gibbous' => 'ਵਧਦਾ ਚੰਦਰਮਾ',
+			'moon_full' => 'ਪੂਰਨਮਾਸ਼ੀ',
+			'moon_waning_gibbous' => 'ਘਟਦਾ ਚੰਦਰਮਾ',
+			'moon_last_quarter' => 'ਆਖਰੀ ਚੌਥਾਈ',
+			'moon_waning_crescent' => 'ਘਟਦਾ ਚੰਨ',
+			'widget_add' => 'ਹੋਮ ਸਕ੍ਰੀਨ ਵਿੱਚ ਸ਼ਾਮਲ ਕਰੋ',
+			'widget_updates' => 'ਅੱਪਡੇਟ',
 			_ => null,
 		};
 	}

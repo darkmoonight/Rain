@@ -208,6 +208,15 @@ class TranslationsZhCn extends Translations with BaseTranslations<AppLocale, Tra
 	@override String get radar_snow => '雪色显示';
 	@override String get radar_alert_expires => '结束时间';
 	@override String get radar_alert_hazards => '灾害类型';
+	@override String get radar_hazard_marine => '海上';
+	@override String get radar_hazard_flood => '洪水';
+	@override String get radar_hazard_thunderstorm => '雷暴';
+	@override String get radar_hazard_winter => '冬季';
+	@override String get radar_hazard_wind => '大风';
+	@override String get radar_hazard_fire => '火灾';
+	@override String get radar_hazard_heat => '高温';
+	@override String get radar_hazard_fog => '雾';
+	@override String get radar_hazard_air_quality => '空气质量';
 	@override String get radar_alert_status_expected => '预计';
 	@override String get radar_alert_status_active => '生效中';
 	@override String get radar_alert_status_expired => '已过期';
@@ -395,6 +404,28 @@ class TranslationsZhCn extends Translations with BaseTranslations<AppLocale, Tra
 	@override String get location_permission_denied_forever => '位置权限已被永久拒绝。请在设置中开启。';
 	@override String get radar_palette_default => '通用蓝';
 	@override String get alpha => '透明度';
+	@override String get widget_background_opacity => '背景不透明度';
+	@override String get widget_padding => '小组件内边距';
+	@override String get widget_font => '小组件字体';
+	@override String get widget_font_system => '系统';
+	@override String get widget_font_light => '细体';
+	@override String get widget_font_medium => '中等';
+	@override String get widget_font_condensed => '窄体';
+	@override String get widget_font_serif => '衬线';
+	@override String get widget_font_monospace => '等宽';
+	@override String get moonrise => '月出';
+	@override String get moonset => '月落';
+	@override String moon_phase_label({required Object phase, required Object percent}) => '${phase} · 照亮 ${percent}%';
+	@override String get moon_new => '新月';
+	@override String get moon_waxing_crescent => '娥眉月';
+	@override String get moon_first_quarter => '上弦月';
+	@override String get moon_waxing_gibbous => '盈凸月';
+	@override String get moon_full => '满月';
+	@override String get moon_waning_gibbous => '亏凸月';
+	@override String get moon_last_quarter => '下弦月';
+	@override String get moon_waning_crescent => '残月';
+	@override String get widget_add => '添加到主屏幕';
+	@override String get widget_updates => '更新';
 }
 
 /// The flat map containing all translations for locale <zh-CN>.
@@ -574,6 +605,15 @@ extension on TranslationsZhCn {
 			'radar_snow' => '雪色显示',
 			'radar_alert_expires' => '结束时间',
 			'radar_alert_hazards' => '灾害类型',
+			'radar_hazard_marine' => '海上',
+			'radar_hazard_flood' => '洪水',
+			'radar_hazard_thunderstorm' => '雷暴',
+			'radar_hazard_winter' => '冬季',
+			'radar_hazard_wind' => '大风',
+			'radar_hazard_fire' => '火灾',
+			'radar_hazard_heat' => '高温',
+			'radar_hazard_fog' => '雾',
+			'radar_hazard_air_quality' => '空气质量',
 			'radar_alert_status_expected' => '预计',
 			'radar_alert_status_active' => '生效中',
 			'radar_alert_status_expired' => '已过期',
@@ -761,6 +801,28 @@ extension on TranslationsZhCn {
 			'location_permission_denied_forever' => '位置权限已被永久拒绝。请在设置中开启。',
 			'radar_palette_default' => '通用蓝',
 			'alpha' => '透明度',
+			'widget_background_opacity' => '背景不透明度',
+			'widget_padding' => '小组件内边距',
+			'widget_font' => '小组件字体',
+			'widget_font_system' => '系统',
+			'widget_font_light' => '细体',
+			'widget_font_medium' => '中等',
+			'widget_font_condensed' => '窄体',
+			'widget_font_serif' => '衬线',
+			'widget_font_monospace' => '等宽',
+			'moonrise' => '月出',
+			'moonset' => '月落',
+			'moon_phase_label' => ({required Object phase, required Object percent}) => '${phase} · 照亮 ${percent}%',
+			'moon_new' => '新月',
+			'moon_waxing_crescent' => '娥眉月',
+			'moon_first_quarter' => '上弦月',
+			'moon_waxing_gibbous' => '盈凸月',
+			'moon_full' => '满月',
+			'moon_waning_gibbous' => '亏凸月',
+			'moon_last_quarter' => '下弦月',
+			'moon_waning_crescent' => '残月',
+			'widget_add' => '添加到主屏幕',
+			'widget_updates' => '更新',
 			_ => null,
 		};
 	}

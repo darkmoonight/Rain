@@ -123,6 +123,15 @@ _Daily _$DailyFromJson(Map<String, dynamic> json) => _Daily(
       ?.map((e) => e as String)
       .toList(),
   sunset: (json['sunset'] as List<dynamic>?)?.map((e) => e as String).toList(),
+  moonrise: (json['moonrise'] as List<dynamic>?)
+      ?.map((e) => e as String?)
+      .toList(),
+  moonset: (json['moonset'] as List<dynamic>?)
+      ?.map((e) => e as String?)
+      .toList(),
+  moonPhase: (json['moon_phase'] as List<dynamic>?)
+      ?.map((e) => (e as num?)?.toDouble())
+      .toList(),
   precipitationProbabilityMax:
       (json['precipitation_probability_max'] as List<dynamic>?)
           ?.map((e) => (e as num?)?.toInt())
@@ -155,6 +164,9 @@ Map<String, dynamic> _$DailyToJson(_Daily instance) => <String, dynamic>{
   'precipitation_sum': instance.precipitationSum,
   'sunrise': instance.sunrise,
   'sunset': instance.sunset,
+  'moonrise': instance.moonrise,
+  'moonset': instance.moonset,
+  'moon_phase': instance.moonPhase,
   'precipitation_probability_max': instance.precipitationProbabilityMax,
   'windspeed_10m_max': instance.windSpeed10MMax,
   'windgusts_10m_max': instance.windGusts10MMax,

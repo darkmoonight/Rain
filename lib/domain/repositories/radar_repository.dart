@@ -4,7 +4,7 @@ import 'package:rain/domain/entities/radar.dart';
 abstract class RadarRepository {
   Future<LibreWxrWeatherMaps> fetchMaps();
 
-  LibreWxrWeatherMaps applyMapsJson(Map<String, dynamic> json);
+  Future<LibreWxrWeatherMaps> applyMapsJson(Map<String, dynamic> json);
 
   Future<List<LibreWxrAlertFeature>> fetchAlerts(
     RadarBbox bbox, {

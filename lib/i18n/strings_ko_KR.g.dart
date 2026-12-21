@@ -208,6 +208,15 @@ class TranslationsKoKr extends Translations with BaseTranslations<AppLocale, Tra
 	@override String get radar_snow => '눈 색상';
 	@override String get radar_alert_expires => '종료';
 	@override String get radar_alert_hazards => '위험';
+	@override String get radar_hazard_marine => '해상';
+	@override String get radar_hazard_flood => '홍수';
+	@override String get radar_hazard_thunderstorm => '뇌우';
+	@override String get radar_hazard_winter => '겨울';
+	@override String get radar_hazard_wind => '강풍';
+	@override String get radar_hazard_fire => '화재';
+	@override String get radar_hazard_heat => '폭염';
+	@override String get radar_hazard_fog => '안개';
+	@override String get radar_hazard_air_quality => '대기질';
 	@override String get radar_alert_status_expected => '예상';
 	@override String get radar_alert_status_active => '발효 중';
 	@override String get radar_alert_status_expired => '만료';
@@ -395,6 +404,28 @@ class TranslationsKoKr extends Translations with BaseTranslations<AppLocale, Tra
 	@override String get location_permission_denied_forever => '위치 권한이 영구적으로 거부되었습니다. 설정에서 허용하세요.';
 	@override String get radar_palette_default => '유니버설 블루';
 	@override String get alpha => '투명도';
+	@override String get widget_background_opacity => '배경 불투명도';
+	@override String get widget_padding => '위젯 여백';
+	@override String get widget_font => '위젯 글꼴';
+	@override String get widget_font_system => '시스템';
+	@override String get widget_font_light => '라이트';
+	@override String get widget_font_medium => '미디엄';
+	@override String get widget_font_condensed => '콘덴스드';
+	@override String get widget_font_serif => '세리프';
+	@override String get widget_font_monospace => '고정폭';
+	@override String get moonrise => '월출';
+	@override String get moonset => '월몰';
+	@override String moon_phase_label({required Object phase, required Object percent}) => '${phase} · 밝기 ${percent}%';
+	@override String get moon_new => '삭';
+	@override String get moon_waxing_crescent => '초승달';
+	@override String get moon_first_quarter => '상현달';
+	@override String get moon_waxing_gibbous => '차오르는 달';
+	@override String get moon_full => '보름달';
+	@override String get moon_waning_gibbous => '기울어 가는 달';
+	@override String get moon_last_quarter => '하현달';
+	@override String get moon_waning_crescent => '그믐달';
+	@override String get widget_add => '홈 화면에 추가';
+	@override String get widget_updates => '업데이트';
 }
 
 /// The flat map containing all translations for locale <ko-KR>.
@@ -574,6 +605,15 @@ extension on TranslationsKoKr {
 			'radar_snow' => '눈 색상',
 			'radar_alert_expires' => '종료',
 			'radar_alert_hazards' => '위험',
+			'radar_hazard_marine' => '해상',
+			'radar_hazard_flood' => '홍수',
+			'radar_hazard_thunderstorm' => '뇌우',
+			'radar_hazard_winter' => '겨울',
+			'radar_hazard_wind' => '강풍',
+			'radar_hazard_fire' => '화재',
+			'radar_hazard_heat' => '폭염',
+			'radar_hazard_fog' => '안개',
+			'radar_hazard_air_quality' => '대기질',
 			'radar_alert_status_expected' => '예상',
 			'radar_alert_status_active' => '발효 중',
 			'radar_alert_status_expired' => '만료',
@@ -761,6 +801,28 @@ extension on TranslationsKoKr {
 			'location_permission_denied_forever' => '위치 권한이 영구적으로 거부되었습니다. 설정에서 허용하세요.',
 			'radar_palette_default' => '유니버설 블루',
 			'alpha' => '투명도',
+			'widget_background_opacity' => '배경 불투명도',
+			'widget_padding' => '위젯 여백',
+			'widget_font' => '위젯 글꼴',
+			'widget_font_system' => '시스템',
+			'widget_font_light' => '라이트',
+			'widget_font_medium' => '미디엄',
+			'widget_font_condensed' => '콘덴스드',
+			'widget_font_serif' => '세리프',
+			'widget_font_monospace' => '고정폭',
+			'moonrise' => '월출',
+			'moonset' => '월몰',
+			'moon_phase_label' => ({required Object phase, required Object percent}) => '${phase} · 밝기 ${percent}%',
+			'moon_new' => '삭',
+			'moon_waxing_crescent' => '초승달',
+			'moon_first_quarter' => '상현달',
+			'moon_waxing_gibbous' => '차오르는 달',
+			'moon_full' => '보름달',
+			'moon_waning_gibbous' => '기울어 가는 달',
+			'moon_last_quarter' => '하현달',
+			'moon_waning_crescent' => '그믐달',
+			'widget_add' => '홈 화면에 추가',
+			'widget_updates' => '업데이트',
 			_ => null,
 		};
 	}

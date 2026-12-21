@@ -3,6 +3,7 @@ import 'package:flutter_map/flutter_map.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:latlong2/latlong.dart';
 import 'package:rain/core/constants/app_constants.dart';
+import 'package:rain/core/utils/image_cache_size.dart';
 import 'package:rain/core/di/provider_refs.dart';
 import 'package:rain/core/utils/list_safe_at.dart';
 import 'package:rain/core/weather/status_data.dart';
@@ -46,6 +47,9 @@ class _MapWeatherMarkersState extends ConsumerState<MapWeatherMarkers> {
   @override
   Widget build(BuildContext context) {
     final markerSettings = ref.watch(statusDataProvider);
+    final clockSkew = ref.watch(
+      settingsProvider.select((s) => s.clockSkewSeconds),
+    );
     final (:mainWeather, :location) = ref.watch(
       mainWeatherNotifierProvider.select(
         (s) => (mainWeather: s.mainWeather, location: s.location),
@@ -58,13 +62,18 @@ class _MapWeatherMarkersState extends ConsumerState<MapWeatherMarkers> {
       final mainMarker = _buildCardMarker(
         _mainMarkerCard(mainWeather, location),
         statusData: markerSettings,
+        clockSkewSeconds: clockSkew,
       );
       if (mainMarker != null) markers.add(mainMarker);
     }
     for (final card in ref.watch(
       citiesNotifierProvider.select((s) => s.cards),
     )) {
-      final marker = _buildCardMarker(card, statusData: markerSettings);
+      final marker = _buildCardMarker(
+        card,
+        statusData: markerSettings,
+        clockSkewSeconds: clockSkew,
+      );
       if (marker != null) markers.add(marker);
     }
     return MarkerLayer(markers: markers);
@@ -93,7 +102,10 @@ class _MapWeatherMarkersState extends ConsumerState<MapWeatherMarkers> {
             children: [
               Image.asset(
                 statusWeather.getImageNow(weathercode, time, sunrise, sunset),
-                scale: 18,
+                width: 512 / 18,
+                height: 512 / 18,
+                cacheWidth: imageCachePixels(context, 512 / 18),
+                cacheHeight: imageCachePixels(context, 512 / 18),
               ),
               const SizedBox(width: 5),
               Text(
@@ -111,6 +123,7 @@ class _MapWeatherMarkersState extends ConsumerState<MapWeatherMarkers> {
   Marker? _buildCardMarker(
     SavedPlace weatherCardList, {
     required StatusData statusData,
+    required int clockSkewSeconds,
   }) {
     final times = weatherCardList.time;
     final daily = weatherCardList.timeDaily;
@@ -128,7 +141,7 @@ class _MapWeatherMarkersState extends ConsumerState<MapWeatherMarkers> {
     }
     final clock = LocationClock.fromSavedPlace(
       weatherCardList,
-      settingsClockSkewSeconds: statusData.settings.clockSkewSeconds,
+      settingsClockSkewSeconds: clockSkewSeconds,
     );
     final hourOfDay = TimeIndexHelper.getTime(times, clock);
     final dayOfNow = TimeIndexHelper.getDay(daily, clock);

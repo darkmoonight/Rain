@@ -1,7 +1,12 @@
+import 'dart:io';
+
 import 'package:flutter/foundation.dart';
+import 'package:flutter/services.dart';
 import 'package:google_fonts/google_fonts.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:rain/core/config/settings_catalog.dart';
+import 'package:rain/core/services/background_platform_service.dart';
+import 'package:rain/core/utils/debug_log.dart';
 
 typedef _GoogleTextThemeBuilder = TextTheme Function([TextTheme?]);
 
@@ -40,7 +45,13 @@ class AppFont {
   /// Default font id (current Rain look).
   static const String defaultId = ubuntu;
 
+  /// Registered platform font family.
+  static const String loadedSystemFamily = 'RainSystemFont';
+
   static const String _labelPrefix = 'font';
+
+  static bool _systemFontLoaded = false;
+  static Future<void>? _systemFontLoad;
 
   /// Ordered catalog: app default and platform default first, then A–Z.
   static final List<_FontEntry> _catalog = [
@@ -101,12 +112,56 @@ class AppFont {
   static TextTheme textTheme(String? id, TextTheme baseTheme) =>
       _byId[resolve(id)]!.apply(baseTheme);
 
+  /// Loads the platform font when the system font is selected.
+  static Future<void> ensureSystemFontLoaded([String? fontId]) {
+    if (fontId != null && resolve(fontId) != system) {
+      return Future.value();
+    }
+    return _systemFontLoad ??= _loadSystemFont();
+  }
+
+  static Future<void> _loadSystemFont() async {
+    if (kIsWeb || !Platform.isAndroid) return;
+    try {
+      final raw = await fetchSystemFonts();
+      if (raw == null || raw.isEmpty) {
+        _systemFontLoad = null;
+        return;
+      }
+      final loader = FontLoader(loadedSystemFamily);
+      var added = 0;
+      for (final item in raw) {
+        if (item is! Map) continue;
+        final rawBytes = item['bytes'];
+        final bytes = switch (rawBytes) {
+          Uint8List value => value,
+          List<int> value => Uint8List.fromList(value),
+          _ => null,
+        };
+        if (bytes == null || bytes.isEmpty) continue;
+        loader.addFont(Future.value(ByteData.sublistView(bytes)));
+        added++;
+      }
+      if (added == 0) {
+        _systemFontLoad = null;
+        return;
+      }
+      await loader.load();
+      _systemFontLoaded = true;
+    } catch (e, st) {
+      _systemFontLoad = null;
+      debugLogError('AppFont.ensureSystemFontLoaded', e, st);
+    }
+  }
+
   /// Platform system font from the engine, with OS-specific fallbacks.
   ///
   /// Material defaults bake in Roboto on Android; this uses the engine-reported
   /// family when available (OEM fonts) or generic platform families otherwise.
   @visibleForTesting
   static String platformFontFamily({String? engineFamily}) {
+    if (_systemFontLoaded && engineFamily == null) return loadedSystemFamily;
+
     final resolved = engineFamily ?? _engineSystemFontFamily;
     if (resolved != null && resolved.isNotEmpty) return resolved;
 

@@ -31,22 +31,13 @@
             android:layout_width="match_parent"
             android:layout_height="wrap_content">
 
-            <TextClock
-                android:id="@+id/widget_clock_day_clock_light"
+            <FrameLayout
+                android:id="@+id/widget_clock_day_clock_slot"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:layout_alignParentStart="true"
                 android:layout_centerVertical="true"
-                android:layout_marginStart="@dimen/widget_clock_bar_clock_margin_start"
-                android:fontFamily="sans-serif-light"
-                android:gravity="start"
-                android:includeFontPadding="false"
-                android:letterSpacing="0"
-                android:textAlignment="viewStart"
-                android:textSize="@dimen/widget_clock_bar_time_text_size"
-                style="@style/widget_text_clock"
-                tools:text="13:35"
-                tools:ignore="RelativeOverlap,RtlHardcoded,SpUsage" />
+                android:layout_marginStart="@dimen/widget_clock_bar_clock_margin_start" />
 
             <ImageView
                 android:id="@+id/widget_clock_day_icon"
@@ -63,54 +54,22 @@
             android:layout_width="match_parent"
             android:layout_height="wrap_content">
 
-            <TextClock
-                android:id="@+id/widget_clock_day_title"
+            <FrameLayout
+                android:id="@+id/widget_clock_day_date_slot"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:layout_alignParentStart="true"
                 android:layout_centerVertical="true"
-                android:layout_marginStart="@dimen/widget_clock_bar_date_margin_start"
-                android:gravity="start"
-                android:includeFontPadding="false"
-                android:letterSpacing="0"
-                android:maxLines="1"
-                android:textAlignment="viewStart"
-                android:textColor="?android:attr/textColorSecondary"
-                android:textSize="@dimen/widget_content_text_size"
-                style="@style/widget_text_clock"
-                tools:text="Fri, 5 Jun"
-                tools:ignore="RtlHardcoded" />
+                android:layout_marginStart="@dimen/widget_clock_bar_date_margin_start" />
 
-            <TextView
-                android:id="@+id/widget_clock_day_alternate_calendar"
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:layout_centerVertical="true"
-                android:layout_toEndOf="@id/widget_clock_day_title"
-                android:visibility="gone"
-                tools:ignore="RtlHardcoded" />
-
-            <TextView
-                android:id="@+id/widget_clock_day_subtitle"
+            <FrameLayout
+                android:id="@+id/widget_clock_day_subtitle_slot"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:layout_alignParentEnd="true"
                 android:layout_centerVertical="true"
                 android:layout_marginStart="@dimen/small_margin"
-                android:layout_toEndOf="@id/widget_clock_day_alternate_calendar"
-                android:ellipsize="start"
-                android:gravity="end|center_vertical"
-                android:includeFontPadding="false"
-                android:letterSpacing="0"
-                android:maxLines="1"
-                android:singleLine="true"
-                android:text="@string/widget_ellipsis"
-                android:textAlignment="textEnd"
-                android:textColor="?android:attr/textColorSecondary"
-                android:textSize="@dimen/widget_content_text_size"
-                style="@style/widget_content_text"
-                tools:text="Rostov-on-Don 26°"
-                tools:ignore="RtlHardcoded" />
+                android:layout_toEndOf="@id/widget_clock_day_date_slot" />
 
         </RelativeLayout>
 

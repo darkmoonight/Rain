@@ -14,3 +14,9 @@ Future<bool> openBatterySettings() async {
     return false;
   }
 }
+
+/// Loads the device system font when available.
+Future<List<dynamic>?> fetchSystemFonts() async {
+  if (!Platform.isAndroid) return null;
+  return _channel.invokeMethod<List<dynamic>>('systemFonts');
+}

@@ -20,12 +20,13 @@
         tools:ignore="ContentDescription" />
 
     <LinearLayout
+        android:id="@+id/widget_material_you_forecast_content"
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
         android:layout_centerInParent="true"
         android:gravity="center_horizontal"
         android:orientation="vertical"
-        android:padding="2dp">
+        android:padding="@dimen/widget_forecast_content_padding">
 
         <ImageView
             android:id="@+id/widget_material_you_forecast_currentIcon"
@@ -35,20 +36,11 @@
             android:src="@drawable/cloud"
             tools:ignore="ContentDescription" />
 
-        <TextView
-            android:id="@+id/widget_material_you_forecast_currentTemperature"
+        <FrameLayout
+            android:id="@+id/widget_material_you_forecast_temp_slot"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            android:layout_marginTop="2dp"
-            android:gravity="center"
-            android:includeFontPadding="false"
-            android:maxLines="1"
-            android:text="@string/widget_ellipsis"
-            android:textColor="?android:attr/textColorPrimary"
-            android:textSize="@dimen/widget_degree_compact_text_size"
-            android:textStyle="bold"
-            tools:text="20°"
-            tools:ignore="RtlHardcoded" />
+            android:layout_marginTop="2dp" />
 
     </LinearLayout>
 

@@ -114,7 +114,7 @@ void main() {
       expect(alerts.first.shortTitle, 'Icing Advisory');
       expect(alerts.first.severity, 'Moderate');
       expect(alerts.first.regions, ['Moscow; Nearby']);
-      expect(alerts.first.hazardTags, contains('Winter'));
+      expect(alerts.first.hazardTags, contains('winter'));
       expect(alerts.first.hasOpenableUri, isTrue);
       expect(alerts.first.ring, hasLength(4));
       expect(alerts.first.uri, 'https://example.com/alert');
@@ -177,7 +177,7 @@ void main() {
         ],
       );
       expect(alert.shortTitle, 'Small Craft Advisory');
-      expect(alert.hazardTags, ['Marine']);
+      expect(alert.hazardTags, ['marine']);
       expect(alert.statusAt(), LibreWxrAlertStatus.expected);
       expect(alert.hasOpenableUri, isFalse);
     });

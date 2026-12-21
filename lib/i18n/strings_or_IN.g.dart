@@ -208,6 +208,15 @@ class TranslationsOrIn extends Translations with BaseTranslations<AppLocale, Tra
 	@override String get radar_snow => 'ବରଫ ରଙ୍ଗ';
 	@override String get radar_alert_expires => 'ସମାପ୍ତି';
 	@override String get radar_alert_hazards => 'ବିପଦ';
+	@override String get radar_hazard_marine => 'ସାମୁଦ୍ରିକ';
+	@override String get radar_hazard_flood => 'ବନ୍ୟା';
+	@override String get radar_hazard_thunderstorm => 'ବଜ୍ରପାତ';
+	@override String get radar_hazard_winter => 'ଶୀତକାଳୀନ';
+	@override String get radar_hazard_wind => 'ପବନ';
+	@override String get radar_hazard_fire => 'ଅଗ୍ନି';
+	@override String get radar_hazard_heat => 'ଗରମ';
+	@override String get radar_hazard_fog => 'କୁହୁଡ଼ି';
+	@override String get radar_hazard_air_quality => 'ବାୟୁ ଗୁଣବତ୍ତା';
 	@override String get radar_alert_status_expected => 'ଆଶାକୃତ';
 	@override String get radar_alert_status_active => 'ସକ୍ରିୟ';
 	@override String get radar_alert_status_expired => 'ସମାପ୍ତ';
@@ -395,6 +404,28 @@ class TranslationsOrIn extends Translations with BaseTranslations<AppLocale, Tra
 	@override String get location_permission_denied_forever => 'ଅବସ୍ଥାନ ଅନୁମତି ସ୍ଥାୟୀ ଭାବେ ପ୍ରତ୍ୟାଖ୍ୟାନ। ସେଟିଂରେ ଅନୁମତି ଦିଅନ୍ତୁ।';
 	@override String get radar_palette_default => 'ସାର୍ବଜନୀନ ନୀଳ';
 	@override String get alpha => 'ଅ';
+	@override String get widget_background_opacity => 'ପୃଷ୍ଠଭୂମି ଅସ୍ୱଚ୍ଛତା';
+	@override String get widget_padding => 'ୱିଜେଟ୍ ପ୍ୟାଡିଂ';
+	@override String get widget_font => 'ୱିଜେଟ୍ ଫଣ୍ଟ';
+	@override String get widget_font_system => 'ସିଷ୍ଟମ୍';
+	@override String get widget_font_light => 'ହାଲୁକା';
+	@override String get widget_font_medium => 'ମଧ୍ୟମ';
+	@override String get widget_font_condensed => 'ସଙ୍କୁଚିତ';
+	@override String get widget_font_serif => 'ସେରିଫ୍';
+	@override String get widget_font_monospace => 'ମୋନୋସ୍ପେସ୍';
+	@override String get moonrise => 'ଚନ୍ଦ୍ରୋଦୟ';
+	@override String get moonset => 'ଚନ୍ଦ୍ରାସ୍ତ';
+	@override String moon_phase_label({required Object phase, required Object percent}) => '${phase} · ଆଲୋକିତ ${percent}%';
+	@override String get moon_new => 'ଅମାବାସ୍ୟା';
+	@override String get moon_waxing_crescent => 'ବଢୁଥିବା ଚନ୍ଦ୍ରକଳା';
+	@override String get moon_first_quarter => 'ପ୍ରଥମ ପାଦ';
+	@override String get moon_waxing_gibbous => 'ବଢୁଥିବା ଚନ୍ଦ୍ର';
+	@override String get moon_full => 'ପୂର୍ଣ୍ଣିମା';
+	@override String get moon_waning_gibbous => 'କମୁଥିବା ଚନ୍ଦ୍ର';
+	@override String get moon_last_quarter => 'ଶେଷ ପାଦ';
+	@override String get moon_waning_crescent => 'କମୁଥିବା ଚନ୍ଦ୍ରକଳା';
+	@override String get widget_add => 'ହୋମ ସ୍କ୍ରିନରେ ଯୋଡନ୍ତୁ';
+	@override String get widget_updates => 'ଅପଡେଟ୍';
 }
 
 /// The flat map containing all translations for locale <or-IN>.
@@ -574,6 +605,15 @@ extension on TranslationsOrIn {
 			'radar_snow' => 'ବରଫ ରଙ୍ଗ',
 			'radar_alert_expires' => 'ସମାପ୍ତି',
 			'radar_alert_hazards' => 'ବିପଦ',
+			'radar_hazard_marine' => 'ସାମୁଦ୍ରିକ',
+			'radar_hazard_flood' => 'ବନ୍ୟା',
+			'radar_hazard_thunderstorm' => 'ବଜ୍ରପାତ',
+			'radar_hazard_winter' => 'ଶୀତକାଳୀନ',
+			'radar_hazard_wind' => 'ପବନ',
+			'radar_hazard_fire' => 'ଅଗ୍ନି',
+			'radar_hazard_heat' => 'ଗରମ',
+			'radar_hazard_fog' => 'କୁହୁଡ଼ି',
+			'radar_hazard_air_quality' => 'ବାୟୁ ଗୁଣବତ୍ତା',
 			'radar_alert_status_expected' => 'ଆଶାକୃତ',
 			'radar_alert_status_active' => 'ସକ୍ରିୟ',
 			'radar_alert_status_expired' => 'ସମାପ୍ତ',
@@ -761,6 +801,28 @@ extension on TranslationsOrIn {
 			'location_permission_denied_forever' => 'ଅବସ୍ଥାନ ଅନୁମତି ସ୍ଥାୟୀ ଭାବେ ପ୍ରତ୍ୟାଖ୍ୟାନ। ସେଟିଂରେ ଅନୁମତି ଦିଅନ୍ତୁ।',
 			'radar_palette_default' => 'ସାର୍ବଜନୀନ ନୀଳ',
 			'alpha' => 'ଅ',
+			'widget_background_opacity' => 'ପୃଷ୍ଠଭୂମି ଅସ୍ୱଚ୍ଛତା',
+			'widget_padding' => 'ୱିଜେଟ୍ ପ୍ୟାଡିଂ',
+			'widget_font' => 'ୱିଜେଟ୍ ଫଣ୍ଟ',
+			'widget_font_system' => 'ସିଷ୍ଟମ୍',
+			'widget_font_light' => 'ହାଲୁକା',
+			'widget_font_medium' => 'ମଧ୍ୟମ',
+			'widget_font_condensed' => 'ସଙ୍କୁଚିତ',
+			'widget_font_serif' => 'ସେରିଫ୍',
+			'widget_font_monospace' => 'ମୋନୋସ୍ପେସ୍',
+			'moonrise' => 'ଚନ୍ଦ୍ରୋଦୟ',
+			'moonset' => 'ଚନ୍ଦ୍ରାସ୍ତ',
+			'moon_phase_label' => ({required Object phase, required Object percent}) => '${phase} · ଆଲୋକିତ ${percent}%',
+			'moon_new' => 'ଅମାବାସ୍ୟା',
+			'moon_waxing_crescent' => 'ବଢୁଥିବା ଚନ୍ଦ୍ରକଳା',
+			'moon_first_quarter' => 'ପ୍ରଥମ ପାଦ',
+			'moon_waxing_gibbous' => 'ବଢୁଥିବା ଚନ୍ଦ୍ର',
+			'moon_full' => 'ପୂର୍ଣ୍ଣିମା',
+			'moon_waning_gibbous' => 'କମୁଥିବା ଚନ୍ଦ୍ର',
+			'moon_last_quarter' => 'ଶେଷ ପାଦ',
+			'moon_waning_crescent' => 'କମୁଥିବା ଚନ୍ଦ୍ରକଳା',
+			'widget_add' => 'ହୋମ ସ୍କ୍ରିନରେ ଯୋଡନ୍ତୁ',
+			'widget_updates' => 'ଅପଡେଟ୍',
 			_ => null,
 		};
 	}

@@ -40,5 +40,35 @@ void main() {
       expect(status.getDegree(null), '');
       expect(status.getSpeed(null), '');
     });
+
+    test('ignores settings that do not change formatted output', () {
+      const base = AppSettings(
+        clockSkewSeconds: 0,
+        widgetBackgroundOpacity: 40,
+      );
+      const skewed = AppSettings(
+        clockSkewSeconds: 12,
+        widgetBackgroundOpacity: 80,
+      );
+      final left = StatusData(
+        settings: base,
+        locale: const Locale('en'),
+        units: UnitFormat.fromSettings(base),
+      );
+      final right = StatusData(
+        settings: skewed,
+        locale: const Locale('en'),
+        units: UnitFormat.fromSettings(skewed),
+      );
+      expect(left, right);
+
+      const wind = AppSettings(wind: 'mph');
+      final changed = StatusData(
+        settings: wind,
+        locale: const Locale('en'),
+        units: UnitFormat.fromSettings(wind),
+      );
+      expect(left, isNot(changed));
+    });
   });
 }

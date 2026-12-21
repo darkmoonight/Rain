@@ -11,8 +11,9 @@ import 'package:rain/core/utils/navigation_helper.dart';
 import 'package:rain/features/weather/presentation/widgets/air_quality/air_quality_card.dart';
 import 'package:rain/features/weather/presentation/widgets/charts/hourly_charts_card.dart';
 import 'package:rain/features/weather/presentation/widgets/daily/daily_card_info.dart';
+import 'package:rain/features/weather/presentation/widgets/astro_card.dart';
+import 'package:rain/features/weather/presentation/widgets/moon_card.dart';
 import 'package:rain/features/weather/presentation/widgets/now.dart';
-import 'package:rain/features/weather/presentation/widgets/sunset_sunrise.dart';
 
 void main() {
   late TestBootstrapContext ctx;
@@ -47,12 +48,12 @@ void main() {
     await tester.pump();
 
     expect(find.byType(Now), findsOneWidget);
-    expect(find.byType(SunsetSunrise), findsOneWidget);
+    expect(find.byType(AstroCard), findsOneWidget);
 
     final now = tester.getTopLeft(find.byType(Now));
-    final sun = tester.getTopLeft(find.byType(SunsetSunrise));
-    expect(sun.dy, greaterThan(now.dy + 50));
-    expect((sun.dx - now.dx).abs(), lessThan(40));
+    final astro = tester.getTopLeft(find.byType(AstroCard));
+    expect(astro.dy, greaterThan(now.dy + 50));
+    expect((astro.dx - now.dx).abs(), lessThan(40));
   });
 
   testWidgets('DailyCardInfo splits columns on tablet', (tester) async {
@@ -69,19 +70,19 @@ void main() {
     await tester.pump();
 
     expect(find.byType(Now), findsOneWidget);
-    expect(find.byType(SunsetSunrise), findsOneWidget);
+    expect(find.byType(AstroCard), findsOneWidget);
     expect(find.byType(HourlyChartsCard), findsOneWidget);
 
     final now = tester.getTopLeft(find.byType(Now));
     final charts = tester.getTopLeft(find.byType(HourlyChartsCard));
-    final sun = tester.getTopLeft(find.byType(SunsetSunrise));
+    final astro = tester.getTopLeft(find.byType(AstroCard));
     expect(charts.dx, greaterThan(now.dx + 100));
-    expect(sun.dx, lessThan(charts.dx - 50));
+    expect(astro.dx, lessThan(charts.dx - 50));
 
     if (find.byType(AirQualityCard).evaluate().isNotEmpty) {
       final aqi = tester.getTopLeft(find.byType(AirQualityCard));
       expect(aqi.dx, lessThan(charts.dx - 50));
-      expect(aqi.dy, greaterThan(sun.dy));
+      expect(aqi.dy, greaterThan(astro.dy));
     }
   });
 
@@ -124,5 +125,21 @@ void main() {
 
     expect(tester.takeException(), isNull);
     expect(find.text('Open daily'), findsOneWidget);
+  });
+
+  testWidgets('DailyCardInfo tolerates a short moonrise list', (tester) async {
+    final place = dailyDetailSavedPlace().copyWith(moonrise: const ['21:10']);
+
+    await pumpRainWidget(
+      tester,
+      DailyCardInfo(weatherData: place, index: 1),
+      bootstrap: ctx.bootstrap,
+    );
+    await tester.pump();
+
+    expect(tester.takeException(), isNull);
+    expect(find.byType(DailyCardInfo), findsOneWidget);
+    expect(find.byType(AstroCard), findsOneWidget);
+    expect(find.byType(MoonCard), findsOneWidget);
   });
 }

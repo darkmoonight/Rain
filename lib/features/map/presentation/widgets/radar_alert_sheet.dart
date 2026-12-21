@@ -161,9 +161,9 @@ class _RadarAlertSheetState extends State<RadarAlertSheet> {
                           spacing: AppConstants.spacingS,
                           runSpacing: AppConstants.spacingS,
                           children: [
-                            for (final label in hazards)
+                            for (final hazard in hazards)
                               RadarAlertChip(
-                                label: label,
+                                label: radarHazardLabel(hazard),
                                 background: scheme.surfaceContainerHighest,
                                 foreground: scheme.onSurface,
                                 pill: true,
@@ -240,3 +240,17 @@ class _RadarAlertSheetState extends State<RadarAlertSheet> {
     LibreWxrAlertStatus.expired => 'radarAlertStatusExpired'.tr,
   };
 }
+
+/// Localized label for a hazard tag.
+String radarHazardLabel(String hazard) => switch (hazard) {
+  'marine' => t.radar_hazard_marine,
+  'flood' => t.radar_hazard_flood,
+  'thunderstorm' => t.radar_hazard_thunderstorm,
+  'winter' => t.radar_hazard_winter,
+  'wind' => t.radar_hazard_wind,
+  'fire' => t.radar_hazard_fire,
+  'heat' => t.radar_hazard_heat,
+  'fog' => t.radar_hazard_fog,
+  'air_quality' => t.radar_hazard_air_quality,
+  _ => hazard,
+};

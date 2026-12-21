@@ -18,4 +18,12 @@ object WidgetColorUtils {
     /** Whether [color] is set and its alpha channel is zero. */
     fun isFullyTransparent(@ColorInt color: Int?): Boolean =
         color != null && Color.alpha(color) == 0
+
+    /** Applies background opacity to [color]. */
+    @ColorInt
+    fun withOpacity(@ColorInt color: Int, opacityPercent: Int): Int {
+        val opacity = opacityPercent.coerceIn(0, 100)
+        val alpha = (Color.alpha(color) * opacity) / 100
+        return Color.argb(alpha, Color.red(color), Color.green(color), Color.blue(color))
+    }
 }

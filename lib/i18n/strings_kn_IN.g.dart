@@ -208,6 +208,15 @@ class TranslationsKnIn extends Translations with BaseTranslations<AppLocale, Tra
 	@override String get radar_snow => 'ಹಿಮ ಬಣ್ಣಗಳು';
 	@override String get radar_alert_expires => 'ಅವಧಿ ಮುಗಿಯುವುದು';
 	@override String get radar_alert_hazards => 'ಅಪಾಯಗಳು';
+	@override String get radar_hazard_marine => 'ಸಮುದ್ರ';
+	@override String get radar_hazard_flood => 'ಪ್ರವಾಹ';
+	@override String get radar_hazard_thunderstorm => 'ಗುಡುಗು';
+	@override String get radar_hazard_winter => 'ಚಳಿಗಾಲ';
+	@override String get radar_hazard_wind => 'ಗಾಳಿ';
+	@override String get radar_hazard_fire => 'ಬೆಂಕಿ';
+	@override String get radar_hazard_heat => 'ಶಾಖ';
+	@override String get radar_hazard_fog => 'ಮಂಜು';
+	@override String get radar_hazard_air_quality => 'ವಾಯು ಗುಣಮಟ್ಟ';
 	@override String get radar_alert_status_expected => 'ನಿರೀಕ್ಷಿತ';
 	@override String get radar_alert_status_active => 'ಸಕ್ರಿಯ';
 	@override String get radar_alert_status_expired => 'ಅವಧಿ ಮುಗಿದಿದೆ';
@@ -395,6 +404,28 @@ class TranslationsKnIn extends Translations with BaseTranslations<AppLocale, Tra
 	@override String get location_permission_denied_forever => 'ಸ್ಥಳ ಅನುಮತಿ ಶಾಶ್ವತವಾಗಿ ನಿರಾಕರಿಸಲಾಗಿದೆ. ಸೆಟ್ಟಿಂಗ್‌ಗಳಲ್ಲಿ ಅನುಮತಿಸಿ.';
 	@override String get radar_palette_default => 'ಸಾರ್ವತ್ರಿಕ ನೀಲಿ';
 	@override String get alpha => 'ಅ';
+	@override String get widget_background_opacity => 'ಹಿನ್ನೆಲೆ ಅಪಾರದರ್ಶಕತೆ';
+	@override String get widget_padding => 'ವಿಜೆಟ್ ಪ್ಯಾಡಿಂಗ್';
+	@override String get widget_font => 'ವಿಜೆಟ್ ಫಾಂಟ್';
+	@override String get widget_font_system => 'ಸಿಸ್ಟಮ್';
+	@override String get widget_font_light => 'ಹಗುರ';
+	@override String get widget_font_medium => 'ಮಧ್ಯಮ';
+	@override String get widget_font_condensed => 'ಸಂಕುಚಿತ';
+	@override String get widget_font_serif => 'ಸೆರಿಫ್';
+	@override String get widget_font_monospace => 'ಮೊನೊಸ್ಪೇಸ್';
+	@override String get moonrise => 'ಚಂದ್ರೋದಯ';
+	@override String get moonset => 'ಚಂದ್ರಾಸ್ತ';
+	@override String moon_phase_label({required Object phase, required Object percent}) => '${phase} · ಪ್ರಕಾಶ ${percent}%';
+	@override String get moon_new => 'ಅಮಾವಾಸ್ಯೆ';
+	@override String get moon_waxing_crescent => 'ಬೆಳೆಯುವ ಬಾಲಚಂದ್ರ';
+	@override String get moon_first_quarter => 'ಮೊದಲ ಕಾಲು';
+	@override String get moon_waxing_gibbous => 'ಬೆಳೆಯುವ ಚಂದ್ರ';
+	@override String get moon_full => 'ಹುಣ್ಣಿಮೆ';
+	@override String get moon_waning_gibbous => 'ಕುಗ್ಗುವ ಚಂದ್ರ';
+	@override String get moon_last_quarter => 'ಕೊನೆಯ ಕಾಲು';
+	@override String get moon_waning_crescent => 'ಕುಗ್ಗುವ ಬಾಲಚಂದ್ರ';
+	@override String get widget_add => 'ಮುಖಪುಟ ಪರದೆಗೆ ಸೇರಿಸಿ';
+	@override String get widget_updates => 'ನವೀಕರಣ';
 }
 
 /// The flat map containing all translations for locale <kn-IN>.
@@ -574,6 +605,15 @@ extension on TranslationsKnIn {
 			'radar_snow' => 'ಹಿಮ ಬಣ್ಣಗಳು',
 			'radar_alert_expires' => 'ಅವಧಿ ಮುಗಿಯುವುದು',
 			'radar_alert_hazards' => 'ಅಪಾಯಗಳು',
+			'radar_hazard_marine' => 'ಸಮುದ್ರ',
+			'radar_hazard_flood' => 'ಪ್ರವಾಹ',
+			'radar_hazard_thunderstorm' => 'ಗುಡುಗು',
+			'radar_hazard_winter' => 'ಚಳಿಗಾಲ',
+			'radar_hazard_wind' => 'ಗಾಳಿ',
+			'radar_hazard_fire' => 'ಬೆಂಕಿ',
+			'radar_hazard_heat' => 'ಶಾಖ',
+			'radar_hazard_fog' => 'ಮಂಜು',
+			'radar_hazard_air_quality' => 'ವಾಯು ಗುಣಮಟ್ಟ',
 			'radar_alert_status_expected' => 'ನಿರೀಕ್ಷಿತ',
 			'radar_alert_status_active' => 'ಸಕ್ರಿಯ',
 			'radar_alert_status_expired' => 'ಅವಧಿ ಮುಗಿದಿದೆ',
@@ -761,6 +801,28 @@ extension on TranslationsKnIn {
 			'location_permission_denied_forever' => 'ಸ್ಥಳ ಅನುಮತಿ ಶಾಶ್ವತವಾಗಿ ನಿರಾಕರಿಸಲಾಗಿದೆ. ಸೆಟ್ಟಿಂಗ್‌ಗಳಲ್ಲಿ ಅನುಮತಿಸಿ.',
 			'radar_palette_default' => 'ಸಾರ್ವತ್ರಿಕ ನೀಲಿ',
 			'alpha' => 'ಅ',
+			'widget_background_opacity' => 'ಹಿನ್ನೆಲೆ ಅಪಾರದರ್ಶಕತೆ',
+			'widget_padding' => 'ವಿಜೆಟ್ ಪ್ಯಾಡಿಂಗ್',
+			'widget_font' => 'ವಿಜೆಟ್ ಫಾಂಟ್',
+			'widget_font_system' => 'ಸಿಸ್ಟಮ್',
+			'widget_font_light' => 'ಹಗುರ',
+			'widget_font_medium' => 'ಮಧ್ಯಮ',
+			'widget_font_condensed' => 'ಸಂಕುಚಿತ',
+			'widget_font_serif' => 'ಸೆರಿಫ್',
+			'widget_font_monospace' => 'ಮೊನೊಸ್ಪೇಸ್',
+			'moonrise' => 'ಚಂದ್ರೋದಯ',
+			'moonset' => 'ಚಂದ್ರಾಸ್ತ',
+			'moon_phase_label' => ({required Object phase, required Object percent}) => '${phase} · ಪ್ರಕಾಶ ${percent}%',
+			'moon_new' => 'ಅಮಾವಾಸ್ಯೆ',
+			'moon_waxing_crescent' => 'ಬೆಳೆಯುವ ಬಾಲಚಂದ್ರ',
+			'moon_first_quarter' => 'ಮೊದಲ ಕಾಲು',
+			'moon_waxing_gibbous' => 'ಬೆಳೆಯುವ ಚಂದ್ರ',
+			'moon_full' => 'ಹುಣ್ಣಿಮೆ',
+			'moon_waning_gibbous' => 'ಕುಗ್ಗುವ ಚಂದ್ರ',
+			'moon_last_quarter' => 'ಕೊನೆಯ ಕಾಲು',
+			'moon_waning_crescent' => 'ಕುಗ್ಗುವ ಬಾಲಚಂದ್ರ',
+			'widget_add' => 'ಮುಖಪುಟ ಪರದೆಗೆ ಸೇರಿಸಿ',
+			'widget_updates' => 'ನವೀಕರಣ',
 			_ => null,
 		};
 	}

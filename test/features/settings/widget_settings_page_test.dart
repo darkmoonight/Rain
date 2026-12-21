@@ -37,5 +37,22 @@ void main() {
     expect(find.text('lastBackgroundRefresh'.tr), findsOneWidget);
     expect(find.text('backgroundRefreshError'.tr), findsOneWidget);
     expect(find.text('network timeout'), findsOneWidget);
+
+    expect(find.text('data'.tr), findsOneWidget);
+    expect(find.text('widgetCity'.tr), findsOneWidget);
+    expect(find.text('widgetAdd'.tr), findsOneWidget);
+    expect(find.text('widgetMaterialYouCompact'.tr), findsOneWidget);
+    expect(find.text('widgetUpdates'.tr), findsOneWidget);
+    expect(find.text('reloadWidget'.tr), findsOneWidget);
+    expect(find.text('appearance'.tr), findsOneWidget);
+    expect(find.text('widgetFont'.tr), findsOneWidget);
+
+    await tester.scrollUntilVisible(find.text('light'.tr), 300);
+    expect(find.text('light'.tr), findsOneWidget);
+    await tester.scrollUntilVisible(find.text('dark'.tr), 300);
+    expect(find.text('dark'.tr), findsOneWidget);
+    await tester.scrollUntilVisible(find.text('resetAllWidgetColors'.tr), 300);
+    expect(find.text('resetColor'.tr), findsOneWidget);
+    expect(find.text('resetAllWidgetColors'.tr), findsOneWidget);
   });
 }

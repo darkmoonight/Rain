@@ -208,6 +208,15 @@ class TranslationsHiIn extends Translations with BaseTranslations<AppLocale, Tra
 	@override String get radar_snow => 'बर्फ़ के रंग';
 	@override String get radar_alert_expires => 'समाप्ति';
 	@override String get radar_alert_hazards => 'खतरे';
+	@override String get radar_hazard_marine => 'समुद्री';
+	@override String get radar_hazard_flood => 'बाढ़';
+	@override String get radar_hazard_thunderstorm => 'आंधी';
+	@override String get radar_hazard_winter => 'शीतकालीन';
+	@override String get radar_hazard_wind => 'हवा';
+	@override String get radar_hazard_fire => 'आग';
+	@override String get radar_hazard_heat => 'गर्मी';
+	@override String get radar_hazard_fog => 'कोहरा';
+	@override String get radar_hazard_air_quality => 'वायु गुणवत्ता';
 	@override String get radar_alert_status_expected => 'अपेक्षित';
 	@override String get radar_alert_status_active => 'सक्रिय';
 	@override String get radar_alert_status_expired => 'समाप्त';
@@ -395,6 +404,28 @@ class TranslationsHiIn extends Translations with BaseTranslations<AppLocale, Tra
 	@override String get location_permission_denied_forever => 'स्थान अनुमति स्थायी रूप से अस्वीकृत। सेटिंग्स में अनुमति दें।';
 	@override String get radar_palette_default => 'सार्वभौमिक नीला';
 	@override String get alpha => 'अ';
+	@override String get widget_background_opacity => 'पृष्ठभूमि अपारदर्शिता';
+	@override String get widget_padding => 'विजेट पैडिंग';
+	@override String get widget_font => 'विजेट फ़ॉन्ट';
+	@override String get widget_font_system => 'सिस्टम';
+	@override String get widget_font_light => 'हल्का';
+	@override String get widget_font_medium => 'मध्यम';
+	@override String get widget_font_condensed => 'संकुचित';
+	@override String get widget_font_serif => 'सेरिफ़';
+	@override String get widget_font_monospace => 'मोनोस्पेस';
+	@override String get moonrise => 'चंद्रोदय';
+	@override String get moonset => 'चंद्रास्त';
+	@override String moon_phase_label({required Object phase, required Object percent}) => '${phase} · प्रकाशित ${percent}%';
+	@override String get moon_new => 'अमावस्या';
+	@override String get moon_waxing_crescent => 'बढ़ता चाँद';
+	@override String get moon_first_quarter => 'शुक्ल अष्टमी';
+	@override String get moon_waxing_gibbous => 'बढ़ता हुआ चंद्र';
+	@override String get moon_full => 'पूर्णिमा';
+	@override String get moon_waning_gibbous => 'घटता हुआ चंद्र';
+	@override String get moon_last_quarter => 'कृष्ण अष्टमी';
+	@override String get moon_waning_crescent => 'घटता चाँद';
+	@override String get widget_add => 'होम स्क्रीन पर जोड़ें';
+	@override String get widget_updates => 'अपडेट';
 }
 
 /// The flat map containing all translations for locale <hi-IN>.
@@ -574,6 +605,15 @@ extension on TranslationsHiIn {
 			'radar_snow' => 'बर्फ़ के रंग',
 			'radar_alert_expires' => 'समाप्ति',
 			'radar_alert_hazards' => 'खतरे',
+			'radar_hazard_marine' => 'समुद्री',
+			'radar_hazard_flood' => 'बाढ़',
+			'radar_hazard_thunderstorm' => 'आंधी',
+			'radar_hazard_winter' => 'शीतकालीन',
+			'radar_hazard_wind' => 'हवा',
+			'radar_hazard_fire' => 'आग',
+			'radar_hazard_heat' => 'गर्मी',
+			'radar_hazard_fog' => 'कोहरा',
+			'radar_hazard_air_quality' => 'वायु गुणवत्ता',
 			'radar_alert_status_expected' => 'अपेक्षित',
 			'radar_alert_status_active' => 'सक्रिय',
 			'radar_alert_status_expired' => 'समाप्त',
@@ -761,6 +801,28 @@ extension on TranslationsHiIn {
 			'location_permission_denied_forever' => 'स्थान अनुमति स्थायी रूप से अस्वीकृत। सेटिंग्स में अनुमति दें।',
 			'radar_palette_default' => 'सार्वभौमिक नीला',
 			'alpha' => 'अ',
+			'widget_background_opacity' => 'पृष्ठभूमि अपारदर्शिता',
+			'widget_padding' => 'विजेट पैडिंग',
+			'widget_font' => 'विजेट फ़ॉन्ट',
+			'widget_font_system' => 'सिस्टम',
+			'widget_font_light' => 'हल्का',
+			'widget_font_medium' => 'मध्यम',
+			'widget_font_condensed' => 'संकुचित',
+			'widget_font_serif' => 'सेरिफ़',
+			'widget_font_monospace' => 'मोनोस्पेस',
+			'moonrise' => 'चंद्रोदय',
+			'moonset' => 'चंद्रास्त',
+			'moon_phase_label' => ({required Object phase, required Object percent}) => '${phase} · प्रकाशित ${percent}%',
+			'moon_new' => 'अमावस्या',
+			'moon_waxing_crescent' => 'बढ़ता चाँद',
+			'moon_first_quarter' => 'शुक्ल अष्टमी',
+			'moon_waxing_gibbous' => 'बढ़ता हुआ चंद्र',
+			'moon_full' => 'पूर्णिमा',
+			'moon_waning_gibbous' => 'घटता हुआ चंद्र',
+			'moon_last_quarter' => 'कृष्ण अष्टमी',
+			'moon_waning_crescent' => 'घटता चाँद',
+			'widget_add' => 'होम स्क्रीन पर जोड़ें',
+			'widget_updates' => 'अपडेट',
 			_ => null,
 		};
 	}

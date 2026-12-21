@@ -151,18 +151,18 @@ class LibreWxrAlertFeature {
   List<String> get hazardTags {
     final haystack = '$title\n$description'.toLowerCase();
     const catalog = <(String, List<String>)>[
-      ('Marine', ['marine', 'small craft', 'seas ', 'coastal waters', 'surf']),
-      ('Flood', ['flood', 'flash flood']),
-      ('Thunderstorm', ['thunderstorm', 'severe thunderstorm', 'tornado']),
+      ('marine', ['marine', 'small craft', 'seas ', 'coastal waters', 'surf']),
+      ('flood', ['flood', 'flash flood']),
+      ('thunderstorm', ['thunderstorm', 'severe thunderstorm', 'tornado']),
       (
-        'Winter',
+        'winter',
         ['winter', 'blizzard', 'ice storm', 'icing', 'snow', 'freezing'],
       ),
-      ('Wind', ['high wind', 'wind advisory', 'gale']),
-      ('Fire', ['red flag', 'fire weather', 'wildfire']),
-      ('Heat', ['heat', 'excessive heat']),
-      ('Fog', ['fog', 'dense fog']),
-      ('Air quality', ['air quality', 'smoke']),
+      ('wind', ['high wind', 'wind advisory', 'gale']),
+      ('fire', ['red flag', 'fire weather', 'wildfire']),
+      ('heat', ['heat', 'excessive heat']),
+      ('fog', ['fog', 'dense fog']),
+      ('air_quality', ['air quality', 'smoke']),
     ];
     return [
       for (final entry in catalog)

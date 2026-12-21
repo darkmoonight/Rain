@@ -13,11 +13,14 @@ import 'package:rain/data/migrations/cities_main_backfill_migration.dart';
 import 'package:rain/data/migrations/isar_schemas.dart';
 import 'package:rain/data/migrations/notification_channel_migration.dart';
 import 'package:rain/data/migrations/weather_cache_migration.dart';
+import 'package:rain/data/migrations/widget_appearance_migration.dart';
 import 'package:rain/data/migrations/widget_color_migration.dart';
 import 'package:rain/core/config/app_config.dart';
+import 'package:rain/core/constants/app_constants.dart';
 import 'package:rain/i18n/locale_utils.dart';
 import 'package:rain/core/services/home_widget_service.dart';
 import 'package:rain/core/services/widget_background_service.dart';
+import 'package:rain/core/theme/app_font.dart';
 import 'package:rain/core/utils/device_info.dart';
 import 'package:rain/core/utils/fire_and_forget.dart';
 import 'package:rain/data/mappers/domain_mapper.dart';
@@ -54,6 +57,10 @@ class AppInitializer {
       );
     }
     await DeviceFeature().init();
+    if (Platform.isAndroid &&
+        AppFont.resolve(bootstrap.settings.appFont) == AppFont.system) {
+      await AppFont.ensureSystemFontLoaded();
+    }
     return bootstrap.copyWith(
       device: DeviceFeatureInfo(
         edgeToEdgeAvailable: DeviceFeature().isEdgeToEdgeAvailable(),
@@ -79,6 +86,13 @@ class AppInitializer {
       isar,
       settings,
     );
+    var widgetAppearanceMigrated = await migrateWidgetAppearanceIfNeeded(
+      isar,
+      settings,
+    );
+    widgetAppearanceMigrated =
+        await resetLegacyWidgetPaddingIfNeeded(isar, settings, directory) ||
+        widgetAppearanceMigrated;
     final channelMigration = await performNotificationChannelMigrationIfNeeded(
       isar,
       settings,
@@ -91,6 +105,7 @@ class AppInitializer {
     if (seeded &&
         !migrated &&
         !widgetColorsMigrated &&
+        !widgetAppearanceMigrated &&
         !channelMigration.migrated &&
         !citiesBackfilled) {
       await isar.writeTxn(() => isar.settings.put(settings));
@@ -131,9 +146,7 @@ void callbackDispatcher() {
   });
 }
 
-/// Seeds missing language and theme defaults on [settings].
-///
-/// Returns `true` when [settings] was modified and should be persisted.
+/// Seeds missing settings defaults. Returns whether [settings] changed.
 @visibleForTesting
 bool seedDefaultSettings(Settings settings, Locale deviceLocale) {
   var changed = false;
@@ -146,6 +159,11 @@ bool seedDefaultSettings(Settings settings, Locale deviceLocale) {
 
   if (settings.theme == null) {
     settings.theme = 'system';
+    changed = true;
+  }
+
+  if (settings.timeRange == null) {
+    settings.timeRange = AppConstants.defaultNotificationIntervalHours;
     changed = true;
   }
 

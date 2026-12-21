@@ -208,6 +208,15 @@ class TranslationsJaJp extends Translations with BaseTranslations<AppLocale, Tra
 	@override String get radar_snow => '雪の色';
 	@override String get radar_alert_expires => '終了';
 	@override String get radar_alert_hazards => '危険';
+	@override String get radar_hazard_marine => '海上';
+	@override String get radar_hazard_flood => '洪水';
+	@override String get radar_hazard_thunderstorm => '雷雨';
+	@override String get radar_hazard_winter => '冬季';
+	@override String get radar_hazard_wind => '強風';
+	@override String get radar_hazard_fire => '火災';
+	@override String get radar_hazard_heat => '高温';
+	@override String get radar_hazard_fog => '霧';
+	@override String get radar_hazard_air_quality => '大気質';
 	@override String get radar_alert_status_expected => '予想';
 	@override String get radar_alert_status_active => '発令中';
 	@override String get radar_alert_status_expired => '終了済み';
@@ -395,6 +404,28 @@ class TranslationsJaJp extends Translations with BaseTranslations<AppLocale, Tra
 	@override String get location_permission_denied_forever => '位置情報が永久に拒否されています。設定で許可してください。';
 	@override String get radar_palette_default => 'ユニバーサルブルー';
 	@override String get alpha => '不透明度';
+	@override String get widget_background_opacity => '背景の不透明度';
+	@override String get widget_padding => 'ウィジェットの余白';
+	@override String get widget_font => 'ウィジェットのフォント';
+	@override String get widget_font_system => 'システム';
+	@override String get widget_font_light => 'ライト';
+	@override String get widget_font_medium => 'ミディアム';
+	@override String get widget_font_condensed => 'コンデンス';
+	@override String get widget_font_serif => 'セリフ';
+	@override String get widget_font_monospace => '等幅';
+	@override String get moonrise => '月の出';
+	@override String get moonset => '月の入り';
+	@override String moon_phase_label({required Object phase, required Object percent}) => '${phase} · 輝面 ${percent}%';
+	@override String get moon_new => '新月';
+	@override String get moon_waxing_crescent => '満ちていく三日月';
+	@override String get moon_first_quarter => '上弦の月';
+	@override String get moon_waxing_gibbous => '満ちていく月';
+	@override String get moon_full => '満月';
+	@override String get moon_waning_gibbous => '欠けていく月';
+	@override String get moon_last_quarter => '下弦の月';
+	@override String get moon_waning_crescent => '欠けていく三日月';
+	@override String get widget_add => 'ホーム画面に追加';
+	@override String get widget_updates => '更新';
 }
 
 /// The flat map containing all translations for locale <ja-JP>.
@@ -574,6 +605,15 @@ extension on TranslationsJaJp {
 			'radar_snow' => '雪の色',
 			'radar_alert_expires' => '終了',
 			'radar_alert_hazards' => '危険',
+			'radar_hazard_marine' => '海上',
+			'radar_hazard_flood' => '洪水',
+			'radar_hazard_thunderstorm' => '雷雨',
+			'radar_hazard_winter' => '冬季',
+			'radar_hazard_wind' => '強風',
+			'radar_hazard_fire' => '火災',
+			'radar_hazard_heat' => '高温',
+			'radar_hazard_fog' => '霧',
+			'radar_hazard_air_quality' => '大気質',
 			'radar_alert_status_expected' => '予想',
 			'radar_alert_status_active' => '発令中',
 			'radar_alert_status_expired' => '終了済み',
@@ -761,6 +801,28 @@ extension on TranslationsJaJp {
 			'location_permission_denied_forever' => '位置情報が永久に拒否されています。設定で許可してください。',
 			'radar_palette_default' => 'ユニバーサルブルー',
 			'alpha' => '不透明度',
+			'widget_background_opacity' => '背景の不透明度',
+			'widget_padding' => 'ウィジェットの余白',
+			'widget_font' => 'ウィジェットのフォント',
+			'widget_font_system' => 'システム',
+			'widget_font_light' => 'ライト',
+			'widget_font_medium' => 'ミディアム',
+			'widget_font_condensed' => 'コンデンス',
+			'widget_font_serif' => 'セリフ',
+			'widget_font_monospace' => '等幅',
+			'moonrise' => '月の出',
+			'moonset' => '月の入り',
+			'moon_phase_label' => ({required Object phase, required Object percent}) => '${phase} · 輝面 ${percent}%',
+			'moon_new' => '新月',
+			'moon_waxing_crescent' => '満ちていく三日月',
+			'moon_first_quarter' => '上弦の月',
+			'moon_waxing_gibbous' => '満ちていく月',
+			'moon_full' => '満月',
+			'moon_waning_gibbous' => '欠けていく月',
+			'moon_last_quarter' => '下弦の月',
+			'moon_waning_crescent' => '欠けていく三日月',
+			'widget_add' => 'ホーム画面に追加',
+			'widget_updates' => '更新',
 			_ => null,
 		};
 	}

@@ -552,6 +552,33 @@ class Translations with BaseTranslations<AppLocale, Translations> {
 	/// en-US: 'Hazards'
 	String get radar_alert_hazards => 'Hazards';
 
+	/// en-US: 'Marine'
+	String get radar_hazard_marine => 'Marine';
+
+	/// en-US: 'Flood'
+	String get radar_hazard_flood => 'Flood';
+
+	/// en-US: 'Thunderstorm'
+	String get radar_hazard_thunderstorm => 'Thunderstorm';
+
+	/// en-US: 'Winter'
+	String get radar_hazard_winter => 'Winter';
+
+	/// en-US: 'Wind'
+	String get radar_hazard_wind => 'Wind';
+
+	/// en-US: 'Fire'
+	String get radar_hazard_fire => 'Fire';
+
+	/// en-US: 'Heat'
+	String get radar_hazard_heat => 'Heat';
+
+	/// en-US: 'Fog'
+	String get radar_hazard_fog => 'Fog';
+
+	/// en-US: 'Air quality'
+	String get radar_hazard_air_quality => 'Air quality';
+
 	/// en-US: 'Expected'
 	String get radar_alert_status_expected => 'Expected';
 
@@ -1074,6 +1101,33 @@ class Translations with BaseTranslations<AppLocale, Translations> {
 	/// en-US: 'Current location'
 	String get widget_city_main => 'Current location';
 
+	/// en-US: 'Background opacity'
+	String get widget_background_opacity => 'Background opacity';
+
+	/// en-US: 'Widget padding'
+	String get widget_padding => 'Widget padding';
+
+	/// en-US: 'Widget font'
+	String get widget_font => 'Widget font';
+
+	/// en-US: 'System'
+	String get widget_font_system => 'System';
+
+	/// en-US: 'Light'
+	String get widget_font_light => 'Light';
+
+	/// en-US: 'Medium'
+	String get widget_font_medium => 'Medium';
+
+	/// en-US: 'Condensed'
+	String get widget_font_condensed => 'Condensed';
+
+	/// en-US: 'Serif'
+	String get widget_font_serif => 'Serif';
+
+	/// en-US: 'Monospace'
+	String get widget_font_monospace => 'Monospace';
+
 	/// en-US: 'Rain Forecast'
 	String get notification_channel_forecast => 'Rain Forecast';
 
@@ -1109,6 +1163,45 @@ class Translations with BaseTranslations<AppLocale, Translations> {
 
 	/// en-US: 'A'
 	String get alpha => 'A';
+
+	/// en-US: 'Moonrise'
+	String get moonrise => 'Moonrise';
+
+	/// en-US: 'Moonset'
+	String get moonset => 'Moonset';
+
+	/// en-US: '$phase · $percent%'
+	String moon_phase_label({required Object phase, required Object percent}) => '${phase} · ${percent}%';
+
+	/// en-US: 'New moon'
+	String get moon_new => 'New moon';
+
+	/// en-US: 'Waxing crescent'
+	String get moon_waxing_crescent => 'Waxing crescent';
+
+	/// en-US: 'First quarter'
+	String get moon_first_quarter => 'First quarter';
+
+	/// en-US: 'Waxing gibbous'
+	String get moon_waxing_gibbous => 'Waxing gibbous';
+
+	/// en-US: 'Full moon'
+	String get moon_full => 'Full moon';
+
+	/// en-US: 'Waning gibbous'
+	String get moon_waning_gibbous => 'Waning gibbous';
+
+	/// en-US: 'Last quarter'
+	String get moon_last_quarter => 'Last quarter';
+
+	/// en-US: 'Waning crescent'
+	String get moon_waning_crescent => 'Waning crescent';
+
+	/// en-US: 'Add to home screen'
+	String get widget_add => 'Add to home screen';
+
+	/// en-US: 'Updates'
+	String get widget_updates => 'Updates';
 }
 
 /// The flat map containing all translations for locale <en-US>.
@@ -1289,6 +1382,15 @@ extension on Translations {
 			'radar_snow' => 'Snow colors',
 			'radar_alert_expires' => 'Expires',
 			'radar_alert_hazards' => 'Hazards',
+			'radar_hazard_marine' => 'Marine',
+			'radar_hazard_flood' => 'Flood',
+			'radar_hazard_thunderstorm' => 'Thunderstorm',
+			'radar_hazard_winter' => 'Winter',
+			'radar_hazard_wind' => 'Wind',
+			'radar_hazard_fire' => 'Fire',
+			'radar_hazard_heat' => 'Heat',
+			'radar_hazard_fog' => 'Fog',
+			'radar_hazard_air_quality' => 'Air quality',
 			'radar_alert_status_expected' => 'Expected',
 			'radar_alert_status_active' => 'Active',
 			'radar_alert_status_expired' => 'Expired',
@@ -1463,6 +1565,15 @@ extension on Translations {
 			'weather_charts' => 'Weather charts',
 			'widget_city' => 'Widget city',
 			'widget_city_main' => 'Current location',
+			'widget_background_opacity' => 'Background opacity',
+			'widget_padding' => 'Widget padding',
+			'widget_font' => 'Widget font',
+			'widget_font_system' => 'System',
+			'widget_font_light' => 'Light',
+			'widget_font_medium' => 'Medium',
+			'widget_font_condensed' => 'Condensed',
+			'widget_font_serif' => 'Serif',
+			'widget_font_monospace' => 'Monospace',
 			'notification_channel_forecast' => 'Rain Forecast',
 			'notification_channel_forecast_desc' => 'Weather forecast alerts without sound',
 			'notification_channel_forecast_sound' => 'Rain Forecast (sound)',
@@ -1475,6 +1586,19 @@ extension on Translations {
 			'location_permission_denied_forever' => 'Location permission permanently denied. Open settings to allow access.',
 			'radar_palette_default' => 'Universal Blue',
 			'alpha' => 'A',
+			'moonrise' => 'Moonrise',
+			'moonset' => 'Moonset',
+			'moon_phase_label' => ({required Object phase, required Object percent}) => '${phase} · ${percent}%',
+			'moon_new' => 'New moon',
+			'moon_waxing_crescent' => 'Waxing crescent',
+			'moon_first_quarter' => 'First quarter',
+			'moon_waxing_gibbous' => 'Waxing gibbous',
+			'moon_full' => 'Full moon',
+			'moon_waning_gibbous' => 'Waning gibbous',
+			'moon_last_quarter' => 'Last quarter',
+			'moon_waning_crescent' => 'Waning crescent',
+			'widget_add' => 'Add to home screen',
+			'widget_updates' => 'Updates',
 			_ => null,
 		};
 	}

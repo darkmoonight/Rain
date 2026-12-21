@@ -208,6 +208,15 @@ class TranslationsTeIn extends Translations with BaseTranslations<AppLocale, Tra
 	@override String get radar_snow => 'మంచు రంగులు';
 	@override String get radar_alert_expires => 'గడువు';
 	@override String get radar_alert_hazards => 'ప్రమాదాలు';
+	@override String get radar_hazard_marine => 'సముద్ర';
+	@override String get radar_hazard_flood => 'వరద';
+	@override String get radar_hazard_thunderstorm => 'ఉరుములు';
+	@override String get radar_hazard_winter => 'శీతాకాలం';
+	@override String get radar_hazard_wind => 'గాలి';
+	@override String get radar_hazard_fire => 'అగ్ని';
+	@override String get radar_hazard_heat => 'వేడి';
+	@override String get radar_hazard_fog => 'పొగమంచు';
+	@override String get radar_hazard_air_quality => 'గాలి నాణ్యత';
 	@override String get radar_alert_status_expected => 'ఆశించినది';
 	@override String get radar_alert_status_active => 'క్రియాశీలం';
 	@override String get radar_alert_status_expired => 'గడువు ముగిసింది';
@@ -395,6 +404,28 @@ class TranslationsTeIn extends Translations with BaseTranslations<AppLocale, Tra
 	@override String get location_permission_denied_forever => 'స్థాన అనుమతి శాశ్వతంగా నిరాకరించబడింది. సెట్టింగ్‌లలో అనుమతించండి.';
 	@override String get radar_palette_default => 'సార్వత్రిక నీలం';
 	@override String get alpha => 'అ';
+	@override String get widget_background_opacity => 'నేపథ్య అపారదర్శకత';
+	@override String get widget_padding => 'విడ్జెట్ ప్యాడింగ్';
+	@override String get widget_font => 'విడ్జెట్ ఫాంట్';
+	@override String get widget_font_system => 'సిస్టమ్';
+	@override String get widget_font_light => 'తేలికైన';
+	@override String get widget_font_medium => 'మధ్యస్థ';
+	@override String get widget_font_condensed => 'సంకుచిత';
+	@override String get widget_font_serif => 'సెరిఫ్';
+	@override String get widget_font_monospace => 'మోనోస్పేస్';
+	@override String get moonrise => 'చంద్రోదయం';
+	@override String get moonset => 'చంద్రాస్తమయం';
+	@override String moon_phase_label({required Object phase, required Object percent}) => '${phase} · ప్రకాశం ${percent}%';
+	@override String get moon_new => 'అమావాస్య';
+	@override String get moon_waxing_crescent => 'పెరుగుతున్న నెలవంక';
+	@override String get moon_first_quarter => 'మొదటి పాదం';
+	@override String get moon_waxing_gibbous => 'పెరుగుతున్న చంద్రుడు';
+	@override String get moon_full => 'పౌర్ణమి';
+	@override String get moon_waning_gibbous => 'తగ్గుతున్న చంద్రుడు';
+	@override String get moon_last_quarter => 'చివరి పాదం';
+	@override String get moon_waning_crescent => 'తగ్గుతున్న నెలవంక';
+	@override String get widget_add => 'హోమ్ స్క్రీన్‌కు జోడించండి';
+	@override String get widget_updates => 'నవీకరణ';
 }
 
 /// The flat map containing all translations for locale <te-IN>.
@@ -574,6 +605,15 @@ extension on TranslationsTeIn {
 			'radar_snow' => 'మంచు రంగులు',
 			'radar_alert_expires' => 'గడువు',
 			'radar_alert_hazards' => 'ప్రమాదాలు',
+			'radar_hazard_marine' => 'సముద్ర',
+			'radar_hazard_flood' => 'వరద',
+			'radar_hazard_thunderstorm' => 'ఉరుములు',
+			'radar_hazard_winter' => 'శీతాకాలం',
+			'radar_hazard_wind' => 'గాలి',
+			'radar_hazard_fire' => 'అగ్ని',
+			'radar_hazard_heat' => 'వేడి',
+			'radar_hazard_fog' => 'పొగమంచు',
+			'radar_hazard_air_quality' => 'గాలి నాణ్యత',
 			'radar_alert_status_expected' => 'ఆశించినది',
 			'radar_alert_status_active' => 'క్రియాశీలం',
 			'radar_alert_status_expired' => 'గడువు ముగిసింది',
@@ -761,6 +801,28 @@ extension on TranslationsTeIn {
 			'location_permission_denied_forever' => 'స్థాన అనుమతి శాశ్వతంగా నిరాకరించబడింది. సెట్టింగ్‌లలో అనుమతించండి.',
 			'radar_palette_default' => 'సార్వత్రిక నీలం',
 			'alpha' => 'అ',
+			'widget_background_opacity' => 'నేపథ్య అపారదర్శకత',
+			'widget_padding' => 'విడ్జెట్ ప్యాడింగ్',
+			'widget_font' => 'విడ్జెట్ ఫాంట్',
+			'widget_font_system' => 'సిస్టమ్',
+			'widget_font_light' => 'తేలికైన',
+			'widget_font_medium' => 'మధ్యస్థ',
+			'widget_font_condensed' => 'సంకుచిత',
+			'widget_font_serif' => 'సెరిఫ్',
+			'widget_font_monospace' => 'మోనోస్పేస్',
+			'moonrise' => 'చంద్రోదయం',
+			'moonset' => 'చంద్రాస్తమయం',
+			'moon_phase_label' => ({required Object phase, required Object percent}) => '${phase} · ప్రకాశం ${percent}%',
+			'moon_new' => 'అమావాస్య',
+			'moon_waxing_crescent' => 'పెరుగుతున్న నెలవంక',
+			'moon_first_quarter' => 'మొదటి పాదం',
+			'moon_waxing_gibbous' => 'పెరుగుతున్న చంద్రుడు',
+			'moon_full' => 'పౌర్ణమి',
+			'moon_waning_gibbous' => 'తగ్గుతున్న చంద్రుడు',
+			'moon_last_quarter' => 'చివరి పాదం',
+			'moon_waning_crescent' => 'తగ్గుతున్న నెలవంక',
+			'widget_add' => 'హోమ్ స్క్రీన్‌కు జోడించండి',
+			'widget_updates' => 'నవీకరణ',
 			_ => null,
 		};
 	}

@@ -166,6 +166,9 @@ class _SettingsAppearanceSectionState
   Future<void> Function()? _afterSaveForPicker(
     SettingAppearancePickerDefinition def,
   ) {
+    if (def.afterSave != null) {
+      return () => def.afterSave!(ref.read(settingsProvider));
+    }
     if (def.syncNotificationContent && def.refreshWidgets) {
       return actions.syncWidgetsAndNotificationContent;
     }

@@ -1,5 +1,6 @@
 import 'package:material_ui/material_ui.dart';
 import 'package:gap/gap.dart';
+import 'package:rain/core/utils/image_cache_size.dart';
 import 'package:rain/core/widgets/metric_help_tooltip.dart';
 import 'package:rain/domain/entities/saved_place.dart';
 import 'package:rain/features/weather/presentation/widgets/charts/hourly_chart_metric.dart';
@@ -76,7 +77,13 @@ class _DescWeatherState extends State<DescWeather> {
   Widget _buildContent(TextTheme textTheme) => Column(
     mainAxisAlignment: MainAxisAlignment.center,
     children: [
-      Image.asset(widget.imageName, scale: 20),
+      Image.asset(
+        widget.imageName,
+        width: 512 / 20,
+        height: 512 / 20,
+        cacheWidth: imageCachePixels(context, 512 / 20),
+        cacheHeight: imageCachePixels(context, 512 / 20),
+      ),
       const Gap(5),
       Text(
         widget.value,

@@ -208,6 +208,15 @@ class TranslationsTrTr extends Translations with BaseTranslations<AppLocale, Tra
 	@override String get radar_snow => 'Kar renkleri';
 	@override String get radar_alert_expires => 'Bitiş';
 	@override String get radar_alert_hazards => 'Tehlikeler';
+	@override String get radar_hazard_marine => 'Deniz';
+	@override String get radar_hazard_flood => 'Sel';
+	@override String get radar_hazard_thunderstorm => 'Gök gürültüsü';
+	@override String get radar_hazard_winter => 'Kış';
+	@override String get radar_hazard_wind => 'Rüzgar';
+	@override String get radar_hazard_fire => 'Yangın';
+	@override String get radar_hazard_heat => 'Sıcak';
+	@override String get radar_hazard_fog => 'Sis';
+	@override String get radar_hazard_air_quality => 'Hava kalitesi';
 	@override String get radar_alert_status_expected => 'Beklenen';
 	@override String get radar_alert_status_active => 'Aktif';
 	@override String get radar_alert_status_expired => 'Süresi dolmuş';
@@ -395,6 +404,28 @@ class TranslationsTrTr extends Translations with BaseTranslations<AppLocale, Tra
 	@override String get location_permission_denied_forever => 'Konum izni kalıcı olarak reddedildi. Ayarlardan izin verin.';
 	@override String get radar_palette_default => 'Evrensel mavi';
 	@override String get alpha => 'A';
+	@override String get widget_background_opacity => 'Arka plan opaklığı';
+	@override String get widget_padding => 'Widget iç boşluğu';
+	@override String get widget_font => 'Widget yazı tipi';
+	@override String get widget_font_system => 'Sistem';
+	@override String get widget_font_light => 'İnce';
+	@override String get widget_font_medium => 'Orta';
+	@override String get widget_font_condensed => 'Dar';
+	@override String get widget_font_serif => 'Tırnaklı';
+	@override String get widget_font_monospace => 'Eş aralıklı';
+	@override String get moonrise => 'Ayın doğuşu';
+	@override String get moonset => 'Ayın batışı';
+	@override String moon_phase_label({required Object phase, required Object percent}) => '${phase}, ${percent}% aydınlık';
+	@override String get moon_new => 'Yeni ay';
+	@override String get moon_waxing_crescent => 'Hilal';
+	@override String get moon_first_quarter => 'İlk dördün';
+	@override String get moon_waxing_gibbous => 'Şişkin ay';
+	@override String get moon_full => 'Dolunay';
+	@override String get moon_waning_gibbous => 'Küçülen şişkin ay';
+	@override String get moon_last_quarter => 'Son dördün';
+	@override String get moon_waning_crescent => 'Küçülen hilal';
+	@override String get widget_add => 'Ana ekrana ekle';
+	@override String get widget_updates => 'Güncelleme';
 }
 
 /// The flat map containing all translations for locale <tr-TR>.
@@ -574,6 +605,15 @@ extension on TranslationsTrTr {
 			'radar_snow' => 'Kar renkleri',
 			'radar_alert_expires' => 'Bitiş',
 			'radar_alert_hazards' => 'Tehlikeler',
+			'radar_hazard_marine' => 'Deniz',
+			'radar_hazard_flood' => 'Sel',
+			'radar_hazard_thunderstorm' => 'Gök gürültüsü',
+			'radar_hazard_winter' => 'Kış',
+			'radar_hazard_wind' => 'Rüzgar',
+			'radar_hazard_fire' => 'Yangın',
+			'radar_hazard_heat' => 'Sıcak',
+			'radar_hazard_fog' => 'Sis',
+			'radar_hazard_air_quality' => 'Hava kalitesi',
 			'radar_alert_status_expected' => 'Beklenen',
 			'radar_alert_status_active' => 'Aktif',
 			'radar_alert_status_expired' => 'Süresi dolmuş',
@@ -761,6 +801,28 @@ extension on TranslationsTrTr {
 			'location_permission_denied_forever' => 'Konum izni kalıcı olarak reddedildi. Ayarlardan izin verin.',
 			'radar_palette_default' => 'Evrensel mavi',
 			'alpha' => 'A',
+			'widget_background_opacity' => 'Arka plan opaklığı',
+			'widget_padding' => 'Widget iç boşluğu',
+			'widget_font' => 'Widget yazı tipi',
+			'widget_font_system' => 'Sistem',
+			'widget_font_light' => 'İnce',
+			'widget_font_medium' => 'Orta',
+			'widget_font_condensed' => 'Dar',
+			'widget_font_serif' => 'Tırnaklı',
+			'widget_font_monospace' => 'Eş aralıklı',
+			'moonrise' => 'Ayın doğuşu',
+			'moonset' => 'Ayın batışı',
+			'moon_phase_label' => ({required Object phase, required Object percent}) => '${phase}, ${percent}% aydınlık',
+			'moon_new' => 'Yeni ay',
+			'moon_waxing_crescent' => 'Hilal',
+			'moon_first_quarter' => 'İlk dördün',
+			'moon_waxing_gibbous' => 'Şişkin ay',
+			'moon_full' => 'Dolunay',
+			'moon_waning_gibbous' => 'Küçülen şişkin ay',
+			'moon_last_quarter' => 'Son dördün',
+			'moon_waning_crescent' => 'Küçülen hilal',
+			'widget_add' => 'Ana ekrana ekle',
+			'widget_updates' => 'Güncelleme',
 			_ => null,
 		};
 	}

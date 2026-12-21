@@ -208,6 +208,15 @@ class TranslationsGaIe extends Translations with BaseTranslations<AppLocale, Tra
 	@override String get radar_snow => 'Dathanna sneachta';
 	@override String get radar_alert_expires => 'In éag';
 	@override String get radar_alert_hazards => 'Contúirtí';
+	@override String get radar_hazard_marine => 'Mara';
+	@override String get radar_hazard_flood => 'Tuile';
+	@override String get radar_hazard_thunderstorm => 'Stoirm thoirní';
+	@override String get radar_hazard_winter => 'Geimhreadh';
+	@override String get radar_hazard_wind => 'Gaoth';
+	@override String get radar_hazard_fire => 'Dóiteán';
+	@override String get radar_hazard_heat => 'Teas';
+	@override String get radar_hazard_fog => 'Ceo';
+	@override String get radar_hazard_air_quality => 'Cáilíocht aeir';
 	@override String get radar_alert_status_expected => 'Measta';
 	@override String get radar_alert_status_active => 'Gníomhach';
 	@override String get radar_alert_status_expired => 'In éag';
@@ -395,6 +404,28 @@ class TranslationsGaIe extends Translations with BaseTranslations<AppLocale, Tra
 	@override String get location_permission_denied_forever => 'Cead suímh diúltaithe go buan. Cumasaigh sna socruithe.';
 	@override String get radar_palette_default => 'Gorm uilíoch';
 	@override String get alpha => 'A';
+	@override String get widget_background_opacity => 'Teimhneacht an chúlra';
+	@override String get widget_padding => 'Stuáil na giuirléide';
+	@override String get widget_font => 'Cló na giuirléide';
+	@override String get widget_font_system => 'Córas';
+	@override String get widget_font_light => 'Éadrom';
+	@override String get widget_font_medium => 'Meánach';
+	@override String get widget_font_condensed => 'Comhdhlúite';
+	@override String get widget_font_serif => 'Searaif';
+	@override String get widget_font_monospace => 'Aonspás';
+	@override String get moonrise => 'Éirí na gealaí';
+	@override String get moonset => 'Dul faoi na gealaí';
+	@override String moon_phase_label({required Object phase, required Object percent}) => '${phase}, ${percent}% soilsithe';
+	@override String get moon_new => 'Gealach úr';
+	@override String get moon_waxing_crescent => 'Corrán ag fás';
+	@override String get moon_first_quarter => 'An chéad cheathrú';
+	@override String get moon_waxing_gibbous => 'Gealach ag fás';
+	@override String get moon_full => 'Gealach lán';
+	@override String get moon_waning_gibbous => 'Gealach ag laghdú';
+	@override String get moon_last_quarter => 'An ceathrú deireanach';
+	@override String get moon_waning_crescent => 'Corrán ag laghdú';
+	@override String get widget_add => 'Cuir leis an scáileán baile';
+	@override String get widget_updates => 'Nuashonruithe';
 }
 
 /// The flat map containing all translations for locale <ga-IE>.
@@ -574,6 +605,15 @@ extension on TranslationsGaIe {
 			'radar_snow' => 'Dathanna sneachta',
 			'radar_alert_expires' => 'In éag',
 			'radar_alert_hazards' => 'Contúirtí',
+			'radar_hazard_marine' => 'Mara',
+			'radar_hazard_flood' => 'Tuile',
+			'radar_hazard_thunderstorm' => 'Stoirm thoirní',
+			'radar_hazard_winter' => 'Geimhreadh',
+			'radar_hazard_wind' => 'Gaoth',
+			'radar_hazard_fire' => 'Dóiteán',
+			'radar_hazard_heat' => 'Teas',
+			'radar_hazard_fog' => 'Ceo',
+			'radar_hazard_air_quality' => 'Cáilíocht aeir',
 			'radar_alert_status_expected' => 'Measta',
 			'radar_alert_status_active' => 'Gníomhach',
 			'radar_alert_status_expired' => 'In éag',
@@ -761,6 +801,28 @@ extension on TranslationsGaIe {
 			'location_permission_denied_forever' => 'Cead suímh diúltaithe go buan. Cumasaigh sna socruithe.',
 			'radar_palette_default' => 'Gorm uilíoch',
 			'alpha' => 'A',
+			'widget_background_opacity' => 'Teimhneacht an chúlra',
+			'widget_padding' => 'Stuáil na giuirléide',
+			'widget_font' => 'Cló na giuirléide',
+			'widget_font_system' => 'Córas',
+			'widget_font_light' => 'Éadrom',
+			'widget_font_medium' => 'Meánach',
+			'widget_font_condensed' => 'Comhdhlúite',
+			'widget_font_serif' => 'Searaif',
+			'widget_font_monospace' => 'Aonspás',
+			'moonrise' => 'Éirí na gealaí',
+			'moonset' => 'Dul faoi na gealaí',
+			'moon_phase_label' => ({required Object phase, required Object percent}) => '${phase}, ${percent}% soilsithe',
+			'moon_new' => 'Gealach úr',
+			'moon_waxing_crescent' => 'Corrán ag fás',
+			'moon_first_quarter' => 'An chéad cheathrú',
+			'moon_waxing_gibbous' => 'Gealach ag fás',
+			'moon_full' => 'Gealach lán',
+			'moon_waning_gibbous' => 'Gealach ag laghdú',
+			'moon_last_quarter' => 'An ceathrú deireanach',
+			'moon_waning_crescent' => 'Corrán ag laghdú',
+			'widget_add' => 'Cuir leis an scáileán baile',
+			'widget_updates' => 'Nuashonruithe',
 			_ => null,
 		};
 	}

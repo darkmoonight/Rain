@@ -1,4 +1,6 @@
 import 'package:isar_community/isar.dart';
+import 'package:rain/core/config/widget_font.dart';
+import 'package:rain/core/constants/app_constants.dart';
 
 part 'db.g.dart';
 
@@ -38,6 +40,16 @@ class Settings {
   String? widgetBackgroundColorDark;
   String? widgetTextColorLight;
   String? widgetTextColorDark;
+
+  /// Widget background opacity.
+  int widgetBackgroundOpacity = AppConstants.widgetOpacityDefault;
+
+  /// Widget content padding.
+  int widgetPadding = AppConstants.widgetPaddingDefault;
+
+  /// Widget font id.
+  String widgetFont = WidgetFont.defaultId;
+
   String measurements = 'metric';
   String degrees = 'celsius';
   String wind = 'kph';
@@ -102,6 +114,9 @@ class MainWeatherCache {
   List<double?>? apparentTemperatureMin;
   List<String>? sunrise;
   List<String>? sunset;
+  List<String>? moonrise;
+  List<String>? moonset;
+  List<double?>? moonPhase;
   List<double?>? precipitationSum;
   List<int?>? precipitationProbabilityMax;
   List<double?>? windspeed10MMax;
@@ -151,6 +166,9 @@ class MainWeatherCache {
     this.apparentTemperatureMin,
     this.sunrise,
     this.sunset,
+    this.moonrise,
+    this.moonset,
+    this.moonPhase,
     this.precipitationSum,
     this.precipitationProbabilityMax,
     this.windspeed10MMax,
@@ -201,6 +219,9 @@ class MainWeatherCache {
     'apparentTemperatureMin': apparentTemperatureMin,
     'sunrise': sunrise,
     'sunset': sunset,
+    'moonrise': moonrise,
+    'moonset': moonset,
+    'moonPhase': moonPhase,
     'precipitationSum': precipitationSum,
     'precipitationProbabilityMax': precipitationProbabilityMax,
     'windspeed10MMax': windspeed10MMax,
@@ -281,6 +302,9 @@ class WeatherCard {
   List<double?>? apparentTemperatureMin;
   List<String>? sunrise;
   List<String>? sunset;
+  List<String>? moonrise;
+  List<String>? moonset;
+  List<double?>? moonPhase;
   List<double?>? precipitationSum;
   List<int?>? precipitationProbabilityMax;
   List<double?>? windspeed10MMax;
@@ -335,6 +359,9 @@ class WeatherCard {
     this.apparentTemperatureMin,
     this.sunrise,
     this.sunset,
+    this.moonrise,
+    this.moonset,
+    this.moonPhase,
     this.precipitationSum,
     this.precipitationProbabilityMax,
     this.windspeed10MMax,
@@ -390,6 +417,9 @@ class WeatherCard {
     'apparentTemperatureMin': apparentTemperatureMin,
     'sunrise': sunrise,
     'sunset': sunset,
+    'moonrise': moonrise,
+    'moonset': moonset,
+    'moonPhase': moonPhase,
     'precipitationSum': precipitationSum,
     'precipitationProbabilityMax': precipitationProbabilityMax,
     'windspeed10MMax': windspeed10MMax,
@@ -450,6 +480,9 @@ class WeatherCard {
     apparentTemperatureMin: cache.apparentTemperatureMin,
     sunrise: cache.sunrise,
     sunset: cache.sunset,
+    moonrise: cache.moonrise,
+    moonset: cache.moonset,
+    moonPhase: cache.moonPhase,
     precipitationSum: cache.precipitationSum,
     precipitationProbabilityMax: cache.precipitationProbabilityMax,
     windspeed10MMax: cache.windspeed10MMax,
@@ -535,6 +568,9 @@ class WeatherCard {
       ),
       sunrise: List<String>.from(json['sunrise'] ?? []),
       sunset: List<String>.from(json['sunset'] ?? []),
+      moonrise: List<String>.from(json['moonrise'] ?? []),
+      moonset: List<String>.from(json['moonset'] ?? []),
+      moonPhase: List<double?>.from(json['moonPhase'] ?? []),
       lat: json['lat'],
       lon: json['lon'],
       city: json['city'],

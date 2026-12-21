@@ -34,7 +34,11 @@ void main() {
     testWidgets('lists registered home-screen widgets', (tester) async {
       await pumpPage(tester);
 
-      expect(find.byType(SettingsSection), findsNWidgets(4));
+      expect(find.byType(SettingsSection), findsNWidgets(7));
+      expect(find.text('Data'), findsOneWidget);
+      expect(find.text('Add to home screen'), findsOneWidget);
+      expect(find.text('Updates'), findsOneWidget);
+      expect(find.text('Appearance'), findsOneWidget);
       expect(find.text('Light'), findsOneWidget);
       expect(find.text('Dark'), findsOneWidget);
       for (final widget in rainWidgetRegistry) {

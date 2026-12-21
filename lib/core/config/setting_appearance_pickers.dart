@@ -18,6 +18,7 @@ class SettingAppearancePickerDefinition {
     this.enableSearch = false,
     this.refreshWidgets = false,
     this.syncNotificationContent = false,
+    this.afterSave,
   });
 
   final String titleKey;
@@ -30,6 +31,9 @@ class SettingAppearancePickerDefinition {
   final bool enableSearch;
   final bool refreshWidgets;
   final bool syncNotificationContent;
+
+  /// Optional work after the picker value is saved.
+  final Future<void> Function(AppSettings settings)? afterSave;
 }
 
 /// String-enum appearance pickers on the settings appearance section.
@@ -51,6 +55,7 @@ final settingAppearanceCatalogPickers = [
     read: _readAppFont,
     write: _writeAppFont,
     itemBuilder: AppFont.label,
+    afterSave: _loadSystemFontAfterSave,
   ),
   SettingAppearancePickerDefinition(
     titleKey: 'weatherIconTheme',
@@ -72,6 +77,9 @@ AppSettings _writeColorPalette(AppSettings s, String v) =>
 
 String _readAppFont(AppSettings s) => AppFont.resolve(s.appFont);
 AppSettings _writeAppFont(AppSettings s, String v) => s.copyWith(appFont: v);
+
+Future<void> _loadSystemFontAfterSave(AppSettings settings) =>
+    AppFont.ensureSystemFontLoaded(settings.appFont);
 
 String _readWeatherIconTheme(AppSettings s) =>
     WeatherIconTheme.resolve(s.weatherIconTheme);

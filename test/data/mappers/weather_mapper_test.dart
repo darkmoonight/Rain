@@ -16,6 +16,9 @@ WeatherDataApi _sampleApi() => WeatherDataApi(
     temperature2MMin: [15.0],
     sunrise: ['06:00'],
     sunset: ['18:00'],
+    moonrise: [null],
+    moonset: ['2026-06-05T05:40'],
+    moonPhase: [0.4],
   ),
   timezone: 'Europe/Moscow',
   utcOffsetSeconds: 10800,
@@ -32,6 +35,9 @@ void main() {
       expect(cache.timeDaily, [DateTime(2026, 6, 5)]);
       expect(cache.timezone, 'Europe/Moscow');
       expect(cache.timestamp, isNotNull);
+      expect(cache.moonrise, ['']);
+      expect(cache.moonset, ['2026-06-05T05:40']);
+      expect(cache.moonPhase, [0.4]);
     });
   });
 
@@ -51,6 +57,8 @@ void main() {
       expect(card.district, 'Moscow Oblast');
       expect(card.timezone, 'Europe/Moscow');
       expect(card.temperature2M, [20.0]);
+      expect(card.moonrise, ['']);
+      expect(card.moonPhase, [0.4]);
     });
   });
 }

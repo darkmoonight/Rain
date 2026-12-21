@@ -208,6 +208,15 @@ class TranslationsMrIn extends Translations with BaseTranslations<AppLocale, Tra
 	@override String get radar_snow => 'बर्फाचे रंग';
 	@override String get radar_alert_expires => 'समाप्ती';
 	@override String get radar_alert_hazards => 'धोके';
+	@override String get radar_hazard_marine => 'सागरी';
+	@override String get radar_hazard_flood => 'पूर';
+	@override String get radar_hazard_thunderstorm => 'वादळ';
+	@override String get radar_hazard_winter => 'हिवाळी';
+	@override String get radar_hazard_wind => 'वारा';
+	@override String get radar_hazard_fire => 'आग';
+	@override String get radar_hazard_heat => 'उष्णता';
+	@override String get radar_hazard_fog => 'धुके';
+	@override String get radar_hazard_air_quality => 'हवेची गुणवत्ता';
 	@override String get radar_alert_status_expected => 'अपेक्षित';
 	@override String get radar_alert_status_active => 'सक्रिय';
 	@override String get radar_alert_status_expired => 'समाप्त';
@@ -395,6 +404,28 @@ class TranslationsMrIn extends Translations with BaseTranslations<AppLocale, Tra
 	@override String get location_permission_denied_forever => 'स्थान परवानगी कायमची नाकारली. सेटिंग्जमध्ये परवानगी द्या.';
 	@override String get radar_palette_default => 'सार्वत्रिक निळा';
 	@override String get alpha => 'अ';
+	@override String get widget_background_opacity => 'पार्श्वभूमी अपारदर्शकता';
+	@override String get widget_padding => 'विजेट पॅडिंग';
+	@override String get widget_font => 'विजेट फॉन्ट';
+	@override String get widget_font_system => 'सिस्टम';
+	@override String get widget_font_light => 'हलके';
+	@override String get widget_font_medium => 'मध्यम';
+	@override String get widget_font_condensed => 'संकुचित';
+	@override String get widget_font_serif => 'सेरिफ';
+	@override String get widget_font_monospace => 'मोनोस्पेस';
+	@override String get moonrise => 'चंद्रोदय';
+	@override String get moonset => 'चंद्रास्त';
+	@override String moon_phase_label({required Object phase, required Object percent}) => '${phase} · प्रकाशित ${percent}%';
+	@override String get moon_new => 'अमावस्या';
+	@override String get moon_waxing_crescent => 'वाढता चंद्रकोर';
+	@override String get moon_first_quarter => 'पहिला चरण';
+	@override String get moon_waxing_gibbous => 'वाढता चंद्र';
+	@override String get moon_full => 'पौर्णिमा';
+	@override String get moon_waning_gibbous => 'कमी होणारा चंद्र';
+	@override String get moon_last_quarter => 'शेवटचा चरण';
+	@override String get moon_waning_crescent => 'कमी होणारा चंद्रकोर';
+	@override String get widget_add => 'मुख्य स्क्रीनवर जोडा';
+	@override String get widget_updates => 'अद्यतन';
 }
 
 /// The flat map containing all translations for locale <mr-IN>.
@@ -574,6 +605,15 @@ extension on TranslationsMrIn {
 			'radar_snow' => 'बर्फाचे रंग',
 			'radar_alert_expires' => 'समाप्ती',
 			'radar_alert_hazards' => 'धोके',
+			'radar_hazard_marine' => 'सागरी',
+			'radar_hazard_flood' => 'पूर',
+			'radar_hazard_thunderstorm' => 'वादळ',
+			'radar_hazard_winter' => 'हिवाळी',
+			'radar_hazard_wind' => 'वारा',
+			'radar_hazard_fire' => 'आग',
+			'radar_hazard_heat' => 'उष्णता',
+			'radar_hazard_fog' => 'धुके',
+			'radar_hazard_air_quality' => 'हवेची गुणवत्ता',
 			'radar_alert_status_expected' => 'अपेक्षित',
 			'radar_alert_status_active' => 'सक्रिय',
 			'radar_alert_status_expired' => 'समाप्त',
@@ -761,6 +801,28 @@ extension on TranslationsMrIn {
 			'location_permission_denied_forever' => 'स्थान परवानगी कायमची नाकारली. सेटिंग्जमध्ये परवानगी द्या.',
 			'radar_palette_default' => 'सार्वत्रिक निळा',
 			'alpha' => 'अ',
+			'widget_background_opacity' => 'पार्श्वभूमी अपारदर्शकता',
+			'widget_padding' => 'विजेट पॅडिंग',
+			'widget_font' => 'विजेट फॉन्ट',
+			'widget_font_system' => 'सिस्टम',
+			'widget_font_light' => 'हलके',
+			'widget_font_medium' => 'मध्यम',
+			'widget_font_condensed' => 'संकुचित',
+			'widget_font_serif' => 'सेरिफ',
+			'widget_font_monospace' => 'मोनोस्पेस',
+			'moonrise' => 'चंद्रोदय',
+			'moonset' => 'चंद्रास्त',
+			'moon_phase_label' => ({required Object phase, required Object percent}) => '${phase} · प्रकाशित ${percent}%',
+			'moon_new' => 'अमावस्या',
+			'moon_waxing_crescent' => 'वाढता चंद्रकोर',
+			'moon_first_quarter' => 'पहिला चरण',
+			'moon_waxing_gibbous' => 'वाढता चंद्र',
+			'moon_full' => 'पौर्णिमा',
+			'moon_waning_gibbous' => 'कमी होणारा चंद्र',
+			'moon_last_quarter' => 'शेवटचा चरण',
+			'moon_waning_crescent' => 'कमी होणारा चंद्रकोर',
+			'widget_add' => 'मुख्य स्क्रीनवर जोडा',
+			'widget_updates' => 'अद्यतन',
 			_ => null,
 		};
 	}

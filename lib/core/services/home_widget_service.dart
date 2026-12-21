@@ -15,6 +15,7 @@ import 'package:rain/domain/entities/saved_place.dart';
 import 'package:rain/domain/repositories/cities_repository.dart';
 import 'package:rain/domain/repositories/location_cache_repository.dart';
 import 'package:rain/domain/repositories/weather_repository.dart';
+import 'package:timezone/timezone.dart' as tz;
 
 /// Pushes current weather and styling into native home screen widgets.
 class HomeWidgetService {
@@ -30,8 +31,12 @@ class HomeWidgetService {
   final CitiesRepository? citiesRepository;
   final LocationCacheRepository? locationCacheRepository;
 
+  static const _fallbackSunrise = '06:00';
+  static const _fallbackSunset = '18:00';
+
   /// Formats [temp] for widget display using user unit preferences.
-  String _widgetTemperature(double temp, AppSettings settings) {
+  String _widgetTemperature(double? temp, AppSettings settings) {
+    if (temp == null) return '--°';
     final converted = UnitConverter.convertTemperature(temp, settings);
     if (converted == null) return '--°';
     return '$converted${UnitConverter.temperatureSuffix(settings)}';
@@ -49,6 +54,12 @@ class HomeWidgetService {
           HomeWidget.saveWidgetData<String>('widget_bundle', null),
         HomeWidget.saveWidgetData('timeformat', settings.timeformat),
         HomeWidget.saveWidgetData('widget_theme_mode', settings.theme),
+        HomeWidget.saveWidgetData(
+          'widget_background_opacity',
+          settings.widgetBackgroundOpacity,
+        ),
+        HomeWidget.saveWidgetData('widget_padding', settings.widgetPadding),
+        HomeWidget.saveWidgetData('widget_font', settings.widgetFont),
         ..._colorSaveTasks(settings),
       ]);
       if (dataResults.contains(false)) return false;
@@ -202,10 +213,7 @@ class HomeWidgetService {
         ? 0
         : indices.day.clamp(0, timeDaily.length - 1);
 
-    final sunriseAt = sunrise != null && day < sunrise.length
-        ? sunrise[day]
-        : null;
-    final sunsetAt = sunset != null && day < sunset.length ? sunset[day] : null;
+    final sun = _sunTimesForDay(day, sunrise, sunset);
 
     final statusWeather = StatusWeather.forTheme(settings.weatherIconTheme);
 
@@ -213,24 +221,137 @@ class HomeWidgetService {
       statusWeather.getImageNotification(
         weathercode[hour],
         TimeIndexHelper.wallClockTimeString(clock),
-        sunriseAt ?? '06:00',
-        sunsetAt ?? '18:00',
+        sun.sunrise,
+        sun.sunset,
       ),
       assetRoot: statusWeather.assetRoot,
     );
 
     final temp = hour < temperature2M.length ? temperature2M[hour] : null;
+    final hourly = await _hourlySlots(
+      time: time,
+      timeDaily: timeDaily,
+      weathercode: weathercode,
+      temperature2M: temperature2M,
+      sunrise: sunrise,
+      sunset: sunset,
+      startHour: hour,
+      clock: clock,
+      settings: settings,
+      statusWeather: statusWeather,
+    );
 
     return {
       'current': {
         'location': locationName,
-        'temperature': temp == null
-            ? '--°'
-            : _widgetTemperature(temp, settings),
+        'temperature': _widgetTemperature(temp, settings),
         'icon': currentIcon,
         'condition': statusWeather.getText(weathercode[hour]),
       },
+      'clockSkewSeconds': clock.clockSkewSeconds,
+      'hourly': hourly,
     };
+  }
+
+  Future<List<Map<String, dynamic>>> _hourlySlots({
+    required List<String> time,
+    required List<DateTime>? timeDaily,
+    required List<int> weathercode,
+    required List<double> temperature2M,
+    required List<String?>? sunrise,
+    required List<String?>? sunset,
+    required int startHour,
+    required LocationClock clock,
+    required AppSettings settings,
+    required StatusWeather statusWeather,
+  }) async {
+    final slots = <Map<String, dynamic>>[];
+    final end = (startHour + 24).clamp(0, time.length);
+    final iconPaths = <String, String>{};
+    for (var i = startHour; i < end && i < weathercode.length; i++) {
+      final day = _dayIndexForHour(time[i], timeDaily);
+      final sun = _sunTimesForDay(day, sunrise, sunset);
+      final iconName = statusWeather.getImageNotification(
+        weathercode[i],
+        time[i],
+        sun.sunrise,
+        sun.sunset,
+      );
+      final iconPath = iconPaths[iconName] ??= await _assets.getLocalImagePath(
+        iconName,
+        assetRoot: statusWeather.assetRoot,
+      );
+      final temp = i < temperature2M.length ? temperature2M[i] : null;
+      slots.add({
+        'timeMs': _hourEpochMs(time[i], clock),
+        'temperature': _widgetTemperature(temp, settings),
+        'icon': iconPath,
+        'condition': statusWeather.getText(weathercode[i]),
+      });
+    }
+    return slots;
+  }
+
+  ({String sunrise, String sunset}) _sunTimesForDay(
+    int day,
+    List<String?>? sunrise,
+    List<String?>? sunset,
+  ) {
+    final sunriseAt = sunrise != null && day < sunrise.length
+        ? sunrise[day]
+        : null;
+    final sunsetAt = sunset != null && day < sunset.length ? sunset[day] : null;
+    return (
+      sunrise: sunriseAt ?? _fallbackSunrise,
+      sunset: sunsetAt ?? _fallbackSunset,
+    );
+  }
+
+  int _dayIndexForHour(String iso, List<DateTime>? timeDaily) {
+    if (timeDaily == null || timeDaily.isEmpty) return 0;
+    final index = TimeIndexHelper.indexOfCalendarDay(
+      timeDaily,
+      TimeIndexHelper.parseForecastDate(iso),
+    );
+    return index < 0 ? 0 : index;
+  }
+
+  /// Converts a local hourly timestamp to epoch milliseconds.
+  int _hourEpochMs(String iso, LocationClock clock) {
+    final local = TimeIndexHelper.parseForecastDateTime(iso);
+    final zone = clock.timezone;
+    if (zone != null && zone.isNotEmpty) {
+      try {
+        return tz.TZDateTime(
+          tz.getLocation(zone),
+          local.year,
+          local.month,
+          local.day,
+          local.hour,
+          local.minute,
+        ).millisecondsSinceEpoch;
+      } catch (e, st) {
+        debugLogError('HomeWidgetService._hourEpochMs', e, st);
+      }
+    }
+    final offset = clock.utcOffsetSeconds;
+    if (offset != null) {
+      return DateTime.utc(
+            local.year,
+            local.month,
+            local.day,
+            local.hour,
+            local.minute,
+          ).millisecondsSinceEpoch -
+          offset * 1000;
+    }
+    return DateTime(
+      local.year,
+      local.month,
+      local.day,
+      local.hour,
+      local.minute,
+    ).millisecondsSinceEpoch;
   }
 
   /// Background entry point: refreshes stale cache and updates widgets from disk.

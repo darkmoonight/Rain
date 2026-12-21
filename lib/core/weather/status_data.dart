@@ -111,4 +111,22 @@ class StatusData {
   /// Formats an Open-Meteo ISO or clock string without device timezone shifts.
   String _formatTime(String time) =>
       TimeIndexHelper.formatTime(time, _unitSettings, locale.languageCode);
+
+  @override
+  bool operator ==(Object other) =>
+      other is StatusData &&
+      locale == other.locale &&
+      units == other.units &&
+      settings.measurements == other.settings.measurements &&
+      settings.wind == other.settings.wind &&
+      settings.pressure == other.settings.pressure;
+
+  @override
+  int get hashCode => Object.hash(
+    locale,
+    units,
+    settings.measurements,
+    settings.wind,
+    settings.pressure,
+  );
 }

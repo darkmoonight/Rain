@@ -10,7 +10,7 @@ import 'package:rain/features/weather/presentation/widgets/weather_hourly_sectio
 import 'package:rain/features/weather/presentation/widgets/hourly.dart';
 import 'package:rain/features/weather/presentation/widgets/hourly_strip.dart';
 import 'package:rain/features/weather/presentation/widgets/now.dart';
-import 'package:rain/features/weather/presentation/widgets/sunset_sunrise.dart';
+import 'package:rain/features/weather/presentation/widgets/astro_card.dart';
 import 'package:scrollable_positioned_list/scrollable_positioned_list.dart';
 import 'package:rain/core/utils/list_safe_at.dart';
 import 'package:rain/domain/entities/entities.dart';
@@ -108,7 +108,13 @@ class WeatherDetailView extends ConsumerWidget {
       ),
     );
 
-    final sun = SunsetSunrise(timeSunrise: sunrise, timeSunset: sunset);
+    final astro = AstroCard(
+      timeSunrise: sunrise,
+      timeSunset: sunset,
+      moonrise: weatherCard.moonrise.at(dayIndex),
+      moonset: weatherCard.moonset.at(dayIndex),
+      moonPhase: weatherCard.moonPhase.at(dayIndex),
+    );
     final daily = DailyContainer(
       weatherData: weatherCard,
       dayIndex: dayIndex,
@@ -121,7 +127,7 @@ class WeatherDetailView extends ConsumerWidget {
         children: [
           now,
           hourlyStrip,
-          sun,
+          astro,
           WeatherHourlySections(
             weatherCard: weatherCard,
             hourIndex: hourIndex,
@@ -158,7 +164,7 @@ class WeatherDetailView extends ConsumerWidget {
             Expanded(
               child: Column(
                 mainAxisSize: MainAxisSize.min,
-                children: [now, hourlyStrip, sun, hourlySections],
+                children: [now, hourlyStrip, astro, hourlySections],
               ),
             ),
             const SizedBox(width: 16),

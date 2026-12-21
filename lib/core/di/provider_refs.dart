@@ -22,6 +22,7 @@ import 'package:rain/data/datasources/weather_remote_datasource.dart';
 import 'package:rain/data/repositories/cities_repository.dart';
 import 'package:rain/data/repositories/librewxr_radar_repository.dart';
 import 'package:rain/data/repositories/weather_repository.dart';
+import 'package:rain/domain/entities/app_settings.dart';
 import 'package:rain/domain/entities/geo_place.dart';
 import 'package:rain/domain/repositories/cities_repository.dart';
 import 'package:rain/domain/repositories/radar_repository.dart';
@@ -53,12 +54,48 @@ final statusWeatherProvider = Provider<StatusWeather>((ref) {
 
 /// Display units derived from the current [AppSettings].
 final unitFormatProvider = Provider<UnitFormat>((ref) {
-  return UnitFormat.fromSettings(ref.watch(settingsProvider));
+  final units = ref.watch(
+    settingsProvider.select(
+      (s) => (
+        degrees: s.degrees,
+        roundDegree: s.roundDegree,
+        timeformat: s.timeformat,
+        largeElement: s.largeElement,
+      ),
+    ),
+  );
+  return UnitFormat(
+    degrees: units.degrees,
+    roundDegree: units.roundDegree,
+    timeformat: units.timeformat,
+    largeElement: units.largeElement,
+  );
 });
 
 /// Formatters for weather values using current settings, locale, and units.
 final statusDataProvider = Provider<StatusData>((ref) {
-  final settings = ref.watch(settingsProvider);
+  final display = ref.watch(
+    settingsProvider.select(
+      (s) => (
+        measurements: s.measurements,
+        degrees: s.degrees,
+        wind: s.wind,
+        pressure: s.pressure,
+        timeformat: s.timeformat,
+        roundDegree: s.roundDegree,
+        largeElement: s.largeElement,
+      ),
+    ),
+  );
+  final settings = AppSettings(
+    measurements: display.measurements,
+    degrees: display.degrees,
+    wind: display.wind,
+    pressure: display.pressure,
+    timeformat: display.timeformat,
+    roundDegree: display.roundDegree,
+    largeElement: display.largeElement,
+  );
   return StatusData(
     settings: settings,
     locale: ref.watch(localeProvider),

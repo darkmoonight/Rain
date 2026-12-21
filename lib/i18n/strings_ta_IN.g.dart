@@ -208,6 +208,15 @@ class TranslationsTaIn extends Translations with BaseTranslations<AppLocale, Tra
 	@override String get radar_snow => 'பனி நிறங்கள்';
 	@override String get radar_alert_expires => 'காலாவதி';
 	@override String get radar_alert_hazards => 'ஆபத்துகள்';
+	@override String get radar_hazard_marine => 'கடல்';
+	@override String get radar_hazard_flood => 'வெள்ளம்';
+	@override String get radar_hazard_thunderstorm => 'இடியுடன் மழை';
+	@override String get radar_hazard_winter => 'குளிர்காலம்';
+	@override String get radar_hazard_wind => 'காற்று';
+	@override String get radar_hazard_fire => 'தீ';
+	@override String get radar_hazard_heat => 'வெப்பம்';
+	@override String get radar_hazard_fog => 'மூடுபனி';
+	@override String get radar_hazard_air_quality => 'காற்று தரம்';
 	@override String get radar_alert_status_expected => 'எதிர்பார்க்கப்படும்';
 	@override String get radar_alert_status_active => 'செயலில்';
 	@override String get radar_alert_status_expired => 'காலாவதியானது';
@@ -395,6 +404,28 @@ class TranslationsTaIn extends Translations with BaseTranslations<AppLocale, Tra
 	@override String get location_permission_denied_forever => 'இட அனுமதி நிரந்தரமாக மறுக்கப்பட்டது. அமைப்புகளில் அனுமதிக்கவும்.';
 	@override String get radar_palette_default => 'பொது நீலம்';
 	@override String get alpha => 'அ';
+	@override String get widget_background_opacity => 'பின்னணி ஒளிபுகா தன்மை';
+	@override String get widget_padding => 'விட்ஜெட் இடைவெளி';
+	@override String get widget_font => 'விட்ஜெட் எழுத்துரு';
+	@override String get widget_font_system => 'கணினி';
+	@override String get widget_font_light => 'மெல்லிய';
+	@override String get widget_font_medium => 'நடுத்தர';
+	@override String get widget_font_condensed => 'சுருக்கமான';
+	@override String get widget_font_serif => 'செரிஃப்';
+	@override String get widget_font_monospace => 'சம இடைவெளி';
+	@override String get moonrise => 'நிலவு உதயம்';
+	@override String get moonset => 'நிலவு மறைவு';
+	@override String moon_phase_label({required Object phase, required Object percent}) => '${phase} · ஒளி ${percent}%';
+	@override String get moon_new => 'அமாவாசை';
+	@override String get moon_waxing_crescent => 'வளர்பிறை';
+	@override String get moon_first_quarter => 'முதல் கால்';
+	@override String get moon_waxing_gibbous => 'வளரும் நிலவு';
+	@override String get moon_full => 'பௌர்ணமி';
+	@override String get moon_waning_gibbous => 'தேயும் நிலவு';
+	@override String get moon_last_quarter => 'கடைசி கால்';
+	@override String get moon_waning_crescent => 'தேய்பிறை';
+	@override String get widget_add => 'முகப்புத் திரையில் சேர்';
+	@override String get widget_updates => 'புதுப்பிப்பு';
 }
 
 /// The flat map containing all translations for locale <ta-IN>.
@@ -574,6 +605,15 @@ extension on TranslationsTaIn {
 			'radar_snow' => 'பனி நிறங்கள்',
 			'radar_alert_expires' => 'காலாவதி',
 			'radar_alert_hazards' => 'ஆபத்துகள்',
+			'radar_hazard_marine' => 'கடல்',
+			'radar_hazard_flood' => 'வெள்ளம்',
+			'radar_hazard_thunderstorm' => 'இடியுடன் மழை',
+			'radar_hazard_winter' => 'குளிர்காலம்',
+			'radar_hazard_wind' => 'காற்று',
+			'radar_hazard_fire' => 'தீ',
+			'radar_hazard_heat' => 'வெப்பம்',
+			'radar_hazard_fog' => 'மூடுபனி',
+			'radar_hazard_air_quality' => 'காற்று தரம்',
 			'radar_alert_status_expected' => 'எதிர்பார்க்கப்படும்',
 			'radar_alert_status_active' => 'செயலில்',
 			'radar_alert_status_expired' => 'காலாவதியானது',
@@ -761,6 +801,28 @@ extension on TranslationsTaIn {
 			'location_permission_denied_forever' => 'இட அனுமதி நிரந்தரமாக மறுக்கப்பட்டது. அமைப்புகளில் அனுமதிக்கவும்.',
 			'radar_palette_default' => 'பொது நீலம்',
 			'alpha' => 'அ',
+			'widget_background_opacity' => 'பின்னணி ஒளிபுகா தன்மை',
+			'widget_padding' => 'விட்ஜெட் இடைவெளி',
+			'widget_font' => 'விட்ஜெட் எழுத்துரு',
+			'widget_font_system' => 'கணினி',
+			'widget_font_light' => 'மெல்லிய',
+			'widget_font_medium' => 'நடுத்தர',
+			'widget_font_condensed' => 'சுருக்கமான',
+			'widget_font_serif' => 'செரிஃப்',
+			'widget_font_monospace' => 'சம இடைவெளி',
+			'moonrise' => 'நிலவு உதயம்',
+			'moonset' => 'நிலவு மறைவு',
+			'moon_phase_label' => ({required Object phase, required Object percent}) => '${phase} · ஒளி ${percent}%',
+			'moon_new' => 'அமாவாசை',
+			'moon_waxing_crescent' => 'வளர்பிறை',
+			'moon_first_quarter' => 'முதல் கால்',
+			'moon_waxing_gibbous' => 'வளரும் நிலவு',
+			'moon_full' => 'பௌர்ணமி',
+			'moon_waning_gibbous' => 'தேயும் நிலவு',
+			'moon_last_quarter' => 'கடைசி கால்',
+			'moon_waning_crescent' => 'தேய்பிறை',
+			'widget_add' => 'முகப்புத் திரையில் சேர்',
+			'widget_updates' => 'புதுப்பிப்பு',
 			_ => null,
 		};
 	}

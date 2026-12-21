@@ -3,6 +3,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:gap/gap.dart';
 import 'package:iconsax_plus/iconsax_plus.dart';
 import 'package:rain/core/constants/app_constants.dart';
+import 'package:rain/core/utils/image_cache_size.dart';
 import 'package:rain/core/di/provider_refs.dart';
 import 'package:rain/core/utils/navigation_helper.dart';
 import 'package:rain/core/utils/responsive_utils.dart';
@@ -218,6 +219,8 @@ class _LicenseAppHeader extends ConsumerWidget {
                       width: 64,
                       height: 64,
                       fit: BoxFit.cover,
+                      cacheWidth: imageCachePixels(context, 64),
+                      cacheHeight: imageCachePixels(context, 64),
                     ),
                   ),
                   const Gap(AppConstants.spacingL),

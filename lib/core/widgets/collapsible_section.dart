@@ -45,7 +45,7 @@ class CollapsibleSection extends StatefulWidget {
 class _CollapsibleSectionState extends State<CollapsibleSection>
     with SingleTickerProviderStateMixin {
   late final AnimationController _controller;
-  late final Animation<double> _sizeFactor;
+  late final CurvedAnimation _sizeFactor;
   late bool _expanded;
 
   @override
@@ -64,6 +64,7 @@ class _CollapsibleSectionState extends State<CollapsibleSection>
 
   @override
   void dispose() {
+    _sizeFactor.dispose();
     _controller.dispose();
     super.dispose();
   }

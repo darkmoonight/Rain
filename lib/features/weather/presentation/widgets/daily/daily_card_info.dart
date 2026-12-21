@@ -3,9 +3,10 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:rain/core/di/providers.dart';
 import 'package:rain/core/i18n/locale_format_helper.dart';
 import 'package:rain/core/theme/theme_text.dart';
+import 'package:rain/core/utils/list_safe_at.dart';
 import 'package:rain/core/utils/responsive_utils.dart';
 import 'package:rain/core/weather/status_data.dart';
-import 'package:rain/core/weather/unit_format.dart';
+import 'package:rain/core/weather/status_weather.dart';
 import 'package:rain/core/weather/time_index_helper.dart';
 import 'package:rain/core/widgets/app_back_button.dart';
 import 'package:rain/features/weather/presentation/widgets/charts/hourly_charts_card.dart';
@@ -14,7 +15,7 @@ import 'package:rain/features/weather/presentation/widgets/weather_hourly_sectio
 import 'package:rain/features/weather/presentation/widgets/hourly.dart';
 import 'package:rain/features/weather/presentation/widgets/hourly_strip.dart';
 import 'package:rain/features/weather/presentation/widgets/now.dart';
-import 'package:rain/features/weather/presentation/widgets/sunset_sunrise.dart';
+import 'package:rain/features/weather/presentation/widgets/astro_card.dart';
 import 'package:rain/i18n/tr.dart';
 import 'package:scrollable_positioned_list/scrollable_positioned_list.dart';
 import 'package:rain/domain/entities/entities.dart';
@@ -124,7 +125,13 @@ class _DailyCardInfoState extends ConsumerState<DailyCardInfo> {
       sunrise,
       sunset,
     );
-    final sun = SunsetSunrise(timeSunrise: sunrise, timeSunset: sunset);
+    final astro = AstroCard(
+      timeSunrise: sunrise,
+      timeSunset: sunset,
+      moonrise: weatherData.moonrise.at(dayIndex),
+      moonset: weatherData.moonset.at(dayIndex),
+      moonPhase: weatherData.moonPhase.at(dayIndex),
+    );
     final hourlySections = WeatherHourlySections(
       weatherCard: weatherData,
       hourIndex: hourlyIndex,
@@ -149,7 +156,7 @@ class _DailyCardInfoState extends ConsumerState<DailyCardInfo> {
             children: [
               now,
               hourlyStrip,
-              sun,
+              astro,
               hourlySections,
               charts,
               dailyVars,
@@ -163,7 +170,7 @@ class _DailyCardInfoState extends ConsumerState<DailyCardInfo> {
                   Expanded(
                     child: Column(
                       mainAxisSize: MainAxisSize.min,
-                      children: [now, hourlyStrip, sun, hourlySections],
+                      children: [now, hourlyStrip, astro, hourlySections],
                     ),
                   ),
                   const SizedBox(width: 16),
@@ -252,23 +259,39 @@ class _DailyCardInfoState extends ConsumerState<DailyCardInfo> {
     int startIndex,
     String sunrise,
     String sunset,
-  ) => HourlyStripCard(
-    child: ScrollablePositionedList.separated(
-      separatorBuilder: (_, _) => const HourlyStripSeparator(),
-      scrollDirection: Axis.horizontal,
-      itemCount: 24,
-      itemBuilder: (_, i) =>
-          _buildHourlyItem(weatherData, startIndex, i, sunrise, sunset),
-    ),
-  );
+  ) {
+    final statusData = ref.watch(statusDataProvider);
+    final statusWeather = ref.watch(statusWeatherProvider);
+    final locale = ref.watch(localeProvider);
+    return HourlyStripCard(
+      child: ScrollablePositionedList.separated(
+        separatorBuilder: (_, _) => const HourlyStripSeparator(),
+        scrollDirection: Axis.horizontal,
+        itemCount: 24,
+        itemBuilder: (_, i) => _buildHourlyItem(
+          weatherData,
+          startIndex,
+          i,
+          sunrise,
+          sunset,
+          statusData: statusData,
+          statusWeather: statusWeather,
+          locale: locale,
+        ),
+      ),
+    );
+  }
 
   Widget _buildHourlyItem(
     SavedPlace weatherData,
     int startIndex,
     int i,
     String sunrise,
-    String sunset,
-  ) {
+    String sunset, {
+    required StatusData statusData,
+    required StatusWeather statusWeather,
+    required Locale locale,
+  }) {
     final hourlyIndex = startIndex + i;
     final time = weatherData.time?[hourlyIndex];
     final weatherCode = weatherData.weathercode?[hourlyIndex];
@@ -278,16 +301,6 @@ class _DailyCardInfoState extends ConsumerState<DailyCardInfo> {
       return const SizedBox.shrink();
     }
 
-    ref.watch(
-      settingsProvider.select((s) => (s.degrees, s.roundDegree, s.timeformat)),
-    );
-    final statusData = StatusData(
-      settings: ref.read(settingsProvider),
-      locale: ref.read(localeProvider),
-      units: UnitFormat.fromSettings(ref.read(settingsProvider)),
-    );
-    final statusWeather = ref.watch(statusWeatherProvider);
-    final locale = ref.watch(localeProvider);
     return HourlyStripTile(
       key: ValueKey(i),
       selected: i == hourOfDay,

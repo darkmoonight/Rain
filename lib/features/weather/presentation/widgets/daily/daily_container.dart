@@ -2,6 +2,7 @@ import 'package:material_ui/material_ui.dart';
 import 'package:gap/gap.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:rain/core/constants/app_constants.dart';
+import 'package:rain/core/utils/image_cache_size.dart';
 import 'package:rain/core/di/provider_refs.dart';
 import 'package:rain/core/settings/app_settings_notifier.dart';
 import 'package:rain/core/utils/responsive_utils.dart';
@@ -147,7 +148,8 @@ class _DailyContainerState extends ConsumerState<DailyContainer> {
           child: Image.asset(
             imagePath,
             fit: BoxFit.contain,
-            scale: AppConstants.dailyPreviewIconScale,
+            cacheWidth: imageCachePixels(context, 28),
+            cacheHeight: imageCachePixels(context, 28),
           ),
         ),
         const Gap(AppConstants.spacingS),

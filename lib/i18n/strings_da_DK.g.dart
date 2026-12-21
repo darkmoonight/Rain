@@ -208,6 +208,15 @@ class TranslationsDaDk extends Translations with BaseTranslations<AppLocale, Tra
 	@override String get radar_snow => 'Snefarver';
 	@override String get radar_alert_expires => 'Udløber';
 	@override String get radar_alert_hazards => 'Farer';
+	@override String get radar_hazard_marine => 'Maritim';
+	@override String get radar_hazard_flood => 'Oversvømmelse';
+	@override String get radar_hazard_thunderstorm => 'Torden';
+	@override String get radar_hazard_winter => 'Vintervejr';
+	@override String get radar_hazard_wind => 'Blæst';
+	@override String get radar_hazard_fire => 'Brand';
+	@override String get radar_hazard_heat => 'Hede';
+	@override String get radar_hazard_fog => 'Tåge';
+	@override String get radar_hazard_air_quality => 'Luftkvalitet';
 	@override String get radar_alert_status_expected => 'Forventet';
 	@override String get radar_alert_status_active => 'Aktiv';
 	@override String get radar_alert_status_expired => 'Udløbet';
@@ -395,6 +404,28 @@ class TranslationsDaDk extends Translations with BaseTranslations<AppLocale, Tra
 	@override String get location_permission_denied_forever => 'Placeringstilladelse permanent nægtet. Tillad i indstillinger.';
 	@override String get radar_palette_default => 'Universel blå';
 	@override String get alpha => 'A';
+	@override String get widget_background_opacity => 'Baggrundens uigennemsigtighed';
+	@override String get widget_padding => 'Widget-margen';
+	@override String get widget_font => 'Widget-skrifttype';
+	@override String get widget_font_system => 'Systemets';
+	@override String get widget_font_light => 'Let';
+	@override String get widget_font_medium => 'Mellem';
+	@override String get widget_font_condensed => 'Smal';
+	@override String get widget_font_serif => 'Serifskrift';
+	@override String get widget_font_monospace => 'Fast bredde';
+	@override String get moonrise => 'Måneopgang';
+	@override String get moonset => 'Månenedgang';
+	@override String moon_phase_label({required Object phase, required Object percent}) => '${phase}, ${percent} % belyst';
+	@override String get moon_new => 'Nymåne';
+	@override String get moon_waxing_crescent => 'Tiltagende segl';
+	@override String get moon_first_quarter => 'Første kvarter';
+	@override String get moon_waxing_gibbous => 'Tiltagende måne';
+	@override String get moon_full => 'Fuldmåne';
+	@override String get moon_waning_gibbous => 'Aftagende måne';
+	@override String get moon_last_quarter => 'Sidste kvarter';
+	@override String get moon_waning_crescent => 'Aftagende segl';
+	@override String get widget_add => 'Føj til startskærm';
+	@override String get widget_updates => 'Opdatering';
 }
 
 /// The flat map containing all translations for locale <da-DK>.
@@ -574,6 +605,15 @@ extension on TranslationsDaDk {
 			'radar_snow' => 'Snefarver',
 			'radar_alert_expires' => 'Udløber',
 			'radar_alert_hazards' => 'Farer',
+			'radar_hazard_marine' => 'Maritim',
+			'radar_hazard_flood' => 'Oversvømmelse',
+			'radar_hazard_thunderstorm' => 'Torden',
+			'radar_hazard_winter' => 'Vintervejr',
+			'radar_hazard_wind' => 'Blæst',
+			'radar_hazard_fire' => 'Brand',
+			'radar_hazard_heat' => 'Hede',
+			'radar_hazard_fog' => 'Tåge',
+			'radar_hazard_air_quality' => 'Luftkvalitet',
 			'radar_alert_status_expected' => 'Forventet',
 			'radar_alert_status_active' => 'Aktiv',
 			'radar_alert_status_expired' => 'Udløbet',
@@ -761,6 +801,28 @@ extension on TranslationsDaDk {
 			'location_permission_denied_forever' => 'Placeringstilladelse permanent nægtet. Tillad i indstillinger.',
 			'radar_palette_default' => 'Universel blå',
 			'alpha' => 'A',
+			'widget_background_opacity' => 'Baggrundens uigennemsigtighed',
+			'widget_padding' => 'Widget-margen',
+			'widget_font' => 'Widget-skrifttype',
+			'widget_font_system' => 'Systemets',
+			'widget_font_light' => 'Let',
+			'widget_font_medium' => 'Mellem',
+			'widget_font_condensed' => 'Smal',
+			'widget_font_serif' => 'Serifskrift',
+			'widget_font_monospace' => 'Fast bredde',
+			'moonrise' => 'Måneopgang',
+			'moonset' => 'Månenedgang',
+			'moon_phase_label' => ({required Object phase, required Object percent}) => '${phase}, ${percent} % belyst',
+			'moon_new' => 'Nymåne',
+			'moon_waxing_crescent' => 'Tiltagende segl',
+			'moon_first_quarter' => 'Første kvarter',
+			'moon_waxing_gibbous' => 'Tiltagende måne',
+			'moon_full' => 'Fuldmåne',
+			'moon_waning_gibbous' => 'Aftagende måne',
+			'moon_last_quarter' => 'Sidste kvarter',
+			'moon_waning_crescent' => 'Aftagende segl',
+			'widget_add' => 'Føj til startskærm',
+			'widget_updates' => 'Opdatering',
 			_ => null,
 		};
 	}

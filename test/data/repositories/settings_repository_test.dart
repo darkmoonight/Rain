@@ -3,7 +3,10 @@ import '../../helpers/fixtures.dart';
 import '../../helpers/isar_test_helper.dart';
 
 import 'package:flutter_test/flutter_test.dart';
+import 'package:isar_community/isar.dart';
+import 'package:rain/core/constants/app_constants.dart';
 import 'package:rain/data/mappers/domain_mapper.dart';
+import 'package:rain/data/models/db.dart';
 import 'package:rain/data/repositories/settings_repository.dart';
 import 'package:rain/domain/repositories/settings_repository.dart';
 
@@ -24,6 +27,7 @@ void main() {
     test('getSettings returns defaults when empty', () async {
       final settings = await repository.getSettings();
       expect(settings.onboard, isFalse);
+      expect(settings.timeRange, AppConstants.defaultNotificationIntervalHours);
     });
 
     test('save persists settings and invokes onSaved', () async {
@@ -46,6 +50,22 @@ void main() {
       final loaded = await repository.getSettings();
       expect(loaded.hideWeatherCharts, isTrue);
     });
+
+    test(
+      'save writes the default notification interval when it is null',
+      () async {
+        final settings = DomainMapper.settingsToDomain(onboardedSettings())
+            .copyWith(timeRange: null);
+
+        await repository.save(settings);
+
+        final stored = ctx.isar.settings.where().findFirstSync();
+        expect(
+          stored?.timeRange,
+          AppConstants.defaultNotificationIntervalHours,
+        );
+      },
+    );
 
     test('save persists widgetPlaceId', () async {
       final settings = DomainMapper.settingsToDomain(onboardedSettings())

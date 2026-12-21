@@ -10,6 +10,7 @@ import 'package:rain/domain/services/weather_card_validator.dart';
 import 'package:rain/i18n/tr.dart';
 import 'package:rain/core/weather/status_data.dart';
 import 'package:rain/core/constants/app_constants.dart';
+import 'package:rain/core/utils/image_cache_size.dart';
 import 'package:rain/core/weather/time_index_helper.dart';
 import 'package:rain/domain/entities/entities.dart';
 
@@ -130,7 +131,16 @@ class PlaceCard extends ConsumerWidget {
                     sunrise,
                     sunset,
                   ),
-                  scale: AppConstants.dailyExtendedListIconScale,
+                  width: 512 / AppConstants.dailyExtendedListIconScale,
+                  height: 512 / AppConstants.dailyExtendedListIconScale,
+                  cacheWidth: imageCachePixels(
+                    context,
+                    512 / AppConstants.dailyExtendedListIconScale,
+                  ),
+                  cacheHeight: imageCachePixels(
+                    context,
+                    512 / AppConstants.dailyExtendedListIconScale,
+                  ),
                 ),
               ],
             ),

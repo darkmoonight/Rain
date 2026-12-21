@@ -1,6 +1,7 @@
 package com.yoshi.rain.widget
 
 import android.content.Context
+import android.content.res.ColorStateList
 import android.graphics.Bitmap
 import android.graphics.Canvas
 import android.graphics.Color
@@ -10,15 +11,16 @@ import android.util.Log
 import android.view.View
 import android.widget.RemoteViews
 import androidx.annotation.ColorInt
-import androidx.annotation.DimenRes
 import androidx.annotation.DrawableRes
 import androidx.annotation.IdRes
 import androidx.core.content.ContextCompat
 import androidx.core.graphics.drawable.DrawableCompat
 import com.yoshi.rain.R
+import kotlin.math.roundToInt
 
 object WidgetIconHelper {
     private const val TAG = "WidgetIconHelper"
+    private const val MAX_BACKGROUND_PX = 1024
 
     /** Decodes a cached icon file and sets it on a widget [RemoteViews] image slot. */
     fun setIcon(views: RemoteViews, viewId: Int, path: String?) {
@@ -32,6 +34,34 @@ object WidgetIconHelper {
         }
     }
 
+    /** Applies widget text colors. */
+    fun applyTextColors(
+        context: Context,
+        views: RemoteViews,
+        textIds: IntArray,
+        settings: WidgetSettings,
+    ) {
+        val defaults = defaults(context, settings)
+        if (settings.themeMode == "system" &&
+            Build.VERSION.SDK_INT >= Build.VERSION_CODES.S
+        ) {
+            val light =
+                WidgetColorUtils.parseColorOrNull(settings.textColorLight)
+                    ?: defaults.textLight
+            val dark =
+                WidgetColorUtils.parseColorOrNull(settings.textColorDark)
+                    ?: defaults.textDark
+            textIds.forEach { views.setColorInt(it, "setTextColor", light, dark) }
+            return
+        }
+        val custom =
+            WidgetColorUtils.parseColorOrNull(
+                if (settings.useDarkPalette) settings.textColorDark else settings.textColorLight,
+            )
+        val textColor = custom ?: defaults.text
+        textIds.forEach { views.setTextColor(it, textColor) }
+    }
+
     /** Applies custom or default widget background and text colors. */
     fun applyColors(
         context: Context,
@@ -40,16 +70,15 @@ object WidgetIconHelper {
         @DrawableRes shapeDrawable: Int,
         settings: WidgetSettings,
         textIds: IntArray,
+        size: WidgetSize,
         @IdRes containerViewId: Int = View.NO_ID,
-        @DimenRes widthDimen: Int = R.dimen.widget_material_you_default_size,
-        @DimenRes heightDimen: Int = R.dimen.widget_material_you_default_size,
     ) {
-        // Dual-tone tint drawables are white; a transparent slot would still look white.
         if (settings.themeMode == "system" &&
             Build.VERSION.SDK_INT >= Build.VERSION_CODES.S &&
             !hasCustomTransparentBackground(settings)
         ) {
             applyDualToneColors(
+                context,
                 views,
                 backgroundViewId,
                 shapeDrawable,
@@ -67,16 +96,13 @@ object WidgetIconHelper {
             settings,
             textIds,
             containerViewId,
-            widthDimen,
-            heightDimen,
+            size,
         )
     }
 
-    /**
-     * API 31+ with app theme `system`: launcher switches light/dark colors on its own.
-     * Both palette slots are always set so resetting custom colors overwrites old tints.
-     */
+    /** Applies light and dark widget colors for the launcher theme. */
     private fun applyDualToneColors(
+        context: Context,
         views: RemoteViews,
         @IdRes backgroundViewId: Int,
         @DrawableRes shapeDrawable: Int,
@@ -84,27 +110,33 @@ object WidgetIconHelper {
         textIds: IntArray,
         @IdRes containerViewId: Int,
     ) {
-        val (lightBg, darkBg) = resolveBackgroundColors(settings)
+        val (lightBg, darkBg) = resolveBackgroundColors(context, settings)
         if (WidgetColorUtils.isFullyTransparent(lightBg) &&
             WidgetColorUtils.isFullyTransparent(darkBg)
         ) {
             hideWidgetBackground(views, backgroundViewId, containerViewId)
+            applyDualToneText(views, context, settings, textIds)
             return
         }
         setBackgroundVisible(views, backgroundViewId, visible = true)
-        try {
-            views.setImageViewResource(backgroundViewId, tintableDrawable(shapeDrawable))
-            views.setColorInt(backgroundViewId, "setColorFilter", lightBg, darkBg)
-        } catch (e: Exception) {
-            Log.w(TAG, "Failed to apply dual-tone widget background", e)
-        }
+        views.setImageViewResource(backgroundViewId, tintableDrawable(shapeDrawable))
+        views.setColorStateList(
+            backgroundViewId,
+            "setImageTintList",
+            ColorStateList.valueOf(lightBg),
+            ColorStateList.valueOf(darkBg),
+        )
+        applyDualToneText(views, context, settings, textIds)
+    }
 
-        val (lightText, darkText) = resolveTextColors(settings)
-        try {
-            textIds.forEach { views.setColorInt(it, "setTextColor", lightText, darkText) }
-        } catch (e: Exception) {
-            Log.w(TAG, "Failed to apply dual-tone widget text colors", e)
-        }
+    private fun applyDualToneText(
+        views: RemoteViews,
+        context: Context,
+        settings: WidgetSettings,
+        textIds: IntArray,
+    ) {
+        val (lightText, darkText) = resolveTextColors(context, settings)
+        textIds.forEach { views.setColorInt(it, "setTextColor", lightText, darkText) }
     }
 
     /** Fixed app or system palette when dual-tone RemoteViews APIs are unavailable. */
@@ -116,8 +148,7 @@ object WidgetIconHelper {
         settings: WidgetSettings,
         textIds: IntArray,
         @IdRes containerViewId: Int,
-        @DimenRes widthDimen: Int,
-        @DimenRes heightDimen: Int,
+        size: WidgetSize,
     ) {
         val customBackground =
             WidgetColorUtils.parseColorOrNull(
@@ -131,40 +162,66 @@ object WidgetIconHelper {
             WidgetColorUtils.parseColorOrNull(
                 if (settings.useDarkPalette) settings.textColorDark else settings.textColorLight,
             )
+        val defaults = defaults(context, settings)
+        val resolvedBackground =
+            WidgetColorUtils.withOpacity(
+                customBackground ?: defaults.background,
+                settings.backgroundOpacity,
+            )
 
         applyShapeBackground(
             context,
             views,
             backgroundViewId,
             shapeDrawable,
-            customBackground,
+            resolvedBackground,
             containerViewId,
-            widthDimen,
-            heightDimen,
+            size,
+            // Shape colors follow the launcher theme with the system app theme.
+            useShapeResource =
+                customBackground == null &&
+                    settings.backgroundOpacity == 100 &&
+                    settings.themeMode == "system",
         )
 
-        val textColor = customText ?: WidgetDefaults.textColor(context)
-        try {
-            textIds.forEach { views.setTextColor(it, textColor) }
-        } catch (_: Exception) {
-        }
+        val textColor = customText ?: defaults.text
+        textIds.forEach { views.setTextColor(it, textColor) }
     }
 
-    private fun resolveBackgroundColors(settings: WidgetSettings): Pair<Int, Int> =
-        Pair(
-            WidgetColorUtils.parseColorOrNull(settings.backgroundColorLight)
-                ?: WidgetDefaults.BG_LIGHT,
-            WidgetColorUtils.parseColorOrNull(settings.backgroundColorDark)
-                ?: WidgetDefaults.BG_DARK,
+    private fun resolveBackgroundColors(
+        context: Context,
+        settings: WidgetSettings,
+    ): Pair<Int, Int> {
+        val defaults = defaults(context, settings)
+        return Pair(
+            WidgetColorUtils.withOpacity(
+                WidgetColorUtils.parseColorOrNull(settings.backgroundColorLight)
+                    ?: defaults.backgroundLight,
+                settings.backgroundOpacity,
+            ),
+            WidgetColorUtils.withOpacity(
+                WidgetColorUtils.parseColorOrNull(settings.backgroundColorDark)
+                    ?: defaults.backgroundDark,
+                settings.backgroundOpacity,
+            ),
         )
+    }
 
-    private fun resolveTextColors(settings: WidgetSettings): Pair<Int, Int> =
-        Pair(
+    private fun resolveTextColors(
+        context: Context,
+        settings: WidgetSettings,
+    ): Pair<Int, Int> {
+        val defaults = defaults(context, settings)
+        return Pair(
             WidgetColorUtils.parseColorOrNull(settings.textColorLight)
-                ?: WidgetDefaults.TEXT_LIGHT,
+                ?: defaults.textLight,
             WidgetColorUtils.parseColorOrNull(settings.textColorDark)
-                ?: WidgetDefaults.TEXT_DARK,
+                ?: defaults.textDark,
         )
+    }
+
+    private fun defaults(context: Context, settings: WidgetSettings): WidgetDefaultColors =
+        settings.defaults ?: WidgetDefaults.resolve(context, settings.useDarkPalette)
 
     @DrawableRes
     private fun tintableDrawable(@DrawableRes shapeDrawable: Int): Int =
@@ -187,28 +244,28 @@ object WidgetIconHelper {
         views: RemoteViews,
         @IdRes backgroundViewId: Int,
         @DrawableRes shapeDrawable: Int,
-        @ColorInt customColor: Int?,
+        @ColorInt resolvedColor: Int,
         @IdRes containerViewId: Int,
-        @DimenRes widthDimen: Int,
-        @DimenRes heightDimen: Int,
+        size: WidgetSize,
+        useShapeResource: Boolean,
     ) {
-        try {
-            if (customColor != null && WidgetColorUtils.isFullyTransparent(customColor)) {
-                hideWidgetBackground(views, backgroundViewId, containerViewId)
-                return
-            }
-            clearContainerBackground(views, containerViewId)
-            setBackgroundVisible(views, backgroundViewId, visible = true)
-            views.setImageViewResource(backgroundViewId, shapeDrawable)
-            if (customColor != null) {
-                views.setImageViewBitmap(
-                    backgroundViewId,
-                    tintedShapeBitmap(context, shapeDrawable, customColor, widthDimen, heightDimen),
-                )
-            }
-        } catch (e: Exception) {
-            Log.w(TAG, "Failed to apply widget background", e)
+        if (WidgetColorUtils.isFullyTransparent(resolvedColor)) {
+            hideWidgetBackground(views, backgroundViewId, containerViewId)
+            return
         }
+        clearContainerBackground(views, containerViewId)
+        setBackgroundVisible(views, backgroundViewId, visible = true)
+        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.S) {
+            views.setColorStateList(backgroundViewId, "setImageTintList", null)
+        }
+        if (useShapeResource) {
+            views.setImageViewResource(backgroundViewId, shapeDrawable)
+            return
+        }
+        views.setImageViewBitmap(
+            backgroundViewId,
+            tintedShapeBitmap(context, shapeDrawable, resolvedColor, size),
+        )
     }
 
     private fun hideWidgetBackground(
@@ -233,19 +290,14 @@ object WidgetIconHelper {
 
     private fun clearContainerBackground(views: RemoteViews, @IdRes containerViewId: Int) {
         if (containerViewId == View.NO_ID) return
-        try {
-            views.setInt(containerViewId, "setBackgroundColor", Color.TRANSPARENT)
-        } catch (e: Exception) {
-            Log.w(TAG, "Failed to clear widget container background", e)
-        }
+        views.setInt(containerViewId, "setBackgroundColor", Color.TRANSPARENT)
     }
 
     private fun tintedShapeBitmap(
         context: Context,
         @DrawableRes drawableRes: Int,
         @ColorInt color: Int,
-        widthDimen: Int,
-        heightDimen: Int,
+        size: WidgetSize,
     ): Bitmap {
         val drawable =
             ContextCompat.getDrawable(context, drawableRes)
@@ -257,8 +309,9 @@ object WidgetIconHelper {
         DrawableCompat.setTintMode(drawable, PorterDuff.Mode.SRC_IN)
         DrawableCompat.setTint(drawable, color)
 
-        val width = context.resources.getDimensionPixelSize(widthDimen)
-        val height = context.resources.getDimensionPixelSize(heightDimen)
+        val density = context.resources.displayMetrics.density
+        val width = (size.widthDp * density).roundToInt().coerceIn(1, MAX_BACKGROUND_PX)
+        val height = (size.heightDp * density).roundToInt().coerceIn(1, MAX_BACKGROUND_PX)
         val bitmap = Bitmap.createBitmap(width, height, Bitmap.Config.ARGB_8888)
         val canvas = Canvas(bitmap)
         drawable.setBounds(0, 0, width, height)

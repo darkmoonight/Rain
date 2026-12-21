@@ -208,6 +208,15 @@ class TranslationsFaIr extends Translations with BaseTranslations<AppLocale, Tra
 	@override String get radar_snow => 'رنگ‌های برف';
 	@override String get radar_alert_expires => 'انقضا';
 	@override String get radar_alert_hazards => 'خطرات';
+	@override String get radar_hazard_marine => 'دریایی';
+	@override String get radar_hazard_flood => 'سیل';
+	@override String get radar_hazard_thunderstorm => 'رعدوبرق';
+	@override String get radar_hazard_winter => 'زمستانی';
+	@override String get radar_hazard_wind => 'باد';
+	@override String get radar_hazard_fire => 'آتش';
+	@override String get radar_hazard_heat => 'گرما';
+	@override String get radar_hazard_fog => 'مه';
+	@override String get radar_hazard_air_quality => 'کیفیت هوا';
 	@override String get radar_alert_status_expected => 'مورد انتظار';
 	@override String get radar_alert_status_active => 'فعال';
 	@override String get radar_alert_status_expired => 'منقضی';
@@ -395,6 +404,28 @@ class TranslationsFaIr extends Translations with BaseTranslations<AppLocale, Tra
 	@override String get location_permission_denied_forever => 'مجوز موقعیت برای همیشه رد شده است. در تنظیمات فعال کنید.';
 	@override String get radar_palette_default => 'آبی جهانی';
 	@override String get alpha => 'ش';
+	@override String get widget_background_opacity => 'شفافیت پس‌زمینه';
+	@override String get widget_padding => 'فاصله داخلی ویجت';
+	@override String get widget_font => 'قلم ویجت';
+	@override String get widget_font_system => 'سیستم';
+	@override String get widget_font_light => 'نازک';
+	@override String get widget_font_medium => 'متوسط';
+	@override String get widget_font_condensed => 'فشرده';
+	@override String get widget_font_serif => 'سریف';
+	@override String get widget_font_monospace => 'تک‌فاصله';
+	@override String get moonrise => 'طلوع ماه';
+	@override String get moonset => 'غروب ماه';
+	@override String moon_phase_label({required Object phase, required Object percent}) => '${phase} · روشنایی ${percent}%';
+	@override String get moon_new => 'ماه نو';
+	@override String get moon_waxing_crescent => 'هلال فزاینده';
+	@override String get moon_first_quarter => 'تربیع اول';
+	@override String get moon_waxing_gibbous => 'کوژ فزاینده';
+	@override String get moon_full => 'ماه کامل';
+	@override String get moon_waning_gibbous => 'کوژ کاهنده';
+	@override String get moon_last_quarter => 'تربیع آخر';
+	@override String get moon_waning_crescent => 'هلال کاهنده';
+	@override String get widget_add => 'افزودن به صفحه اصلی';
+	@override String get widget_updates => 'به‌روزرسانی';
 }
 
 /// The flat map containing all translations for locale <fa-IR>.
@@ -574,6 +605,15 @@ extension on TranslationsFaIr {
 			'radar_snow' => 'رنگ‌های برف',
 			'radar_alert_expires' => 'انقضا',
 			'radar_alert_hazards' => 'خطرات',
+			'radar_hazard_marine' => 'دریایی',
+			'radar_hazard_flood' => 'سیل',
+			'radar_hazard_thunderstorm' => 'رعدوبرق',
+			'radar_hazard_winter' => 'زمستانی',
+			'radar_hazard_wind' => 'باد',
+			'radar_hazard_fire' => 'آتش',
+			'radar_hazard_heat' => 'گرما',
+			'radar_hazard_fog' => 'مه',
+			'radar_hazard_air_quality' => 'کیفیت هوا',
 			'radar_alert_status_expected' => 'مورد انتظار',
 			'radar_alert_status_active' => 'فعال',
 			'radar_alert_status_expired' => 'منقضی',
@@ -761,6 +801,28 @@ extension on TranslationsFaIr {
 			'location_permission_denied_forever' => 'مجوز موقعیت برای همیشه رد شده است. در تنظیمات فعال کنید.',
 			'radar_palette_default' => 'آبی جهانی',
 			'alpha' => 'ش',
+			'widget_background_opacity' => 'شفافیت پس‌زمینه',
+			'widget_padding' => 'فاصله داخلی ویجت',
+			'widget_font' => 'قلم ویجت',
+			'widget_font_system' => 'سیستم',
+			'widget_font_light' => 'نازک',
+			'widget_font_medium' => 'متوسط',
+			'widget_font_condensed' => 'فشرده',
+			'widget_font_serif' => 'سریف',
+			'widget_font_monospace' => 'تک‌فاصله',
+			'moonrise' => 'طلوع ماه',
+			'moonset' => 'غروب ماه',
+			'moon_phase_label' => ({required Object phase, required Object percent}) => '${phase} · روشنایی ${percent}%',
+			'moon_new' => 'ماه نو',
+			'moon_waxing_crescent' => 'هلال فزاینده',
+			'moon_first_quarter' => 'تربیع اول',
+			'moon_waxing_gibbous' => 'کوژ فزاینده',
+			'moon_full' => 'ماه کامل',
+			'moon_waning_gibbous' => 'کوژ کاهنده',
+			'moon_last_quarter' => 'تربیع آخر',
+			'moon_waning_crescent' => 'هلال کاهنده',
+			'widget_add' => 'افزودن به صفحه اصلی',
+			'widget_updates' => 'به‌روزرسانی',
 			_ => null,
 		};
 	}

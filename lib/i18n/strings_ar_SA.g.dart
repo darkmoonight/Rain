@@ -208,6 +208,15 @@ class TranslationsArSa extends Translations with BaseTranslations<AppLocale, Tra
 	@override String get radar_snow => 'ألوان الثلج';
 	@override String get radar_alert_expires => 'ينتهي';
 	@override String get radar_alert_hazards => 'المخاطر';
+	@override String get radar_hazard_marine => 'بحرية';
+	@override String get radar_hazard_flood => 'فيضان';
+	@override String get radar_hazard_thunderstorm => 'عاصفة رعدية';
+	@override String get radar_hazard_winter => 'شتوية';
+	@override String get radar_hazard_wind => 'رياح';
+	@override String get radar_hazard_fire => 'حريق';
+	@override String get radar_hazard_heat => 'حرارة';
+	@override String get radar_hazard_fog => 'ضباب';
+	@override String get radar_hazard_air_quality => 'جودة الهواء';
 	@override String get radar_alert_status_expected => 'متوقع';
 	@override String get radar_alert_status_active => 'نشط';
 	@override String get radar_alert_status_expired => 'منتهٍ';
@@ -395,6 +404,28 @@ class TranslationsArSa extends Translations with BaseTranslations<AppLocale, Tra
 	@override String get location_permission_denied_forever => 'تم رفض إذن الموقع نهائياً. فعّله من الإعدادات.';
 	@override String get radar_palette_default => 'أزرق عام';
 	@override String get alpha => 'ش';
+	@override String get widget_background_opacity => 'شفافية الخلفية';
+	@override String get widget_padding => 'حشو الأداة';
+	@override String get widget_font => 'خط الأداة';
+	@override String get widget_font_system => 'النظام';
+	@override String get widget_font_light => 'خفيف';
+	@override String get widget_font_medium => 'متوسط';
+	@override String get widget_font_condensed => 'مضغوط';
+	@override String get widget_font_serif => 'مذيل';
+	@override String get widget_font_monospace => 'ثابت العرض';
+	@override String get moonrise => 'شروق القمر';
+	@override String get moonset => 'غروب القمر';
+	@override String moon_phase_label({required Object phase, required Object percent}) => '${phase} · إضاءة ${percent}%';
+	@override String get moon_new => 'محاق';
+	@override String get moon_waxing_crescent => 'هلال متزايد';
+	@override String get moon_first_quarter => 'التربيع الأول';
+	@override String get moon_waxing_gibbous => 'أحدب متزايد';
+	@override String get moon_full => 'بدر';
+	@override String get moon_waning_gibbous => 'أحدب متناقص';
+	@override String get moon_last_quarter => 'التربيع الأخير';
+	@override String get moon_waning_crescent => 'هلال متناقص';
+	@override String get widget_add => 'إضافة إلى الشاشة الرئيسية';
+	@override String get widget_updates => 'التحديث';
 }
 
 /// The flat map containing all translations for locale <ar-SA>.
@@ -574,6 +605,15 @@ extension on TranslationsArSa {
 			'radar_snow' => 'ألوان الثلج',
 			'radar_alert_expires' => 'ينتهي',
 			'radar_alert_hazards' => 'المخاطر',
+			'radar_hazard_marine' => 'بحرية',
+			'radar_hazard_flood' => 'فيضان',
+			'radar_hazard_thunderstorm' => 'عاصفة رعدية',
+			'radar_hazard_winter' => 'شتوية',
+			'radar_hazard_wind' => 'رياح',
+			'radar_hazard_fire' => 'حريق',
+			'radar_hazard_heat' => 'حرارة',
+			'radar_hazard_fog' => 'ضباب',
+			'radar_hazard_air_quality' => 'جودة الهواء',
 			'radar_alert_status_expected' => 'متوقع',
 			'radar_alert_status_active' => 'نشط',
 			'radar_alert_status_expired' => 'منتهٍ',
@@ -761,6 +801,28 @@ extension on TranslationsArSa {
 			'location_permission_denied_forever' => 'تم رفض إذن الموقع نهائياً. فعّله من الإعدادات.',
 			'radar_palette_default' => 'أزرق عام',
 			'alpha' => 'ش',
+			'widget_background_opacity' => 'شفافية الخلفية',
+			'widget_padding' => 'حشو الأداة',
+			'widget_font' => 'خط الأداة',
+			'widget_font_system' => 'النظام',
+			'widget_font_light' => 'خفيف',
+			'widget_font_medium' => 'متوسط',
+			'widget_font_condensed' => 'مضغوط',
+			'widget_font_serif' => 'مذيل',
+			'widget_font_monospace' => 'ثابت العرض',
+			'moonrise' => 'شروق القمر',
+			'moonset' => 'غروب القمر',
+			'moon_phase_label' => ({required Object phase, required Object percent}) => '${phase} · إضاءة ${percent}%',
+			'moon_new' => 'محاق',
+			'moon_waxing_crescent' => 'هلال متزايد',
+			'moon_first_quarter' => 'التربيع الأول',
+			'moon_waxing_gibbous' => 'أحدب متزايد',
+			'moon_full' => 'بدر',
+			'moon_waning_gibbous' => 'أحدب متناقص',
+			'moon_last_quarter' => 'التربيع الأخير',
+			'moon_waning_crescent' => 'هلال متناقص',
+			'widget_add' => 'إضافة إلى الشاشة الرئيسية',
+			'widget_updates' => 'التحديث',
 			_ => null,
 		};
 	}

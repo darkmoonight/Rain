@@ -8,6 +8,7 @@ import android.content.res.Configuration
 import android.os.Bundle
 import android.util.Log
 import android.widget.RemoteViews
+import com.yoshi.rain.BuildConfig
 import com.yoshi.rain.R
 import com.yoshi.rain.tile.RainWeatherTileService
 import com.yoshi.rain.widget.providers.WidgetClockDayHorizontalProvider
@@ -41,7 +42,10 @@ abstract class RainHomeWidgetProvider : HomeWidgetProvider() {
         }
     }
 
-    abstract fun buildViews(context: Context, bundle: WidgetBundle): RemoteViews
+    abstract fun buildViews(context: Context, bundle: WidgetBundle, size: WidgetSize): RemoteViews
+
+    /** Fallback widget size. */
+    abstract fun fallbackSize(): WidgetSize
 
     fun refreshWidgets(context: Context, configuration: Configuration? = null) {
         val appWidgetManager = AppWidgetManager.getInstance(context)
@@ -96,11 +100,18 @@ abstract class RainHomeWidgetProvider : HomeWidgetProvider() {
             WidgetPalette.themedConfiguration(appContext, themeMode, configuration)
         val themedContext = appContext.createConfigurationContext(resolvedConfiguration)
         val bundle = WidgetDataBridge.load(themedContext, widgetData, resolvedConfiguration)
+        val fallback = fallbackSize()
+        val size =
+            WidgetSize.from(
+                appWidgetManager.getAppWidgetOptions(appWidgetId),
+                fallbackWidthDp = fallback.widthDp,
+                fallbackHeightDp = fallback.heightDp,
+            )
         try {
-            if (!bundle.hasData) {
+            if (!bundle.hasData && BuildConfig.DEBUG) {
                 Log.d(TAG, "Widget data missing: widget_bundle is empty (id=$appWidgetId)")
             }
-            appWidgetManager.updateAppWidget(appWidgetId, buildViews(themedContext, bundle))
+            appWidgetManager.updateAppWidget(appWidgetId, buildViews(themedContext, bundle, size))
         } catch (t: Throwable) {
             Log.e(
                 TAG,

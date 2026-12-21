@@ -1,5 +1,6 @@
 import 'package:material_ui/material_ui.dart';
 import 'package:rain/core/i18n/locale_format_helper.dart';
+import 'package:rain/core/utils/image_cache_size.dart';
 import 'package:rain/core/weather/status_data.dart';
 import 'package:rain/core/weather/status_weather.dart';
 import 'package:rain/core/weather/time_index_helper.dart';
@@ -60,9 +61,14 @@ class Hourly extends StatelessWidget {
   }
 
   /// Renders the weather icon for this hour using [statusWeather].
-  Widget _buildWeatherImage() => Image.asset(
-    statusWeather.getImageToday(weather, time, timeDay, timeNight),
-    scale: 3,
+  Widget _buildWeatherImage() => Builder(
+    builder: (context) => Image.asset(
+      statusWeather.getImageToday(weather, time, timeDay, timeNight),
+      width: 96 / 3,
+      height: 96 / 3,
+      cacheWidth: imageCachePixels(context, 96 / 3),
+      cacheHeight: imageCachePixels(context, 96 / 3),
+    ),
   );
 
   /// Displays the formatted temperature for this hour.

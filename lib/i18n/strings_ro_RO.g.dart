@@ -208,6 +208,15 @@ class TranslationsRoRo extends Translations with BaseTranslations<AppLocale, Tra
 	@override String get radar_snow => 'Culori zăpadă';
 	@override String get radar_alert_expires => 'Expiră';
 	@override String get radar_alert_hazards => 'Pericole';
+	@override String get radar_hazard_marine => 'Marin';
+	@override String get radar_hazard_flood => 'Inundație';
+	@override String get radar_hazard_thunderstorm => 'Furtună';
+	@override String get radar_hazard_winter => 'Iarnă';
+	@override String get radar_hazard_wind => 'Vânt';
+	@override String get radar_hazard_fire => 'Incendiu';
+	@override String get radar_hazard_heat => 'Caniculă';
+	@override String get radar_hazard_fog => 'Ceață';
+	@override String get radar_hazard_air_quality => 'Calitatea aerului';
 	@override String get radar_alert_status_expected => 'Așteptat';
 	@override String get radar_alert_status_active => 'Activ';
 	@override String get radar_alert_status_expired => 'Expirat';
@@ -395,6 +404,28 @@ class TranslationsRoRo extends Translations with BaseTranslations<AppLocale, Tra
 	@override String get location_permission_denied_forever => 'Permisiune locație refuzată permanent. Activați din setări.';
 	@override String get radar_palette_default => 'Albastru universal';
 	@override String get alpha => 'A';
+	@override String get widget_background_opacity => 'Opacitatea fundalului';
+	@override String get widget_padding => 'Spațierea widgetului';
+	@override String get widget_font => 'Fontul widgetului';
+	@override String get widget_font_system => 'Sistem';
+	@override String get widget_font_light => 'Subțire';
+	@override String get widget_font_medium => 'Mediu';
+	@override String get widget_font_condensed => 'Condensat';
+	@override String get widget_font_serif => 'Cu serife';
+	@override String get widget_font_monospace => 'Monospațiat';
+	@override String get moonrise => 'Răsăritul Lunii';
+	@override String get moonset => 'Apusul Lunii';
+	@override String moon_phase_label({required Object phase, required Object percent}) => '${phase}, iluminată ${percent}%';
+	@override String get moon_new => 'Lună nouă';
+	@override String get moon_waxing_crescent => 'Semilună în creștere';
+	@override String get moon_first_quarter => 'Primul pătrar';
+	@override String get moon_waxing_gibbous => 'Lună în creștere';
+	@override String get moon_full => 'Lună plină';
+	@override String get moon_waning_gibbous => 'Lună în descreștere';
+	@override String get moon_last_quarter => 'Ultimul pătrar';
+	@override String get moon_waning_crescent => 'Semilună în descreștere';
+	@override String get widget_add => 'Adaugă pe ecranul de pornire';
+	@override String get widget_updates => 'Actualizare';
 }
 
 /// The flat map containing all translations for locale <ro-RO>.
@@ -574,6 +605,15 @@ extension on TranslationsRoRo {
 			'radar_snow' => 'Culori zăpadă',
 			'radar_alert_expires' => 'Expiră',
 			'radar_alert_hazards' => 'Pericole',
+			'radar_hazard_marine' => 'Marin',
+			'radar_hazard_flood' => 'Inundație',
+			'radar_hazard_thunderstorm' => 'Furtună',
+			'radar_hazard_winter' => 'Iarnă',
+			'radar_hazard_wind' => 'Vânt',
+			'radar_hazard_fire' => 'Incendiu',
+			'radar_hazard_heat' => 'Caniculă',
+			'radar_hazard_fog' => 'Ceață',
+			'radar_hazard_air_quality' => 'Calitatea aerului',
 			'radar_alert_status_expected' => 'Așteptat',
 			'radar_alert_status_active' => 'Activ',
 			'radar_alert_status_expired' => 'Expirat',
@@ -761,6 +801,28 @@ extension on TranslationsRoRo {
 			'location_permission_denied_forever' => 'Permisiune locație refuzată permanent. Activați din setări.',
 			'radar_palette_default' => 'Albastru universal',
 			'alpha' => 'A',
+			'widget_background_opacity' => 'Opacitatea fundalului',
+			'widget_padding' => 'Spațierea widgetului',
+			'widget_font' => 'Fontul widgetului',
+			'widget_font_system' => 'Sistem',
+			'widget_font_light' => 'Subțire',
+			'widget_font_medium' => 'Mediu',
+			'widget_font_condensed' => 'Condensat',
+			'widget_font_serif' => 'Cu serife',
+			'widget_font_monospace' => 'Monospațiat',
+			'moonrise' => 'Răsăritul Lunii',
+			'moonset' => 'Apusul Lunii',
+			'moon_phase_label' => ({required Object phase, required Object percent}) => '${phase}, iluminată ${percent}%',
+			'moon_new' => 'Lună nouă',
+			'moon_waxing_crescent' => 'Semilună în creștere',
+			'moon_first_quarter' => 'Primul pătrar',
+			'moon_waxing_gibbous' => 'Lună în creștere',
+			'moon_full' => 'Lună plină',
+			'moon_waning_gibbous' => 'Lună în descreștere',
+			'moon_last_quarter' => 'Ultimul pătrar',
+			'moon_waning_crescent' => 'Semilună în descreștere',
+			'widget_add' => 'Adaugă pe ecranul de pornire',
+			'widget_updates' => 'Actualizare',
 			_ => null,
 		};
 	}

@@ -208,6 +208,15 @@ class TranslationsMlIn extends Translations with BaseTranslations<AppLocale, Tra
 	@override String get radar_snow => 'മഞ്ഞ് നിറങ്ങൾ';
 	@override String get radar_alert_expires => 'കാലാവധി';
 	@override String get radar_alert_hazards => 'അപകടങ്ങൾ';
+	@override String get radar_hazard_marine => 'സമുദ്ര';
+	@override String get radar_hazard_flood => 'വെള്ളപ്പൊക്കം';
+	@override String get radar_hazard_thunderstorm => 'ഇടിമിന്നൽ';
+	@override String get radar_hazard_winter => 'ശൈത്യകാല';
+	@override String get radar_hazard_wind => 'കാറ്റ്';
+	@override String get radar_hazard_fire => 'തീ';
+	@override String get radar_hazard_heat => 'ചൂട്';
+	@override String get radar_hazard_fog => 'മൂടൽമഞ്ഞ്';
+	@override String get radar_hazard_air_quality => 'വായു ഗുണനിലവാരം';
 	@override String get radar_alert_status_expected => 'പ്രതീക്ഷിക്കുന്നത്';
 	@override String get radar_alert_status_active => 'സജീവം';
 	@override String get radar_alert_status_expired => 'കാലഹരണപ്പെട്ടത്';
@@ -395,6 +404,28 @@ class TranslationsMlIn extends Translations with BaseTranslations<AppLocale, Tra
 	@override String get location_permission_denied_forever => 'ലൊക്കേഷൻ അനുമതി ശാശ്വതമായി നിരസിച്ചു. ക്രമീകരണങ്ങളിൽ അനുവദിക്കുക.';
 	@override String get radar_palette_default => 'സാർവത്രിക നീല';
 	@override String get alpha => 'അ';
+	@override String get widget_background_opacity => 'പശ്ചാത്തല അതാര്യത';
+	@override String get widget_padding => 'വിഡ്ജറ്റ് പാഡിംഗ്';
+	@override String get widget_font => 'വിഡ്ജറ്റ് ഫോണ്ട്';
+	@override String get widget_font_system => 'സിസ്റ്റം';
+	@override String get widget_font_light => 'ലഘു';
+	@override String get widget_font_medium => 'ഇടത്തരം';
+	@override String get widget_font_condensed => 'ചുരുക്കിയത്';
+	@override String get widget_font_serif => 'സെരിഫ്';
+	@override String get widget_font_monospace => 'മോണോസ്പേസ്';
+	@override String get moonrise => 'ചന്ദ്രോദയം';
+	@override String get moonset => 'ചന്ദ്രാസ്തമയം';
+	@override String moon_phase_label({required Object phase, required Object percent}) => '${phase} · പ്രകാശം ${percent}%';
+	@override String get moon_new => 'അമാവാസി';
+	@override String get moon_waxing_crescent => 'വളരുന്ന ചന്ദ്രക്കല';
+	@override String get moon_first_quarter => 'ആദ്യ പാദം';
+	@override String get moon_waxing_gibbous => 'വളരുന്ന ചന്ദ്രൻ';
+	@override String get moon_full => 'പൗർണമി';
+	@override String get moon_waning_gibbous => 'ക്ഷയിക്കുന്ന ചന്ദ്രൻ';
+	@override String get moon_last_quarter => 'അവസാന പാദം';
+	@override String get moon_waning_crescent => 'ക്ഷയിക്കുന്ന ചന്ദ്രക്കല';
+	@override String get widget_add => 'ഹോം സ്ക്രീനിലേക്ക് ചേർക്കുക';
+	@override String get widget_updates => 'അപ്ഡേറ്റ്';
 }
 
 /// The flat map containing all translations for locale <ml-IN>.
@@ -574,6 +605,15 @@ extension on TranslationsMlIn {
 			'radar_snow' => 'മഞ്ഞ് നിറങ്ങൾ',
 			'radar_alert_expires' => 'കാലാവധി',
 			'radar_alert_hazards' => 'അപകടങ്ങൾ',
+			'radar_hazard_marine' => 'സമുദ്ര',
+			'radar_hazard_flood' => 'വെള്ളപ്പൊക്കം',
+			'radar_hazard_thunderstorm' => 'ഇടിമിന്നൽ',
+			'radar_hazard_winter' => 'ശൈത്യകാല',
+			'radar_hazard_wind' => 'കാറ്റ്',
+			'radar_hazard_fire' => 'തീ',
+			'radar_hazard_heat' => 'ചൂട്',
+			'radar_hazard_fog' => 'മൂടൽമഞ്ഞ്',
+			'radar_hazard_air_quality' => 'വായു ഗുണനിലവാരം',
 			'radar_alert_status_expected' => 'പ്രതീക്ഷിക്കുന്നത്',
 			'radar_alert_status_active' => 'സജീവം',
 			'radar_alert_status_expired' => 'കാലഹരണപ്പെട്ടത്',
@@ -761,6 +801,28 @@ extension on TranslationsMlIn {
 			'location_permission_denied_forever' => 'ലൊക്കേഷൻ അനുമതി ശാശ്വതമായി നിരസിച്ചു. ക്രമീകരണങ്ങളിൽ അനുവദിക്കുക.',
 			'radar_palette_default' => 'സാർവത്രിക നീല',
 			'alpha' => 'അ',
+			'widget_background_opacity' => 'പശ്ചാത്തല അതാര്യത',
+			'widget_padding' => 'വിഡ്ജറ്റ് പാഡിംഗ്',
+			'widget_font' => 'വിഡ്ജറ്റ് ഫോണ്ട്',
+			'widget_font_system' => 'സിസ്റ്റം',
+			'widget_font_light' => 'ലഘു',
+			'widget_font_medium' => 'ഇടത്തരം',
+			'widget_font_condensed' => 'ചുരുക്കിയത്',
+			'widget_font_serif' => 'സെരിഫ്',
+			'widget_font_monospace' => 'മോണോസ്പേസ്',
+			'moonrise' => 'ചന്ദ്രോദയം',
+			'moonset' => 'ചന്ദ്രാസ്തമയം',
+			'moon_phase_label' => ({required Object phase, required Object percent}) => '${phase} · പ്രകാശം ${percent}%',
+			'moon_new' => 'അമാവാസി',
+			'moon_waxing_crescent' => 'വളരുന്ന ചന്ദ്രക്കല',
+			'moon_first_quarter' => 'ആദ്യ പാദം',
+			'moon_waxing_gibbous' => 'വളരുന്ന ചന്ദ്രൻ',
+			'moon_full' => 'പൗർണമി',
+			'moon_waning_gibbous' => 'ക്ഷയിക്കുന്ന ചന്ദ്രൻ',
+			'moon_last_quarter' => 'അവസാന പാദം',
+			'moon_waning_crescent' => 'ക്ഷയിക്കുന്ന ചന്ദ്രക്കല',
+			'widget_add' => 'ഹോം സ്ക്രീനിലേക്ക് ചേർക്കുക',
+			'widget_updates' => 'അപ്ഡേറ്റ്',
 			_ => null,
 		};
 	}

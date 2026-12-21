@@ -208,6 +208,15 @@ class TranslationsHeIl extends Translations with BaseTranslations<AppLocale, Tra
 	@override String get radar_snow => 'צבעי שלג';
 	@override String get radar_alert_expires => 'פג תוקף';
 	@override String get radar_alert_hazards => 'סכנות';
+	@override String get radar_hazard_marine => 'ימי';
+	@override String get radar_hazard_flood => 'שיטפון';
+	@override String get radar_hazard_thunderstorm => 'סופת רעמים';
+	@override String get radar_hazard_winter => 'חורפי';
+	@override String get radar_hazard_wind => 'רוח';
+	@override String get radar_hazard_fire => 'אש';
+	@override String get radar_hazard_heat => 'חום';
+	@override String get radar_hazard_fog => 'ערפל';
+	@override String get radar_hazard_air_quality => 'איכות אוויר';
 	@override String get radar_alert_status_expected => 'צפוי';
 	@override String get radar_alert_status_active => 'פעיל';
 	@override String get radar_alert_status_expired => 'פג';
@@ -395,6 +404,28 @@ class TranslationsHeIl extends Translations with BaseTranslations<AppLocale, Tra
 	@override String get location_permission_denied_forever => 'הרשאת מיקום נדחתה לצמיתות. אפשר בהגדרות.';
 	@override String get radar_palette_default => 'כחול אוניברסלי';
 	@override String get alpha => 'א';
+	@override String get widget_background_opacity => 'אטימות הרקע';
+	@override String get widget_padding => 'ריווח הווידג׳ט';
+	@override String get widget_font => 'גופן הווידג׳ט';
+	@override String get widget_font_system => 'מערכת';
+	@override String get widget_font_light => 'קל';
+	@override String get widget_font_medium => 'בינוני';
+	@override String get widget_font_condensed => 'צר';
+	@override String get widget_font_serif => 'עם תגים';
+	@override String get widget_font_monospace => 'ברוחב קבוע';
+	@override String get moonrise => 'זריחת הירח';
+	@override String get moonset => 'שקיעת הירח';
+	@override String moon_phase_label({required Object phase, required Object percent}) => '${phase} · מואר ${percent}%';
+	@override String get moon_new => 'מולד הירח';
+	@override String get moon_waxing_crescent => 'סהר מתמלא';
+	@override String get moon_first_quarter => 'רבע ראשון';
+	@override String get moon_waxing_gibbous => 'ירח מתמלא';
+	@override String get moon_full => 'ירח מלא';
+	@override String get moon_waning_gibbous => 'ירח מתמעט';
+	@override String get moon_last_quarter => 'רבע אחרון';
+	@override String get moon_waning_crescent => 'סהר מתמעט';
+	@override String get widget_add => 'הוספה למסך הבית';
+	@override String get widget_updates => 'עדכון';
 }
 
 /// The flat map containing all translations for locale <he-IL>.
@@ -574,6 +605,15 @@ extension on TranslationsHeIl {
 			'radar_snow' => 'צבעי שלג',
 			'radar_alert_expires' => 'פג תוקף',
 			'radar_alert_hazards' => 'סכנות',
+			'radar_hazard_marine' => 'ימי',
+			'radar_hazard_flood' => 'שיטפון',
+			'radar_hazard_thunderstorm' => 'סופת רעמים',
+			'radar_hazard_winter' => 'חורפי',
+			'radar_hazard_wind' => 'רוח',
+			'radar_hazard_fire' => 'אש',
+			'radar_hazard_heat' => 'חום',
+			'radar_hazard_fog' => 'ערפל',
+			'radar_hazard_air_quality' => 'איכות אוויר',
 			'radar_alert_status_expected' => 'צפוי',
 			'radar_alert_status_active' => 'פעיל',
 			'radar_alert_status_expired' => 'פג',
@@ -761,6 +801,28 @@ extension on TranslationsHeIl {
 			'location_permission_denied_forever' => 'הרשאת מיקום נדחתה לצמיתות. אפשר בהגדרות.',
 			'radar_palette_default' => 'כחול אוניברסלי',
 			'alpha' => 'א',
+			'widget_background_opacity' => 'אטימות הרקע',
+			'widget_padding' => 'ריווח הווידג׳ט',
+			'widget_font' => 'גופן הווידג׳ט',
+			'widget_font_system' => 'מערכת',
+			'widget_font_light' => 'קל',
+			'widget_font_medium' => 'בינוני',
+			'widget_font_condensed' => 'צר',
+			'widget_font_serif' => 'עם תגים',
+			'widget_font_monospace' => 'ברוחב קבוע',
+			'moonrise' => 'זריחת הירח',
+			'moonset' => 'שקיעת הירח',
+			'moon_phase_label' => ({required Object phase, required Object percent}) => '${phase} · מואר ${percent}%',
+			'moon_new' => 'מולד הירח',
+			'moon_waxing_crescent' => 'סהר מתמלא',
+			'moon_first_quarter' => 'רבע ראשון',
+			'moon_waxing_gibbous' => 'ירח מתמלא',
+			'moon_full' => 'ירח מלא',
+			'moon_waning_gibbous' => 'ירח מתמעט',
+			'moon_last_quarter' => 'רבע אחרון',
+			'moon_waning_crescent' => 'סהר מתמעט',
+			'widget_add' => 'הוספה למסך הבית',
+			'widget_updates' => 'עדכון',
 			_ => null,
 		};
 	}
