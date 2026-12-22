@@ -1,6 +1,6 @@
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:google_fonts/google_fonts.dart';
+import 'package:rain/core/theme/app_font.dart';
 import 'package:rain/core/theme/theme.dart';
 import 'package:rain/core/widgets/shimmer.dart';
 import 'package:shimmer/shimmer.dart';
@@ -25,8 +25,12 @@ void main() {
     testWidgets('uses dark theme-matched gradient on AMOLED scaffold', (
       tester,
     ) async {
-      GoogleFonts.config.allowRuntimeFetching = false;
-      final appTheme = darkTheme(oledColor, colorSchemeDark, false);
+      final appTheme = darkTheme(
+        oledColor,
+        colorSchemeDark,
+        false,
+        appFont: AppFont.system,
+      );
 
       await tester.pumpWidget(
         MaterialApp(
@@ -48,7 +52,6 @@ void main() {
           ),
         ),
       );
-      await tester.runAsync(() => GoogleFonts.pendingFonts());
       await tester.pump();
     });
   });

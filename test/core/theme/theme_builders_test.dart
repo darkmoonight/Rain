@@ -1,20 +1,17 @@
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:google_fonts/google_fonts.dart';
+import 'package:rain/core/theme/app_font.dart';
 import 'package:rain/core/theme/color_palette.dart';
 import 'package:rain/core/theme/theme.dart';
 
 void main() {
-  setUp(() {
-    GoogleFonts.config.allowRuntimeFetching = false;
-  });
-
   group('lightTheme', () {
     testWidgets('builds inside widget tree', (tester) async {
       await tester.pumpWidget(
-        MaterialApp(theme: lightTheme(null, null, false)),
+        MaterialApp(
+          theme: lightTheme(null, null, false, appFont: AppFont.system),
+        ),
       );
-      await tester.runAsync(() => GoogleFonts.pendingFonts());
       await tester.pump();
 
       final theme = tester.widget<MaterialApp>(find.byType(MaterialApp)).theme!;
@@ -28,8 +25,11 @@ void main() {
 
   group('darkTheme', () {
     testWidgets('builds inside widget tree', (tester) async {
-      await tester.pumpWidget(MaterialApp(theme: darkTheme(null, null, false)));
-      await tester.runAsync(() => GoogleFonts.pendingFonts());
+      await tester.pumpWidget(
+        MaterialApp(
+          theme: darkTheme(null, null, false, appFont: AppFont.system),
+        ),
+      );
       await tester.pump();
 
       final theme = tester.widget<MaterialApp>(find.byType(MaterialApp)).theme!;
@@ -50,7 +50,7 @@ void main() {
         lightDynamic: null,
         darkDynamic: null,
         edgeToEdgeAvailable: false,
-        appFont: 'ubuntu',
+        appFont: AppFont.system,
       );
 
       expect(themes.light.scaffoldBackgroundColor, paletteLight.surface);
