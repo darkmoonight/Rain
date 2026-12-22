@@ -5,7 +5,6 @@ import 'package:rain/domain/entities/app_settings.dart';
 import 'package:rain/domain/entities/geo_place.dart';
 import 'package:rain/domain/repositories/settings_repository.dart';
 
-/// Isar implementation of [SettingsRepository].
 class IsarSettingsRepository implements SettingsRepository {
   IsarSettingsRepository(this._isar, {this.onSaved});
 
@@ -20,7 +19,7 @@ class IsarSettingsRepository implements SettingsRepository {
 
   @override
   Future<void> save(AppSettings settings) async {
-    // Sync txn so widget tests complete persistence under FakeAsync.
+    // Sync txn so persistence completes under FakeAsync.
     final existing = _isar.settings.where().findFirstSync();
     final isar = DomainMapper.settingsToIsar(settings, existing: existing);
     _isar.writeTxnSync(() => _isar.settings.putSync(isar));

@@ -1,8 +1,6 @@
 import 'dart:ui';
 
-/// Hex string conversion helpers for [Color] values.
 extension HexColor on Color {
-  /// Parses a `#RRGGBB` or `RRGGBB` hex string into a [Color].
   static Color fromHex(String hexString) {
     final buffer = StringBuffer();
     if (hexString.length == 6 || hexString.length == 7) buffer.write('ff');
@@ -10,7 +8,6 @@ extension HexColor on Color {
     return Color(int.parse(buffer.toString(), radix: 16));
   }
 
-  /// Returns this color as an `#AARRGGBB` hex string.
   String toHex({bool leadingHashSign = true}) {
     final argb = toARGB32();
     final a = (argb >> 24) & 0xFF;
@@ -25,13 +22,10 @@ extension HexColor on Color {
         '${b.toRadixString(16).padLeft(2, '0')}';
   }
 
-  /// Whether the color is fully transparent.
   bool get isFullyTransparent => a == 0;
 
-  /// Alpha channel as a 0–255 integer.
   int get alphaChannel => (a * 255.0).round().clamp(0, 255);
 
-  /// Returns a six-digit `RRGGBB` hex string without alpha.
   String toRgbHex() {
     final r = (this.r * 255.0).round().clamp(0, 255);
     final g = (this.g * 255.0).round().clamp(0, 255);
@@ -42,7 +36,6 @@ extension HexColor on Color {
         .toUpperCase();
   }
 
-  /// Parses a six-digit RGB hex string, preserving [alpha] when provided.
   static Color? tryFromRgbHex(String text, {int alpha = 0xFF}) {
     final normalized = text.replaceAll('#', '').trim();
     if (normalized.length != 6) return null;

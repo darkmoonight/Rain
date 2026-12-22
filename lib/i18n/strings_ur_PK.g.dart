@@ -339,7 +339,6 @@ class TranslationsUrPk extends Translations with BaseTranslations<AppLocale, Tra
 	@override String get license_packages => 'پیکج';
 	@override String get close => 'بند کریں';
 	@override String get color_palette => 'رنگ پیلیٹ';
-	@override String get color_palette_system_hint => 'سسٹم کے رنگ استعمال ہو رہے ہیں';
 	@override String get color_palette_purple => 'جامنی';
 	@override String get color_palette_blue => 'نیلا';
 	@override String get color_palette_teal => 'سبز نیلا';
@@ -413,6 +412,8 @@ class TranslationsUrPk extends Translations with BaseTranslations<AppLocale, Tra
 	@override String get widget_font_condensed => 'تنگ';
 	@override String get widget_font_serif => 'سیرف';
 	@override String get widget_font_monospace => 'مونو اسپیس';
+	@override String get astro_sun => 'سورج';
+	@override String get astro_moon => 'چاند';
 	@override String get moonrise => 'طلوع';
 	@override String get moonset => 'غروب';
 	@override String moon_phase_label({required Object phase, required Object percent}) => '${phase} · روشن ${percent}%';
@@ -736,7 +737,6 @@ extension on TranslationsUrPk {
 			'license_packages' => 'پیکج',
 			'close' => 'بند کریں',
 			'color_palette' => 'رنگ پیلیٹ',
-			'color_palette_system_hint' => 'سسٹم کے رنگ استعمال ہو رہے ہیں',
 			'color_palette_purple' => 'جامنی',
 			'color_palette_blue' => 'نیلا',
 			'color_palette_teal' => 'سبز نیلا',
@@ -810,6 +810,8 @@ extension on TranslationsUrPk {
 			'widget_font_condensed' => 'تنگ',
 			'widget_font_serif' => 'سیرف',
 			'widget_font_monospace' => 'مونو اسپیس',
+			'astro_sun' => 'سورج',
+			'astro_moon' => 'چاند',
 			'moonrise' => 'طلوع',
 			'moonset' => 'غروب',
 			'moon_phase_label' => ({required Object phase, required Object percent}) => '${phase} · روشن ${percent}%',

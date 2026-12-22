@@ -1,6 +1,5 @@
 import 'package:material_ui/material_ui.dart';
 
-/// Checkerboard pattern for transparent color previews and alpha sliders.
 class CheckerboardPainter extends CustomPainter {
   const CheckerboardPainter({
     required this.light,
@@ -14,7 +13,6 @@ class CheckerboardPainter extends CustomPainter {
   final int columns;
   final int rows;
 
-  /// Paints a checkerboard without creating a [CustomPainter] delegate.
   static void paintPattern(
     Canvas canvas,
     Size size, {

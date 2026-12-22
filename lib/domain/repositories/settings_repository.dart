@@ -1,17 +1,14 @@
 import 'package:rain/domain/entities/app_settings.dart';
 import 'package:rain/domain/entities/geo_place.dart';
 
-/// Port for app settings persistence.
 abstract class SettingsRepository {
-  /// Returns stored settings, or defaults when no row exists yet.
+  /// Defaults when no settings row exists.
   Future<AppSettings> getSettings();
 
-  /// Persists [settings] and notifies listeners when configured.
   Future<void> save(AppSettings settings);
 
-  /// Updates clock skew when it differs from the stored value.
   Future<void> persistClockSkew(int clockSkewSeconds);
 
-  /// Returns the stored primary location, or an empty place if none exists.
+  /// Empty place when no location is stored.
   Future<GeoPlace> getLocationCache();
 }

@@ -1,9 +1,8 @@
 import 'package:material_ui/material_ui.dart';
 import 'package:rain/core/constants/app_constants.dart';
 
-/// Shared card chrome for settings sections and related screens.
 abstract final class SettingsCardShape {
-  /// Outline used on AMOLED; `null` lets the theme provide the default shape.
+  /// Returns null on non-AMOLED so the theme default shape is used.
   static ShapeBorder? cardShape({
     required bool amoledTheme,
     required ColorScheme colorScheme,
@@ -19,7 +18,6 @@ abstract final class SettingsCardShape {
     );
   }
 
-  /// Divider color between tiles inside a settings card.
   static Color settingsDividerColor(ColorScheme colorScheme) =>
       colorScheme.outlineVariant.withValues(alpha: 0.3);
 }

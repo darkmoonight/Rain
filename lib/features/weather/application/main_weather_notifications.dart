@@ -1,7 +1,6 @@
 part of 'main_weather_notifier.dart';
 
 mixin _MainWeatherNotificationOps on _MainWeatherNotifierCore {
-  /// Updates the ongoing notification when the hourly slot changes or [force] is set.
   @override
   Future<void> refreshPersistentNotification({bool force = false}) async {
     if (!Platform.isAndroid) return;
@@ -65,10 +64,7 @@ mixin _MainWeatherNotificationOps on _MainWeatherNotifierCore {
     );
   }
 
-  /// Schedules or replans forecast alarms from cache.
-  ///
-  /// [reschedulePending] is false on routine [readCache] (top-up missing slots);
-  /// true when notification settings change ([rescheduleForWeather]).
+  /// False [reschedulePending] only tops up missing alarm slots.
   @override
   Future<void> _syncForecastNotifications({
     WeatherForecast? cache,

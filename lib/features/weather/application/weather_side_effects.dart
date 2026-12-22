@@ -6,13 +6,11 @@ import 'package:rain/core/settings/app_settings_notifier.dart';
 import 'package:rain/core/utils/debug_log.dart';
 import 'package:rain/domain/entities/entities.dart';
 
-/// Android widget and notification side effects for main weather.
 class WeatherSideEffects {
   WeatherSideEffects(this._ref);
 
   final Ref _ref;
 
-  /// Refreshes home widgets via [WidgetSettingsService].
   Future<void> updateHomeWidgets() async {
     if (!Platform.isAndroid || !_ref.mounted) return;
     try {
@@ -22,7 +20,6 @@ class WeatherSideEffects {
     }
   }
 
-  /// Schedules or tops up forecast alarms from [cache].
   Future<void> syncForecastNotifications({
     WeatherForecast? cache,
     String? cityLabel,
@@ -64,7 +61,6 @@ class WeatherSideEffects {
     }
   }
 
-  /// Updates the ongoing notification when enabled.
   Future<void> updatePersistentNotification({
     required WeatherForecast cache,
     required String cityLabel,

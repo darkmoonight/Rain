@@ -3,7 +3,6 @@ import 'package:rain/core/constants/app_constants.dart';
 import 'package:rain/core/utils/color_converter.dart';
 import 'package:rain/features/settings/presentation/widgets/widget_color_picker_ui.dart';
 
-/// HSV color picker styled for Rain widget settings dialogs.
 class AppWidgetColorPicker extends StatefulWidget {
   const AppWidgetColorPicker({
     super.key,
@@ -12,13 +11,10 @@ class AppWidgetColorPicker extends StatefulWidget {
     this.paletteHeight = WidgetColorPickerSliderStyle.defaultPaletteHeight,
   });
 
-  /// Current color shown in the picker controls.
   final Color color;
 
-  /// Called whenever the user changes the picked color.
   final ValueChanged<Color> onChanged;
 
-  /// Height of the saturation/value palette area.
   final double paletteHeight;
 
   @override
@@ -59,7 +55,7 @@ class _AppWidgetColorPickerState extends State<AppWidgetColorPicker> {
     _hsv = HSVColor.fromColor(color);
   }
 
-  /// Converts [hsv] to a [Color], keeping the current alpha channel.
+  /// Keeps the current alpha channel when converting HSV.
   Color _toColor(HSVColor hsv) => hsv.toColor().withAlpha(_color.alphaChannel);
 
   void _applyColor(Color color, {bool notify = true}) {

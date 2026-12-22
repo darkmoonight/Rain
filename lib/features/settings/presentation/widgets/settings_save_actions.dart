@@ -10,7 +10,6 @@ import 'package:restart_app/restart_app.dart';
 import 'package:rain/core/utils/fire_and_forget.dart';
 import 'package:rain/domain/entities/app_settings.dart';
 
-/// Shared save and notification side-effect helpers for settings sections.
 class SettingsSaveActions {
   SettingsSaveActions(this.ref, this._setState);
 
@@ -25,7 +24,7 @@ class SettingsSaveActions {
   Future<void> Function()? forecastRescheduleAfterSave() =>
       settings.notifications ? weather.rescheduleNotificationsIfEnabled : null;
 
-  /// Persists after [mutate] (or no-op persist of current settings when null).
+  /// A null [mutate] persists the current settings unchanged.
   Future<void> saveSettings({
     AppSettings Function(AppSettings settings)? mutate,
     Future<void> Function()? afterSave,
@@ -60,8 +59,6 @@ class SettingsSaveActions {
     }
   }
 
-  /// Persists [settings.location] and optionally refreshes GPS weather.
-  ///
   /// Returns false when enabling location but the OS location service is off.
   Future<bool> saveLocationToggle({
     required bool enabled,
@@ -79,7 +76,6 @@ class SettingsSaveActions {
     return true;
   }
 
-  /// Persists notification toggle and schedules or cancels alarms in background.
   Future<void> saveNotificationsToggle({
     required bool enabled,
     required Future<bool> Function() requestPermissions,
@@ -96,7 +92,6 @@ class SettingsSaveActions {
     );
   }
 
-  /// Persists persistent notification toggle and updates the ongoing notification.
   Future<void> savePersistentNotificationToggle({
     required bool enabled,
     required Future<bool> Function() requestPermission,
@@ -120,7 +115,7 @@ class SettingsSaveActions {
     _setState(() {});
   }
 
-  /// Persists hide-map and restarts the app after a short delay.
+  /// Restarts the app after persisting hide-map.
   Future<void> saveHideMapToggle(bool enabled) async {
     await ref.persistSettings((s) => s.copyWith(hideMap: enabled));
     _setState(() {});
@@ -132,19 +127,16 @@ class SettingsSaveActions {
     }
   }
 
-  /// Refreshes Android home-screen widgets when supported.
   Future<void> refreshWidgets() async {
     if (!Platform.isAndroid) return;
     await ref.read(widgetSettingsServiceProvider).refreshWidgets();
   }
 
-  /// Refreshes widgets and rebuilds notification text from cached forecast.
   Future<void> syncWidgetsAndNotificationContent() async {
     await refreshWidgets();
     await weather.rebuildNotificationContentFromCache();
   }
 
-  /// Resolves the post-save callback for a data-section enum picker.
   Future<void> Function()? afterSaveForEnumPicker(
     SettingEnumPickerDefinition def,
   ) {
@@ -160,7 +152,6 @@ class SettingsSaveActions {
     return null;
   }
 
-  /// Whether enum picker side-effects should run in the background.
   bool backgroundAfterSaveForEnumPicker(SettingEnumPickerDefinition def) =>
       def.syncNotificationContent;
 }

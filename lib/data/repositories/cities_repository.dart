@@ -6,7 +6,6 @@ import 'package:rain/domain/entities/saved_place.dart';
 import 'package:rain/domain/repositories/cities_repository.dart';
 import 'package:rain/domain/services/weather_card_validator.dart';
 
-/// Isar + remote implementation of [CitiesRepository].
 class IsarCitiesRepository implements CitiesRepository {
   IsarCitiesRepository(this._isar, this._remote);
 
@@ -135,9 +134,10 @@ class IsarCitiesRepository implements CitiesRepository {
   @override
   Future<void> reorder(int oldIndex, int newIndex) async {
     final places = await getAllSorted();
-    if (newIndex > oldIndex) newIndex -= 1;
+    if (oldIndex < 0 || oldIndex >= places.length) return;
     final element = places.removeAt(oldIndex);
-    places.insert(newIndex, element);
+    final target = newIndex.clamp(0, places.length);
+    places.insert(target, element);
     final repaired = WeatherCardValidator.applyRepairedIndices(places);
     await _isar.writeTxn(() async {
       for (final place in repaired) {

@@ -11,7 +11,6 @@ import 'package:rain/features/settings/presentation/widgets/settings_tile.dart';
 import 'package:rain/i18n/tr.dart';
 import 'package:rain/domain/entities/app_settings.dart';
 
-/// Units, formats, and display data settings.
 class SettingsDataSection extends ConsumerStatefulWidget {
   const SettingsDataSection({super.key});
 
@@ -77,7 +76,6 @@ class _SettingsDataSectionState
     );
   }
 
-  /// Shows an enum picker and runs widget/notification side-effects per [def] flags.
   void _showDataEnumPicker(
     BuildContext context,
     AppSettings settings,

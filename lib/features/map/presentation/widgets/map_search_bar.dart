@@ -7,7 +7,6 @@ import 'package:rain/core/utils/responsive_utils.dart';
 import 'package:rain/core/widgets/city_search_field.dart';
 import 'package:rain/i18n/tr.dart';
 
-/// Overlay search field for the map tab.
 class MapSearchBar extends StatelessWidget {
   const MapSearchBar({
     super.key,

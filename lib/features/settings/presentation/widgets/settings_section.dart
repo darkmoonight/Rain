@@ -6,7 +6,6 @@ import 'package:rain/core/utils/responsive_utils.dart';
 import 'package:rain/core/widgets/settings_card_shape.dart';
 import 'package:rain/core/di/provider_refs.dart';
 
-/// Grouped settings rows with a section title and card container.
 class SettingsSection extends ConsumerWidget {
   const SettingsSection({
     super.key,

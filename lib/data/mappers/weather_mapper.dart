@@ -2,15 +2,13 @@ import 'package:rain/core/weather/location_timezone_helper.dart';
 import 'package:rain/data/models/db.dart';
 import 'package:rain/data/models/weather_api.dart';
 
-/// Maps Open-Meteo API responses to local Isar cache models.
 class WeatherMapper {
-  /// Defensive copy so Isar models do not share list identity with freezed API objects.
+  /// Isar models must not share list identity with freezed API objects.
   static List<T>? _copyList<T>(List<T>? list) => list?.toList(growable: false);
 
   static List<String>? _copyMoonTimes(List<String?>? list) =>
       list?.map((value) => value ?? '').toList(growable: false);
 
-  /// Converts API forecast data into the main weather cache shape.
   static MainWeatherCache toMainWeatherCache(
     WeatherDataApi weatherData, {
     int clockSkewSeconds = 0,
@@ -67,7 +65,6 @@ class WeatherMapper {
     );
   }
 
-  /// Converts API forecast data into a city weather card with location fields.
   static WeatherCard toWeatherCard(
     WeatherDataApi weatherData,
     double lat,

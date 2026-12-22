@@ -6,7 +6,6 @@ import androidx.annotation.ColorInt
 import androidx.core.content.ContextCompat
 import com.yoshi.rain.R
 
-/** Default widget colors. */
 data class WidgetDefaultColors(
     @ColorInt val background: Int,
     @ColorInt val text: Int,
@@ -16,9 +15,7 @@ data class WidgetDefaultColors(
     @ColorInt val textDark: Int,
 )
 
-/** Resolves default widget colors from theme resources. */
 object WidgetDefaults {
-    /** Resolves light, dark, and current theme colors. */
     fun resolve(context: Context, useDarkPalette: Boolean): WidgetDefaultColors {
         val backgroundLight = background(context, dark = false)
         val backgroundDark = background(context, dark = true)
@@ -34,17 +31,14 @@ object WidgetDefaults {
         )
     }
 
-    /** Resolves the themed text color from widget resources. */
     @ColorInt
     fun textColor(context: Context): Int =
         ContextCompat.getColor(context, R.color.widget_text)
 
-    /** Default background for the light or dark palette. */
     @ColorInt
     fun background(context: Context, dark: Boolean): Int =
         ContextCompat.getColor(paletteContext(context, dark), R.color.widget_background)
 
-    /** Default text color for the light or dark palette. */
     @ColorInt
     fun text(context: Context, dark: Boolean): Int =
         ContextCompat.getColor(paletteContext(context, dark), R.color.widget_text)

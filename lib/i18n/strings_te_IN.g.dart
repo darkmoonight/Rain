@@ -339,7 +339,6 @@ class TranslationsTeIn extends Translations with BaseTranslations<AppLocale, Tra
 	@override String get license_packages => 'ప్యాకేజీలు';
 	@override String get close => 'మూసివేయి';
 	@override String get color_palette => 'రంగు ప్యాలెట్';
-	@override String get color_palette_system_hint => 'సిస్టమ్ రంగులు ఉపయోగంలో ఉన్నాయి';
 	@override String get color_palette_purple => 'ఊదా';
 	@override String get color_palette_blue => 'నీలం';
 	@override String get color_palette_teal => 'ఆకుపచ్చ-నీలం';
@@ -413,6 +412,8 @@ class TranslationsTeIn extends Translations with BaseTranslations<AppLocale, Tra
 	@override String get widget_font_condensed => 'సంకుచిత';
 	@override String get widget_font_serif => 'సెరిఫ్';
 	@override String get widget_font_monospace => 'మోనోస్పేస్';
+	@override String get astro_sun => 'సూర్యుడు';
+	@override String get astro_moon => 'చంద్రుడు';
 	@override String get moonrise => 'చంద్రోదయం';
 	@override String get moonset => 'చంద్రాస్తమయం';
 	@override String moon_phase_label({required Object phase, required Object percent}) => '${phase} · ప్రకాశం ${percent}%';
@@ -736,7 +737,6 @@ extension on TranslationsTeIn {
 			'license_packages' => 'ప్యాకేజీలు',
 			'close' => 'మూసివేయి',
 			'color_palette' => 'రంగు ప్యాలెట్',
-			'color_palette_system_hint' => 'సిస్టమ్ రంగులు ఉపయోగంలో ఉన్నాయి',
 			'color_palette_purple' => 'ఊదా',
 			'color_palette_blue' => 'నీలం',
 			'color_palette_teal' => 'ఆకుపచ్చ-నీలం',
@@ -810,6 +810,8 @@ extension on TranslationsTeIn {
 			'widget_font_condensed' => 'సంకుచిత',
 			'widget_font_serif' => 'సెరిఫ్',
 			'widget_font_monospace' => 'మోనోస్పేస్',
+			'astro_sun' => 'సూర్యుడు',
+			'astro_moon' => 'చంద్రుడు',
 			'moonrise' => 'చంద్రోదయం',
 			'moonset' => 'చంద్రాస్తమయం',
 			'moon_phase_label' => ({required Object phase, required Object percent}) => '${phase} · ప్రకాశం ${percent}%',

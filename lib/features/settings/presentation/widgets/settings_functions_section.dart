@@ -21,7 +21,6 @@ import 'package:rain/features/settings/presentation/widgets/settings_tile.dart';
 import 'package:rain/i18n/tr.dart';
 import 'package:rain/domain/entities/app_settings.dart';
 
-/// Location and notification settings.
 class SettingsFunctionsSection extends ConsumerStatefulWidget {
   const SettingsFunctionsSection({super.key});
 

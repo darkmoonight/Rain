@@ -7,7 +7,6 @@ import 'package:rain/domain/entities/saved_place.dart';
 import 'package:rain/features/weather/presentation/widgets/charts/hourly_chart_metric.dart';
 import 'package:rain/i18n/tr.dart';
 
-/// One hourly sample for a chart series.
 class HourlyChartPoint {
   const HourlyChartPoint({required this.timeIso, required this.value});
 
@@ -15,11 +14,9 @@ class HourlyChartPoint {
   final double? value;
 }
 
-/// Extracts and formats a day's hourly series for [HourlyChartMetric].
 class HourlyChartSeries {
   HourlyChartSeries._();
 
-  /// Hour indices covering [dayIndex] (typically 24 slots).
   static List<int> dayHourIndices(SavedPlace card, int dayIndex) {
     final times = card.time;
     if (times == null || times.isEmpty) return const [];
@@ -31,7 +28,7 @@ class HourlyChartSeries {
     return [for (var i = start; i < end; i++) i];
   }
 
-  /// Raw API values for [metric] over [dayIndex]'s hours.
+  /// Raw API values; units are applied later.
   static List<HourlyChartPoint> slice(
     SavedPlace card,
     int dayIndex,
@@ -48,7 +45,7 @@ class HourlyChartSeries {
     ];
   }
 
-  /// Converted Y values in the user's preferred units (nulls preserved).
+  /// Values in the user's preferred units; nulls are preserved.
   static List<HourlyChartPoint> convert(
     List<HourlyChartPoint> raw,
     HourlyChartMetric metric,
@@ -63,7 +60,7 @@ class HourlyChartSeries {
     ];
   }
 
-  /// Tooltip label for a **raw API** [value] (StatusData applies units).
+  /// Expects a raw API value; [StatusData] applies units.
   static String formatRawValue(
     double? value,
     HourlyChartMetric metric,
@@ -98,11 +95,10 @@ class HourlyChartSeries {
     }
   }
 
-  /// Formats the X-axis / tooltip time for a point.
   static String formatTime(String timeIso, StatusData statusData) =>
       statusData.getTimeFormat(timeIso);
 
-  /// Index within the day slice of [hourIndex], or -1 if outside.
+  /// Returns -1 when [hourIndex] is outside the day slice.
   static int highlightIndexInDay(SavedPlace card, int dayIndex, int hourIndex) {
     final indices = dayHourIndices(card, dayIndex);
     return indices.indexOf(hourIndex);

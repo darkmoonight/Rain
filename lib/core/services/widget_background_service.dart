@@ -12,6 +12,7 @@ import 'package:rain/data/migrations/isar_schemas.dart';
 import 'package:rain/core/services/background_refresh_log.dart';
 import 'package:rain/core/services/notification_isar_bridge.dart';
 import 'package:rain/core/utils/error_sanitizer.dart';
+import 'package:rain/core/utils/geo_coordinates.dart';
 import 'package:rain/i18n/locale_utils.dart';
 import 'package:rain/i18n/strings.g.dart';
 import 'package:rain/data/datasources/weather_local_datasource.dart';
@@ -27,7 +28,6 @@ import 'package:workmanager/workmanager.dart';
 
 const _widgetUpdateTaskName = 'widgetUpdate';
 
-/// Registers the Android periodic task that refreshes home screen widgets.
 Future<void> registerWidgetBackgroundTask() async {
   if (!Platform.isAndroid) return;
   await Workmanager().registerPeriodicTask(
@@ -39,7 +39,7 @@ Future<void> registerWidgetBackgroundTask() async {
   );
 }
 
-/// Ensures the periodic widget task is scheduled after app updates or OEM clears.
+/// Re-registers the periodic task if an app update or OEM clear dropped it.
 Future<void> ensureWidgetBackgroundTaskScheduled() async {
   if (!Platform.isAndroid) return;
   final scheduled = await Workmanager().isScheduledByUniqueName(
@@ -50,7 +50,6 @@ Future<void> ensureWidgetBackgroundTaskScheduled() async {
   }
 }
 
-/// Schedules a one-off widget refresh on the next app launch.
 void registerWidgetBootUpdateTask() {
   if (!Platform.isAndroid) return;
   Workmanager().registerOneOffTask(
@@ -60,7 +59,7 @@ void registerWidgetBootUpdateTask() {
   );
 }
 
-/// Returns true when the device appears to have internet access.
+/// Probe failure is treated as offline.
 Future<bool> hasBackgroundInternetAccess() async {
   try {
     return await InternetConnection().hasInternetAccess;
@@ -70,9 +69,6 @@ Future<bool> hasBackgroundInternetAccess() async {
   }
 }
 
-/// Refreshes the main forecast when the cache is older than the widget interval.
-///
-/// Exported for unit tests; used by [runWidgetBackgroundRefresh].
 Future<void> refreshMainWeatherIfStale(Isar isar) async {
   await refreshMainWeatherIfStaleWith(
     weatherRepo: IsarWeatherRepository(
@@ -83,7 +79,6 @@ Future<void> refreshMainWeatherIfStale(Isar isar) async {
   );
 }
 
-/// Refreshes main weather through domain repositories.
 Future<void> refreshMainWeatherIfStaleWith({
   required WeatherRepository weatherRepo,
   required SettingsRepository settingsRepo,
@@ -99,13 +94,23 @@ Future<void> refreshMainWeatherIfStaleWith({
   if (!await hasBackgroundInternetAccess()) return;
 
   final weather = await weatherRepo.fetchWeather(location!.lat!, location.lon!);
-  await weatherRepo.writeCache(weather, location);
+  final latest = await weatherRepo.readCache();
+  final current = latest.location;
+  if (current == null ||
+      !GeoCoordinates.same(
+        current.lat,
+        current.lon,
+        location.lat,
+        location.lon,
+      )) {
+    return;
+  }
+  await weatherRepo.writeCache(weather, current);
   if (weather.clockSkewSeconds != null) {
     await settingsRepo.persistClockSkew(weather.clockSkewSeconds!);
   }
 }
 
-/// Refreshes the widget city through domain repositories.
 Future<void> refreshWidgetPlaceIfStaleWith({
   required SettingsRepository settingsRepo,
   required CitiesRepository cities,
@@ -132,7 +137,7 @@ Future<void> refreshWidgetPlaceIfStaleWith({
   await cities.updateCard(place.mergeForecast(updated));
 }
 
-/// Applies the stored UI locale before formatting weather in a background isolate.
+/// Loads the persisted language so background formatting matches the UI locale.
 Future<void> _applyBackgroundLocale(Isar isar) async {
   try {
     final settings = await IsarSettingsRepository(isar).getSettings();
@@ -149,14 +154,9 @@ Future<void> _applyBackgroundLocale(Isar isar) async {
   }
 }
 
-/// Fetches stale main weather when online, then pushes widget data from disk.
+/// Updates widgets from disk, then the persistent notification and forecast alarms.
 ///
-/// Also refreshes the persistent notification and top-up forecast alarms when
-/// Same side effects as a foreground resume with a fresh cache (via
-/// [MainWeatherNotifier._syncForegroundSideEffects], not this entry point).
-///
-/// Set [fetchIfStale] to false to push widgets and notifications from the
-/// current disk cache without a network refresh (foreground launch path).
+/// When [fetchIfStale] is false, skips the network refresh and uses the disk cache.
 Future<bool> runWidgetBackgroundRefresh(
   Future<bool> Function(ProviderContainer container) updateWidgets, {
   Future<void> Function(ProviderContainer container)? refreshStaleWeather,

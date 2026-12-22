@@ -5,17 +5,12 @@ import 'package:rain/i18n/tr.dart';
 import 'package:iconsax_plus/iconsax_plus.dart';
 import 'package:rain/core/constants/app_constants.dart';
 
-/// Global toast controller mounted above the app scaffold.
-///
-/// Documented exception to Riverpod DI: this is app-level UI infrastructure
-/// analogous to [ScaffoldMessenger], and keeps a static instance so any screen
-/// can show a toast without a [BuildContext].
+/// Static app-level overlay outside Riverpod so any screen can show a toast without a [BuildContext].
 class SnackBarOverlay {
   static final SnackBarOverlay instance = SnackBarOverlay();
 
   final ValueNotifier<SnackBarData?> snackBarNotifier = ValueNotifier(null);
 
-  /// Displays a toast with optional error, info, or action styling.
   void show(
     String message, {
     bool isError = false,
@@ -31,13 +26,11 @@ class SnackBarOverlay {
     );
   }
 
-  /// Dismisses the currently visible toast.
   void hide() {
     snackBarNotifier.value = null;
   }
 }
 
-/// Payload for a single toast shown by [SnackBarOverlay].
 class SnackBarData {
   final String message;
   final bool isError;
@@ -45,7 +38,6 @@ class SnackBarData {
   final VoidCallback? onPressed;
   final DateTime timestamp;
 
-  /// Creates toast data with message, styling flags, and optional action.
   SnackBarData({
     required this.message,
     required this.isError,
@@ -55,11 +47,9 @@ class SnackBarData {
   });
 }
 
-/// Root overlay widget that listens to [SnackBarOverlay] and renders toasts.
 class SnackBarOverlayWidget extends StatelessWidget {
   const SnackBarOverlayWidget({super.key});
 
-  /// Builds the overlay that shows or hides the active toast.
   @override
   Widget build(BuildContext context) {
     return ValueListenableBuilder<SnackBarData?>(
@@ -74,18 +64,15 @@ class SnackBarOverlayWidget extends StatelessWidget {
   }
 }
 
-/// Animated top toast with auto-dismiss and optional action button.
 class _ToastOverlay extends StatefulWidget {
   const _ToastOverlay({super.key, required this.data});
 
   final SnackBarData data;
 
-  /// Creates the animated toast overlay state.
   @override
   State<_ToastOverlay> createState() => _ToastOverlayState();
 }
 
-/// State for [_ToastOverlay] handling enter/exit animations and auto-dismiss.
 class _ToastOverlayState extends State<_ToastOverlay>
     with SingleTickerProviderStateMixin {
   late AnimationController _controller;
@@ -94,12 +81,9 @@ class _ToastOverlayState extends State<_ToastOverlay>
   late Animation<double> _fadeAnimation;
   late Animation<Offset> _slideAnimation;
 
-  // Animation
-
   static const _animationDuration = Duration(milliseconds: 300);
   static const _displayDuration = Duration(milliseconds: 2500);
 
-  /// Starts fade/slide animations and schedules auto-dismiss.
   @override
   void initState() {
     super.initState();
@@ -141,7 +125,6 @@ class _ToastOverlayState extends State<_ToastOverlay>
     }
   }
 
-  /// Disposes the animation controller.
   @override
   void dispose() {
     _fadeCurve.dispose();
@@ -150,7 +133,6 @@ class _ToastOverlayState extends State<_ToastOverlay>
     super.dispose();
   }
 
-  /// Builds the top-positioned toast with icon, message, and optional action.
   @override
   Widget build(BuildContext context) {
     final colorScheme = Theme.of(context).colorScheme;

@@ -10,7 +10,9 @@ import 'package:rain/features/cities/application/cities_notifier.dart';
 import 'package:rain/core/theme/theme_text.dart';
 import 'package:rain/core/widgets/app_back_button.dart';
 import 'package:rain/core/widgets/confirmation_dialog.dart';
+import 'package:rain/core/utils/debug_log.dart';
 import 'package:rain/core/utils/location_label.dart';
+import 'package:rain/core/utils/show_snack_bar.dart';
 import 'package:rain/core/utils/navigation_helper.dart';
 import 'package:rain/core/utils/responsive_utils.dart';
 import 'package:rain/core/weather/time_index_helper.dart';
@@ -22,22 +24,19 @@ import 'package:rain/i18n/tr.dart';
 import 'package:scrollable_positioned_list/scrollable_positioned_list.dart';
 import 'package:rain/domain/entities/entities.dart';
 
-/// Full weather detail screen for a single saved city card.
 class PlaceInfo extends ConsumerStatefulWidget {
   const PlaceInfo({super.key, this.cardId, this.card})
     : assert(cardId != null || card != null);
 
-  /// Saved city id from [CitiesNotifier]; used when the card is in the cities list.
   final int? cardId;
 
-  /// In-memory card when the location is not saved (e.g. main weather on the map).
+  /// In-memory card when the location is not saved.
   final SavedPlace? card;
 
   @override
   ConsumerState<PlaceInfo> createState() => _PlaceInfoState();
 }
 
-/// State for [PlaceInfo], syncing time indices and hourly scroll position.
 class _PlaceInfoState extends ConsumerState<PlaceInfo> {
   late int timeNow;
   late int dayNow;
@@ -69,7 +68,7 @@ class _PlaceInfoState extends ConsumerState<PlaceInfo> {
     super.dispose();
   }
 
-  /// Resets hour/day to "now" only when forecast [card.timestamp] changes.
+  /// Resets hour and day to now only when the forecast timestamp changes.
   void _syncTimeFor(SavedPlace card) {
     if (!WeatherCardValidator.isComplete(card)) return;
     if (_lastSyncedTimestamp == card.timestamp) return;
@@ -82,7 +81,6 @@ class _PlaceInfoState extends ConsumerState<PlaceInfo> {
     });
   }
 
-  /// Recomputes [timeNow] and [dayNow] from the city's timezone-aware clock.
   void _refreshTimeIndices(SavedPlace card, {required bool scrollToHour}) {
     if (!_followCurrentTime) return;
 
@@ -108,6 +106,7 @@ class _PlaceInfoState extends ConsumerState<PlaceInfo> {
 
     if (!scrollToHour) return;
     Future.delayed(const Duration(milliseconds: 30), () {
+      if (!mounted) return;
       if (itemScrollController.isAttached) {
         itemScrollController.scrollTo(
           index: timeNow,
@@ -118,7 +117,6 @@ class _PlaceInfoState extends ConsumerState<PlaceInfo> {
     });
   }
 
-  /// Whether [hour]/[day] match the city's current local forecast slot.
   bool _isCurrentTimeSlot(SavedPlace card, int hour, int day) {
     final time = card.time;
     final timeDaily = card.timeDaily;
@@ -142,7 +140,7 @@ class _PlaceInfoState extends ConsumerState<PlaceInfo> {
     );
   }
 
-  /// Resolves the card from the cities list, optional [card] fallback, or main weather.
+  /// Falls back from the cities list to the optional in-memory card or main weather.
   SavedPlace? _resolveCard(CitiesState cities) {
     if (widget.cardId != null) {
       final fromList = cities.cardById(widget.cardId!);
@@ -166,7 +164,6 @@ class _PlaceInfoState extends ConsumerState<PlaceInfo> {
     return fallback;
   }
 
-  /// Saved city with the same id or coordinates as [card], if any.
   SavedPlace? _matchSavedCity(CitiesState cities, SavedPlace card) {
     if (card.id != null) {
       final byId = cities.cardById(card.id!);
@@ -181,7 +178,6 @@ class _PlaceInfoState extends ConsumerState<PlaceInfo> {
     return null;
   }
 
-  /// True when [card] is stored in the saved-cities list.
   bool _isPersistedCity(CitiesState cities, SavedPlace card) =>
       card.id != null && cities.cardById(card.id!) != null;
 
@@ -202,11 +198,16 @@ class _PlaceInfoState extends ConsumerState<PlaceInfo> {
       message: 'deletedCardWeatherQuery',
     );
     if (!confirmed || !mounted) return;
-    await ref.read(citiesNotifierProvider.notifier).deleteCard(card);
+    try {
+      await ref.read(citiesNotifierProvider.notifier).deleteCard(card);
+    } catch (e, st) {
+      debugLogError('PlaceInfo.deleteCard', e, st);
+      if (mounted) showSnackBar('error_occurred'.tr, isError: true);
+      return;
+    }
     if (mounted) NavigationHelper.back(context);
   }
 
-  /// Builds the weather detail scaffold with refresh and edit actions.
   @override
   Widget build(BuildContext context) {
     final cities = ref.watch(
@@ -214,7 +215,7 @@ class _PlaceInfoState extends ConsumerState<PlaceInfo> {
         (s) => (cards: s.cards, isLoading: s.isLoading, loadError: s.loadError),
       ),
     );
-    // Rebuild when main cache identity changes (used by _resolveCard fallback).
+    // Rebuild when the main cache identity changes for the card fallback.
     ref.watch(
       mainWeatherNotifierProvider.select(
         (s) => (s.isLoading, s.location.lat, s.location.lon, s.hourOfDay),
@@ -232,7 +233,6 @@ class _PlaceInfoState extends ConsumerState<PlaceInfo> {
       if (next != null) _syncTimeFor(next);
     });
 
-    // Missing id: spinner while loading, load error on failure, not-found otherwise.
     if (card == null) {
       return Scaffold(
         appBar: AppBar(leading: const AppBackButton()),

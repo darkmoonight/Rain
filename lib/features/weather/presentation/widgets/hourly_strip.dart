@@ -1,11 +1,17 @@
 import 'package:material_ui/material_ui.dart';
 import 'package:rain/core/constants/app_constants.dart';
 
-/// Card wrapper for a horizontal [ScrollablePositionedList] of hourly columns.
 class HourlyStripCard extends StatelessWidget {
   const HourlyStripCard({super.key, required this.child});
 
   final Widget child;
+
+  /// Strip height follows text scale.
+  static double heightFor(BuildContext context) {
+    final scale = MediaQuery.textScalerOf(context).scale(1);
+    if (scale <= 1) return AppConstants.hourlyWidgetHeight;
+    return AppConstants.hourlyWidgetHeight * scale;
+  }
 
   @override
   Widget build(BuildContext context) => Card(
@@ -16,7 +22,7 @@ class HourlyStripCard extends StatelessWidget {
         vertical: AppConstants.cardPaddingVertical,
       ),
       child: SizedBox(
-        height: AppConstants.hourlyWidgetHeight,
+        height: heightFor(context),
         child: NotificationListener<ScrollNotification>(
           onNotification: (notification) =>
               notification.metrics.axis == Axis.horizontal,
@@ -27,7 +33,6 @@ class HourlyStripCard extends StatelessWidget {
   );
 }
 
-/// Divider between hourly columns in [HourlyStripCard].
 class HourlyStripSeparator extends StatelessWidget {
   const HourlyStripSeparator({super.key});
 
@@ -39,7 +44,6 @@ class HourlyStripSeparator extends StatelessWidget {
   );
 }
 
-/// One selectable hourly column inside [HourlyStripCard].
 class HourlyStripTile extends StatelessWidget {
   const HourlyStripTile({
     super.key,

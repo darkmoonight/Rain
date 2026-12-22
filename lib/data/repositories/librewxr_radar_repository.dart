@@ -8,7 +8,6 @@ import 'package:rain/data/datasources/librewxr_ws_client.dart';
 import 'package:rain/domain/entities/radar.dart';
 import 'package:rain/domain/repositories/radar_repository.dart';
 
-/// LibreWXR implementation of [RadarRepository].
 class LibreWxrRadarRepository implements RadarRepository {
   LibreWxrRadarRepository(this._remote);
 
@@ -88,7 +87,7 @@ class LibreWxrRadarRepository implements RadarRepository {
   Stream<RadarMapsUpdate> liveUpdates() {
     final existing = _live;
     if (existing != null && !existing.isClosed) return existing.stream;
-    // Closed from [stopLiveUpdates] when the last listener leaves.
+    // Closed from stopLiveUpdates.
     // ignore: close_sinks
     final controller = StreamController<RadarMapsUpdate>.broadcast(
       onListen: _startSocket,

@@ -5,18 +5,17 @@ import 'package:rain/core/constants/app_constants.dart';
 import 'package:rain/core/theme/theme_text.dart';
 import 'package:rain/core/utils/responsive_utils.dart';
 
-/// Single row inside a [SettingsSection] card.
 class SettingsTile extends StatelessWidget {
   final Widget leading;
 
-  /// i18n key for the title (ignored when [titleText] is set).
+  /// i18n key; ignored when [titleText] is set.
   final String? title;
 
-  /// Pre-localized title when the text must not go through `.tr`.
+  /// Pre-localized title that must not go through `.tr`.
   final String? titleText;
   final String? subtitle;
 
-  /// Pre-localized subtitle when the text is built at runtime (e.g. weekday list).
+  /// Pre-localized subtitle built at runtime.
   final String? subtitleText;
   final String? value;
   final Widget? trailing;
@@ -72,7 +71,6 @@ class SettingsTile extends StatelessWidget {
     );
   }
 
-  /// Subtitle from [subtitleText] or translated [subtitle].
   Widget? _buildSubtitle(BuildContext context, ColorScheme colorScheme) {
     final text = subtitleText ?? subtitle?.tr;
     if (text == null) return null;

@@ -3,16 +3,11 @@ import 'dart:io';
 import 'package:flutter/foundation.dart';
 import 'package:path_provider/path_provider.dart';
 
-/// Persists the last forecast schedule sound preference and channel id.
+/// Survives cold starts so ensure can reschedule when sound or channel disagrees with pending alarms.
 ///
-/// Survives cold starts so [NotificationService.ensureForecastNotificationsScheduled]
-/// can force a full reschedule when [AppSettings.notificationSound] or the active
-/// sound channel id disagrees with pending alarms.
-///
-/// File format: `0` / `1` (legacy) or `0|` / `1|RainForecastSoundV3b`.
+/// File format is `0`/`1` or `0|channelId`/`1|channelId`, with bare flags as legacy.
 const _soundScheduleFileName = 'forecast_sound_schedule.txt';
 
-/// Last recorded schedule: sound on/off and optional sound channel id.
 class ScheduledNotificationSoundState {
   const ScheduledNotificationSoundState({
     required this.withSound,
@@ -29,7 +24,6 @@ typedef SoundScheduleFileFactory = Future<File> Function();
 
 SoundScheduleFileFactory? _soundScheduleFileFactory;
 
-/// Overrides the sound-schedule file location for tests.
 @visibleForTesting
 void setNotificationSoundScheduleTestDependencies({
   SoundScheduleFileFactory? fileFactory,
@@ -37,7 +31,6 @@ void setNotificationSoundScheduleTestDependencies({
   _soundScheduleFileFactory = fileFactory;
 }
 
-/// Resets [setNotificationSoundScheduleTestDependencies] overrides.
 @visibleForTesting
 void resetNotificationSoundScheduleTestDependencies() {
   _soundScheduleFileFactory = null;
@@ -49,7 +42,6 @@ Future<File> _soundScheduleFile() async {
   return File('${dir.path}${Platform.pathSeparator}$_soundScheduleFileName');
 }
 
-/// Parses a raw schedule line into state, or null if unreadable.
 @visibleForTesting
 ScheduledNotificationSoundState? parseScheduledNotificationSound(String raw) {
   final trimmed = raw.trim();
@@ -77,7 +69,6 @@ ScheduledNotificationSoundState? parseScheduledNotificationSound(String raw) {
   );
 }
 
-/// Last scheduled sound state, or null if never recorded / unreadable.
 Future<ScheduledNotificationSoundState?>
 readScheduledNotificationSoundState() async {
   try {
@@ -89,12 +80,10 @@ readScheduledNotificationSoundState() async {
   }
 }
 
-/// Last scheduled sound preference, or null if never recorded / unreadable.
 Future<bool?> readScheduledNotificationSound() async {
   return (await readScheduledNotificationSoundState())?.withSound;
 }
 
-/// Records that forecast slots were scheduled with [withSound] (and optional channel).
 Future<void> writeScheduledNotificationSound(
   bool withSound, {
   String? channelId,
@@ -106,11 +95,10 @@ Future<void> writeScheduledNotificationSound(
         : flag;
     await (await _soundScheduleFile()).writeAsString(value);
   } catch (_) {
-    // Best-effort; ensure may top-up until the next successful write.
+    // Best-effort.
   }
 }
 
-/// Clears the persisted sound schedule flag (e.g. after cancelling all forecast).
 Future<void> clearScheduledNotificationSound() async {
   try {
     final file = await _soundScheduleFile();

@@ -6,18 +6,13 @@ import 'package:rain/core/utils/navigation_helper.dart';
 import 'package:rain/core/widgets/settings_list_dialog_shell.dart';
 import 'package:rain/i18n/tr.dart';
 
-/// Saved weekday selection from [showNotificationWeekdaysDialog].
-///
-/// [mask] is `null` when every day is enabled — that must not be confused with
-/// dismissing the dialog (which returns no result at all).
+/// Null [mask] means all days and is distinct from dismissing the dialog.
 class NotificationWeekdaysDialogResult {
   const NotificationWeekdaysDialogResult({required this.mask});
 
-  /// Bitmask of enabled days; `null` means all days.
   final int? mask;
 }
 
-/// Saved weekday mask, or `null` when the dialog is dismissed without saving.
 Future<NotificationWeekdaysDialogResult?> showNotificationWeekdaysDialog({
   required BuildContext context,
   required int? currentMask,

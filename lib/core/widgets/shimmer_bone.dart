@@ -1,6 +1,5 @@
 import 'package:material_ui/material_ui.dart';
 
-/// Rectangular placeholder block used inside [MyShimmer.wrap] skeletons.
 class ShimmerBone extends StatelessWidget {
   const ShimmerBone({
     super.key,
@@ -15,7 +14,7 @@ class ShimmerBone extends StatelessWidget {
   final Color color;
   final double borderRadius;
 
-  /// Opaque mask for [Shimmer.fromColors]; gradient paints the visible tone.
+  /// Opaque mask; the shimmer gradient paints the visible tone.
   static Color placeholderColor(BuildContext context) => Colors.white;
 
   @override

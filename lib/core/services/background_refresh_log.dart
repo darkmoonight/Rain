@@ -5,7 +5,6 @@ import 'package:rain/core/bootstrap/background_bootstrap.dart';
 const _lastRefreshAtKey = 'last_background_refresh_at';
 const _lastRefreshErrorKey = 'last_background_refresh_error';
 
-/// Persists the result of the latest background widget refresh for diagnostics.
 Future<void> recordBackgroundRefreshResult({
   required bool success,
   String? error,
@@ -34,7 +33,6 @@ Future<void> recordBackgroundRefreshResult({
   }
 }
 
-/// Reads the last background refresh timestamp written by WorkManager.
 Future<DateTime?> readLastBackgroundRefreshAt() async {
   try {
     final raw = await HomeWidget.getWidgetData<String>(_lastRefreshAtKey);
@@ -46,7 +44,6 @@ Future<DateTime?> readLastBackgroundRefreshAt() async {
   }
 }
 
-/// Reads the last background refresh error message, if any.
 Future<String?> readLastBackgroundRefreshError() async {
   try {
     return await HomeWidget.getWidgetData<String>(_lastRefreshErrorKey);

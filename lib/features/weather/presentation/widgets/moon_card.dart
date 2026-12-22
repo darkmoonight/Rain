@@ -1,56 +1,9 @@
 import 'dart:math' as math;
 
 import 'package:material_ui/material_ui.dart';
-import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:rain/core/constants/app_constants.dart';
-import 'package:rain/core/di/provider_refs.dart';
 import 'package:rain/core/weather/moon_phase.dart';
-import 'package:rain/core/weather/weather_icon_theme.dart';
-import 'package:rain/features/weather/presentation/widgets/astro_time_column.dart';
 import 'package:rain/i18n/tr.dart';
-
-/// Moonrise and moonset times.
-class MoonCard extends ConsumerWidget {
-  const MoonCard({super.key, this.moonrise, this.moonset});
-
-  final String? moonrise;
-  final String? moonset;
-
-  @override
-  Widget build(BuildContext context, WidgetRef ref) {
-    final rise = moonrise?.trim() ?? '';
-    final set = moonset?.trim() ?? '';
-
-    ref.watch(unitFormatProvider);
-    final statusData = ref.watch(statusDataProvider);
-    final textTheme = Theme.of(context).textTheme;
-    final themeId = ref.watch(
-      settingsProvider.select((s) => s.weatherIconTheme),
-    );
-    return Row(
-      spacing: AppConstants.spacingM,
-      children: [
-        AstroTimeColumn(
-          label: 'moonrise'.tr,
-          time: _formatMoonTime(statusData.getTimeFormat, rise),
-          imagePath: WeatherIconTheme.asset('moonrise.png', themeId: themeId),
-          labelStyle: textTheme.titleSmall,
-          timeStyle: textTheme.titleLarge,
-        ),
-        AstroTimeColumn(
-          label: 'moonset'.tr,
-          time: _formatMoonTime(statusData.getTimeFormat, set),
-          imagePath: WeatherIconTheme.asset('moonset.png', themeId: themeId),
-          labelStyle: textTheme.titleSmall,
-          timeStyle: textTheme.titleLarge,
-        ),
-      ],
-    );
-  }
-
-  String _formatMoonTime(String Function(String) format, String value) =>
-      value.isEmpty ? '—' : format(value);
-}
 
 class MoonPhaseCaption extends StatelessWidget {
   const MoonPhaseCaption({super.key, required this.phase});
@@ -103,7 +56,6 @@ String moonPhaseName(MoonPhase phase) => switch (phase) {
   MoonPhase.waningCrescent => t.moon_waning_crescent,
 };
 
-/// Draws the illuminated portion of the Moon.
 class MoonPhasePainter extends CustomPainter {
   const MoonPhasePainter({
     required this.phase,
@@ -134,7 +86,6 @@ class MoonPhasePainter extends CustomPainter {
       if (illumination >= 0.99) {
         canvas.drawCircle(center, radius, litPaint);
       } else {
-        // Boundary between the lit and dark sides.
         final terminator = radius * math.cos(2 * math.pi * p).abs();
         final path = Path()
           ..moveTo(center.dx, center.dy - radius)

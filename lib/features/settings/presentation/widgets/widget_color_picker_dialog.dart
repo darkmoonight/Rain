@@ -8,7 +8,6 @@ import 'package:rain/core/widgets/settings_list_dialog_shell.dart';
 import 'package:rain/features/settings/presentation/widgets/widget_color_picker_ui.dart';
 import 'package:rain/i18n/tr.dart';
 
-/// Opens the widget color picker used on the widget settings page.
 Future<void> showWidgetColorPicker({
   required BuildContext context,
   required String titleKey,
@@ -62,7 +61,7 @@ class _WidgetColorPickerDialogState extends State<_WidgetColorPickerDialog> {
     }
   }
 
-  /// Color shown in the picker when the user has not chosen a custom value yet.
+  /// Falls back to the theme surface when no custom color is chosen yet.
   Color _pickerColor(BuildContext context) {
     if (_pickedColorHex != null) return HexColor.fromHex(_pickedColorHex!);
     if (!_transparentSelected && !widget.initialColor.isFullyTransparent) {
@@ -77,7 +76,7 @@ class _WidgetColorPickerDialogState extends State<_WidgetColorPickerDialog> {
     NavigationHelper.back(context);
   }
 
-  /// Persists the picked color when transparent is chosen immediately.
+  /// Persists immediately when transparent is chosen.
   Future<void> _saveTransparent() =>
       _saveAndClose(AppConstants.transparentWidgetColorHex);
 

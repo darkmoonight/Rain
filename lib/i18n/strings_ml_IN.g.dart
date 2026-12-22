@@ -339,7 +339,6 @@ class TranslationsMlIn extends Translations with BaseTranslations<AppLocale, Tra
 	@override String get license_packages => 'പാക്കേജുകൾ';
 	@override String get close => 'അടയ്ക്കുക';
 	@override String get color_palette => 'നിറം പാലറ്റ്';
-	@override String get color_palette_system_hint => 'സിസ്റ്റം നിറങ്ങൾ ഉപയോഗിക്കുന്നു';
 	@override String get color_palette_purple => 'ഊത';
 	@override String get color_palette_blue => 'നീലം';
 	@override String get color_palette_teal => 'പച്ചനീലം';
@@ -413,6 +412,8 @@ class TranslationsMlIn extends Translations with BaseTranslations<AppLocale, Tra
 	@override String get widget_font_condensed => 'ചുരുക്കിയത്';
 	@override String get widget_font_serif => 'സെരിഫ്';
 	@override String get widget_font_monospace => 'മോണോസ്പേസ്';
+	@override String get astro_sun => 'സൂര്യൻ';
+	@override String get astro_moon => 'ചന്ദ്രൻ';
 	@override String get moonrise => 'ചന്ദ്രോദയം';
 	@override String get moonset => 'ചന്ദ്രാസ്തമയം';
 	@override String moon_phase_label({required Object phase, required Object percent}) => '${phase} · പ്രകാശം ${percent}%';
@@ -736,7 +737,6 @@ extension on TranslationsMlIn {
 			'license_packages' => 'പാക്കേജുകൾ',
 			'close' => 'അടയ്ക്കുക',
 			'color_palette' => 'നിറം പാലറ്റ്',
-			'color_palette_system_hint' => 'സിസ്റ്റം നിറങ്ങൾ ഉപയോഗിക്കുന്നു',
 			'color_palette_purple' => 'ഊത',
 			'color_palette_blue' => 'നീലം',
 			'color_palette_teal' => 'പച്ചനീലം',
@@ -810,6 +810,8 @@ extension on TranslationsMlIn {
 			'widget_font_condensed' => 'ചുരുക്കിയത്',
 			'widget_font_serif' => 'സെരിഫ്',
 			'widget_font_monospace' => 'മോണോസ്പേസ്',
+			'astro_sun' => 'സൂര്യൻ',
+			'astro_moon' => 'ചന്ദ്രൻ',
 			'moonrise' => 'ചന്ദ്രോദയം',
 			'moonset' => 'ചന്ദ്രാസ്തമയം',
 			'moon_phase_label' => ({required Object phase, required Object percent}) => '${phase} · പ്രകാശം ${percent}%',

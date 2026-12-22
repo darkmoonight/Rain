@@ -5,13 +5,7 @@ import android.content.res.Configuration
 import android.content.res.Resources
 
 object WidgetPalette {
-    /**
-     * Whether the widget should use dark custom colors.
-     *
-     * For [themeMode] `system`, reads the **device** theme via [Resources.getSystem].
-     * App [Context] resources can stay stale while [MainActivity] handles `uiMode` in
-     * `configChanges`, which previously left the widget on the wrong palette.
-     */
+    /** For themeMode `system`, read the device theme via Resources.getSystem because the app Context can stay stale. */
     fun useDarkPalette(
         themeMode: String,
         configuration: Configuration? = null,
@@ -22,7 +16,6 @@ object WidgetPalette {
             else -> isSystemDarkMode(configuration)
         }
 
-    /** Configuration used to inflate widget resources and default colors. */
     fun themedConfiguration(
         context: Context,
         themeMode: String,

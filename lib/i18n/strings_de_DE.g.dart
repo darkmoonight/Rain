@@ -339,7 +339,6 @@ class TranslationsDeDe extends Translations with BaseTranslations<AppLocale, Tra
 	@override String get license_packages => 'Pakete';
 	@override String get close => 'Schließen';
 	@override String get color_palette => 'Farbpalette';
-	@override String get color_palette_system_hint => 'Systemfarben aktiv';
 	@override String get color_palette_purple => 'Violett';
 	@override String get color_palette_blue => 'Blau';
 	@override String get color_palette_teal => 'Blaugrün';
@@ -413,6 +412,8 @@ class TranslationsDeDe extends Translations with BaseTranslations<AppLocale, Tra
 	@override String get widget_font_condensed => 'Schmal';
 	@override String get widget_font_serif => 'Serife';
 	@override String get widget_font_monospace => 'Feste Breite';
+	@override String get astro_sun => 'Sonne';
+	@override String get astro_moon => 'Mond';
 	@override String get moonrise => 'Aufgang';
 	@override String get moonset => 'Untergang';
 	@override String moon_phase_label({required Object phase, required Object percent}) => '${phase}, zu ${percent} % beleuchtet';
@@ -736,7 +737,6 @@ extension on TranslationsDeDe {
 			'license_packages' => 'Pakete',
 			'close' => 'Schließen',
 			'color_palette' => 'Farbpalette',
-			'color_palette_system_hint' => 'Systemfarben aktiv',
 			'color_palette_purple' => 'Violett',
 			'color_palette_blue' => 'Blau',
 			'color_palette_teal' => 'Blaugrün',
@@ -810,6 +810,8 @@ extension on TranslationsDeDe {
 			'widget_font_condensed' => 'Schmal',
 			'widget_font_serif' => 'Serife',
 			'widget_font_monospace' => 'Feste Breite',
+			'astro_sun' => 'Sonne',
+			'astro_moon' => 'Mond',
 			'moonrise' => 'Aufgang',
 			'moonset' => 'Untergang',
 			'moon_phase_label' => ({required Object phase, required Object percent}) => '${phase}, zu ${percent} % beleuchtet',

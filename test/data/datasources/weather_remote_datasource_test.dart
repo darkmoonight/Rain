@@ -23,6 +23,67 @@ void main() {
       expect(cache.pm25, [8.4, 9.1]);
     });
 
+    test('forecast and air quality requests round coordinates', () async {
+      final weatherUris = <Uri>[];
+      final aqUris = <Uri>[];
+      final reverseUris = <Uri>[];
+      final dio = Dio()
+        ..interceptors.add(
+          InterceptorsWrapper(
+            onRequest: (options, handler) {
+              if (options.uri.host.contains('air-quality')) {
+                aqUris.add(options.uri);
+                handler.resolve(
+                  Response(
+                    requestOptions: options,
+                    data: sampleAirQualityJson(),
+                    statusCode: 200,
+                  ),
+                );
+                return;
+              }
+              if (options.uri.host.contains('nominatim')) {
+                reverseUris.add(options.uri);
+                handler.resolve(
+                  Response(
+                    requestOptions: options,
+                    data: sampleNominatimReverseJson(),
+                    statusCode: 200,
+                  ),
+                );
+                return;
+              }
+              weatherUris.add(options.uri);
+              handler.resolve(
+                Response(
+                  requestOptions: options,
+                  data: sampleWeatherJson(),
+                  statusCode: 200,
+                ),
+              );
+            },
+          ),
+        );
+      final roundingDatasource = WeatherRemoteDatasource(
+        dio: dio,
+        dioLocation: dio,
+        airQuality: AirQualityRemoteDatasource(dio: dio),
+      );
+
+      await roundingDatasource.fetchWeather(55.7558, 37.6173);
+      await roundingDatasource.reverseGeocode(55.7558, 37.6173);
+
+      expect(weatherUris, isNotEmpty);
+      expect(weatherUris.first.queryParameters['latitude'], '55.76');
+      expect(weatherUris.first.queryParameters['longitude'], '37.62');
+      expect(aqUris, isNotEmpty);
+      expect(aqUris.first.queryParameters['latitude'], '55.76');
+      expect(aqUris.first.queryParameters['longitude'], '37.62');
+      expect(reverseUris, isNotEmpty);
+      expect(reverseUris.first.queryParameters['lat'], '55.7558');
+      expect(reverseUris.first.queryParameters['lon'], '37.6173');
+    });
+
     test('fetchWeather succeeds when air quality API fails', () async {
       var aqCalls = 0;
       final dio = createFakeWeatherDio();

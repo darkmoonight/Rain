@@ -180,6 +180,50 @@ void main() {
       },
     );
 
+    test('shares one request for coordinates that round together', () async {
+      var calls = 0;
+      final latitudes = <String>[];
+      final dio = Dio()
+        ..interceptors.add(
+          InterceptorsWrapper(
+            onRequest: (options, handler) {
+              calls++;
+              latitudes.add(options.uri.queryParameters['latitude']!);
+              handler.resolve(
+                Response(
+                  requestOptions: options,
+                  data: {
+                    'hourly': {
+                      'time': ['2026-06-05T00:00'],
+                      'european_aqi': [28],
+                      'us_aqi': [45],
+                      'pm2_5': [8.4],
+                      'pm10': [12.0],
+                      'ozone': [60.0],
+                      'carbon_monoxide': [200.0],
+                      'nitrogen_dioxide': [10.0],
+                      'sulphur_dioxide': [2.0],
+                    },
+                  },
+                  statusCode: 200,
+                ),
+              );
+            },
+          ),
+        );
+
+      final datasource = AirQualityRemoteDatasource(dio: dio);
+      final results = await Future.wait([
+        datasource.fetchAirQuality(55.751, 37.621),
+        datasource.fetchAirQuality(55.754, 37.624),
+      ]);
+
+      expect(results, hasLength(2));
+      expect(results.first, isNotNull);
+      expect(calls, 1);
+      expect(latitudes, ['55.75']);
+    });
+
     test('fetchAirQuality returns null on malformed payload', () async {
       final dio = Dio()
         ..interceptors.add(

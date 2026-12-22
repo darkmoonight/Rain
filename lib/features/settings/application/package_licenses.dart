@@ -1,7 +1,6 @@
 import 'package:flutter/foundation.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
-/// Summary row for one OSS dependency on the license screen.
 class PackageLicenseInfo {
   const PackageLicenseInfo({
     required this.packageName,
@@ -14,21 +13,18 @@ class PackageLicenseInfo {
 
 final Map<String, String> _packageLicenseTextCache = {};
 
-/// Drops cached license texts when the license screen closes.
+/// Call when the license screen closes so cached texts are dropped.
 void clearPackageLicenseCaches() => _packageLicenseTextCache.clear();
 
-/// Plain text from [LicenseEntry] paragraphs.
 String licenseParagraphsText(Iterable<LicenseParagraph> paragraphs) =>
     paragraphs.map((paragraph) => paragraph.text).join('\n\n');
 
-/// Yields to the UI thread while scanning [LicenseRegistry].
 Future<void> _yieldToUi(int processed, {required int every}) async {
   if (processed % every == 0) {
     await Future<void>.delayed(Duration.zero);
   }
 }
 
-/// Loads package names and paragraph counts from [LicenseRegistry].
 Future<List<PackageLicenseInfo>> loadPackageLicenses() async {
   await Future<void>.delayed(Duration.zero);
 
@@ -58,7 +54,6 @@ Future<List<PackageLicenseInfo>> loadPackageLicenses() async {
     );
 }
 
-/// Loads full license text for one [packageName], with in-memory caching.
 Future<String> loadPackageLicenseText(String packageName) async {
   final cached = _packageLicenseTextCache[packageName];
   if (cached != null) return cached;
@@ -84,7 +79,6 @@ Future<String> loadPackageLicenseText(String packageName) async {
   return text;
 }
 
-/// OSS package list for [AppLicensePage].
 final packageLicensesProvider =
     FutureProvider.autoDispose<List<PackageLicenseInfo>>((ref) async {
       ref.onDispose(clearPackageLicenseCaches);

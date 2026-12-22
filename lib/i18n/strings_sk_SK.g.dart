@@ -339,7 +339,6 @@ class TranslationsSkSk extends Translations with BaseTranslations<AppLocale, Tra
 	@override String get license_packages => 'balíkov';
 	@override String get close => 'Zavrieť';
 	@override String get color_palette => 'Farebná paleta';
-	@override String get color_palette_system_hint => 'Používajú sa systémové farby';
 	@override String get color_palette_purple => 'Fialová';
 	@override String get color_palette_blue => 'Modrá';
 	@override String get color_palette_teal => 'Modrozelená';
@@ -413,6 +412,8 @@ class TranslationsSkSk extends Translations with BaseTranslations<AppLocale, Tra
 	@override String get widget_font_condensed => 'Zúžené';
 	@override String get widget_font_serif => 'Pätkové';
 	@override String get widget_font_monospace => 'Neproporcionálne';
+	@override String get astro_sun => 'Slnko';
+	@override String get astro_moon => 'Mesiac';
 	@override String get moonrise => 'Východ';
 	@override String get moonset => 'Západ';
 	@override String moon_phase_label({required Object phase, required Object percent}) => '${phase}, osvetlenie ${percent} %';
@@ -736,7 +737,6 @@ extension on TranslationsSkSk {
 			'license_packages' => 'balíkov',
 			'close' => 'Zavrieť',
 			'color_palette' => 'Farebná paleta',
-			'color_palette_system_hint' => 'Používajú sa systémové farby',
 			'color_palette_purple' => 'Fialová',
 			'color_palette_blue' => 'Modrá',
 			'color_palette_teal' => 'Modrozelená',
@@ -810,6 +810,8 @@ extension on TranslationsSkSk {
 			'widget_font_condensed' => 'Zúžené',
 			'widget_font_serif' => 'Pätkové',
 			'widget_font_monospace' => 'Neproporcionálne',
+			'astro_sun' => 'Slnko',
+			'astro_moon' => 'Mesiac',
 			'moonrise' => 'Východ',
 			'moonset' => 'Západ',
 			'moon_phase_label' => ({required Object phase, required Object percent}) => '${phase}, osvetlenie ${percent} %',

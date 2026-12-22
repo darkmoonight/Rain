@@ -7,7 +7,6 @@ final _uppercaseLetter = RegExp(r'[A-Z]');
 final _leadingUnderscore = RegExp(r'^_');
 final _slangKeyCache = <String, String>{};
 
-/// Looks up a translation by legacy camelCase or snake_case [key].
 String trDynamic(String key) {
   final slangKey = _toSlangKey(key);
   final translations = LocaleSettings.instance.currentTranslations;
@@ -15,9 +14,7 @@ String trDynamic(String key) {
   return value?.toString() ?? key;
 }
 
-/// Adds `.tr` for dynamic string-key lookups outside generated getters.
 extension Tr on String {
-  /// Resolves this string as a dynamic translation key.
   String get tr => trDynamic(this);
 }
 
@@ -28,7 +25,7 @@ const _specialKeys = <String, String>{
   'm/s': 'm_s',
 };
 
-/// Normalizes legacy keys to snake_case slang map keys, passing through existing snake_case keys.
+/// Accepts legacy camelCase keys and existing snake_case slang keys.
 String _toSlangKey(String key) {
   final cached = _slangKeyCache[key];
   if (cached != null) return cached;

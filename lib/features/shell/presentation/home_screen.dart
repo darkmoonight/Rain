@@ -9,6 +9,7 @@ import 'package:rain/core/di/providers.dart';
 import 'package:rain/features/weather/application/main_weather_notifier.dart';
 import 'package:rain/features/cities/application/cities_notifier.dart';
 import 'package:rain/core/utils/fire_and_forget.dart';
+import 'package:rain/core/utils/show_snack_bar.dart';
 import 'package:rain/core/utils/responsive_utils.dart';
 import 'package:rain/i18n/tr.dart';
 import 'package:rain/core/navigation/app_router.dart';
@@ -21,7 +22,6 @@ import 'package:rain/features/shell/presentation/widgets/home_shell_app_bar_titl
 import 'package:rain/features/shell/presentation/widgets/home_weather_tab_search_field.dart';
 import 'package:rain/features/weather/presentation/main_weather_screen.dart';
 
-/// Root shell with weather, cities, map, and settings tabs.
 class HomeScreen extends ConsumerStatefulWidget {
   const HomeScreen({super.key});
 
@@ -46,7 +46,7 @@ class _HomeScreenState extends ConsumerState<HomeScreen>
     fireAndForget(_initData(), 'HomeScreen._initData');
     _setupTabController(pageCount: ref.read(settingsProvider).hideMap ? 3 : 4);
     fireAndForget(_checkGeoPlace(), 'HomeScreen._checkGeoPlace');
-    _startPersistentNotificationTimer();
+    _syncPersistentNotificationTimer();
   }
 
   void _syncTabControllerLength(int pageCount) {
@@ -61,9 +61,15 @@ class _HomeScreenState extends ConsumerState<HomeScreen>
     }
   }
 
-  void _startPersistentNotificationTimer() {
+  void _syncPersistentNotificationTimer() {
     if (!Platform.isAndroid) return;
-    _persistentNotificationTimer?.cancel();
+    final enabled = ref.read(settingsProvider).persistentNotification;
+    if (!enabled) {
+      _persistentNotificationTimer?.cancel();
+      _persistentNotificationTimer = null;
+      return;
+    }
+    if (_persistentNotificationTimer != null) return;
     _persistentNotificationTimer = Timer.periodic(
       AppConstants.persistentNotificationInterval,
       (_) {
@@ -173,6 +179,18 @@ class _HomeScreenState extends ConsumerState<HomeScreen>
       settingsProvider.select((s) => s.hideMap),
       (previous, next) => _syncTabControllerLength(next ? 3 : 4),
     );
+    ref.listen(
+      settingsProvider.select((s) => s.persistentNotification),
+      (_, _) => _syncPersistentNotificationTimer(),
+    );
+    ref.listen(mainWeatherNotifierProvider, (previous, next) {
+      if (next.userMessage != null &&
+          next.userMessageId != previous?.userMessageId) {
+        final message = next.userMessage!;
+        showSnackBar(message.key.tr, isError: message.isError);
+        ref.read(mainWeatherNotifierProvider.notifier).clearUserMessage();
+      }
+    });
 
     final useRail = ResponsiveUtils.preferNavigationRail(context);
     final tabBody = SafeArea(

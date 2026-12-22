@@ -339,7 +339,6 @@ class TranslationsTrTr extends Translations with BaseTranslations<AppLocale, Tra
 	@override String get license_packages => 'paket';
 	@override String get close => 'Kapat';
 	@override String get color_palette => 'Renk paleti';
-	@override String get color_palette_system_hint => 'Sistem renkleri kullanılıyor';
 	@override String get color_palette_purple => 'Mor';
 	@override String get color_palette_blue => 'Mavi';
 	@override String get color_palette_teal => 'Camgöbeği';
@@ -413,6 +412,8 @@ class TranslationsTrTr extends Translations with BaseTranslations<AppLocale, Tra
 	@override String get widget_font_condensed => 'Dar';
 	@override String get widget_font_serif => 'Tırnaklı';
 	@override String get widget_font_monospace => 'Eş aralıklı';
+	@override String get astro_sun => 'Güneş';
+	@override String get astro_moon => 'Ay';
 	@override String get moonrise => 'Doğuş';
 	@override String get moonset => 'Batış';
 	@override String moon_phase_label({required Object phase, required Object percent}) => '${phase}, ${percent}% aydınlık';
@@ -736,7 +737,6 @@ extension on TranslationsTrTr {
 			'license_packages' => 'paket',
 			'close' => 'Kapat',
 			'color_palette' => 'Renk paleti',
-			'color_palette_system_hint' => 'Sistem renkleri kullanılıyor',
 			'color_palette_purple' => 'Mor',
 			'color_palette_blue' => 'Mavi',
 			'color_palette_teal' => 'Camgöbeği',
@@ -810,6 +810,8 @@ extension on TranslationsTrTr {
 			'widget_font_condensed' => 'Dar',
 			'widget_font_serif' => 'Tırnaklı',
 			'widget_font_monospace' => 'Eş aralıklı',
+			'astro_sun' => 'Güneş',
+			'astro_moon' => 'Ay',
 			'moonrise' => 'Doğuş',
 			'moonset' => 'Batış',
 			'moon_phase_label' => ({required Object phase, required Object percent}) => '${phase}, ${percent}% aydınlık',

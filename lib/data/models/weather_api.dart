@@ -3,7 +3,6 @@ import 'package:freezed_annotation/freezed_annotation.dart';
 part 'weather_api.freezed.dart';
 part 'weather_api.g.dart';
 
-/// Root forecast payload from the Open-Meteo API.
 @freezed
 abstract class WeatherDataApi with _$WeatherDataApi {
   const factory WeatherDataApi({
@@ -13,12 +12,10 @@ abstract class WeatherDataApi with _$WeatherDataApi {
     @JsonKey(name: 'utc_offset_seconds') required int utcOffsetSeconds,
   }) = _WeatherDataApi;
 
-  /// Deserializes a [WeatherDataApi] from a JSON map.
   factory WeatherDataApi.fromJson(Map<String, dynamic> json) =>
       _$WeatherDataApiFromJson(json);
 }
 
-/// Hourly forecast variables returned by Open-Meteo.
 @freezed
 abstract class Hourly with _$Hourly {
   const factory Hourly({
@@ -43,11 +40,10 @@ abstract class Hourly with _$Hourly {
     @JsonKey(name: 'shortwave_radiation') List<double?>? shortwaveRadiation,
   }) = _Hourly;
 
-  /// Deserializes an [Hourly] forecast from a JSON map.
   factory Hourly.fromJson(Map<String, dynamic> json) => _$HourlyFromJson(json);
 }
 
-/// Parses Open-Meteo daily `YYYY-MM-DD` strings as calendar dates.
+/// Parses Open-Meteo `YYYY-MM-DD` as calendar dates.
 List<DateTime> _dateTimeFromJson(List<dynamic>? json) =>
     json
         ?.map(
@@ -60,7 +56,6 @@ List<DateTime> _dateTimeFromJson(List<dynamic>? json) =>
         .toList() ??
     [];
 
-/// Daily forecast variables returned by Open-Meteo.
 @freezed
 abstract class Daily with _$Daily {
   const factory Daily({
@@ -88,6 +83,5 @@ abstract class Daily with _$Daily {
     List<int?>? windDirection10MDominant,
   }) = _Daily;
 
-  /// Deserializes a [Daily] forecast from a JSON map.
   factory Daily.fromJson(Map<String, dynamic> json) => _$DailyFromJson(json);
 }

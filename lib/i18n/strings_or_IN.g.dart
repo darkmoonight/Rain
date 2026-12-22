@@ -339,7 +339,6 @@ class TranslationsOrIn extends Translations with BaseTranslations<AppLocale, Tra
 	@override String get license_packages => 'ପ୍ୟାକେଜ୍';
 	@override String get close => 'ବନ୍ଦ କରନ୍ତୁ';
 	@override String get color_palette => 'ରଙ୍ଗ ପାଲେଟ';
-	@override String get color_palette_system_hint => 'ସିଷ୍ଟମ୍ ରଙ୍ଗ ବ୍ୟବହୃତ ହେଉଛି';
 	@override String get color_palette_purple => 'ବଙ୍ଗାନୀ';
 	@override String get color_palette_blue => 'ନୀଳ';
 	@override String get color_palette_teal => 'ହରିତ-ନୀଳ';
@@ -413,6 +412,8 @@ class TranslationsOrIn extends Translations with BaseTranslations<AppLocale, Tra
 	@override String get widget_font_condensed => 'ସଙ୍କୁଚିତ';
 	@override String get widget_font_serif => 'ସେରିଫ୍';
 	@override String get widget_font_monospace => 'ମୋନୋସ୍ପେସ୍';
+	@override String get astro_sun => 'ସୂର୍ଯ୍ୟ';
+	@override String get astro_moon => 'ଚନ୍ଦ୍ର';
 	@override String get moonrise => 'ଚନ୍ଦ୍ରୋଦୟ';
 	@override String get moonset => 'ଚନ୍ଦ୍ରାସ୍ତ';
 	@override String moon_phase_label({required Object phase, required Object percent}) => '${phase} · ଆଲୋକିତ ${percent}%';
@@ -736,7 +737,6 @@ extension on TranslationsOrIn {
 			'license_packages' => 'ପ୍ୟାକେଜ୍',
 			'close' => 'ବନ୍ଦ କରନ୍ତୁ',
 			'color_palette' => 'ରଙ୍ଗ ପାଲେଟ',
-			'color_palette_system_hint' => 'ସିଷ୍ଟମ୍ ରଙ୍ଗ ବ୍ୟବହୃତ ହେଉଛି',
 			'color_palette_purple' => 'ବଙ୍ଗାନୀ',
 			'color_palette_blue' => 'ନୀଳ',
 			'color_palette_teal' => 'ହରିତ-ନୀଳ',
@@ -810,6 +810,8 @@ extension on TranslationsOrIn {
 			'widget_font_condensed' => 'ସଙ୍କୁଚିତ',
 			'widget_font_serif' => 'ସେରିଫ୍',
 			'widget_font_monospace' => 'ମୋନୋସ୍ପେସ୍',
+			'astro_sun' => 'ସୂର୍ଯ୍ୟ',
+			'astro_moon' => 'ଚନ୍ଦ୍ର',
 			'moonrise' => 'ଚନ୍ଦ୍ରୋଦୟ',
 			'moonset' => 'ଚନ୍ଦ୍ରାସ୍ତ',
 			'moon_phase_label' => ({required Object phase, required Object percent}) => '${phase} · ଆଲୋକିତ ${percent}%',

@@ -15,10 +15,7 @@ import 'package:scrollable_positioned_list/scrollable_positioned_list.dart';
 import 'package:rain/core/utils/list_safe_at.dart';
 import 'package:rain/domain/entities/entities.dart';
 
-/// Scrollable weather detail layout shared by the main and city detail screens.
-///
-/// Phone: single column. Tablet+: one row with two stacks
-/// (conditions + AQI + variables | daily + charts).
+/// Phone is one column; tablet+ uses two stacked columns.
 class WeatherDetailView extends ConsumerWidget {
   const WeatherDetailView({
     super.key,

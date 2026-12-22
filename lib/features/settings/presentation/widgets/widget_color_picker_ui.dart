@@ -9,7 +9,6 @@ import 'package:rain/core/widgets/checkerboard_painter.dart';
 import 'package:rain/core/widgets/settings_card_shape.dart';
 import 'package:rain/i18n/tr.dart';
 
-/// Bordered panel that groups widget color controls inside settings dialogs.
 class WidgetColorPickerPanel extends StatelessWidget {
   const WidgetColorPickerPanel({super.key, required this.child});
 
@@ -35,7 +34,6 @@ class WidgetColorPickerPanel extends StatelessWidget {
   }
 }
 
-/// Swatch preview for solid or transparent widget colors.
 class WidgetColorPreviewSwatch extends StatelessWidget {
   const WidgetColorPreviewSwatch({
     super.key,
@@ -83,7 +81,6 @@ class WidgetColorPreviewSwatch extends StatelessWidget {
   }
 }
 
-/// Eye-slash icon shown on transparent widget color previews.
 class WidgetTransparentIndicator extends StatelessWidget {
   const WidgetTransparentIndicator({
     super.key,
@@ -102,7 +99,6 @@ class WidgetTransparentIndicator extends StatelessWidget {
   }
 }
 
-/// Transparent background preset shown above the custom color picker.
 class WidgetTransparentOption extends StatelessWidget {
   const WidgetTransparentOption({
     super.key,
@@ -176,7 +172,6 @@ class WidgetTransparentOption extends StatelessWidget {
   }
 }
 
-/// Trailing swatch for widget color rows on the settings page.
 class WidgetColorListSwatch extends StatelessWidget {
   const WidgetColorListSwatch({super.key, required this.color});
 
@@ -210,7 +205,6 @@ class WidgetColorListSwatch extends StatelessWidget {
   }
 }
 
-/// Hex input row with a live color preview swatch.
 class WidgetColorHexField extends StatelessWidget {
   const WidgetColorHexField({
     super.key,
@@ -293,7 +287,6 @@ class WidgetColorHexField extends StatelessWidget {
   }
 }
 
-/// Saturation/value palette for the widget color picker.
 class WidgetColorSaturationPalette extends StatelessWidget {
   const WidgetColorSaturationPalette({
     super.key,
@@ -333,7 +326,6 @@ class WidgetColorSaturationPalette extends StatelessWidget {
   }
 }
 
-/// Styled slider track shared by hue and alpha pickers.
 class WidgetColorPickerTrack extends StatelessWidget {
   const WidgetColorPickerTrack({
     super.key,
@@ -367,7 +359,6 @@ class WidgetColorPickerTrack extends StatelessWidget {
   }
 }
 
-/// Alpha slider with a checkerboard track and gradient overlay.
 class WidgetColorAlphaSlider extends StatelessWidget {
   const WidgetColorAlphaSlider({
     super.key,
@@ -422,48 +413,37 @@ class WidgetColorAlphaSlider extends StatelessWidget {
   }
 }
 
-/// Picker chrome shared by the saturation and hue sliders.
 class WidgetColorPickerSliderStyle {
   const WidgetColorPickerSliderStyle._();
 
-  /// Default height of the saturation/value palette.
   static const double defaultPaletteHeight = 200;
 
-  /// Maximum hue value for the hue slider.
   static const double hueMax = 360;
 
-  /// Maximum alpha value for the alpha slider.
   static const int alphaMax = 255;
 
-  /// Track height that fits the package thumb without clipping.
+  /// Fits the package thumb without clipping.
   static const double trackHeight = 36;
 
-  /// Outer radius of list-row color swatches.
   static const double listSwatchOuterRadius = 11;
 
-  /// Inner color radius inside list-row swatches.
   static const double listSwatchInnerRadius = 10;
 
-  /// Outline alpha for list-row swatches.
   static const double listSwatchOutlineAlpha = 0.4;
 
-  /// Large transparent icon used in the picker preview swatch.
   static const double transparentIconSizeLarge = 18;
 
-  /// Small transparent icon used in settings list rows.
   static const double transparentIconSizeSmall = 14;
 
-  /// Checkerboard columns painted inside the alpha slider track.
   static const int alphaTrackColumns = 8;
 
-  /// Checkerboard rows painted inside the alpha slider track.
   static const int alphaTrackRows = 2;
 
   static const double _panelBackgroundAlpha = 0.35;
   static const double _selectedOptionAlpha = 0.35;
   static const double _idleOptionAlpha = 0.45;
 
-  /// Vertical insets so palette thumbs stay inside the panel bounds.
+  /// Keeps palette thumbs inside the panel bounds.
   static const EdgeInsets paletteInset = EdgeInsets.symmetric(
     vertical: AppConstants.spacingM,
   );
@@ -489,7 +469,6 @@ class WidgetColorPickerSliderStyle {
   static Color checkerboardDark(ColorScheme colorScheme) =>
       colorScheme.surfaceContainer;
 
-  /// Full-spectrum hue stops for the hue slider track.
   static List<Color> hueGradient(HSVColor base) => [
     for (final hue in [0.0, 60.0, 120.0, 180.0, 240.0, 300.0, 0.0])
       base.withHue(hue).toColor(),
@@ -504,7 +483,6 @@ class WidgetColorPickerSliderStyle {
   );
 }
 
-/// Checkerboard plus alpha gradient painted inside the alpha slider track.
 class _WidgetAlphaTrackPainter extends CustomPainter {
   const _WidgetAlphaTrackPainter({
     required this.light,

@@ -10,7 +10,6 @@ import 'package:rain/features/weather/presentation/widgets/air_quality/aqi_scale
 import 'package:rain/i18n/tr.dart';
 import 'package:rain/domain/entities/entities.dart';
 
-/// Summary air quality card: AQI core on top, collapsible pollutant bars below.
 class AirQualityCard extends StatelessWidget {
   const AirQualityCard({
     super.key,
@@ -97,7 +96,6 @@ class AirQualityCard extends StatelessWidget {
     );
   }
 
-  /// AQI value, scale, and localized health advice.
   Widget _buildCoreSection({
     required double aqi,
     required Color severityColor,
@@ -162,7 +160,6 @@ class AirQualityCard extends StatelessWidget {
   );
 }
 
-/// Pill showing the localized AQI severity level.
 class _SeverityBadge extends StatelessWidget {
   const _SeverityBadge({required this.label, required this.color});
 

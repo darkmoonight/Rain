@@ -4,7 +4,6 @@ import 'package:rain/core/constants/app_constants.dart';
 
 part 'app_settings.freezed.dart';
 
-/// Domain settings entity — no persistence annotations.
 @freezed
 abstract class AppSettings with _$AppSettings {
   const factory AppSettings({
@@ -23,7 +22,6 @@ abstract class AppSettings with _$AppSettings {
     @Default(false) bool hideMap,
     @Default(false) bool hideWeatherCharts,
 
-    /// LibreWXR map overlay preferences (persisted across launches).
     @Default(false) bool radarEnabled,
     @Default(2) int radarColorSchemeId,
     @Default(true) bool radarSmooth,
@@ -36,7 +34,7 @@ abstract class AppSettings with _$AppSettings {
     @Default(false) bool radarCoverage,
     @Default(false) bool radarAutoplay,
 
-    /// Isar [WeatherCard] id for home widgets; null = main location.
+    /// Null means the main location.
     int? widgetPlaceId,
     String? widgetBackgroundColor,
     String? widgetTextColor,

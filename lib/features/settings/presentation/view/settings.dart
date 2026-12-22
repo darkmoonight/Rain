@@ -9,7 +9,6 @@ import 'package:rain/features/settings/presentation/widgets/settings_data_sectio
 import 'package:rain/features/settings/presentation/widgets/settings_functions_section.dart';
 import 'package:rain/features/settings/presentation/widgets/settings_misc_sections.dart';
 
-/// Root settings screen composing feature-specific sections.
 class SettingsPage extends ConsumerWidget {
   const SettingsPage({super.key});
 

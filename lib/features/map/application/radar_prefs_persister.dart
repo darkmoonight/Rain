@@ -3,7 +3,7 @@ import 'package:rain/core/di/provider_refs.dart';
 import 'package:rain/core/utils/debug_log.dart';
 import 'package:rain/features/map/application/radar_overlay_state.dart';
 
-/// Persists radar style and overlay toggles without touching live network state.
+/// Persists style and overlay toggles without touching live network state.
 class RadarPrefsPersister {
   RadarPrefsPersister(this._ref);
 

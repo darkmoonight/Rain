@@ -28,21 +28,16 @@ import 'package:rain/core/widgets/confirmation_dialog.dart';
 import 'package:rain/core/utils/navigation_helper.dart';
 import 'package:rain/core/utils/show_snack_bar.dart';
 
-/// Onboarding or in-app screen for choosing the primary weather location.
 class SelectGeolocation extends ConsumerStatefulWidget {
   const SelectGeolocation({super.key, required this.isStart});
 
-  /// First-run onboarding when [true]; in-app edit when [false].
   final bool isStart;
 
   @override
   ConsumerState<SelectGeolocation> createState() => _SelectGeolocationState();
 }
 
-/// Map-first location picker: search and confirm chrome over a full-bleed map.
-///
-/// Tall viewports show all place fields; short/landscape uses Edit details with
-/// scroll and a sticky Done. Wide layouts cap chrome at [_chromeMaxWidth].
+/// Tall viewports show all fields; short layouts use a collapsible details sheet.
 class _SelectGeolocationState extends ConsumerState<SelectGeolocation> {
   static const int _coordDecimals = 5;
   static const double _pad = 16;
@@ -139,7 +134,6 @@ class _SelectGeolocationState extends ConsumerState<SelectGeolocation> {
     }
   }
 
-  /// Applies a city-search selection to the form and map pin.
   void fillController(CitySearchResult selection) {
     fillPlaceControllers(
       selection: selection,
@@ -163,7 +157,6 @@ class _SelectGeolocationState extends ConsumerState<SelectGeolocation> {
     _moveCameraTo(point);
   }
 
-  /// Applies a GPS / reverse-geocode payload to the form and map pin.
   void fillControllerGeo(Map<String, dynamic> location) {
     final lat = (location['lat'] as num?)?.toDouble();
     final lon = (location['lon'] as num?)?.toDouble();
@@ -180,7 +173,6 @@ class _SelectGeolocationState extends ConsumerState<SelectGeolocation> {
     _moveCameraTo(point);
   }
 
-  /// Applies a map long-press coordinate to the form and pin.
   void fillMap(double latitude, double longitude) {
     _controllerLat.text = _formatCoord(latitude);
     _controllerLon.text = _formatCoord(longitude);
@@ -411,7 +403,6 @@ class _SelectGeolocationState extends ConsumerState<SelectGeolocation> {
     );
   }
 
-  /// Persists the chosen coordinates as the primary weather location.
   Future<void> _handleSubmit() async {
     if (_isSubmitting) return;
 
@@ -479,9 +470,13 @@ class _SelectGeolocationState extends ConsumerState<SelectGeolocation> {
           children: [
             _buildBody(),
             if (_isLoading)
-              BackdropFilter(
-                filter: ImageFilter.blur(sigmaY: 3, sigmaX: 3),
-                child: const Center(child: CircularProgressIndicator()),
+              Positioned.fill(
+                child: AbsorbPointer(
+                  child: BackdropFilter(
+                    filter: ImageFilter.blur(sigmaY: 3, sigmaX: 3),
+                    child: const Center(child: CircularProgressIndicator()),
+                  ),
+                ),
               ),
           ],
         ),
@@ -490,7 +485,6 @@ class _SelectGeolocationState extends ConsumerState<SelectGeolocation> {
   );
 }
 
-/// Reports [child] layout size after each frame when it changes.
 class _SizeReporter extends StatefulWidget {
   const _SizeReporter({required this.onSize, required this.child});
 

@@ -26,7 +26,6 @@ import 'package:rain/core/utils/show_snack_bar.dart';
 import 'package:rain/domain/entities/entities.dart';
 import 'package:rain/i18n/tr.dart';
 
-/// Interactive map showing the main location and saved city markers.
 class MapPage extends ConsumerStatefulWidget {
   const MapPage({super.key});
 
@@ -35,7 +34,7 @@ class MapPage extends ConsumerStatefulWidget {
 }
 
 class _MapPageState extends ConsumerState<MapPage>
-    with TickerProviderStateMixin {
+    with TickerProviderStateMixin, WidgetsBindingObserver {
   late final AnimatedMapController _animatedMapController =
       AnimatedMapController(vsync: this);
 
@@ -81,11 +80,25 @@ class _MapPageState extends ConsumerState<MapPage>
       end: _cardFabClearance,
     ).animate(_cardCurve);
     _radarNotifier = ref.read(radarOverlayProvider.notifier);
+    WidgetsBinding.instance.addObserver(this);
     _radarNotifier.resume();
   }
 
   @override
+  void didChangeAppLifecycleState(AppLifecycleState state) {
+    if (state == AppLifecycleState.resumed) {
+      _radarNotifier.resume();
+      return;
+    }
+    if (state == AppLifecycleState.paused ||
+        state == AppLifecycleState.hidden) {
+      _radarNotifier.pause();
+    }
+  }
+
+  @override
   void dispose() {
+    WidgetsBinding.instance.removeObserver(this);
     _radarNotifier.pause();
     _alertHitNotifier.dispose();
     _animatedMapController.dispose();
@@ -301,7 +314,6 @@ class _MapPageState extends ConsumerState<MapPage>
     );
   }
 
-  /// Caps overlay chrome width on tablet+.
   Widget _constrainMapChrome(Widget child, {required Alignment alignment}) {
     final maxWidth = ResponsiveUtils.getFormMaxWidth(context);
     if (maxWidth == double.infinity) return child;

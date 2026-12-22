@@ -5,7 +5,6 @@ import 'package:flutter/foundation.dart';
 import 'package:internet_connection_checker_plus/internet_connection_checker_plus.dart';
 import 'package:rain/core/utils/debug_log.dart';
 
-/// Tracks device connectivity and exposes the current online status.
 class ConnectivityService {
   ConnectivityService({
     @visibleForTesting
@@ -22,20 +21,18 @@ class ConnectivityService {
   final Future<bool> Function() _internetChecker;
 
   Future<bool> _isOnline;
+  bool _radioOffline = false;
   StreamSubscription<List<ConnectivityResult>>? _subscription;
   final _onlineController = StreamController<bool>.broadcast();
 
-  /// Latest online probe.
   Future<bool> get isOnline => _isOnline;
 
-  /// Starts listening for connectivity changes.
   void setup() {
     unawaited(_subscription?.cancel());
     _subscription = _connectivityStreamFactory().listen(
       (result) {
-        final next = result.contains(ConnectivityResult.none)
-            ? Future.value(false)
-            : _internetChecker();
+        _radioOffline = result.contains(ConnectivityResult.none);
+        final next = _radioOffline ? Future.value(false) : _internetChecker();
         _isOnline = next;
         unawaited(
           next.then(
@@ -60,10 +57,16 @@ class ConnectivityService {
     if (!_onlineController.isClosed) await _onlineController.close();
   }
 
-  /// Online check with a short timeout; probe failure is treated as online.
+  /// A cached offline result is re-probed, and probe failure is treated as online.
   Future<bool> hasInternet() async {
     try {
-      return await _isOnline.timeout(const Duration(seconds: 3));
+      final online = await _isOnline.timeout(const Duration(seconds: 3));
+      if (online || _radioOffline) return online;
+      final probed = await _internetChecker().timeout(
+        const Duration(seconds: 3),
+      );
+      _isOnline = Future.value(probed);
+      return probed;
     } catch (e, st) {
       debugLogError('ConnectivityService.hasInternet', e, st);
       return true;

@@ -21,7 +21,6 @@ import 'package:rain/features/settings/presentation/widgets/settings_tile.dart';
 import 'package:rain/i18n/locale_utils.dart';
 import 'package:rain/i18n/tr.dart';
 
-/// Map, widget shortcut, language, and community link settings.
 class SettingsMiscSections extends ConsumerStatefulWidget {
   const SettingsMiscSections({super.key});
 

@@ -9,7 +9,6 @@ import 'package:rain/core/weather/status_weather.dart';
 import 'package:rain/core/di/provider_refs.dart';
 import 'package:rain/core/settings/app_settings_notifier.dart';
 
-/// Summary row for one day in the extended daily forecast list.
 class DailyCard extends ConsumerStatefulWidget {
   const DailyCard({
     super.key,
@@ -25,19 +24,15 @@ class DailyCard extends ConsumerStatefulWidget {
   final double? temperature2MMax;
   final double? temperature2MMin;
 
-  /// Outer card margin.
   final EdgeInsetsGeometry margin;
 
-  /// Creates the [ConsumerState] for [DailyCard].
   @override
   ConsumerState<DailyCard> createState() => _DailyCardState();
 }
 
-/// Manages locale-aware rendering for a single [DailyCard] row.
 class _DailyCardState extends ConsumerState<DailyCard> {
   late Locale _locale;
 
-  /// Builds the daily summary card or an empty placeholder when the weather code is missing.
   @override
   Widget build(BuildContext context) {
     _locale = ref.watch(localeProvider);
@@ -62,7 +57,6 @@ class _DailyCardState extends ConsumerState<DailyCard> {
     );
   }
 
-  /// Builds the temperature, date, and description column for this day.
   Widget _buildTemperatureInfo(
     BuildContext context,
     StatusData statusData,
@@ -83,7 +77,6 @@ class _DailyCardState extends ConsumerState<DailyCard> {
     ),
   );
 
-  /// Formats and displays the localized date for [timeDaily].
   Widget _buildDateText(BuildContext context) {
     final theme = Theme.of(context);
     return Text(
@@ -98,7 +91,6 @@ class _DailyCardState extends ConsumerState<DailyCard> {
     );
   }
 
-  /// Displays the localized weather description for this day.
   Widget _buildWeatherDescription(
     BuildContext context,
     StatusWeather statusWeather,
@@ -113,7 +105,7 @@ class _DailyCardState extends ConsumerState<DailyCard> {
     );
   }
 
-  /// Large list icons ([StatusWeather.getImageNowDaily], not preview day/night assets).
+  /// Uses large list icons, not the preview day/night assets.
   Widget _buildWeatherImage(StatusWeather statusWeather) => Image.asset(
     statusWeather.getImageNowDaily(widget.weathercodeDaily),
     width: 512 / AppConstants.dailyExtendedListIconScale,

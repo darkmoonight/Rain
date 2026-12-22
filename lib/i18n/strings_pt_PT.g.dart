@@ -339,7 +339,6 @@ class TranslationsPtPt extends Translations with BaseTranslations<AppLocale, Tra
 	@override String get license_packages => 'pacotes';
 	@override String get close => 'Fechar';
 	@override String get color_palette => 'Paleta de cores';
-	@override String get color_palette_system_hint => 'Cores do sistema ativas';
 	@override String get color_palette_purple => 'Roxo';
 	@override String get color_palette_blue => 'Azul';
 	@override String get color_palette_teal => 'Verde-azulado';
@@ -413,6 +412,8 @@ class TranslationsPtPt extends Translations with BaseTranslations<AppLocale, Tra
 	@override String get widget_font_condensed => 'Condensada';
 	@override String get widget_font_serif => 'Serifada';
 	@override String get widget_font_monospace => 'Monoespaçada';
+	@override String get astro_sun => 'Sol';
+	@override String get astro_moon => 'Lua';
 	@override String get moonrise => 'Nascer';
 	@override String get moonset => 'Pôr';
 	@override String moon_phase_label({required Object phase, required Object percent}) => '${phase}, iluminada a ${percent}%';
@@ -736,7 +737,6 @@ extension on TranslationsPtPt {
 			'license_packages' => 'pacotes',
 			'close' => 'Fechar',
 			'color_palette' => 'Paleta de cores',
-			'color_palette_system_hint' => 'Cores do sistema ativas',
 			'color_palette_purple' => 'Roxo',
 			'color_palette_blue' => 'Azul',
 			'color_palette_teal' => 'Verde-azulado',
@@ -810,6 +810,8 @@ extension on TranslationsPtPt {
 			'widget_font_condensed' => 'Condensada',
 			'widget_font_serif' => 'Serifada',
 			'widget_font_monospace' => 'Monoespaçada',
+			'astro_sun' => 'Sol',
+			'astro_moon' => 'Lua',
 			'moonrise' => 'Nascer',
 			'moonset' => 'Pôr',
 			'moon_phase_label' => ({required Object phase, required Object percent}) => '${phase}, iluminada a ${percent}%',

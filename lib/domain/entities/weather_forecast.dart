@@ -2,7 +2,6 @@ import 'package:freezed_annotation/freezed_annotation.dart';
 
 part 'weather_forecast.freezed.dart';
 
-/// Domain forecast for the primary location — no persistence annotations.
 @freezed
 abstract class WeatherForecast with _$WeatherForecast {
   const WeatherForecast._();
@@ -58,14 +57,12 @@ abstract class WeatherForecast with _$WeatherForecast {
     DateTime? timestamp,
   }) = _WeatherForecast;
 
-  /// Hourly and daily timestamp series are present.
   bool get hasSeriesData =>
       time != null &&
       time!.isNotEmpty &&
       timeDaily != null &&
       timeDaily!.isNotEmpty;
 
-  /// Hourly series used by tiles share one length.
   bool get hasConsistentHourly {
     final times = time;
     final codes = weathercode;
@@ -75,7 +72,6 @@ abstract class WeatherForecast with _$WeatherForecast {
     return codes.length == times.length && temps.length == times.length;
   }
 
-  /// Daily series used by tiles share one length.
   bool get hasConsistentDaily {
     final days = timeDaily;
     final rises = sunrise;
@@ -90,7 +86,6 @@ abstract class WeatherForecast with _$WeatherForecast {
     return true;
   }
 
-  /// Enough fields to render the main weather detail view.
   bool get hasDisplayableForecast =>
       hasSeriesData &&
       hasConsistentHourly &&
@@ -106,7 +101,6 @@ abstract class WeatherForecast with _$WeatherForecast {
       weathercode != null &&
       weathercode!.isNotEmpty;
 
-  /// Daily max/min at [dayIndex], or null when the slot is missing.
   ({double max, double min})? dailyTempRangeAt(int dayIndex) {
     final maxList = temperature2MMax;
     final minList = temperature2MMin;

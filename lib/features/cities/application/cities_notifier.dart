@@ -15,16 +15,13 @@ import 'package:rain/features/weather/application/main_cities_sync.dart';
 import 'package:rain/domain/entities/entities.dart';
 import 'package:rain/domain/repositories/cities_repository.dart';
 
-/// One-shot user-facing feedback for the cities tab (shown as a snackbar).
 class CitiesUserMessage {
   const CitiesUserMessage(this.key, {this.isError = false});
 
-  /// Slang / `.tr` message key.
   final String key;
   final bool isError;
 }
 
-/// Immutable state for the saved-cities list and its load/refresh flags.
 class CitiesState {
   const CitiesState({
     this.cards = const [],
@@ -40,13 +37,11 @@ class CitiesState {
   final bool isRefreshing;
   final bool loadError;
 
-  /// Pending snackbar payload; consumed by the presentation layer.
   final CitiesUserMessage? userMessage;
 
   /// Monotonic id so identical messages still trigger [ref.listen].
   final int userMessageId;
 
-  /// Returns a copy with selectively replaced cards, loading flags, and error state.
   CitiesState copyWith({
     List<SavedPlace>? cards,
     bool? isLoading,
@@ -64,16 +59,14 @@ class CitiesState {
     userMessageId: userMessageId ?? this.userMessageId,
   );
 
-  /// Returns the card with [id], or null when it is not in [cards].
   SavedPlace? cardById(int id) => WeatherCardValidator.findById(cards, id);
 }
 
-/// Riverpod provider for [CitiesNotifier].
 final citiesNotifierProvider = NotifierProvider<CitiesNotifier, CitiesState>(
   CitiesNotifier.new,
 );
 
-/// Loads, refreshes, and mutates saved weather cards (stale-while-revalidate).
+/// Stale-while-revalidate cache for saved weather cards.
 class CitiesNotifier extends Notifier<CitiesState> {
   final _queue = AsyncQueue();
 
@@ -82,20 +75,16 @@ class CitiesNotifier extends Notifier<CitiesState> {
   DateTime get _cacheExpiryThreshold =>
       AppConstants.weatherCacheExpiryThreshold();
 
-  /// Provides access to the cities repository from Riverpod.
   CitiesRepository get _repo => ref.read(citiesRepositoryProvider);
 
-  /// True when [state] already has at least one card that can be rendered.
   bool get _hasDisplayableCards =>
       WeatherCardValidator.filterComplete(state.cards).isNotEmpty;
 
-  /// Updates [state] only while this notifier is still mounted.
   void _setState(CitiesState next) {
     if (!ref.mounted) return;
     state = next;
   }
 
-  /// Queues a snackbar message for the cities screen to display.
   void _emitUserMessage(String key, {bool isError = false}) {
     if (!ref.mounted) return;
     state = state.copyWith(
@@ -104,29 +93,33 @@ class CitiesNotifier extends Notifier<CitiesState> {
     );
   }
 
-  /// Clears a consumed user message after the UI shows it.
   void clearUserMessage() {
     if (!ref.mounted || state.userMessage == null) return;
     state = state.copyWith(clearUserMessage: true);
   }
 
-  /// Runs [action] on the queue; ignores [AsyncQueueCancelled] after dispose.
   Future<void> _enqueue(Future<void> Function() action) async {
     try {
       await _queue.enqueue(action);
     } on AsyncQueueCancelled {
-      // Provider disposed; skip.
+      // Cancelled after dispose.
     }
   }
 
-  /// Loads cache when the list has nothing renderable yet.
+  Future<bool> _enqueueResult(Future<bool> Function() action) async {
+    try {
+      return await _queue.enqueue(action);
+    } on AsyncQueueCancelled {
+      return false;
+    }
+  }
+
   Future<void> _ensureDisplayableCardsLoaded() async {
     if (!_hasDisplayableCards) {
       await _loadImpl();
     }
   }
 
-  /// Initializes loading state and schedules a cache read before [HomeScreen] refresh.
   @override
   CitiesState build() {
     ref.onDispose(_queue.cancel);
@@ -134,10 +127,9 @@ class CitiesNotifier extends Notifier<CitiesState> {
     return const CitiesState(isLoading: true);
   }
 
-  /// Loads saved cards from local storage into [state].
   Future<void> loadFromCache() => _enqueue(_loadImpl);
 
-  /// Reads cards from the database; DB errors set [loadError] only when cards remain in state.
+  /// Database errors set [loadError] only when cards remain in state.
   Future<void> _loadImpl() async {
     if (!ref.mounted || _queue.isCancelled) return;
     try {
@@ -167,32 +159,34 @@ class CitiesNotifier extends Notifier<CitiesState> {
     }
   }
 
-  /// Returns false and shows a snackbar when the device is offline.
-  Future<bool> _requireInternet() async {
+  Future<bool> _requireInternet({bool notify = true}) async {
     if (await ref.read(connectivityServiceProvider).hasInternet()) return true;
     if (!ref.mounted) return false;
-    _emitUserMessage('no_inter');
+    if (notify) _emitUserMessage('no_inter');
     return false;
   }
 
-  /// Runs an online-only action and reloads cards afterward.
-  Future<void> _runOnlineAction(
+  Future<bool> _runOnlineAction(
     String context,
-    Future<void> Function() action,
-  ) async {
-    if (!await _requireInternet()) return;
-    if (!ref.mounted || _queue.isCancelled) return;
+    Future<void> Function() action, {
+    bool notify = true,
+  }) async {
+    if (!await _requireInternet(notify: notify)) return false;
+    if (!ref.mounted || _queue.isCancelled) return false;
     try {
       await action();
-      if (!ref.mounted || _queue.isCancelled) return;
+      if (!ref.mounted || _queue.isCancelled) return false;
       await _loadImpl();
+      return true;
     } catch (error, stackTrace) {
       debugLogError('CitiesNotifier.$context', error, stackTrace);
-      if (ref.mounted) _emitUserMessage('error_occurred', isError: true);
+      if (notify && ref.mounted) {
+        _emitUserMessage('error_occurred', isError: true);
+      }
+      return false;
     }
   }
 
-  /// Fetches fresh forecast data for [target] and persists the update.
   Future<void> _fetchAndApplyRemote(
     SavedPlace target, {
     double? latitude,
@@ -231,11 +225,9 @@ class CitiesNotifier extends Notifier<CitiesState> {
     await persistClockSkew(ref, updated.clockSkewSeconds ?? 0);
   }
 
-  /// Queues a network refresh for expired cards, or all cards when [all] is true.
   Future<void> refresh({bool all = true}) =>
       _enqueue(() => _refreshImpl(all: all));
 
-  /// Refreshes only expired cards when the 12h cache window has passed.
   Future<void> refreshIfStale() => _enqueue(_refreshIfStaleImpl);
 
   Future<void> _refreshIfStaleImpl() async {
@@ -266,7 +258,6 @@ class CitiesNotifier extends Notifier<CitiesState> {
     }
   }
 
-  /// Refreshes expired or all cards from the network, falling back to cache.
   Future<void> _refreshImpl({required bool all}) async {
     await _ensureDisplayableCardsLoaded();
     if (!ref.mounted || _queue.isCancelled) return;
@@ -288,7 +279,6 @@ class CitiesNotifier extends Notifier<CitiesState> {
     }
   }
 
-  /// Fetches remote updates for complete cards in parallel, then reloads.
   Future<void> _fetchRemoteUpdates({required bool all}) async {
     final toUpdate = WeatherCardValidator.filterComplete(
       all
@@ -316,7 +306,6 @@ class CitiesNotifier extends Notifier<CitiesState> {
     }
   }
 
-  /// Updates a single card from the network; returns false on failure.
   Future<bool> _updateSingleCard(SavedPlace oldCard) async {
     try {
       await _fetchAndApplyRemote(oldCard);
@@ -327,13 +316,12 @@ class CitiesNotifier extends Notifier<CitiesState> {
     }
   }
 
-  /// Fetches and saves a new city card at the given coordinates.
-  Future<void> addCard(
+  Future<bool> addCard(
     double latitude,
     double longitude,
     String city,
     String district,
-  ) => _enqueue(
+  ) => _enqueueResult(
     () => _runOnlineAction('addCard', () async {
       var card = await _repo.fetchCard(latitude, longitude, city, district);
       if (!ref.mounted || _queue.isCancelled) return;
@@ -341,11 +329,10 @@ class CitiesNotifier extends Notifier<CitiesState> {
       card = await _repo.addCard(card);
       if (!ref.mounted || _queue.isCancelled) return;
       await persistClockSkew(ref, card.clockSkewSeconds ?? 0);
-    }),
+    }, notify: false),
   );
 
-  /// Applies an edit to a saved city's coordinates and labels.
-  Future<void> editCard(
+  Future<bool> editCard(
     SavedPlace card,
     double latitude,
     double longitude,
@@ -353,14 +340,13 @@ class CitiesNotifier extends Notifier<CitiesState> {
     String district,
   ) => updateCardLocation(card, latitude, longitude, city, district);
 
-  /// Re-fetches forecast data after the card's location label or coordinates change.
-  Future<void> updateCardLocation(
+  Future<bool> updateCardLocation(
     SavedPlace card,
     double latitude,
     double longitude,
     String city,
     String district,
-  ) => _enqueue(
+  ) => _enqueueResult(
     () => _runOnlineAction(
       'updateCardLocation',
       () => _fetchAndApplyRemote(
@@ -370,15 +356,14 @@ class CitiesNotifier extends Notifier<CitiesState> {
         city: city,
         district: district,
       ),
+      notify: false,
     ),
   );
 
-  /// Re-fetches and persists fresh forecast data for an existing card.
-  Future<void> updateCard(SavedPlace card) => _enqueue(
-    () => _runOnlineAction('updateCard', () => _fetchAndApplyRemote(card)),
-  );
+  Future<void> updateCard(SavedPlace card) => _enqueue(() async {
+    await _runOnlineAction('updateCard', () => _fetchAndApplyRemote(card));
+  });
 
-  /// Removes [card] from storage and reloads the list.
   Future<void> deleteCard(SavedPlace card) => _enqueue(() async {
     final previousCards = state.cards;
     _setState(
@@ -405,27 +390,31 @@ class CitiesNotifier extends Notifier<CitiesState> {
   });
 
   /// Reorders cards; promotes new top to main and disables GPS.
-  Future<void> reorder(int oldIndex, int newIndex) => _enqueue(() async {
-    final previousTopId = state.cards.isEmpty ? null : state.cards.first.id;
-    await _repo.reorder(oldIndex, newIndex);
-    if (!ref.mounted || _queue.isCancelled) return;
-    await _loadImpl();
-    if (!ref.mounted || _queue.isCancelled) return;
-    final newTop = state.cards.isEmpty ? null : state.cards.first;
-    if (newTop != null &&
-        newTop.id != previousTopId &&
-        newTop.lat != null &&
-        newTop.lon != null) {
-      await _promoteToMain(newTop);
-    }
-  });
+  Future<void> reorder(int oldIndex, int newIndex) async {
+    SavedPlace? toPromote;
+    await _enqueue(() async {
+      final previousTopId = state.cards.isEmpty ? null : state.cards.first.id;
+      await _repo.reorder(oldIndex, newIndex);
+      if (!ref.mounted || _queue.isCancelled) return;
+      await _loadImpl();
+      if (!ref.mounted || _queue.isCancelled) return;
+      final newTop = state.cards.isEmpty ? null : state.cards.first;
+      if (newTop != null &&
+          newTop.id != previousTopId &&
+          newTop.lat != null &&
+          newTop.lon != null) {
+        toPromote = newTop;
+      }
+    });
+    final place = toPromote;
+    if (place != null) await _promoteToMain(place);
+  }
 
-  /// Writes [place] into the main weather + location cache and refreshes UI.
   Future<void> _promoteToMain(SavedPlace place) async {
     await ref.read(mainCitiesSyncProvider).promotePlaceToMain(place);
   }
 
-  /// Upserts main location as list-top card (match by lat/lon).
+  /// Matches an existing card by lat/lon before upserting the list-top card.
   Future<void> upsertDefaultFromMain({
     WeatherForecast? forecast,
     GeoPlace? location,
@@ -483,7 +472,7 @@ class CitiesNotifier extends Notifier<CitiesState> {
     } else if (createIfMissing) {
       toSave = SavedPlace.fromForecastAndPlace(weather, place);
     } else if (state.cards.isNotEmpty) {
-      // GPS background refresh: keep a single top "current location" card.
+      // GPS refresh keeps a single top current-location card.
       final top = state.cards.first;
       toSave = top
           .mergeForecast(SavedPlace.fromForecastAndPlace(weather, place))
@@ -502,7 +491,6 @@ class CitiesNotifier extends Notifier<CitiesState> {
     await _loadImpl();
   }
 
-  /// Returns the first card with the same coordinates as [lat]/[lon], if any.
   static SavedPlace? _matchByCoordinates(
     List<SavedPlace> cards,
     double lat,

@@ -17,7 +17,6 @@ import com.yoshi.rain.widget.providers.WidgetMaterialYouForecast1x1Provider
 import es.antonborri.home_widget.HomeWidgetPlugin
 import es.antonborri.home_widget.HomeWidgetProvider
 
-/** Base class for Rain home-screen widgets backed by HomeWidget prefs. */
 abstract class RainHomeWidgetProvider : HomeWidgetProvider() {
 
     companion object {
@@ -44,7 +43,6 @@ abstract class RainHomeWidgetProvider : HomeWidgetProvider() {
 
     abstract fun buildViews(context: Context, bundle: WidgetBundle, size: WidgetSize): RemoteViews
 
-    /** Fallback widget size. */
     abstract fun fallbackSize(): WidgetSize
 
     fun refreshWidgets(context: Context, configuration: Configuration? = null) {

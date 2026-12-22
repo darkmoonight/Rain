@@ -1,4 +1,3 @@
-/// Metadata for a home-screen widget provider on Android.
 class WidgetDefinition {
   const WidgetDefinition({
     required this.id,
@@ -11,14 +10,10 @@ class WidgetDefinition {
   final String androidName;
   final String qualifiedAndroidName;
 
-  /// Slang key for the pin-to-home label in widget settings.
   final String labelKey;
 }
 
-/// All Rain home-screen widgets registered in the app.
-///
-/// Keep in sync with [RainHomeWidgetProvider] provider classes and
-/// `AndroidManifest.xml` receivers.
+/// Keep in sync with widget provider classes and AndroidManifest receivers.
 const List<WidgetDefinition> rainWidgetRegistry = [
   WidgetDefinition(
     id: 'material_you_forecast_1x1',

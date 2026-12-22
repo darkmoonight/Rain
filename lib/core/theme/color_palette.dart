@@ -1,7 +1,6 @@
 import 'package:material_ui/material_ui.dart';
 import 'package:rain/core/config/settings_catalog.dart';
 
-/// One row in the color palette picker ([id] is stored in Isar settings).
 class _PaletteEntry {
   const _PaletteEntry(this.id, this.seedArgb);
 
@@ -9,23 +8,16 @@ class _PaletteEntry {
   final int seedArgb;
 }
 
-/// Built-in accent palettes when dynamic system colors are disabled.
-///
-/// Schemes use [ColorScheme.fromSeed]. To add a palette: register id + seed in
-/// [_catalog], add `colorPalette<Id>` to every `assets/i18n/*.i18n.json`, then
-/// run slang.
+/// To add a palette: register id + seed in [_catalog], add `colorPalette<Id>` to every `assets/i18n/*.i18n.json`, then run slang.
 class AppColorPalette {
   AppColorPalette._({required this.id, required this.seedColor});
 
   final String id;
-
-  /// Tonal seed used to derive a full Material 3 color scheme.
   final Color seedColor;
 
   static const String defaultId = 'purple';
   static const String _labelPrefix = 'colorPalette';
 
-  /// Ordered catalog (hue groups: violet → blue → green → yellow → red → neutral).
   static const List<_PaletteEntry> _catalog = [
     _PaletteEntry('purple', 0xFF6750A4),
     _PaletteEntry('violet', 0xFF7A449B),
@@ -81,21 +73,16 @@ class AppColorPalette {
       ),
   };
 
-  /// Persisted palette ids shown in settings.
   static List<String> get choices => _catalog.map((entry) => entry.id).toList();
 
-  /// Normalizes unknown stored values to [defaultId].
   static String resolve(String? id) =>
       SettingsCatalog.resolve(id, choices, defaultId);
 
-  /// Localized label for settings UI.
   static String label(String id) =>
       SettingsCatalog.label(id, choices, defaultId, _labelPrefix);
 
-  /// Returns the palette for [id], falling back to [defaultId].
   static AppColorPalette of(String? id) => _byId[resolve(id)]!;
 
-  /// Preview swatch — primary/tertiary gradient like dynamic themes.
   static Widget previewLeading(String id) {
     final scheme = of(id).lightScheme();
     return Container(
@@ -112,13 +99,10 @@ class AppColorPalette {
     );
   }
 
-  /// Material You light color scheme derived from [seedColor].
   ColorScheme lightScheme() => _materialYouScheme(Brightness.light);
 
-  /// Material You dark color scheme derived from [seedColor].
   ColorScheme darkScheme() => _materialYouScheme(Brightness.dark);
 
-  /// Builds a [ColorScheme] for [brightness] from [seedColor].
   ColorScheme _materialYouScheme(Brightness brightness) =>
       ColorScheme.fromSeed(seedColor: seedColor, brightness: brightness);
 }

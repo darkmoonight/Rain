@@ -339,7 +339,6 @@ class TranslationsPaIn extends Translations with BaseTranslations<AppLocale, Tra
 	@override String get license_packages => 'ਪੈਕੇਜ';
 	@override String get close => 'ਬੰਦ ਕਰੋ';
 	@override String get color_palette => 'ਰੰਗ ਪੈਲੇਟ';
-	@override String get color_palette_system_hint => 'ਸਿਸਟਮ ਰੰਗ ਵਰਤੇ ਜਾ ਰਹੇ ਹਨ';
 	@override String get color_palette_purple => 'ਜਾਮਨੀ';
 	@override String get color_palette_blue => 'ਨੀਲਾ';
 	@override String get color_palette_teal => 'ਹਰਾ-ਨੀਲਾ';
@@ -413,6 +412,8 @@ class TranslationsPaIn extends Translations with BaseTranslations<AppLocale, Tra
 	@override String get widget_font_condensed => 'ਸੰਖੇਪ';
 	@override String get widget_font_serif => 'ਸੇਰਿਫ਼';
 	@override String get widget_font_monospace => 'ਮੋਨੋਸਪੇਸ';
+	@override String get astro_sun => 'ਸੂਰਜ';
+	@override String get astro_moon => 'ਚੰਦ';
 	@override String get moonrise => 'ਚੜ੍ਹਨਾ';
 	@override String get moonset => 'ਛਿਪਣਾ';
 	@override String moon_phase_label({required Object phase, required Object percent}) => '${phase} · ਰੌਸ਼ਨ ${percent}%';
@@ -736,7 +737,6 @@ extension on TranslationsPaIn {
 			'license_packages' => 'ਪੈਕੇਜ',
 			'close' => 'ਬੰਦ ਕਰੋ',
 			'color_palette' => 'ਰੰਗ ਪੈਲੇਟ',
-			'color_palette_system_hint' => 'ਸਿਸਟਮ ਰੰਗ ਵਰਤੇ ਜਾ ਰਹੇ ਹਨ',
 			'color_palette_purple' => 'ਜਾਮਨੀ',
 			'color_palette_blue' => 'ਨੀਲਾ',
 			'color_palette_teal' => 'ਹਰਾ-ਨੀਲਾ',
@@ -810,6 +810,8 @@ extension on TranslationsPaIn {
 			'widget_font_condensed' => 'ਸੰਖੇਪ',
 			'widget_font_serif' => 'ਸੇਰਿਫ਼',
 			'widget_font_monospace' => 'ਮੋਨੋਸਪੇਸ',
+			'astro_sun' => 'ਸੂਰਜ',
+			'astro_moon' => 'ਚੰਦ',
 			'moonrise' => 'ਚੜ੍ਹਨਾ',
 			'moonset' => 'ਛਿਪਣਾ',
 			'moon_phase_label' => ({required Object phase, required Object percent}) => '${phase} · ਰੌਸ਼ਨ ${percent}%',

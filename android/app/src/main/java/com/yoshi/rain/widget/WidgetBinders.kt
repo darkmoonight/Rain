@@ -15,9 +15,6 @@ import com.yoshi.rain.R
 import java.util.Locale
 import kotlin.math.roundToInt
 
-/**
- * Binds cached weather data into Material You home-screen widget layouts.
- */
 object WidgetBinders {
 
     private const val COMPACT_BASE_DP = 86f
@@ -34,7 +31,6 @@ object WidgetBinders {
         return "${number.roundToInt()}°"
     }
 
-    /** Builds the 1x1 Material You forecast widget. */
     fun materialYouForecast1x1(
         context: Context,
         bundle: WidgetBundle,
@@ -82,7 +78,6 @@ object WidgetBinders {
         return views
     }
 
-    /** Builds the Material You current-conditions widget. */
     fun materialYouCurrent(
         context: Context,
         bundle: WidgetBundle,

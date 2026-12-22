@@ -20,7 +20,7 @@ int _radarTileSize(BuildContext context) =>
 CacheStore? _radarStore(WidgetRef ref) =>
     ref.watch(mapTileCachesProvider).asData?.value.radar;
 
-/// Radar tile overlay; rebuilds only when radar frame or style fields change.
+/// Rebuilds only when radar frame or style fields change.
 class RadarTileLayer extends ConsumerWidget {
   const RadarTileLayer({super.key});
 
@@ -68,7 +68,6 @@ class RadarTileLayer extends ConsumerWidget {
   }
 }
 
-/// Satellite infrared tiles.
 class SatelliteTileLayer extends ConsumerWidget {
   const SatelliteTileLayer({super.key});
 
@@ -99,7 +98,6 @@ class SatelliteTileLayer extends ConsumerWidget {
   }
 }
 
-/// Coverage mask tiles.
 class CoverageTileLayer extends ConsumerWidget {
   const CoverageTileLayer({super.key});
 
@@ -125,7 +123,7 @@ class CoverageTileLayer extends ConsumerWidget {
   }
 }
 
-/// Alert polygons, memoized by alert-list identity and theme colors.
+/// Memoized by alert-list identity and theme colors.
 class AlertsLayer extends ConsumerStatefulWidget {
   const AlertsLayer({super.key, required this.hitNotifier});
 
@@ -167,7 +165,6 @@ class _AlertsLayerState extends ConsumerState<AlertsLayer> {
   }
 }
 
-/// Lightning strike markers.
 class LightningLayer extends ConsumerStatefulWidget {
   const LightningLayer({super.key});
 
@@ -217,7 +214,6 @@ class _LightningLayerState extends ConsumerState<LightningLayer> {
   }
 }
 
-/// Storm-cell markers.
 class StormCellsLayer extends ConsumerStatefulWidget {
   const StormCellsLayer({super.key});
 
@@ -268,7 +264,7 @@ class _StormCellsLayerState extends ConsumerState<StormCellsLayer> {
   }
 }
 
-/// Timeline scrubber; isolated so autoplay ticks do not rebuild [MapPage].
+/// Isolated so autoplay ticks do not rebuild [MapPage].
 class RadarScrubber extends ConsumerWidget {
   const RadarScrubber({
     super.key,

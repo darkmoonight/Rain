@@ -3,7 +3,6 @@ import 'package:rain/core/weather/status_data.dart';
 import 'package:rain/core/weather/weather_icon_theme.dart';
 import 'package:rain/i18n/tr.dart';
 
-/// One row in the hourly/daily weather-variables grid.
 class DescMetric {
   const DescMetric({
     required this.displayValue,
@@ -18,15 +17,13 @@ class DescMetric {
   final String label;
   final String helpText;
 
-  /// Stable i18n key used to map into hourly chart metrics.
   final String labelKey;
 
-  /// True when [displayValue] is present and not a stringified null.
+  /// Treats a stringified `null` as missing.
   bool get hasValue =>
       displayValue.isNotEmpty && !displayValue.startsWith('null');
 }
 
-/// Input snapshot for [DescMetricsCatalog.build].
 class DescMetricsInput {
   const DescMetricsInput({
     this.humidity,
@@ -81,11 +78,9 @@ class DescMetricsInput {
   final double? precipitationSum;
 }
 
-/// Builds the ordered list of weather-variable metrics for [DescContainer].
 class DescMetricsCatalog {
   DescMetricsCatalog._();
 
-  /// Returns metrics with formatted values; order matches the UI grid.
   static List<DescMetric> build({
     required DescMetricsInput input,
     required StatusData statusData,

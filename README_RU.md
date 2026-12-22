@@ -53,7 +53,7 @@ APK и другие сборки: [Releases](https://github.com/darkmoonight/Rai
 
 ## 🛠️ Сборка
 
-**Требования:** Flutter 3.44+, Dart 3.12+ (см. `pubspec.yaml`)
+**Требования:** Flutter 3.50+, Dart 3.14+ (см. `pubspec.yaml`)
 
 ```bash
 git clone https://github.com/darkmoonight/Rain.git && cd Rain
@@ -68,7 +68,7 @@ flutter run --flavor floss     # FOSS без Play Services
 
 **Стек:** Flutter, Riverpod, Go Router, Isar, Open-Meteo, flutter_map, home_widget, Workmanager.
 
-**Тесты:** 496 — `flutter test` и `flutter analyze`. Подробности в [CONTRIBUTING.md](./CONTRIBUTING.md).
+**Тесты:** 682 — `flutter test` и `flutter analyze`. Подробности в [CONTRIBUTING.md](./CONTRIBUTING.md).
 
 ---
 

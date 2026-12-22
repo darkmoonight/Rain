@@ -1,10 +1,9 @@
-/// Root response from the Open-Meteo geocoding search endpoint.
 class CityApi {
   CityApi({required this.results});
 
   List<Result> results;
 
-  /// Deserializes a [CityApi] from a JSON map, skipping malformed matches.
+  /// Skips malformed geocoding matches.
   factory CityApi.fromJson(Map<String, dynamic> json) {
     final raw = json['results'];
     if (raw is! List) return CityApi(results: List<Result>.empty());
@@ -17,7 +16,6 @@ class CityApi {
   }
 }
 
-/// A single city match within a geocoding search response.
 class Result {
   Result({
     required this.admin1,
@@ -31,7 +29,6 @@ class Result {
   double latitude;
   double longitude;
 
-  /// Deserializes a [Result], or null when name/coordinates are unusable.
   static Result? tryFromJson(Map<String, dynamic> json) {
     final name = json['name'];
     final latitude = json['latitude'];
@@ -51,7 +48,6 @@ class Result {
     );
   }
 
-  /// Deserializes a [Result] from a JSON map. Throws when the match is invalid.
   factory Result.fromJson(Map<String, dynamic> json) {
     final parsed = tryFromJson(json);
     if (parsed == null) {

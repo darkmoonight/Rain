@@ -339,7 +339,6 @@ class TranslationsHuHu extends Translations with BaseTranslations<AppLocale, Tra
 	@override String get license_packages => 'csomag';
 	@override String get close => 'Bezárás';
 	@override String get color_palette => 'Színpaletta';
-	@override String get color_palette_system_hint => 'Rendszerszínek használatban';
 	@override String get color_palette_purple => 'Lila';
 	@override String get color_palette_blue => 'Kék';
 	@override String get color_palette_teal => 'Türkiz';
@@ -413,6 +412,8 @@ class TranslationsHuHu extends Translations with BaseTranslations<AppLocale, Tra
 	@override String get widget_font_condensed => 'Keskeny';
 	@override String get widget_font_serif => 'Talpas';
 	@override String get widget_font_monospace => 'Azonos szélességű';
+	@override String get astro_sun => 'Nap';
+	@override String get astro_moon => 'Hold';
 	@override String get moonrise => 'Holdkelte';
 	@override String get moonset => 'Holdnyugta';
 	@override String moon_phase_label({required Object phase, required Object percent}) => '${phase}, megvilágítva ${percent}%';
@@ -736,7 +737,6 @@ extension on TranslationsHuHu {
 			'license_packages' => 'csomag',
 			'close' => 'Bezárás',
 			'color_palette' => 'Színpaletta',
-			'color_palette_system_hint' => 'Rendszerszínek használatban',
 			'color_palette_purple' => 'Lila',
 			'color_palette_blue' => 'Kék',
 			'color_palette_teal' => 'Türkiz',
@@ -810,6 +810,8 @@ extension on TranslationsHuHu {
 			'widget_font_condensed' => 'Keskeny',
 			'widget_font_serif' => 'Talpas',
 			'widget_font_monospace' => 'Azonos szélességű',
+			'astro_sun' => 'Nap',
+			'astro_moon' => 'Hold',
 			'moonrise' => 'Holdkelte',
 			'moonset' => 'Holdnyugta',
 			'moon_phase_label' => ({required Object phase, required Object percent}) => '${phase}, megvilágítva ${percent}%',

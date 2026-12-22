@@ -3,7 +3,6 @@ import 'package:iconsax_plus/iconsax_plus.dart';
 import 'package:rain/core/weather/aqi_helper.dart';
 import 'package:rain/domain/entities/app_settings.dart';
 
-/// Definition for a string-enum settings picker shown via [showSelectionDialog].
 class SettingEnumPickerDefinition {
   const SettingEnumPickerDefinition({
     required this.titleKey,
@@ -21,14 +20,11 @@ class SettingEnumPickerDefinition {
   final String Function(AppSettings settings) read;
   final AppSettings Function(AppSettings settings, String value) write;
 
-  /// After save, refresh home-screen widgets.
   final bool refreshWidgets;
 
-  /// After save, rebuild notification text from cache.
   final bool syncNotificationContent;
 }
 
-/// Unit and format pickers on the settings data section.
 const settingDataEnumPickers = [
   SettingEnumPickerDefinition(
     titleKey: 'degrees',

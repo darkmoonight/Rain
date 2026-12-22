@@ -339,7 +339,6 @@ class TranslationsCsCz extends Translations with BaseTranslations<AppLocale, Tra
 	@override String get license_packages => 'balíčků';
 	@override String get close => 'Zavřít';
 	@override String get color_palette => 'Barevná paleta';
-	@override String get color_palette_system_hint => 'Používají se systémové barvy';
 	@override String get color_palette_purple => 'Fialová';
 	@override String get color_palette_blue => 'Modrá';
 	@override String get color_palette_teal => 'Modrozelená';
@@ -413,6 +412,8 @@ class TranslationsCsCz extends Translations with BaseTranslations<AppLocale, Tra
 	@override String get widget_font_condensed => 'Zúžené';
 	@override String get widget_font_serif => 'Patkové';
 	@override String get widget_font_monospace => 'Neproporcionální';
+	@override String get astro_sun => 'Slunce';
+	@override String get astro_moon => 'Měsíc';
 	@override String get moonrise => 'Východ';
 	@override String get moonset => 'Západ';
 	@override String moon_phase_label({required Object phase, required Object percent}) => '${phase}, osvětlení ${percent} %';
@@ -736,7 +737,6 @@ extension on TranslationsCsCz {
 			'license_packages' => 'balíčků',
 			'close' => 'Zavřít',
 			'color_palette' => 'Barevná paleta',
-			'color_palette_system_hint' => 'Používají se systémové barvy',
 			'color_palette_purple' => 'Fialová',
 			'color_palette_blue' => 'Modrá',
 			'color_palette_teal' => 'Modrozelená',
@@ -810,6 +810,8 @@ extension on TranslationsCsCz {
 			'widget_font_condensed' => 'Zúžené',
 			'widget_font_serif' => 'Patkové',
 			'widget_font_monospace' => 'Neproporcionální',
+			'astro_sun' => 'Slunce',
+			'astro_moon' => 'Měsíc',
 			'moonrise' => 'Východ',
 			'moonset' => 'Západ',
 			'moon_phase_label' => ({required Object phase, required Object percent}) => '${phase}, osvětlení ${percent} %',

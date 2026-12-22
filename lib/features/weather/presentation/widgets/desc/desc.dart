@@ -6,7 +6,6 @@ import 'package:rain/domain/entities/saved_place.dart';
 import 'package:rain/features/weather/presentation/widgets/charts/hourly_chart_metric.dart';
 import 'package:rain/features/weather/presentation/widgets/charts/hourly_chart_sheet.dart';
 
-/// Tappable grid cell for a single weather metric with optional help tooltip.
 class DescWeather extends StatefulWidget {
   const DescWeather({
     super.key,
@@ -25,18 +24,16 @@ class DescWeather extends StatefulWidget {
   final String desc;
   final String? message;
 
-  /// When set with [weatherCard]/[dayIndex], tap opens the hourly chart sheet.
+  /// Tap opens the hourly chart sheet when this is set with card and day.
   final HourlyChartMetric? chartMetric;
   final SavedPlace? weatherCard;
   final int? dayIndex;
   final int? hourIndex;
 
-  /// Creates the [State] for [DescWeather].
   @override
   State<DescWeather> createState() => _DescWeatherState();
 }
 
-/// Manages tap-to-chart / label wrap and long-press help for one metric cell.
 class _DescWeatherState extends State<DescWeather> {
   bool _compactLabel = true;
 
@@ -45,8 +42,6 @@ class _DescWeatherState extends State<DescWeather> {
       widget.weatherCard != null &&
       widget.dayIndex != null;
 
-  /// Tap opens chart when available; otherwise toggles label wrap.
-  /// Long-press shows [MetricHelpTooltip] when [message] is set.
   @override
   Widget build(BuildContext context) {
     final content = SizedBox(
@@ -73,7 +68,6 @@ class _DescWeatherState extends State<DescWeather> {
     );
   }
 
-  /// Builds the icon, value, and short label column.
   Widget _buildContent(TextTheme textTheme) => Column(
     mainAxisAlignment: MainAxisAlignment.center,
     children: [

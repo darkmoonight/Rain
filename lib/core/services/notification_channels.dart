@@ -1,9 +1,8 @@
 import 'package:rain/i18n/tr.dart';
 
-/// Android notification channel ids and localized names.
+/// Channel ids are stable because Android locks metadata until the id changes.
 ///
-/// Ids are stable; names fall back to English. Android locks channel metadata
-/// after first create until the id changes.
+/// Localized names fall back to English.
 class NotificationChannels {
   NotificationChannels._();
 
@@ -12,19 +11,15 @@ class NotificationChannels {
   static const forecastChannelDescriptionEn =
       'Weather forecast alerts without sound';
 
-  /// Legacy; deleted on migration.
   static const legacyForecastChannelId = 'Rain';
 
-  /// Legacy; deleted on migration.
   static const legacyPreSplitSoundChannelId = 'RainSound';
 
-  /// Legacy; deleted on migration.
   static const legacyForecastSoundChannelId = 'RainForecastSound';
 
-  /// Legacy; deleted on migration.
   static const legacyForecastSoundChannelIdV2 = 'RainForecastSoundV2';
 
-  /// Primary sound channel (explicit default notification URI).
+  /// Uses the explicit default notification URI.
   static const forecastSoundChannelIdPrimary = 'RainForecastSoundV3';
 
   /// OEM fallback when primary reports no sound.
@@ -32,7 +27,6 @@ class NotificationChannels {
 
   static String _activeForecastSoundChannelId = forecastSoundChannelIdPrimary;
 
-  /// Active sound channel id used when scheduling.
   static String get forecastSoundChannelId => _activeForecastSoundChannelId;
 
   static void setActiveForecastSoundChannelId(String channelId) {
@@ -43,7 +37,7 @@ class NotificationChannels {
     _activeForecastSoundChannelId = forecastSoundChannelIdPrimary;
   }
 
-  /// Current + legacy sound channel ids for shade cleanup.
+  /// Includes legacy ids so shade cleanup can still match old channels.
   static const forecastSoundChannelIds = {
     legacyPreSplitSoundChannelId,
     legacyForecastSoundChannelId,
@@ -52,7 +46,6 @@ class NotificationChannels {
     forecastSoundChannelIdFallback,
   };
 
-  /// Default system notification sound URI for Android channel create/details.
   static const defaultNotificationSoundUri =
       'content://settings/system/notification_sound';
 

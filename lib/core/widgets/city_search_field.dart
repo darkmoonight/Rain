@@ -4,30 +4,16 @@ import 'package:iconsax_plus/iconsax_plus.dart';
 import 'package:rain/core/constants/app_constants.dart';
 import 'package:rain/core/di/providers.dart';
 import 'package:rain/core/utils/debug_log.dart';
+import 'package:rain/core/utils/show_snack_bar.dart';
 import 'package:rain/core/widgets/text_form.dart';
 import 'package:rain/domain/entities/city_search_result.dart';
 import 'package:rain/i18n/tr.dart';
 
-/// Layout preset for the city search suggestion dropdown.
-enum CitySearchOptionsStyle {
-  /// Default list capped at 200px height.
-  standard,
+enum CitySearchOptionsStyle { standard, paddedCard, compact, fixedWidth }
 
-  /// Padded card with rounded corners (geolocation screen).
-  paddedCard,
-
-  /// Compact rows for map overlay.
-  compact,
-
-  /// Fixed 250px width (home app-bar search).
-  fixedWidth,
-}
-
-/// Formats a [CitySearchResult] for display in the field and dropdown.
 String citySearchResultLabel(CitySearchResult option) =>
     '${option.name}, ${option.admin1}';
 
-/// Shared [RawAutocomplete] for Open-Meteo city search.
 class CitySearchAutocomplete extends ConsumerStatefulWidget {
   const CitySearchAutocomplete({
     super.key,
@@ -66,7 +52,6 @@ class CitySearchAutocomplete extends ConsumerStatefulWidget {
   final double? optionsMaxHeight;
   final TextStyle? optionsTextStyle;
 
-  /// Options shown while the query is empty (e.g. saved cities).
   final Iterable<CitySearchResult> Function()? emptyQueryOptions;
 
   @override
@@ -96,11 +81,18 @@ class _CitySearchAutocompleteState
 
       final locale = ref.read(localeProvider);
       try {
-        return await ref
+        final results = await ref
             .read(weatherRepositoryProvider)
             .searchCities(query, locale.languageCode);
+        if (!mounted || widget.controller.text.trim() != query) {
+          return const Iterable<CitySearchResult>.empty();
+        }
+        return results;
       } catch (e, st) {
         debugLogError('CitySearchAutocomplete.searchCities', e, st);
+        if (mounted && widget.controller.text.trim() == query) {
+          showSnackBar('error_occurred'.tr, isError: true);
+        }
         return const Iterable<CitySearchResult>.empty();
       }
     }
@@ -138,7 +130,6 @@ class _CitySearchAutocompleteState
   }
 }
 
-/// Builds the dropdown list for [CitySearchAutocomplete].
 Widget buildCitySearchOptionsView({
   required BuildContext context,
   required AutocompleteOnSelected<CitySearchResult> onSelected,
@@ -212,7 +203,6 @@ Widget buildCitySearchOptionsView({
   );
 }
 
-/// Card-style city search field used on map and city forms.
 class CitySearchField extends ConsumerStatefulWidget {
   const CitySearchField({
     super.key,

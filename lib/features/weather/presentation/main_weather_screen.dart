@@ -6,7 +6,6 @@ import 'package:rain/core/constants/app_constants.dart';
 import 'package:rain/core/di/providers.dart';
 import 'package:rain/features/weather/application/main_weather_notifier.dart';
 import 'package:rain/core/utils/responsive_utils.dart';
-import 'package:rain/core/utils/show_snack_bar.dart';
 import 'package:rain/core/widgets/shimmer.dart';
 import 'package:rain/features/weather/presentation/widgets/daily/daily_card_list.dart';
 import 'package:rain/features/weather/presentation/widgets/weather_detail_view.dart';
@@ -15,7 +14,6 @@ import 'package:rain/i18n/tr.dart';
 import 'package:scrollable_positioned_list/scrollable_positioned_list.dart';
 import 'package:rain/domain/entities/entities.dart';
 
-/// Main tab showing the current location's full weather detail view.
 class MainWeatherScreen extends ConsumerStatefulWidget {
   const MainWeatherScreen({super.key});
 
@@ -89,12 +87,6 @@ class _MainWeatherScreenState extends ConsumerState<MainWeatherScreen> {
           AppConstants.scrollToCurrentHourDelay,
           _scrollToCurrentHour,
         );
-      }
-      if (next.userMessage != null &&
-          next.userMessageId != previous?.userMessageId) {
-        final message = next.userMessage!;
-        showSnackBar(message.key.tr, isError: message.isError);
-        notifier.clearUserMessage();
       }
     });
 

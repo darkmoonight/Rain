@@ -1,7 +1,6 @@
 import 'package:material_ui/material_ui.dart';
 import 'package:rain/core/utils/image_cache_size.dart';
 
-/// Label, time, and icon for an astro event.
 class AstroTimeColumn extends StatelessWidget {
   const AstroTimeColumn({
     super.key,
@@ -14,11 +13,6 @@ class AstroTimeColumn extends StatelessWidget {
 
   static const double iconSize = 512 / 10;
   static const double _iconGap = 5;
-
-  static double contentInset(double width) {
-    final leftover = (width - _iconGap) / 2 - iconSize;
-    return leftover <= 0 ? 0 : leftover / 2;
-  }
 
   final String label;
   final String time;

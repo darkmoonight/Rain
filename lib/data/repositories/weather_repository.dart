@@ -1,3 +1,4 @@
+import 'package:rain/core/utils/geo_coordinates.dart';
 import 'package:rain/core/weather/aqi_series.dart';
 import 'package:rain/data/datasources/weather_local_datasource.dart';
 import 'package:rain/data/datasources/weather_remote_datasource.dart';
@@ -7,7 +8,6 @@ import 'package:rain/domain/entities/geo_place.dart';
 import 'package:rain/domain/entities/weather_forecast.dart';
 import 'package:rain/domain/repositories/weather_repository.dart';
 
-/// Isar + remote implementation of [WeatherRepository].
 class IsarWeatherRepository implements WeatherRepository {
   IsarWeatherRepository(this._remote, this._local);
 
@@ -68,11 +68,20 @@ class IsarWeatherRepository implements WeatherRepository {
     final domain = DomainMapper.forecastToDomain(weather);
     if (AqiSeries.hasForecastSeries(domain)) return null;
 
-    final merged = await _remote.mergeAirQualityInto(weather, lat, lon);
-    if (!merged) return null;
+    if (!GeoCoordinates.same(location.lat, location.lon, lat, lon)) {
+      return null;
+    }
 
-    await _local.saveMainWeather(weather, location);
-    return DomainMapper.forecastToDomain(weather);
+    final aqData = await _remote.fetchAirQuality(lat, lon);
+    if (aqData == null) return null;
+
+    final updated = await _local.mergeAirQualityIfCurrent(
+      lat: lat,
+      lon: lon,
+      aqData: aqData,
+    );
+    if (updated == null) return null;
+    return DomainMapper.forecastToDomain(updated);
   }
 
   @override

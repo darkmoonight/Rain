@@ -20,7 +20,6 @@ import 'package:rain/i18n/tr.dart';
 import 'package:scrollable_positioned_list/scrollable_positioned_list.dart';
 import 'package:rain/domain/entities/entities.dart';
 
-/// Paged full-day weather detail opened from the daily forecast list or preview.
 class DailyCardInfo extends ConsumerStatefulWidget {
   const DailyCardInfo({
     super.key,
@@ -37,7 +36,6 @@ class DailyCardInfo extends ConsumerStatefulWidget {
   ConsumerState<DailyCardInfo> createState() => _DailyCardInfoState();
 }
 
-/// Manages paging across all daily forecasts, hour selection, and detail sections.
 class _DailyCardInfoState extends ConsumerState<DailyCardInfo> {
   late PageController pageController;
   int pageIndex = 0;
@@ -96,7 +94,6 @@ class _DailyCardInfoState extends ConsumerState<DailyCardInfo> {
     ),
   );
 
-  /// One day: now header, hourly strip, sun times, AQI, variable grids.
   Widget _buildPageContent(SavedPlace weatherData, int dayIndex) {
     final weatherCodeDaily = weatherData.weathercodeDaily?[dayIndex];
     final sunrise = weatherData.sunrise?[dayIndex];
@@ -110,7 +107,6 @@ class _DailyCardInfoState extends ConsumerState<DailyCardInfo> {
     final aqiStandard = ref.watch(
       settingsProvider.select((s) => s.aqiStandard),
     );
-
     final now = _buildNowWidget(
       weatherData,
       dayIndex,
@@ -253,7 +249,6 @@ class _DailyCardInfoState extends ConsumerState<DailyCardInfo> {
     );
   }
 
-  /// 24-hour strip for the current page; updates [hourOfDay] on tap.
   Widget _buildHourlyList(
     SavedPlace weatherData,
     int startIndex,

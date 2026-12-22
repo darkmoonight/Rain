@@ -21,6 +21,7 @@ import 'package:rain/i18n/locale_utils.dart';
 import 'package:rain/core/services/home_widget_service.dart';
 import 'package:rain/core/services/widget_background_service.dart';
 import 'package:rain/core/theme/app_font.dart';
+import 'package:rain/core/utils/debug_log.dart';
 import 'package:rain/core/utils/device_info.dart';
 import 'package:rain/core/utils/fire_and_forget.dart';
 import 'package:rain/data/mappers/domain_mapper.dart';
@@ -28,21 +29,32 @@ import 'package:rain/data/models/db.dart';
 import 'package:rain/domain/entities/device_feature_info.dart';
 import 'package:workmanager/workmanager.dart';
 
-/// One-time startup: DB, locale, notifications, widgets, and platform hooks.
 class AppInitializer {
-  /// Runs all bootstrap steps and returns the loaded [AppBootstrap].
   static Future<AppBootstrap> initialize() async {
     await initializeAppTimeZone();
     final bootstrap = await _initializeIsar();
-    await initializeNotificationsPlugin();
+    await _ignoreFailure(
+      'AppInitializer.notifications',
+      initializeNotificationsPlugin,
+    );
     if (Platform.isAndroid) {
-      await _setOptimalDisplayMode();
+      await _ignoreFailure(
+        'AppInitializer.displayMode',
+        _setOptimalDisplayMode,
+      );
       fireAndForget(
         Workmanager().initialize(callbackDispatcher),
         'AppInitializer.workmanager',
       );
-      await ensureWidgetBackgroundTaskScheduled();
-      registerWidgetBootUpdateTask();
+      await _ignoreFailure(
+        'AppInitializer.widgetSchedule',
+        ensureWidgetBackgroundTaskScheduled,
+      );
+      try {
+        registerWidgetBootUpdateTask();
+      } catch (e, st) {
+        debugLogError('AppInitializer.widgetBoot', e, st);
+      }
       fireAndForget(
         Future.microtask(
           () => HomeWidgetService.updateFromDisk(fetchIfStale: false),
@@ -56,10 +68,13 @@ class AppInitializer {
         'AppInitializer.appGroup',
       );
     }
-    await DeviceFeature().init();
+    await _ignoreFailure('AppInitializer.device', DeviceFeature().init);
     if (Platform.isAndroid &&
         AppFont.resolve(bootstrap.settings.appFont) == AppFont.system) {
-      await AppFont.ensureSystemFontLoaded();
+      await _ignoreFailure(
+        'AppInitializer.systemFont',
+        AppFont.ensureSystemFontLoaded,
+      );
     }
     return bootstrap.copyWith(
       device: DeviceFeatureInfo(
@@ -68,7 +83,6 @@ class AppInitializer {
     );
   }
 
-  /// Opens Isar, seeds default settings, and applies the stored locale.
   static Future<AppBootstrap> _initializeIsar() async {
     final directory = (await getApplicationSupportDirectory()).path;
     final isar = await openRainIsar(directory: directory);
@@ -122,7 +136,6 @@ class AppInitializer {
     );
   }
 
-  /// Picks the highest refresh rate matching the current display resolution.
   static Future<void> _setOptimalDisplayMode() async {
     final supported = await FlutterDisplayMode.supported;
     final active = await FlutterDisplayMode.active;
@@ -138,7 +151,6 @@ class AppInitializer {
   }
 }
 
-/// Workmanager entry point that refreshes home widgets from disk.
 @pragma('vm:entry-point')
 void callbackDispatcher() {
   Workmanager().executeTask((task, inputData) async {
@@ -146,7 +158,18 @@ void callbackDispatcher() {
   });
 }
 
-/// Seeds missing settings defaults. Returns whether [settings] changed.
+/// Logs failures without aborting boot.
+Future<void> _ignoreFailure(
+  String context,
+  Future<void> Function() action,
+) async {
+  try {
+    await action();
+  } catch (e, st) {
+    debugLogError(context, e, st);
+  }
+}
+
 @visibleForTesting
 bool seedDefaultSettings(Settings settings, Locale deviceLocale) {
   var changed = false;

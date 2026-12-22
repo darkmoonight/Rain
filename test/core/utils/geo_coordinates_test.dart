@@ -20,6 +20,14 @@ void main() {
     });
   });
 
+  group('GeoCoordinates.forForecast', () {
+    test('rounds coordinates to two decimal places', () {
+      expect(GeoCoordinates.forForecast(55.7558), 55.76);
+      expect(GeoCoordinates.forForecast(37.6173), 37.62);
+      expect(GeoCoordinates.forForecast(-0.1276), -0.13);
+    });
+  });
+
   group('GeoCoordinates.isValid', () {
     test('accepts finite WGS84 coordinates and rejects NaN', () {
       expect(GeoCoordinates.isValid(55.75, 37.62), isTrue);

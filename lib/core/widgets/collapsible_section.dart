@@ -1,7 +1,6 @@
 import 'package:material_ui/material_ui.dart';
 import 'package:rain/core/constants/app_constants.dart';
 
-/// Expandable card section with a shared chevron, color, and size animation.
 class CollapsibleSection extends StatefulWidget {
   const CollapsibleSection({
     super.key,
@@ -16,7 +15,6 @@ class CollapsibleSection extends StatefulWidget {
   final bool initiallyExpanded;
   final EdgeInsetsGeometry headerPadding;
 
-  /// Header padding when this section is the direct child of a [Card].
   static const cardHeaderPadding = EdgeInsets.fromLTRB(
     AppConstants.spacingL,
     AppConstants.spacingM,
@@ -24,7 +22,6 @@ class CollapsibleSection extends StatefulWidget {
     AppConstants.spacingM,
   );
 
-  /// Body padding for grid/list content below the header inside a [Card].
   static const cardBodyPadding = EdgeInsets.fromLTRB(
     AppConstants.spacingL,
     AppConstants.spacingXL,
@@ -32,7 +29,7 @@ class CollapsibleSection extends StatefulWidget {
     AppConstants.spacingS,
   );
 
-  /// Vertical-only padding when the parent [Card] already applies horizontal inset.
+  /// Use when the parent [Card] already applies horizontal inset.
   static const nestedHeaderPadding = EdgeInsets.symmetric(
     vertical: AppConstants.spacingM,
   );
@@ -41,7 +38,6 @@ class CollapsibleSection extends StatefulWidget {
   State<CollapsibleSection> createState() => _CollapsibleSectionState();
 }
 
-/// Drives expand/collapse via [AnimationController] and [SizeTransition].
 class _CollapsibleSectionState extends State<CollapsibleSection>
     with SingleTickerProviderStateMixin {
   late final AnimationController _controller;
@@ -132,7 +128,6 @@ class _CollapsibleSectionState extends State<CollapsibleSection>
   }
 }
 
-/// Fixed-size chevron that rotates when the section expands.
 class _ExpandChevron extends StatelessWidget {
   const _ExpandChevron({required this.expanded, required this.color});
 

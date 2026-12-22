@@ -339,7 +339,6 @@ class TranslationsElGr extends Translations with BaseTranslations<AppLocale, Tra
 	@override String get license_packages => 'πακέτα';
 	@override String get close => 'Κλείσιμο';
 	@override String get color_palette => 'Παλέτα χρωμάτων';
-	@override String get color_palette_system_hint => 'Χρησιμοποιούνται χρώματα συστήματος';
 	@override String get color_palette_purple => 'Μωβ';
 	@override String get color_palette_blue => 'Μπλε';
 	@override String get color_palette_teal => 'Πετρόλ';
@@ -413,6 +412,8 @@ class TranslationsElGr extends Translations with BaseTranslations<AppLocale, Tra
 	@override String get widget_font_condensed => 'Συμπυκνωμένη';
 	@override String get widget_font_serif => 'Με πατούρες';
 	@override String get widget_font_monospace => 'Σταθερού πλάτους';
+	@override String get astro_sun => 'Ήλιος';
+	@override String get astro_moon => 'Σελήνη';
 	@override String get moonrise => 'Ανατολή';
 	@override String get moonset => 'Δύση';
 	@override String moon_phase_label({required Object phase, required Object percent}) => '${phase}, φωτισμός ${percent}%';
@@ -736,7 +737,6 @@ extension on TranslationsElGr {
 			'license_packages' => 'πακέτα',
 			'close' => 'Κλείσιμο',
 			'color_palette' => 'Παλέτα χρωμάτων',
-			'color_palette_system_hint' => 'Χρησιμοποιούνται χρώματα συστήματος',
 			'color_palette_purple' => 'Μωβ',
 			'color_palette_blue' => 'Μπλε',
 			'color_palette_teal' => 'Πετρόλ',
@@ -810,6 +810,8 @@ extension on TranslationsElGr {
 			'widget_font_condensed' => 'Συμπυκνωμένη',
 			'widget_font_serif' => 'Με πατούρες',
 			'widget_font_monospace' => 'Σταθερού πλάτους',
+			'astro_sun' => 'Ήλιος',
+			'astro_moon' => 'Σελήνη',
 			'moonrise' => 'Ανατολή',
 			'moonset' => 'Δύση',
 			'moon_phase_label' => ({required Object phase, required Object percent}) => '${phase}, φωτισμός ${percent}%',

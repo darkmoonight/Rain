@@ -1,6 +1,5 @@
 import 'package:rain/domain/entities/app_settings.dart';
 
-/// Display-unit preferences used by [StatusData] and weather widgets.
 class UnitFormat {
   const UnitFormat({
     required this.degrees,

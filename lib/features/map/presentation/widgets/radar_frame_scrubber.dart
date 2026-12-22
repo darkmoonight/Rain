@@ -5,7 +5,6 @@ import 'package:rain/core/constants/app_constants.dart';
 import 'package:rain/domain/entities/radar.dart';
 import 'package:rain/i18n/tr.dart';
 
-/// LibreWXR frame timeline scrubber (radar or satellite).
 class RadarFrameScrubber extends StatelessWidget {
   const RadarFrameScrubber({
     super.key,

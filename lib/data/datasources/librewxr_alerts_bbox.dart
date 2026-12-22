@@ -2,7 +2,6 @@ import 'dart:math' as math;
 
 import 'package:rain/core/constants/app_constants.dart';
 
-/// Clamped alerts query window around a map viewport.
 typedef LibreWxrAlertsBbox = ({
   double west,
   double south,
@@ -10,10 +9,7 @@ typedef LibreWxrAlertsBbox = ({
   double north,
 });
 
-/// Shrinks oversized viewports so `/v2/alerts` stays interactive-sized.
-///
-/// Result always has `west <= east` and latitudes in `[-90, 90]` (no
-/// antimeridian-crossing bbox — the window is shifted to fit).
+/// Shrinks oversized viewports; the result never crosses the antimeridian.
 LibreWxrAlertsBbox clampLibreWxrAlertsBbox({
   required double west,
   required double south,
@@ -55,7 +51,7 @@ LibreWxrAlertsBbox clampLibreWxrAlertsBbox({
   w = w.clamp(-180.0, 180.0);
   e = e.clamp(-180.0, 180.0);
   if (e < w) {
-    // Degenerate after clamp — fall back to a centered non-crossing strip.
+    // Fall back to a centered non-crossing strip.
     final span = math.min(maxLonSpan, 2 * halfLon);
     w = (centerLon - span / 2).clamp(-180.0, 180.0 - span);
     e = w + span;
@@ -64,7 +60,7 @@ LibreWxrAlertsBbox clampLibreWxrAlertsBbox({
   return (west: w, south: s, east: e, north: n);
 }
 
-/// GeoJSON simplify tolerance — coarser for large spans.
+/// Coarser simplify for large spans.
 int libreWxrAlertsSimplifyForBbox(LibreWxrAlertsBbox bbox) {
   final lonSpan = (bbox.east - bbox.west).abs();
   final latSpan = (bbox.north - bbox.south).abs();

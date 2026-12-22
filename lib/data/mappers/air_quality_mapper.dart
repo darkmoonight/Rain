@@ -1,22 +1,17 @@
 import 'package:rain/data/models/air_quality_api.dart';
 import 'package:rain/data/models/db.dart';
 
-/// Maps Open-Meteo Air Quality API responses onto weather cache models.
 class AirQualityMapper {
   AirQualityMapper._();
 
-  /// Normalizes Open-Meteo hourly stamps to `yyyy-MM-ddTHH:mm`.
+  /// Normalizes hourly stamps to `yyyy-MM-ddTHH:mm`.
   static String _normalizeHourKey(String raw) {
     final t = raw.indexOf('T');
     if (t < 0 || raw.length < t + 6) return raw;
-    // Keep date + hour:minute; drop seconds / offset suffixes.
     return raw.substring(0, t + 6);
   }
 
-  /// Reindexes [source] from air-quality timestamps onto [weatherTimes].
-  ///
-  /// Prefers normalized string match; if that yields no hits, zips by index for
-  /// the overlapping prefix (both APIs start at local midnight with timezone=auto).
+  /// Aligns by normalized timestamp, then zips by index if nothing matches.
   static List<T?>? _alignByTime<T>(
     List<String>? weatherTimes,
     List<String>? aqTimes,
@@ -45,7 +40,6 @@ class AirQualityMapper {
     });
   }
 
-  /// Merges hourly air quality fields into [target], aligned to its timestamps.
   static void merge(Object target, AirQualityDataApi data) {
     final weatherTimes = switch (target) {
       MainWeatherCache cache => cache.time,
@@ -69,7 +63,6 @@ class AirQualityMapper {
     );
   }
 
-  /// Writes aligned hourly air quality lists onto a cache or card model.
   static void _writeFields(
     Object target, {
     required List<double?>? europeanAqi,

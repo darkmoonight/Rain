@@ -79,11 +79,33 @@ void main() {
         ).copyWith(city: 'Berlin', district: 'Berlin'),
       );
 
-      await repository.reorder(0, 2);
+      await repository.reorder(0, 1);
 
       final cards = await repository.getAllSorted();
       expect(cards.first.city, 'Berlin');
       expect(cards.map((c) => c.index).toList(), [0, 1]);
+    });
+
+    test('reorder uses the final index reported by the list', () async {
+      await repository.addCard(completeSavedPlace(id: 1, index: 0));
+      await repository.addCard(
+        completeSavedPlace(
+          id: 2,
+          index: 1,
+        ).copyWith(city: 'Berlin', district: 'Berlin'),
+      );
+      await repository.addCard(
+        completeSavedPlace(
+          id: 3,
+          index: 2,
+        ).copyWith(city: 'Paris', district: 'Paris'),
+      );
+
+      await repository.reorder(0, 2);
+
+      final cards = await repository.getAllSorted();
+      expect(cards.map((c) => c.city).toList(), ['Berlin', 'Paris', 'Moscow']);
+      expect(cards.map((c) => c.index).toList(), [0, 1, 2]);
     });
 
     test('upsertAtFront inserts new card at index 0', () async {

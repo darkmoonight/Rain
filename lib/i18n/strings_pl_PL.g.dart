@@ -339,7 +339,6 @@ class TranslationsPlPl extends Translations with BaseTranslations<AppLocale, Tra
 	@override String get license_packages => 'pakietów';
 	@override String get close => 'Zamknij';
 	@override String get color_palette => 'Paleta kolorów';
-	@override String get color_palette_system_hint => 'Używane kolory systemowe';
 	@override String get color_palette_purple => 'Fioletowy';
 	@override String get color_palette_blue => 'Niebieski';
 	@override String get color_palette_teal => 'Morski';
@@ -413,6 +412,8 @@ class TranslationsPlPl extends Translations with BaseTranslations<AppLocale, Tra
 	@override String get widget_font_condensed => 'Wąska';
 	@override String get widget_font_serif => 'Szeryfowa';
 	@override String get widget_font_monospace => 'Stała szerokość';
+	@override String get astro_sun => 'Słońce';
+	@override String get astro_moon => 'Księżyc';
 	@override String get moonrise => 'Wschód';
 	@override String get moonset => 'Zachód';
 	@override String moon_phase_label({required Object phase, required Object percent}) => '${phase}, oświetlenie ${percent}%';
@@ -736,7 +737,6 @@ extension on TranslationsPlPl {
 			'license_packages' => 'pakietów',
 			'close' => 'Zamknij',
 			'color_palette' => 'Paleta kolorów',
-			'color_palette_system_hint' => 'Używane kolory systemowe',
 			'color_palette_purple' => 'Fioletowy',
 			'color_palette_blue' => 'Niebieski',
 			'color_palette_teal' => 'Morski',
@@ -810,6 +810,8 @@ extension on TranslationsPlPl {
 			'widget_font_condensed' => 'Wąska',
 			'widget_font_serif' => 'Szeryfowa',
 			'widget_font_monospace' => 'Stała szerokość',
+			'astro_sun' => 'Słońce',
+			'astro_moon' => 'Księżyc',
 			'moonrise' => 'Wschód',
 			'moonset' => 'Zachód',
 			'moon_phase_label' => ({required Object phase, required Object percent}) => '${phase}, oświetlenie ${percent}%',

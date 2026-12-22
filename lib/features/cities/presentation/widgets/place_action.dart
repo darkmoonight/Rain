@@ -5,6 +5,7 @@ import 'package:rain/core/utils/debug_log.dart';
 import 'package:rain/core/utils/place_form_helpers.dart';
 import 'package:rain/core/widgets/place_form_fields.dart';
 import 'package:rain/core/constants/app_constants.dart';
+import 'package:rain/core/di/provider_refs.dart';
 import 'package:rain/features/cities/application/cities_notifier.dart';
 import 'package:rain/i18n/tr.dart';
 import 'package:rain/core/widgets/confirmation_dialog.dart';
@@ -16,7 +17,6 @@ import 'package:rain/features/cities/presentation/widgets/place_action_form_sect
 import 'package:rain/core/utils/responsive_utils.dart';
 import 'package:rain/domain/entities/entities.dart';
 
-/// Bottom sheet for creating or editing a saved city card.
 class PlaceAction extends ConsumerStatefulWidget {
   const PlaceAction({
     super.key,
@@ -26,7 +26,6 @@ class PlaceAction extends ConsumerStatefulWidget {
     this.card,
   });
 
-  /// Edit sheet for a saved card that is already known to exist.
   const PlaceAction.edit({super.key, required SavedPlace this.card})
     : edit = true,
       latitude = null,
@@ -41,7 +40,6 @@ class PlaceAction extends ConsumerStatefulWidget {
   ConsumerState<PlaceAction> createState() => _PlaceActionState();
 }
 
-/// State for [PlaceAction], managing form fields, validation, and save flow.
 class _PlaceActionState extends ConsumerState<PlaceAction>
     with SingleTickerProviderStateMixin {
   final _formKey = GlobalKey<FormState>();
@@ -64,7 +62,6 @@ class _PlaceActionState extends ConsumerState<PlaceAction>
 
   late final PlaceActionEditingController _editingController;
 
-  /// Initializes controllers, edit mode, animations, and editing state.
   @override
   void initState() {
     super.initState();
@@ -74,7 +71,6 @@ class _PlaceActionState extends ConsumerState<PlaceAction>
     _setupEditingController();
   }
 
-  /// Creates text editing controllers with optional initial coordinates.
   void _initializeControllers() {
     _searchController = TextEditingController();
     _latController = TextEditingController(text: widget.latitude);
@@ -83,7 +79,6 @@ class _PlaceActionState extends ConsumerState<PlaceAction>
     _districtController = TextEditingController();
   }
 
-  /// Pre-fills form fields when editing an existing [SavedPlace].
   void _initializeEditMode() {
     if (widget.edit && widget.card != null) {
       _latController.text = '${widget.card!.lat}';
@@ -93,7 +88,6 @@ class _PlaceActionState extends ConsumerState<PlaceAction>
     }
   }
 
-  /// Sets up fade and slide entrance animations for the form.
   void _initAnimations() {
     _animationController = AnimationController(
       vsync: this,
@@ -117,7 +111,6 @@ class _PlaceActionState extends ConsumerState<PlaceAction>
     _animationController.forward();
   }
 
-  /// Wires the [_EditingController] to the current field values.
   void _setupEditingController() {
     _editingController = PlaceActionEditingController(
       _latController.text,
@@ -127,7 +120,6 @@ class _PlaceActionState extends ConsumerState<PlaceAction>
     );
   }
 
-  /// Disposes controllers, focus node, editing state, and animations.
   @override
   void dispose() {
     _searchController.dispose();
@@ -143,7 +135,6 @@ class _PlaceActionState extends ConsumerState<PlaceAction>
     super.dispose();
   }
 
-  /// Handles back navigation, prompting when all fields are filled and values differ from initial.
   Future<void> _onPopInvoked(bool didPop, dynamic result) async {
     if (didPop) return;
 
@@ -166,7 +157,6 @@ class _PlaceActionState extends ConsumerState<PlaceAction>
     }
   }
 
-  /// Validates the form and triggers create or update submission.
   Future<void> _onSavePressed() async {
     if (!_formKey.currentState!.validate()) return;
 
@@ -183,7 +173,6 @@ class _PlaceActionState extends ConsumerState<PlaceAction>
     }
   }
 
-  /// Fills location fields from a [CitySearchResult] autocomplete selection.
   void fillController(CitySearchResult selection) {
     fillPlaceControllers(
       selection: selection,
@@ -203,7 +192,6 @@ class _PlaceActionState extends ConsumerState<PlaceAction>
     setState(() {});
   }
 
-  /// Builds the bottom sheet layout with header, form, and pop handling.
   @override
   Widget build(BuildContext context) {
     final padding = ResponsiveUtils.getResponsivePadding(context);
@@ -249,7 +237,6 @@ class _PlaceActionState extends ConsumerState<PlaceAction>
     );
   }
 
-  /// Builds the save/done button, enabled when the form is complete and changed.
   Widget _buildSaveButton(ColorScheme colorScheme) {
     return ValueListenableBuilder<bool>(
       valueListenable: _editingController.canCompose,
@@ -265,7 +252,6 @@ class _PlaceActionState extends ConsumerState<PlaceAction>
     );
   }
 
-  /// Builds the scrollable form with search, location, and info sections.
   Widget _buildForm(BuildContext context, double padding) {
     return Padding(
       padding: EdgeInsets.only(bottom: MediaQuery.viewInsetsOf(context).bottom),
@@ -290,7 +276,6 @@ class _PlaceActionState extends ConsumerState<PlaceAction>
     );
   }
 
-  /// Persists a new or updated [SavedPlace] via [citiesNotifierProvider].
   Future<void> _handleSubmit() async {
     if (_formKey.currentState!.validate()) {
       try {
@@ -300,13 +285,14 @@ class _PlaceActionState extends ConsumerState<PlaceAction>
           if (mounted) showSnackBar('error_occurred'.tr, isError: true);
           return;
         }
+        final bool saved;
         if (widget.edit) {
           final card = widget.card;
           if (card == null) {
             if (mounted) showSnackBar('error_occurred'.tr, isError: true);
             return;
           }
-          await ref
+          saved = await ref
               .read(citiesNotifierProvider.notifier)
               .editCard(
                 card,
@@ -316,7 +302,7 @@ class _PlaceActionState extends ConsumerState<PlaceAction>
                 _districtController.text,
               );
         } else {
-          await ref
+          saved = await ref
               .read(citiesNotifierProvider.notifier)
               .addCard(
                 lat,
@@ -324,6 +310,19 @@ class _PlaceActionState extends ConsumerState<PlaceAction>
                 _cityController.text,
                 _districtController.text,
               );
+        }
+        if (!saved) {
+          if (mounted) {
+            final online = await ref
+                .read(connectivityServiceProvider)
+                .hasInternet();
+            if (!mounted) return;
+            showSnackBar(
+              online ? 'error_occurred'.tr : 'no_inter'.tr,
+              isError: true,
+            );
+          }
+          return;
         }
         if (mounted) NavigationHelper.back(context);
       } catch (e, st) {

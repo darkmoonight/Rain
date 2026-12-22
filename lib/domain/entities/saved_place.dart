@@ -5,9 +5,7 @@ import 'package:rain/domain/entities/weather_forecast.dart';
 
 part 'saved_place.freezed.dart';
 
-/// Domain saved-city card — no persistence annotations.
-///
-/// [id] is the Isar primary key when loaded from storage; null for new cards.
+/// [id] is null until the card is stored.
 @freezed
 abstract class SavedPlace with _$SavedPlace {
   const SavedPlace._();
@@ -69,7 +67,6 @@ abstract class SavedPlace with _$SavedPlace {
     int? id,
   }) = _SavedPlace;
 
-  /// Builds a saved place from a primary [WeatherForecast] and location labels.
   factory SavedPlace.fromForecast(
     WeatherForecast forecast, {
     double? lat,
@@ -131,7 +128,6 @@ abstract class SavedPlace with _$SavedPlace {
     district: district,
   );
 
-  /// Builds a saved place from a primary forecast and location.
   factory SavedPlace.fromForecastAndPlace(
     WeatherForecast forecast,
     GeoPlace location,
@@ -143,7 +139,6 @@ abstract class SavedPlace with _$SavedPlace {
     district: location.district,
   );
 
-  /// Forecast fields only (drops card identity / location labels).
   WeatherForecast toForecast() => WeatherForecast(
     time: time,
     weathercode: weathercode,
@@ -195,10 +190,7 @@ abstract class SavedPlace with _$SavedPlace {
     timestamp: timestamp,
   );
 
-  /// Returns [source] forecast fields with this card's identity/location.
-  ///
-  /// When [source] soft-failed air quality, keeps AQI/pollutant series from
-  /// this card so a refresh does not wipe a previously good AQ cache.
+  /// Keeps existing AQI when [source] has no air-quality series.
   SavedPlace mergeForecast(SavedPlace source) {
     final merged = SavedPlace.fromForecast(
       source.toForecast(),
@@ -210,14 +202,12 @@ abstract class SavedPlace with _$SavedPlace {
     return AqiSeries.preservePlace(merged, this);
   }
 
-  /// City label for tiles, falling back to district.
   String get displayLabel {
     final c = city?.trim();
     if (c != null && c.isNotEmpty) return c;
     return district?.trim() ?? '';
   }
 
-  /// Hourly series used by tiles share one length.
   bool get hasConsistentHourly {
     final times = time;
     final codes = weathercode;
@@ -227,7 +217,6 @@ abstract class SavedPlace with _$SavedPlace {
     return codes.length == times.length && temps.length == times.length;
   }
 
-  /// Daily series used by tiles share one length.
   bool get hasConsistentDaily {
     final days = timeDaily;
     final rises = sunrise;
@@ -242,7 +231,6 @@ abstract class SavedPlace with _$SavedPlace {
     return true;
   }
 
-  /// Enough forecast + location fields for city list tiles and detail.
   bool get isTileReady =>
       hasConsistentHourly &&
       hasConsistentDaily &&

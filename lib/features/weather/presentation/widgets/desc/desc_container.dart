@@ -10,7 +10,6 @@ import 'package:rain/features/weather/presentation/widgets/charts/hourly_chart_m
 import 'package:rain/features/weather/presentation/widgets/desc/desc.dart';
 import 'package:rain/domain/entities/entities.dart';
 
-/// Expandable grid of hourly or daily weather variables.
 class DescContainer extends ConsumerWidget {
   const DescContainer({
     super.key,
@@ -72,12 +71,11 @@ class DescContainer extends ConsumerWidget {
   final bool initiallyExpanded;
   final String title;
 
-  /// When set, chartable metric taps open the day overview chart sheet.
+  /// Chartable metric taps open the day overview sheet when this is set.
   final SavedPlace? weatherCard;
   final int? dayIndex;
   final int? hourIndex;
 
-  /// Hourly variable grid for one slot in [card].time.
   factory DescContainer.fromHourlySlot({
     Key? key,
     required SavedPlace card,
@@ -108,7 +106,6 @@ class DescContainer extends ConsumerWidget {
     hourIndex: hourIndex,
   );
 
-  /// Daily aggregate variable grid for one slot in [card].timeDaily.
   factory DescContainer.fromDailySlot({
     Key? key,
     required SavedPlace card,
@@ -133,7 +130,6 @@ class DescContainer extends ConsumerWidget {
     hourIndex: dayIndex * 24,
   );
 
-  /// Builds the expandable grid of available hourly or daily weather metrics.
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final display = ref.watch(

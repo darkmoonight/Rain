@@ -49,5 +49,21 @@ void main() {
 
       expect(container.read(settingsProvider).wind, 'm/s');
     });
+
+    test('concurrent apply calls keep both field changes', () async {
+      final ctx = await createTestBootstrap();
+      final container = createTestContainer(bootstrap: ctx.bootstrap);
+      addTearDown(container.dispose);
+
+      final notifier = container.read(settingsProvider.notifier);
+      await Future.wait([
+        notifier.apply((s) => s.copyWith(degrees: 'fahrenheit')),
+        notifier.apply((s) => s.copyWith(wind: 'm/s')),
+      ]);
+
+      final settings = container.read(settingsProvider);
+      expect(settings.degrees, 'fahrenheit');
+      expect(settings.wind, 'm/s');
+    });
   });
 }

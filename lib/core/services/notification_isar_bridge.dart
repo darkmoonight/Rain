@@ -4,7 +4,6 @@ import 'package:rain/domain/repositories/location_cache_repository.dart';
 import 'package:rain/domain/repositories/settings_repository.dart';
 import 'package:rain/domain/repositories/weather_repository.dart';
 
-/// Updates the persistent notification from repository snapshots.
 Future<void> updatePersistentNotificationFromRepositories({
   required SettingsRepository settingsRepository,
   required WeatherRepository weatherRepository,
@@ -25,7 +24,6 @@ Future<void> updatePersistentNotificationFromRepositories({
   );
 }
 
-/// Top-up forecast alarms from repository snapshots.
 Future<void> replenishForecastNotificationsFromRepositories({
   required SettingsRepository settingsRepository,
   required WeatherRepository weatherRepository,

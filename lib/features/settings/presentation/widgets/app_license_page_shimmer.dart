@@ -5,7 +5,6 @@ import 'package:rain/core/widgets/shimmer.dart';
 import 'package:rain/core/widgets/shimmer_bone.dart';
 import 'package:rain/core/widgets/settings_card_shape.dart';
 
-/// Skeleton for [AppLicensePage] while package licenses load.
 class AppLicensePageShimmer extends StatelessWidget {
   const AppLicensePageShimmer({super.key});
 

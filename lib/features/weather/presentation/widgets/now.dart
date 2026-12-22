@@ -9,7 +9,6 @@ import 'package:rain/core/weather/status_data.dart';
 import 'package:rain/core/weather/status_weather.dart';
 import 'package:rain/i18n/tr.dart';
 
-/// Current conditions header with compact or large-element layout.
 class Now extends ConsumerWidget {
   const Now({
     super.key,
@@ -35,7 +34,7 @@ class Now extends ConsumerWidget {
   final double feels;
   final DateTime? updatedAt;
 
-  /// Wall-clock time for day/night icon selection; defaults to [time].
+  /// Wall-clock override for day/night icons; defaults to [time].
   final String? dayNightTime;
 
   @override
@@ -49,7 +48,6 @@ class Now extends ConsumerWidget {
         : _buildCompactElementLayout(context, ref, statusWeather, statusData);
   }
 
-  /// Builds a centered large-icon layout for current conditions.
   Widget _buildLargeElementLayout(
     BuildContext context,
     WidgetRef ref,
@@ -76,7 +74,6 @@ class Now extends ConsumerWidget {
     );
   }
 
-  /// Builds a card-based compact layout for current conditions.
   Widget _buildCompactElementLayout(
     BuildContext context,
     WidgetRef ref,
@@ -122,7 +119,6 @@ class Now extends ConsumerWidget {
     );
   }
 
-  /// Renders the weather icon for the current hour at [height].
   Widget _buildWeatherImage(
     BuildContext context,
     StatusWeather statusWeather,
@@ -139,7 +135,6 @@ class Now extends ConsumerWidget {
     cacheHeight: imageCachePixels(context, height),
   );
 
-  /// Formats and displays [value] as a large temperature label.
   Widget _buildTemperatureText(
     BuildContext context,
     StatusData statusData,
@@ -152,7 +147,6 @@ class Now extends ConsumerWidget {
     );
   }
 
-  /// Shows when forecast data was last fetched, if [updatedAt] is set.
   Widget _buildUpdatedAtText(BuildContext context, StatusData statusData) {
     final updatedAt = this.updatedAt;
     if (updatedAt == null) return const SizedBox.shrink();
@@ -167,7 +161,6 @@ class Now extends ConsumerWidget {
     );
   }
 
-  /// Shows the date for the selected forecast hour slot.
   Widget _buildDateText(BuildContext context, WidgetRef ref) {
     final locale = ref.watch(localeProvider);
     final date = TimeIndexHelper.parseForecastDate(time);
@@ -177,7 +170,6 @@ class Now extends ConsumerWidget {
     );
   }
 
-  /// Displays the feels-like temperature using [statusData].
   Widget _buildFeelsLikeText(BuildContext context, StatusData statusData) =>
       Text(
         '${'feels'.tr} ${statusData.getDegree(feels)}',
@@ -185,7 +177,6 @@ class Now extends ConsumerWidget {
             ?.copyWith(color: Theme.of(context).colorScheme.onSurfaceVariant),
       );
 
-  /// Displays the current temperature in the compact layout style.
   Widget _buildTemperatureCompactText(
     BuildContext context,
     StatusData statusData,
@@ -195,7 +186,6 @@ class Now extends ConsumerWidget {
         ?.copyWith(fontWeight: FontWeight.w600),
   );
 
-  /// Displays the daily high and low temperatures for the selected day.
   Widget _buildMinMaxTemperatureText(
     BuildContext context,
     StatusData statusData,

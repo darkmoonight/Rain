@@ -339,7 +339,6 @@ class TranslationsFaIr extends Translations with BaseTranslations<AppLocale, Tra
 	@override String get license_packages => 'بسته';
 	@override String get close => 'بستن';
 	@override String get color_palette => 'پالت رنگ';
-	@override String get color_palette_system_hint => 'رنگ‌های سیستم فعال است';
 	@override String get color_palette_purple => 'بنفش';
 	@override String get color_palette_blue => 'آبی';
 	@override String get color_palette_teal => 'فیروزه‌ای';
@@ -413,6 +412,8 @@ class TranslationsFaIr extends Translations with BaseTranslations<AppLocale, Tra
 	@override String get widget_font_condensed => 'فشرده';
 	@override String get widget_font_serif => 'سریف';
 	@override String get widget_font_monospace => 'تک‌فاصله';
+	@override String get astro_sun => 'خورشید';
+	@override String get astro_moon => 'ماه';
 	@override String get moonrise => 'طلوع';
 	@override String get moonset => 'غروب';
 	@override String moon_phase_label({required Object phase, required Object percent}) => '${phase} · روشنایی ${percent}%';
@@ -736,7 +737,6 @@ extension on TranslationsFaIr {
 			'license_packages' => 'بسته',
 			'close' => 'بستن',
 			'color_palette' => 'پالت رنگ',
-			'color_palette_system_hint' => 'رنگ‌های سیستم فعال است',
 			'color_palette_purple' => 'بنفش',
 			'color_palette_blue' => 'آبی',
 			'color_palette_teal' => 'فیروزه‌ای',
@@ -810,6 +810,8 @@ extension on TranslationsFaIr {
 			'widget_font_condensed' => 'فشرده',
 			'widget_font_serif' => 'سریف',
 			'widget_font_monospace' => 'تک‌فاصله',
+			'astro_sun' => 'خورشید',
+			'astro_moon' => 'ماه',
 			'moonrise' => 'طلوع',
 			'moonset' => 'غروب',
 			'moon_phase_label' => ({required Object phase, required Object percent}) => '${phase} · روشنایی ${percent}%',

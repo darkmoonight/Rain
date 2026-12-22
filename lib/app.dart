@@ -9,7 +9,6 @@ import 'package:rain/core/theme/material_ui_dynamic_color_builder.dart';
 import 'package:rain/core/theme/theme.dart';
 import 'package:rain/core/utils/snackbar_overlay.dart';
 
-/// Root widget: routing, theming, localization, and global overlays.
 class RainApp extends ConsumerStatefulWidget {
   const RainApp({super.key, required this.bootstrap});
 
@@ -26,7 +25,6 @@ class _RainAppState extends ConsumerState<RainApp> {
     SystemChrome.setEnabledSystemUIMode(SystemUiMode.edgeToEdge);
   }
 
-  /// Builds the themed, localized router app with global overlays.
   @override
   Widget build(BuildContext context) {
     final appSettings = ref.watch(appSettingsProvider);
@@ -64,9 +62,7 @@ class _RainAppState extends ConsumerState<RainApp> {
                 final content = Stack(
                   children: [?child, const SnackBarOverlayWidget()],
                 );
-                // Required until google_fonts, shimmer, flutter_hsvcolor_picker
-                // (and similar) migrate off package:flutter/material.dart.
-                // Safe to remove once those packages use material_ui.
+                // Keep until remaining packages stop importing package:flutter/material.dart.
                 // ignore: deprecated_member_use
                 return MaterialUiCompatibilityBridge(child: content);
               },

@@ -17,7 +17,6 @@ import 'package:rain/domain/repositories/location_cache_repository.dart';
 import 'package:rain/domain/repositories/weather_repository.dart';
 import 'package:timezone/timezone.dart' as tz;
 
-/// Pushes current weather and styling into native home screen widgets.
 class HomeWidgetService {
   HomeWidgetService(
     this._assets, {
@@ -34,7 +33,6 @@ class HomeWidgetService {
   static const _fallbackSunrise = '06:00';
   static const _fallbackSunset = '18:00';
 
-  /// Formats [temp] for widget display using user unit preferences.
   String _widgetTemperature(double? temp, AppSettings settings) {
     if (temp == null) return '--°';
     final converted = UnitConverter.convertTemperature(temp, settings);
@@ -42,7 +40,7 @@ class HomeWidgetService {
     return '$converted${UnitConverter.temperatureSuffix(settings)}';
   }
 
-  /// Writes widget data for [settings] and the selected [place], or the main cache.
+  /// A null [place] uses the selected widget city, else the main cache.
   Future<bool> update(AppSettings settings, SavedPlace? place) async {
     try {
       final bundle = await _buildWidgetBundle(settings, place);
@@ -104,7 +102,6 @@ class HomeWidgetService {
     return HomeWidget.saveWidgetData<String>(key, null);
   }
 
-  /// Builds the JSON payload from the selected city or main weather cache.
   Future<Map<String, dynamic>?> _buildWidgetBundle(
     AppSettings settings,
     SavedPlace? place,
@@ -316,7 +313,7 @@ class HomeWidgetService {
     return index < 0 ? 0 : index;
   }
 
-  /// Converts a local hourly timestamp to epoch milliseconds.
+  /// Interprets the timestamp in the IANA zone, then UTC offset, then device local time.
   int _hourEpochMs(String iso, LocationClock clock) {
     final local = TimeIndexHelper.parseForecastDateTime(iso);
     final zone = clock.timezone;
@@ -354,10 +351,7 @@ class HomeWidgetService {
     ).millisecondsSinceEpoch;
   }
 
-  /// Background entry point: refreshes stale cache and updates widgets from disk.
-  ///
-  /// Pass [fetchIfStale] false on foreground launch so widgets update from the
-  /// current cache while UI notifiers and Workmanager own the network refresh.
+  /// When [fetchIfStale] is false, updates from the current disk cache without a network refresh.
   static Future<bool> updateFromDisk({bool fetchIfStale = true}) =>
       runWidgetBackgroundRefresh((container) async {
         final settings = await container

@@ -20,10 +20,8 @@ import 'package:rain/data/mappers/weather_mapper.dart';
 import 'package:rain/core/weather/weather_cache_validator.dart';
 import 'package:rain/domain/entities/city_search_result.dart';
 
-/// Fetches forecast data from Open-Meteo and city suggestions from its geocoding API.
 class WeatherRemoteDatasource {
-  /// When [dioLocation] is omitted, geocoding reuses [dio] so tests can stub both APIs
-  /// with a single fake client instead of hitting the network.
+  /// When [dioLocation] is omitted, geocoding reuses [dio].
   WeatherRemoteDatasource({
     required Dio dio,
     Dio? dioLocation,
@@ -43,29 +41,29 @@ class WeatherRemoteDatasource {
       '&daily=weathercode,temperature_2m_max,temperature_2m_min,apparent_temperature_max,apparent_temperature_min,sunrise,sunset,moonrise,moonset,moon_phase,precipitation_sum,precipitation_probability_max,windspeed_10m_max,windgusts_10m_max,uv_index_max,rain_sum,winddirection_10m_dominant'
       '&forecast_days=12&timezone=auto';
 
-  /// Builds the forecast query string for the given coordinates.
-  String _buildWeatherUrl(double lat, double lon) =>
-      'https://api.open-meteo.com/v1/forecast?latitude=$lat&longitude=$lon&$_weatherParams';
+  String _buildWeatherUrl(double lat, double lon) {
+    final forecastLat = GeoCoordinates.forForecast(lat);
+    final forecastLon = GeoCoordinates.forForecast(lon);
+    return 'https://api.open-meteo.com/v1/forecast?latitude=$forecastLat&longitude=$forecastLon&$_weatherParams';
+  }
 
-  /// Fetches weather and air quality in parallel.
-  ///
-  /// Identical in-flight coordinates share one request. Air quality failures
-  /// are ignored so the main forecast still loads. Weather returns as soon as
-  /// the forecast body is decoded; AQ is merged only when that request has
-  /// already finished. A later backfill can fill AQI if AQ is still pending.
+  /// Identical in-flight coordinates share one request; AQ may soft-fail, and weather returns before slow AQ so a later backfill can fill AQI.
   Future<(WeatherDataApi, AirQualityDataApi?, int clockSkewSeconds)>
   _fetchWeatherAndAq(double lat, double lon) {
-    final key = '$lat,$lon';
+    final key =
+        '${GeoCoordinates.forForecast(lat)},${GeoCoordinates.forForecast(lon)}';
     final existing = _weatherAndAqInFlight[key];
     if (existing != null) return existing;
 
     final future = _fetchWeatherAndAqOnce(lat, lon);
     _weatherAndAqInFlight[key] = future;
-    future.whenComplete(() {
-      if (identical(_weatherAndAqInFlight[key], future)) {
-        _weatherAndAqInFlight.remove(key);
-      }
-    });
+    unawaited(
+      future.then<void>((_) {}, onError: (_) {}).whenComplete(() {
+        if (identical(_weatherAndAqInFlight[key], future)) {
+          _weatherAndAqInFlight.remove(key);
+        }
+      }),
+    );
     return future;
   }
 
@@ -92,13 +90,11 @@ class WeatherRemoteDatasource {
     final skew = serverUtc == null ? 0 : clockSkewSeconds(serverUtc);
     final weatherPayload = weatherResponse.data;
     final weatherData = await decodeWeatherPayloadInIsolate(weatherPayload);
-    // Let an already-finished AQ request settle without waiting on a slow one.
     await Future<void>.value();
     final aqData = aqCompleter.isCompleted ? await aqCompleter.future : null;
     return (weatherData, aqData, skew);
   }
 
-  /// Fetches a 12-day forecast and maps it to a main weather cache model.
   Future<MainWeatherCache> fetchWeather(double lat, double lon) async {
     if (!GeoCoordinates.isValid(lat, lon)) {
       throw const FormatException('Invalid coordinates');
@@ -126,21 +122,21 @@ class WeatherRemoteDatasource {
     }
   }
 
-  /// Fetches air quality only and merges it into [cache].
-  ///
-  /// Returns false when the AQ request soft-fails so callers can keep UI as-is.
+  Future<AirQualityDataApi?> fetchAirQuality(double lat, double lon) =>
+      _airQuality.fetchAirQuality(lat, lon);
+
+  /// Returns false when the AQ request soft-fails.
   Future<bool> mergeAirQualityInto(
     MainWeatherCache cache,
     double lat,
     double lon,
   ) async {
-    final aqData = await _airQuality.fetchAirQuality(lat, lon);
+    final aqData = await fetchAirQuality(lat, lon);
     if (aqData == null) return false;
     AirQualityMapper.merge(cache, aqData);
     return true;
   }
 
-  /// Fetches a forecast and maps it to a city weather card with location metadata.
   Future<WeatherCard> fetchWeatherCard(
     double lat,
     double lon,
@@ -170,7 +166,6 @@ class WeatherRemoteDatasource {
     }
   }
 
-  /// Searches Open-Meteo geocoding for up to five matching cities.
   Future<Iterable<CitySearchResult>> searchCities(
     String query,
     String? languageCode,
@@ -202,7 +197,7 @@ class WeatherRemoteDatasource {
     }
   }
 
-  /// Reverse-geocodes coordinates via Nominatim when platform geocoding fails.
+  /// Nominatim reverse-geocode fallback when platform geocoding fails.
   Future<({String city, String district})?> reverseGeocode(
     double lat,
     double lon, {
@@ -235,7 +230,6 @@ class WeatherRemoteDatasource {
     }
   }
 
-  /// Maps a Nominatim reverse-geocoding payload to city and district labels.
   @visibleForTesting
   static ({String city, String district})? parseNominatimLabels(dynamic data) {
     if (data is! Map) return null;

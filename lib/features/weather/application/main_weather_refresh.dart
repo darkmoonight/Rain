@@ -18,14 +18,12 @@ mixin _MainWeatherRefreshOps on _MainWeatherNotifierCore {
     if (!settings.location) {
       await ref.read(weatherRepositoryProvider).clearMainOnly();
     }
-    // Clear location cache when switching city, or when GPS location mode is
-    // active and the service is available.
+    // Also clear location cache when GPS mode can resolve a new fix.
     if (changeCity || (settings.location && serviceEnabled)) {
       await ref.read(weatherRepositoryProvider).clearMainAndLocation();
     }
   }
 
-  /// Pulls fresh forecast data when online, otherwise reloads from cache.
   Future<void> refresh() => _enqueue(_refreshImpl);
 
   Future<void> _refreshImpl() async {
@@ -38,10 +36,6 @@ mixin _MainWeatherRefreshOps on _MainWeatherNotifierCore {
     );
   }
 
-  /// Coordinates foreground refresh when the app returns to the foreground.
-  ///
-  /// Refreshes stale forecast data when needed; otherwise syncs time indices and
-  /// runs Android widget/notification side effects once via [HomeWidgetService].
   Future<void> onAppResumed() => _enqueue(_onAppResumedImpl);
 
   Future<void> _onAppResumedImpl() async {
@@ -62,10 +56,6 @@ mixin _MainWeatherRefreshOps on _MainWeatherNotifierCore {
     );
   }
 
-  /// Refreshes the main forecast when the 12h cache window has passed.
-  ///
-  /// Called on app resume so a cold start or long background stay does not leave
-  /// the weather tab stuck on the loading skeleton.
   Future<void> refreshIfStale() => _enqueue(_refreshIfStaleImpl);
 
   Future<void> _refreshIfStaleImpl() async {
@@ -102,7 +92,6 @@ mixin _MainWeatherRefreshOps on _MainWeatherNotifierCore {
     );
   }
 
-  /// Refreshes from GPS or the last known coordinates, then reloads cache.
   Future<void> _refreshFromNetwork() async {
     if (ref.read(settingsProvider).location) {
       final locationService = ref.read(locationServiceProvider);

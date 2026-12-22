@@ -14,7 +14,6 @@ import 'package:rain/core/utils/image_cache_size.dart';
 import 'package:rain/core/weather/time_index_helper.dart';
 import 'package:rain/domain/entities/entities.dart';
 
-/// Compact summary card for a complete saved city weather entry.
 class PlaceCard extends ConsumerWidget {
   const PlaceCard({
     super.key,
@@ -23,7 +22,6 @@ class PlaceCard extends ConsumerWidget {
     this.margin = const EdgeInsets.symmetric(horizontal: 10, vertical: 8),
   });
 
-  /// Builds a [PlaceCard] from [card], or null when required data is missing.
   static PlaceCard? tryFromSavedPlace(
     SavedPlace card, {
     bool isDefault = false,
@@ -38,13 +36,10 @@ class PlaceCard extends ConsumerWidget {
 
   final SavedPlace card;
 
-  /// Whether this is the default/home city card.
   final bool isDefault;
 
-  /// Outer card margin.
   final EdgeInsetsGeometry margin;
 
-  /// Builds the card showing current temperature, conditions, location, and time.
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final clockSkewSeconds = ref.watch(
@@ -153,7 +148,6 @@ class PlaceCard extends ConsumerWidget {
   }
 }
 
-/// Corner mark for the default/home city.
 class _MainPlaceBadge extends StatelessWidget {
   const _MainPlaceBadge();
 
@@ -168,7 +162,6 @@ class _MainPlaceBadge extends StatelessWidget {
   }
 }
 
-/// Live wall-clock label for a city card (shared 30s ticker).
 class _CityWallClock extends ConsumerWidget {
   const _CityWallClock({required this.clock, required this.statusData});
 

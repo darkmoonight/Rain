@@ -339,7 +339,6 @@ class TranslationsGaIe extends Translations with BaseTranslations<AppLocale, Tra
 	@override String get license_packages => 'pacáistí';
 	@override String get close => 'Dún';
 	@override String get color_palette => 'Pailéad dathanna';
-	@override String get color_palette_system_hint => 'Dathanna an chórais i úsáid';
 	@override String get color_palette_purple => 'Corcra';
 	@override String get color_palette_blue => 'Gorm';
 	@override String get color_palette_teal => 'Gormghlas';
@@ -413,6 +412,8 @@ class TranslationsGaIe extends Translations with BaseTranslations<AppLocale, Tra
 	@override String get widget_font_condensed => 'Comhdhlúite';
 	@override String get widget_font_serif => 'Searaif';
 	@override String get widget_font_monospace => 'Aonspás';
+	@override String get astro_sun => 'Grian';
+	@override String get astro_moon => 'Gealach';
 	@override String get moonrise => 'Éirí';
 	@override String get moonset => 'Dul faoi';
 	@override String moon_phase_label({required Object phase, required Object percent}) => '${phase}, ${percent}% soilsithe';
@@ -736,7 +737,6 @@ extension on TranslationsGaIe {
 			'license_packages' => 'pacáistí',
 			'close' => 'Dún',
 			'color_palette' => 'Pailéad dathanna',
-			'color_palette_system_hint' => 'Dathanna an chórais i úsáid',
 			'color_palette_purple' => 'Corcra',
 			'color_palette_blue' => 'Gorm',
 			'color_palette_teal' => 'Gormghlas',
@@ -810,6 +810,8 @@ extension on TranslationsGaIe {
 			'widget_font_condensed' => 'Comhdhlúite',
 			'widget_font_serif' => 'Searaif',
 			'widget_font_monospace' => 'Aonspás',
+			'astro_sun' => 'Grian',
+			'astro_moon' => 'Gealach',
 			'moonrise' => 'Éirí',
 			'moonset' => 'Dul faoi',
 			'moon_phase_label' => ({required Object phase, required Object percent}) => '${phase}, ${percent}% soilsithe',

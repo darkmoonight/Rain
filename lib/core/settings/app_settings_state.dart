@@ -4,7 +4,6 @@ import 'package:rain/domain/entities/app_settings.dart';
 import 'package:rain/i18n/locale_utils.dart';
 import 'package:rain/i18n/strings.g.dart';
 
-/// In-memory snapshot of user-facing app settings for UI and services.
 class AppSettingsState {
   const AppSettingsState({
     this.amoledTheme = false,
@@ -40,7 +39,6 @@ class AppSettingsState {
   final String widgetTextColorLight;
   final String widgetTextColorDark;
 
-  /// [ThemeMode] derived from the persisted [theme] key.
   ThemeMode get themeMode {
     switch (theme) {
       case 'system':
@@ -52,7 +50,6 @@ class AppSettingsState {
     }
   }
 
-  /// Returns a copy with selectively replaced theme, locale, widget, and notification fields.
   AppSettingsState copyWith({
     bool? amoledTheme,
     bool? materialColor,
@@ -89,7 +86,6 @@ class AppSettingsState {
     widgetTextColorDark: widgetTextColorDark ?? this.widgetTextColorDark,
   );
 
-  /// Builds the live snapshot from domain [AppSettings].
   factory AppSettingsState.fromAppSettings(AppSettings settings) {
     final locale = appLocaleFromLanguageCode(settings.language).flutterLocale;
     final rawRange =

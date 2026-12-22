@@ -10,7 +10,6 @@ import dev.fluttercommunity.workmanager.LoggingDebugHandler
 import dev.fluttercommunity.workmanager.WorkmanagerDebug
 
 class RainApplication : Application() {
-    /** Refreshes home widgets when system theme or locale changes. */
     private val configurationCallbacks =
         object : ComponentCallbacks {
             override fun onConfigurationChanged(newConfig: Configuration) {

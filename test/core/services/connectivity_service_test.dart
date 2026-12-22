@@ -46,5 +46,22 @@ void main() {
 
       await controller.close();
     });
+
+    test('hasInternet probes again after a cached offline result', () async {
+      final controller = StreamController<List<ConnectivityResult>>();
+      var online = false;
+      service = ConnectivityService(
+        connectivityStreamFactory: () => controller.stream,
+        internetChecker: () async => online,
+      );
+      service.setup();
+      controller.add([ConnectivityResult.wifi]);
+      await Future<void>.delayed(Duration.zero);
+      expect(await service.hasInternet(), isFalse);
+
+      online = true;
+      expect(await service.hasInternet(), isTrue);
+      await controller.close();
+    });
   });
 }

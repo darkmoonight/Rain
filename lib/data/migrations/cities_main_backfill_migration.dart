@@ -5,15 +5,11 @@ import 'package:rain/core/constants/app_constants.dart';
 import 'package:rain/core/utils/geo_coordinates.dart';
 import 'package:rain/data/models/db.dart';
 
-/// Marker filename for the one-shot main→cities backfill.
 String citiesSchemaMarkerFileName([
   int version = AppConstants.citiesSchemaVersion,
 ]) => 'cities_schema_v$version';
 
-/// One-shot: copy main location into cities when missing.
-///
-/// Completion is a marker file in [directory]; idempotent via coordinate dedupe.
-/// Returns true when the migration ran.
+/// Idempotent via marker file and coordinate dedupe.
 Future<bool> performCitiesMainBackfillIfNeeded(
   Isar isar,
   Settings settings, {

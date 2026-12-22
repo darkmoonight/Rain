@@ -8,11 +8,10 @@ import 'package:rain/core/services/notification_channels.dart';
 import 'package:rain/core/utils/debug_log.dart';
 import 'package:timezone/timezone.dart' as tz;
 
-/// Shared local notifications plugin for main and background isolates.
+/// Shared across main and background isolates.
 final FlutterLocalNotificationsPlugin flutterLocalNotificationsPlugin =
     FlutterLocalNotificationsPlugin();
 
-/// Android-specific implementation of [flutterLocalNotificationsPlugin], if available.
 AndroidFlutterLocalNotificationsPlugin? get androidNotificationsPlugin {
   try {
     return flutterLocalNotificationsPlugin
@@ -24,7 +23,6 @@ AndroidFlutterLocalNotificationsPlugin? get androidNotificationsPlugin {
   }
 }
 
-/// Legacy forecast channel ids (pre-split and pre-v3 sound-channel rotation).
 const _legacyForecastChannelIds = [
   NotificationChannels.legacyForecastChannelId,
   NotificationChannels.legacyPreSplitSoundChannelId,
@@ -32,15 +30,11 @@ const _legacyForecastChannelIds = [
   NotificationChannels.legacyForecastSoundChannelIdV2,
 ];
 
-/// Default system notification sound for sounding forecast channels.
 const _defaultNotificationSound = UriAndroidNotificationSound(
   NotificationChannels.defaultNotificationSoundUri,
 );
 
-/// Removes obsolete Android channels so users are not stuck with muted/legacy ids.
-///
-/// Called on every plugin init (fresh installs) and during channel schema migration
-/// (upgrades) before recreating forecast channels.
+/// Must run before recreating forecast channels on every plugin init.
 Future<void> deleteLegacyForecastNotificationChannels() async {
   final android = androidNotificationsPlugin;
   if (android == null) return;
@@ -49,12 +43,12 @@ Future<void> deleteLegacyForecastNotificationChannels() async {
     try {
       await android.deleteNotificationChannel(channelId: channelId);
     } catch (_) {
-      // Channel may not exist on fresh installs.
+      // Best-effort.
     }
   }
 }
 
-/// Initializes [flutterLocalNotificationsPlugin]; safe to call from any isolate.
+/// Safe to call from any isolate.
 Future<void> initializeNotificationsPlugin() async {
   try {
     const initializationSettings = InitializationSettings(
@@ -71,7 +65,6 @@ Future<void> initializeNotificationsPlugin() async {
   }
 }
 
-/// Creates Android notification channels for forecast and persistent weather alerts.
 Future<void> _ensureAndroidNotificationChannels() async {
   final android = androidNotificationsPlugin;
   if (android == null) return;
@@ -114,7 +107,7 @@ AndroidNotificationChannel _forecastSoundChannel(String id) =>
       audioAttributesUsage: AudioAttributesUsage.notification,
     );
 
-/// Creates the primary sound channel; falls back to V3b if OEM reports no sound.
+/// Falls back to the V3b sound channel if the OEM reports no sound.
 Future<String> _createVerifiedForecastSoundChannel(
   AndroidFlutterLocalNotificationsPlugin android,
 ) async {
@@ -131,7 +124,7 @@ Future<String> _createVerifiedForecastSoundChannel(
   try {
     await android.deleteNotificationChannel(channelId: primary);
   } catch (_) {
-    // Continue with fallback even if delete fails.
+    // Best-effort.
   }
   await android.createNotificationChannel(_forecastSoundChannel(fallback));
   return fallback;
@@ -143,12 +136,12 @@ Future<bool> _channelReportsSound(
 ) async {
   try {
     final channels = await android.getNotificationChannels();
-    if (channels == null) return true; // Unable to verify; assume OK.
+    if (channels == null) return true; // Unable to verify; assume success.
     for (final channel in channels) {
       if (channel.id != channelId) continue;
       return channel.playSound;
     }
-    // Channel missing from list — treat as failure so fallback can run.
+    // Missing channel is treated as a sound-verification failure.
     return false;
   } catch (e, st) {
     logBackgroundError('_channelReportsSound', e, st);
@@ -156,7 +149,6 @@ Future<bool> _channelReportsSound(
   }
 }
 
-/// Requests the Android post-notification permission when running on Android.
 Future<bool> requestAndroidNotificationPermission() async {
   if (!Platform.isAndroid) return true;
 
@@ -165,7 +157,6 @@ Future<bool> requestAndroidNotificationPermission() async {
   return result != false;
 }
 
-/// Requests permissions needed for scheduled forecast notifications.
 Future<bool> requestForecastNotificationPermissions() async {
   if (Platform.isIOS) {
     final result = await flutterLocalNotificationsPlugin
@@ -182,7 +173,6 @@ Future<bool> requestForecastNotificationPermissions() async {
   return result != false;
 }
 
-/// Prepares a background isolate for notification and timezone work.
 Future<void> prepareBackgroundIsolate() async {
   WidgetsFlutterBinding.ensureInitialized();
   DartPluginRegistrant.ensureInitialized();

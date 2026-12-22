@@ -3,7 +3,10 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:iconsax_plus/iconsax_plus.dart';
 import 'package:rain/core/constants/app_constants.dart';
 import 'package:rain/features/cities/application/cities_notifier.dart';
+import 'package:rain/core/utils/debug_log.dart';
 import 'package:rain/core/utils/navigation_helper.dart';
+import 'package:rain/core/utils/show_snack_bar.dart';
+import 'package:rain/i18n/tr.dart';
 import 'package:rain/core/utils/responsive_utils.dart';
 import 'package:rain/core/widgets/confirmation_dialog.dart';
 import 'package:rain/domain/services/weather_card_validator.dart';
@@ -12,7 +15,7 @@ import 'package:rain/features/cities/presentation/widgets/weather_card_tile.dart
 import 'package:reorderables/reorderables.dart';
 import 'package:rain/domain/entities/entities.dart';
 
-/// Saved city cards: reorderable list on phone, multi-column grid on wider screens.
+/// Phone uses a reorderable list; wider screens use a multi-column grid.
 class PlaceCardList extends ConsumerWidget {
   const PlaceCardList({
     super.key,
@@ -138,10 +141,17 @@ class _DismissibleCard extends ConsumerWidget {
         title: 'deletedCardWeather',
         message: 'deletedCardWeatherQuery',
       );
-      if (confirmed) {
+      if (!confirmed) return false;
+      try {
         await ref.read(citiesNotifierProvider.notifier).deleteCard(card);
+        return true;
+      } catch (e, st) {
+        debugLogError('PlaceCardList.deleteCard', e, st);
+        if (context.mounted) {
+          showSnackBar('error_occurred'.tr, isError: true);
+        }
+        return false;
       }
-      return confirmed;
     },
     child: GestureDetector(
       onTap: () => NavigationHelper.toDownToUp(

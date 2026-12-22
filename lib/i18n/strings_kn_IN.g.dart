@@ -339,7 +339,6 @@ class TranslationsKnIn extends Translations with BaseTranslations<AppLocale, Tra
 	@override String get license_packages => 'ಪ್ಯಾಕೇಜ್‌ಗಳು';
 	@override String get close => 'ಮುಚ್ಚಿ';
 	@override String get color_palette => 'ಬಣ್ಣದ ಪ್ಯಾಲೆಟ್';
-	@override String get color_palette_system_hint => 'ಸಿಸ್ಟಂ ಬಣ್ಣಗಳನ್ನು ಬಳಸಲಾಗುತ್ತಿದೆ';
 	@override String get color_palette_purple => 'ನೇರಳೆ';
 	@override String get color_palette_blue => 'ನೀಲಿ';
 	@override String get color_palette_teal => 'ಹಸಿರು-ನೀಲಿ';
@@ -413,6 +412,8 @@ class TranslationsKnIn extends Translations with BaseTranslations<AppLocale, Tra
 	@override String get widget_font_condensed => 'ಸಂಕುಚಿತ';
 	@override String get widget_font_serif => 'ಸೆರಿಫ್';
 	@override String get widget_font_monospace => 'ಮೊನೊಸ್ಪೇಸ್';
+	@override String get astro_sun => 'ಸೂರ್ಯ';
+	@override String get astro_moon => 'ಚಂದ್ರ';
 	@override String get moonrise => 'ಚಂದ್ರೋದಯ';
 	@override String get moonset => 'ಚಂದ್ರಾಸ್ತ';
 	@override String moon_phase_label({required Object phase, required Object percent}) => '${phase} · ಪ್ರಕಾಶ ${percent}%';
@@ -736,7 +737,6 @@ extension on TranslationsKnIn {
 			'license_packages' => 'ಪ್ಯಾಕೇಜ್‌ಗಳು',
 			'close' => 'ಮುಚ್ಚಿ',
 			'color_palette' => 'ಬಣ್ಣದ ಪ್ಯಾಲೆಟ್',
-			'color_palette_system_hint' => 'ಸಿಸ್ಟಂ ಬಣ್ಣಗಳನ್ನು ಬಳಸಲಾಗುತ್ತಿದೆ',
 			'color_palette_purple' => 'ನೇರಳೆ',
 			'color_palette_blue' => 'ನೀಲಿ',
 			'color_palette_teal' => 'ಹಸಿರು-ನೀಲಿ',
@@ -810,6 +810,8 @@ extension on TranslationsKnIn {
 			'widget_font_condensed' => 'ಸಂಕುಚಿತ',
 			'widget_font_serif' => 'ಸೆರಿಫ್',
 			'widget_font_monospace' => 'ಮೊನೊಸ್ಪೇಸ್',
+			'astro_sun' => 'ಸೂರ್ಯ',
+			'astro_moon' => 'ಚಂದ್ರ',
 			'moonrise' => 'ಚಂದ್ರೋದಯ',
 			'moonset' => 'ಚಂದ್ರಾಸ್ತ',
 			'moon_phase_label' => ({required Object phase, required Object percent}) => '${phase} · ಪ್ರಕಾಶ ${percent}%',

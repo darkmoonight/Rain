@@ -6,7 +6,6 @@ import 'package:rain/core/widgets/settings_list_dialog_shell.dart';
 import 'package:rain/i18n/tr.dart';
 import 'package:iconsax_plus/iconsax_plus.dart';
 
-/// Material confirmation dialog with icon, title, and action buttons.
 class ConfirmationDialog extends StatelessWidget {
   const ConfirmationDialog({
     super.key,
@@ -97,7 +96,6 @@ class ConfirmationDialog extends StatelessWidget {
   }
 }
 
-/// Shows [ConfirmationDialog] and returns whether the user confirmed.
 Future<bool> showConfirmationDialog({
   required BuildContext context,
   required String title,
@@ -129,7 +127,6 @@ Future<bool> showConfirmationDialog({
   return result ?? false;
 }
 
-/// Shows a destructive delete confirmation dialog.
 Future<bool> showDeleteConfirmation({
   required BuildContext context,
   required String title,

@@ -5,7 +5,6 @@ import 'package:rain/core/utils/debug_log.dart';
 import 'package:rain/data/mappers/settings_mapper.dart';
 import 'package:rain/data/models/db.dart';
 
-/// Fills widget appearance fields missing on older settings rows.
 Future<bool> migrateWidgetAppearanceIfNeeded(
   Isar isar,
   Settings settings,
@@ -28,7 +27,7 @@ Future<bool> migrateWidgetAppearanceIfNeeded(
   return true;
 }
 
-/// Restores the previous widget padding for existing installs.
+/// Runs once, gated by a marker file.
 Future<bool> resetLegacyWidgetPaddingIfNeeded(
   Isar isar,
   Settings settings,

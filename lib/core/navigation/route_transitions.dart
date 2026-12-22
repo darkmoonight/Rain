@@ -1,7 +1,6 @@
 import 'package:material_ui/material_ui.dart';
 import 'package:rain/core/constants/app_constants.dart';
 
-/// Slide transition used for secondary screens pushed from the bottom.
 Widget slideTransition({
   required Animation<double> animation,
   required Widget child,
@@ -16,7 +15,6 @@ Widget slideTransition({
   );
 }
 
-/// Builds a slide transition page route from the given [begin] offset.
 PageRouteBuilder<T> slideRoute<T>({
   required Widget child,
   required Offset begin,

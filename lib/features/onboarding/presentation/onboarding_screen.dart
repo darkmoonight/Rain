@@ -9,7 +9,6 @@ import 'package:rain/i18n/tr.dart';
 import 'package:rain/core/utils/image_cache_size.dart';
 import 'package:rain/core/utils/responsive_utils.dart';
 
-/// One slide in the first-run onboarding carousel.
 class OnboardingData {
   final String image;
   final String title;
@@ -22,11 +21,9 @@ class OnboardingData {
   });
 }
 
-/// Asset paths and slide content for the onboarding flow.
 class OnboardingConstants {
   static const String imagesPath = 'assets/icons/';
 
-  /// Returns localized slides for the onboarding carousel.
   static List<OnboardingData> getData() => [
     OnboardingData(
       image: '${imagesPath}Rain.png',
@@ -46,7 +43,6 @@ class OnboardingConstants {
   ];
 }
 
-/// First-run carousel that marks onboarding complete and routes to geolocation.
 class OnBoarding extends ConsumerStatefulWidget {
   const OnBoarding({super.key});
 
@@ -54,14 +50,12 @@ class OnBoarding extends ConsumerStatefulWidget {
   ConsumerState<OnBoarding> createState() => _OnBoardingState();
 }
 
-/// Manages carousel paging, skip, and onboarding completion.
 class _OnBoardingState extends ConsumerState<OnBoarding> {
   late final PageController _pageController;
   late final List<OnboardingData> _data;
 
   int _pageIndex = 0;
 
-  /// Initializes the page controller and onboarding slide data.
   @override
   void initState() {
     super.initState();
@@ -69,17 +63,14 @@ class _OnBoardingState extends ConsumerState<OnBoarding> {
     _data = OnboardingConstants.getData();
   }
 
-  /// Disposes the [PageController] when the screen is removed.
   @override
   void dispose() {
     _pageController.dispose();
     super.dispose();
   }
 
-  /// Whether the carousel is on the final onboarding slide.
   bool get _isLastPage => _pageIndex == _data.length - 1;
 
-  /// Marks onboarding complete and navigates to geolocation setup.
   Future<void> _completeOnboarding() async {
     await ref.persistSettings((s) => s.copyWith(onboard: true));
     refreshAppRouter(ref);
@@ -87,7 +78,6 @@ class _OnBoardingState extends ConsumerState<OnBoarding> {
     context.go(AppRoutes.geolocationStart);
   }
 
-  /// Advances the carousel to the next onboarding slide.
   void _goToNextPage() {
     _pageController.nextPage(
       duration: AppConstants.longAnimation,
@@ -95,7 +85,6 @@ class _OnBoardingState extends ConsumerState<OnBoarding> {
     );
   }
 
-  /// Builds the onboarding scaffold with carousel, dots, and action button.
   @override
   Widget build(BuildContext context) {
     final padding = ResponsiveUtils.getResponsivePadding(context);
@@ -126,7 +115,6 @@ class _OnBoardingState extends ConsumerState<OnBoarding> {
     );
   }
 
-  /// Builds the transparent app bar with a skip action before the last slide.
   PreferredSizeWidget _buildAppBar(double padding) {
     return AppBar(
       elevation: 0,
@@ -155,7 +143,6 @@ class _OnBoardingState extends ConsumerState<OnBoarding> {
     );
   }
 
-  /// Builds the swipeable [PageView] of onboarding slides.
   Widget _buildPageView() {
     return Expanded(
       child: PageView.builder(
@@ -167,7 +154,6 @@ class _OnBoardingState extends ConsumerState<OnBoarding> {
     );
   }
 
-  /// Builds the row of [DotIndicator] widgets for carousel progress.
   Widget _buildDotIndicators() {
     return Row(
       mainAxisAlignment: MainAxisAlignment.center,
@@ -186,7 +172,6 @@ class _OnBoardingState extends ConsumerState<OnBoarding> {
     );
   }
 
-  /// Builds the primary next or start [FilledButton] for the current slide.
   Widget _buildActionButton() {
     return Align(
       child: ConstrainedBox(
@@ -217,7 +202,6 @@ class _OnBoardingState extends ConsumerState<OnBoarding> {
   }
 }
 
-/// Animated page indicator dot for the onboarding carousel.
 class DotIndicator extends StatelessWidget {
   const DotIndicator({
     super.key,
@@ -228,7 +212,6 @@ class DotIndicator extends StatelessWidget {
   final bool isActive;
   final bool isCompleted;
 
-  /// Builds the animated dot for active, completed, or inactive carousel states.
   @override
   Widget build(BuildContext context) {
     final colorScheme = Theme.of(context).colorScheme;
@@ -245,7 +228,6 @@ class DotIndicator extends StatelessWidget {
     );
   }
 
-  /// Resolves the dot color from [colorScheme] based on carousel position.
   Color _getDotColor(ColorScheme colorScheme) {
     if (isActive) return colorScheme.primary;
     if (isCompleted) return colorScheme.primaryContainer;
@@ -253,13 +235,11 @@ class DotIndicator extends StatelessWidget {
   }
 }
 
-/// Image, title, and description for a single onboarding slide.
 class OnboardingContent extends StatelessWidget {
   const OnboardingContent({super.key, required this.data});
 
   final OnboardingData data;
 
-  /// Builds the image, title, and description layout for one slide.
   @override
   Widget build(BuildContext context) {
     final padding = ResponsiveUtils.getResponsivePadding(context);

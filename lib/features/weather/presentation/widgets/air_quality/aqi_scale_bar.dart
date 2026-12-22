@@ -2,7 +2,6 @@ import 'package:material_ui/material_ui.dart';
 import 'package:rain/core/constants/app_constants.dart';
 import 'package:rain/core/weather/aqi_helper.dart';
 
-/// Colored AQI scale bar with a circular marker for the current value.
 class AqiScaleBar extends StatelessWidget {
   const AqiScaleBar({
     super.key,
@@ -18,7 +17,6 @@ class AqiScaleBar extends StatelessWidget {
   static const _segmentGap = 2.0;
   static const _segmentRadius = 3.0;
 
-  /// Builds the segmented scale and positions the marker for [currentAqi].
   @override
   Widget build(BuildContext context) {
     final markerColor = AqiHelper.severityColor(standard, currentAqi);
@@ -72,7 +70,6 @@ class AqiScaleBar extends StatelessWidget {
   }
 }
 
-/// Row of equal-width colored scale segments.
 class _ScaleSegments extends StatelessWidget {
   const _ScaleSegments({required this.colors});
 

@@ -8,7 +8,6 @@ import 'package:rain/domain/entities/radar.dart';
 import 'package:rain/features/map/presentation/widgets/radar_alert_chip.dart';
 import 'package:rain/i18n/tr.dart';
 
-/// Compact LibreWXR weather-alert bottom sheet.
 class RadarAlertSheet extends StatefulWidget {
   const RadarAlertSheet({super.key, required this.alert});
 
@@ -33,7 +32,7 @@ class _RadarAlertSheetState extends State<RadarAlertSheet> {
   LibreWxrAlertFeature get alert => widget.alert;
 
   void _onViewFullAlert() {
-    // Prefer in-sheet expand; open source URI only when there is no body text.
+    // Open the source URI only when the alert has no body text.
     if (alert.description.isNotEmpty) {
       setState(() => _detailsExpanded = !_detailsExpanded);
       return;
@@ -241,7 +240,6 @@ class _RadarAlertSheetState extends State<RadarAlertSheet> {
   };
 }
 
-/// Localized label for a hazard tag.
 String radarHazardLabel(String hazard) => switch (hazard) {
   'marine' => t.radar_hazard_marine,
   'flood' => t.radar_hazard_flood,

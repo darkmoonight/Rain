@@ -8,7 +8,6 @@ import 'package:rain/core/utils/navigation_helper.dart';
 import 'package:rain/core/widgets/settings_list_dialog_shell.dart';
 import 'package:rain/i18n/tr.dart';
 
-/// Opens a searchable or plain single-choice settings dialog.
 Future<T?> showSelectionDialog<T>({
   required BuildContext context,
   required String title,
@@ -35,7 +34,6 @@ Future<T?> showSelectionDialog<T>({
   );
 }
 
-/// Scrollable list dialog for picking one value from [items].
 class SelectionDialog<T> extends StatefulWidget {
   const SelectionDialog({
     super.key,

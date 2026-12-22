@@ -4,7 +4,6 @@ import 'package:rain/core/constants/app_constants.dart';
 
 part 'db.g.dart';
 
-/// App preferences and display units persisted in Isar.
 @collection
 class Settings {
   Id id = Isar.autoIncrement;
@@ -41,13 +40,10 @@ class Settings {
   String? widgetTextColorLight;
   String? widgetTextColorDark;
 
-  /// Widget background opacity.
   int widgetBackgroundOpacity = AppConstants.widgetOpacityDefault;
 
-  /// Widget content padding.
   int widgetPadding = AppConstants.widgetPaddingDefault;
 
-  /// Widget font id.
   String widgetFont = WidgetFont.defaultId;
 
   String measurements = 'metric';
@@ -63,17 +59,16 @@ class Settings {
   String? timeStart;
   String? timeEnd;
 
-  /// Incremented when forecast cache schema changes; triggers a re-save migration.
+  /// Schema bump triggers a weather-cache re-save migration.
   int weatherCacheVersion = 0;
 
-  /// Bumped when Android notification channel ids/settings change.
+  /// Bumped when Android notification channel ids change.
   int notificationChannelVersion = 0;
 
-  /// Device clock minus server UTC at the last weather fetch (seconds).
+  /// Device clock minus server UTC, in seconds.
   int clockSkewSeconds = 0;
 }
 
-/// Cached forecast for the primary home-screen location.
 @collection
 class MainWeatherCache {
   Id id = Isar.autoIncrement;
@@ -130,7 +125,6 @@ class MainWeatherCache {
   int? clockSkewSeconds;
   DateTime? timestamp;
 
-  /// Creates a [MainWeatherCache] with optional hourly, daily, and metadata fields.
   MainWeatherCache({
     this.time,
     this.temperature2M,
@@ -182,7 +176,6 @@ class MainWeatherCache {
     this.timestamp,
   });
 
-  /// Serializes hourly, daily, and metadata fields to a JSON map.
   Map<String, dynamic> toJson() => {
     'id': id,
     'time': time,
@@ -236,7 +229,6 @@ class MainWeatherCache {
   };
 }
 
-/// Cached city and coordinates for the primary home-screen location.
 @collection
 class LocationCache {
   Id id = Isar.autoIncrement;
@@ -245,13 +237,10 @@ class LocationCache {
   String? city;
   String? district;
 
-  /// Creates a location cache with optional coordinates and labels.
   LocationCache({this.lat, this.lon, this.city, this.district});
 
-  /// City name for widgets and notifications, falling back to [district].
   String get displayLabel => city ?? district ?? '';
 
-  /// Serializes location fields to a JSON map.
   Map<String, dynamic> toJson() => {
     'id': id,
     'lat': lat,
@@ -261,7 +250,6 @@ class LocationCache {
   };
 }
 
-/// Cached forecast and location metadata for a saved city card.
 @collection
 class WeatherCard {
   Id id = Isar.autoIncrement;
@@ -323,7 +311,6 @@ class WeatherCard {
   DateTime? timestamp;
   int? index;
 
-  /// Creates a weather card with optional forecast, location, and sort fields.
   WeatherCard({
     this.time,
     this.temperature2M,
@@ -380,7 +367,6 @@ class WeatherCard {
     this.index,
   });
 
-  /// Serializes forecast, location, and metadata fields to a JSON map.
   Map<String, dynamic> toJson() => {
     'id': id,
     'time': time,
@@ -438,7 +424,6 @@ class WeatherCard {
     'index': index,
   };
 
-  /// Builds a card from main weather cache fields, optionally with location metadata.
   factory WeatherCard.fromMainWeatherCache(
     MainWeatherCache cache, {
     double? lat,
@@ -500,7 +485,6 @@ class WeatherCard {
     district: district,
   );
 
-  /// Builds a card from main weather cache and location metadata.
   factory WeatherCard.fromMainAndLocation(
     MainWeatherCache cache,
     LocationCache location,
@@ -512,7 +496,6 @@ class WeatherCard {
     district: location.district,
   );
 
-  /// Deserializes a [WeatherCard] from a JSON map.
   factory WeatherCard.fromJson(Map<String, dynamic> json) {
     return WeatherCard(
       time: List<String>.from(json['time'] ?? []),

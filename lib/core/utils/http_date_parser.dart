@@ -1,6 +1,6 @@
 import 'package:rain/core/i18n/cached_date_format.dart';
 
-/// Parses RFC 1123 HTTP dates like `Wed, 10 Jun 2026 10:07:24 GMT`.
+/// Parses RFC 1123 dates as UTC.
 DateTime? parseHttpDate(String? value) {
   if (value == null || value.isEmpty) return null;
   final cleaned = value.trim();
@@ -15,6 +15,6 @@ DateTime? parseHttpDate(String? value) {
   }
 }
 
-/// Seconds between [serverUtc] and the device clock (server − device).
+/// Server minus device, in seconds.
 int clockSkewSeconds(DateTime serverUtc) =>
     serverUtc.difference(DateTime.now().toUtc()).inSeconds;

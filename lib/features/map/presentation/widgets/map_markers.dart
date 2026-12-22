@@ -12,7 +12,7 @@ import 'package:rain/domain/entities/entities.dart';
 import 'package:rain/features/cities/application/cities_notifier.dart';
 import 'package:rain/features/weather/application/main_weather_notifier.dart';
 
-/// City and main-location markers. Rebuilds independently of radar chrome.
+/// Rebuilds independently of radar chrome.
 class MapWeatherMarkers extends ConsumerStatefulWidget {
   const MapWeatherMarkers({super.key, required this.onMarkerTap});
 

@@ -1,7 +1,6 @@
 import 'package:material_ui/material_ui.dart';
 import 'package:rain/core/constants/app_constants.dart';
 
-/// Compact severity, status, or hazard chip on the radar alert sheet.
 class RadarAlertChip extends StatelessWidget {
   const RadarAlertChip({
     super.key,

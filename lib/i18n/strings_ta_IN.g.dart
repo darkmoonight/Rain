@@ -339,7 +339,6 @@ class TranslationsTaIn extends Translations with BaseTranslations<AppLocale, Tra
 	@override String get license_packages => 'தொகுப்புகள்';
 	@override String get close => 'மூடு';
 	@override String get color_palette => 'நிறத் தட்டு';
-	@override String get color_palette_system_hint => 'கணினி நிறங்கள் பயன்படுத்தப்படுகின்றன';
 	@override String get color_palette_purple => 'ஊதா';
 	@override String get color_palette_blue => 'நீலம்';
 	@override String get color_palette_teal => 'பச்சை-நீலம்';
@@ -413,6 +412,8 @@ class TranslationsTaIn extends Translations with BaseTranslations<AppLocale, Tra
 	@override String get widget_font_condensed => 'சுருக்கமான';
 	@override String get widget_font_serif => 'செரிஃப்';
 	@override String get widget_font_monospace => 'சம இடைவெளி';
+	@override String get astro_sun => 'சூரியன்';
+	@override String get astro_moon => 'நிலா';
 	@override String get moonrise => 'உதயம்';
 	@override String get moonset => 'மறைவு';
 	@override String moon_phase_label({required Object phase, required Object percent}) => '${phase} · ஒளி ${percent}%';
@@ -736,7 +737,6 @@ extension on TranslationsTaIn {
 			'license_packages' => 'தொகுப்புகள்',
 			'close' => 'மூடு',
 			'color_palette' => 'நிறத் தட்டு',
-			'color_palette_system_hint' => 'கணினி நிறங்கள் பயன்படுத்தப்படுகின்றன',
 			'color_palette_purple' => 'ஊதா',
 			'color_palette_blue' => 'நீலம்',
 			'color_palette_teal' => 'பச்சை-நீலம்',
@@ -810,6 +810,8 @@ extension on TranslationsTaIn {
 			'widget_font_condensed' => 'சுருக்கமான',
 			'widget_font_serif' => 'செரிஃப்',
 			'widget_font_monospace' => 'சம இடைவெளி',
+			'astro_sun' => 'சூரியன்',
+			'astro_moon' => 'நிலா',
 			'moonrise' => 'உதயம்',
 			'moonset' => 'மறைவு',
 			'moon_phase_label' => ({required Object phase, required Object percent}) => '${phase} · ஒளி ${percent}%',

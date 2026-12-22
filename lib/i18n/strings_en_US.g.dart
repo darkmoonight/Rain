@@ -639,9 +639,6 @@ class Translations with BaseTranslations<AppLocale, Translations> {
 	/// en-US: 'Color palette'
 	String get color_palette => 'Color palette';
 
-	/// en-US: 'Using system colors'
-	String get color_palette_system_hint => 'Using system colors';
-
 	/// en-US: 'Purple'
 	String get color_palette_purple => 'Purple';
 
@@ -1164,6 +1161,12 @@ class Translations with BaseTranslations<AppLocale, Translations> {
 	/// en-US: 'A'
 	String get alpha => 'A';
 
+	/// en-US: 'Sun'
+	String get astro_sun => 'Sun';
+
+	/// en-US: 'Moon'
+	String get astro_moon => 'Moon';
+
 	/// en-US: 'Moonrise'
 	String get moonrise => 'Moonrise';
 
@@ -1411,7 +1414,6 @@ extension on Translations {
 			'm_s' => 'm/s',
 			'material_color' => 'Dynamic colors',
 			'color_palette' => 'Color palette',
-			'color_palette_system_hint' => 'Using system colors',
 			'color_palette_purple' => 'Purple',
 			'color_palette_blue' => 'Blue',
 			'color_palette_teal' => 'Teal',
@@ -1586,6 +1588,8 @@ extension on Translations {
 			'location_permission_denied_forever' => 'Location permission permanently denied. Open settings to allow access.',
 			'radar_palette_default' => 'Universal Blue',
 			'alpha' => 'A',
+			'astro_sun' => 'Sun',
+			'astro_moon' => 'Moon',
 			'moonrise' => 'Moonrise',
 			'moonset' => 'Moonset',
 			'moon_phase_label' => ({required Object phase, required Object percent}) => '${phase} · ${percent}%',

@@ -25,7 +25,6 @@ import 'package:rain/features/settings/presentation/widgets/widget_color_picker_
 import 'package:rain/features/settings/presentation/widgets/widget_color_picker_ui.dart';
 import 'package:rain/i18n/tr.dart';
 
-/// Android home-screen widget configuration and pin-to-home actions.
 class WidgetSettingsPage extends ConsumerStatefulWidget {
   const WidgetSettingsPage({super.key});
 
@@ -33,7 +32,6 @@ class WidgetSettingsPage extends ConsumerStatefulWidget {
   ConsumerState<WidgetSettingsPage> createState() => _WidgetSettingsPageState();
 }
 
-/// State for [WidgetSettingsPage] managing widget colors and pin actions.
 class _WidgetSettingsPageState extends ConsumerState<WidgetSettingsPage> {
   WidgetSettingsService get _service => ref.read(widgetSettingsServiceProvider);
 
@@ -81,7 +79,6 @@ class _WidgetSettingsPageState extends ConsumerState<WidgetSettingsPage> {
     ];
   }
 
-  /// Runs a widget action and shows a success or error snackbar.
   Future<void> _runWidgetAction(
     Future<bool> Function() action, {
     required String successKey,
@@ -97,7 +94,6 @@ class _WidgetSettingsPageState extends ConsumerState<WidgetSettingsPage> {
     }
   }
 
-  /// Pins a widget to the home screen, then pushes the latest data to it.
   Future<void> _requestPinWidget(WidgetDefinition widget) async {
     if (!Platform.isAndroid) return;
 
@@ -177,7 +173,6 @@ class _WidgetSettingsPageState extends ConsumerState<WidgetSettingsPage> {
   Color _resolvedColor(String hex, Color fallback) =>
       hex.isEmpty ? fallback : HexColor.fromHex(hex);
 
-  /// Builds one background or text color tile inside a theme section.
   SettingsTile _colorTile({
     required IconData leading,
     required String titleKey,
@@ -215,7 +210,6 @@ class _WidgetSettingsPageState extends ConsumerState<WidgetSettingsPage> {
     );
   }
 
-  /// Builds the light or dark widget color [SettingsSection].
   Widget _buildColorSection(WidgetColorSectionDefinition definition) {
     final settings = ref.watch(appSettingsProvider);
 
@@ -390,7 +384,7 @@ class _WidgetSettingsPageState extends ConsumerState<WidgetSettingsPage> {
   }
 }
 
-/// Slider with a local draft value.
+/// Keeps a local draft until the slider change ends.
 class _WidgetSliderTile extends StatefulWidget {
   const _WidgetSliderTile({
     required this.icon,

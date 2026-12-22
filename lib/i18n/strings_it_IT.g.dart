@@ -339,7 +339,6 @@ class TranslationsItIt extends Translations with BaseTranslations<AppLocale, Tra
 	@override String get license_packages => 'pacchetti';
 	@override String get close => 'Chiudi';
 	@override String get color_palette => 'Tavolozza colori';
-	@override String get color_palette_system_hint => 'Colori di sistema attivi';
 	@override String get color_palette_purple => 'Viola';
 	@override String get color_palette_blue => 'Blu';
 	@override String get color_palette_teal => 'Verde acqua';
@@ -413,6 +412,8 @@ class TranslationsItIt extends Translations with BaseTranslations<AppLocale, Tra
 	@override String get widget_font_condensed => 'Condensato';
 	@override String get widget_font_serif => 'Graziato';
 	@override String get widget_font_monospace => 'Monospazio';
+	@override String get astro_sun => 'Sole';
+	@override String get astro_moon => 'Luna';
 	@override String get moonrise => 'Sorge';
 	@override String get moonset => 'Cala';
 	@override String moon_phase_label({required Object phase, required Object percent}) => '${phase}, illuminata al ${percent}%';
@@ -736,7 +737,6 @@ extension on TranslationsItIt {
 			'license_packages' => 'pacchetti',
 			'close' => 'Chiudi',
 			'color_palette' => 'Tavolozza colori',
-			'color_palette_system_hint' => 'Colori di sistema attivi',
 			'color_palette_purple' => 'Viola',
 			'color_palette_blue' => 'Blu',
 			'color_palette_teal' => 'Verde acqua',
@@ -810,6 +810,8 @@ extension on TranslationsItIt {
 			'widget_font_condensed' => 'Condensato',
 			'widget_font_serif' => 'Graziato',
 			'widget_font_monospace' => 'Monospazio',
+			'astro_sun' => 'Sole',
+			'astro_moon' => 'Luna',
 			'moonrise' => 'Sorge',
 			'moonset' => 'Cala',
 			'moon_phase_label' => ({required Object phase, required Object percent}) => '${phase}, illuminata al ${percent}%',

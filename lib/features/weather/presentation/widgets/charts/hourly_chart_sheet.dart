@@ -6,7 +6,6 @@ import 'package:rain/features/weather/presentation/widgets/charts/hourly_chart_d
 import 'package:rain/features/weather/presentation/widgets/charts/hourly_chart_metric.dart';
 import 'package:rain/features/weather/presentation/widgets/charts/hourly_metric_chart.dart';
 
-/// Shows a modal bottom sheet with an hourly chart for [metric].
 Future<void> showHourlyChartSheet({
   required BuildContext context,
   required SavedPlace weatherCard,

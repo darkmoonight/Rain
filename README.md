@@ -53,7 +53,7 @@ APK and other builds: [Releases](https://github.com/darkmoonight/Rain/releases/l
 
 ## 🛠️ Build
 
-**Requirements:** Flutter 3.44+, Dart 3.12+ (see `pubspec.yaml`)
+**Requirements:** Flutter 3.50+, Dart 3.14+ (see `pubspec.yaml`)
 
 ```bash
 git clone https://github.com/darkmoonight/Rain.git && cd Rain
@@ -68,7 +68,7 @@ Release APK scripts (`gms` / `floss`), reproducible FOSS builds, and flavor deta
 
 **Stack:** Flutter, Riverpod, Go Router, Isar, Open-Meteo, flutter_map, home_widget, Workmanager.
 
-**Tests:** 496 tests — run `flutter test` and `flutter analyze`. Details in [CONTRIBUTING.md](./CONTRIBUTING.md).
+**Tests:** 682 tests — run `flutter test` and `flutter analyze`. Details in [CONTRIBUTING.md](./CONTRIBUTING.md).
 
 ---
 

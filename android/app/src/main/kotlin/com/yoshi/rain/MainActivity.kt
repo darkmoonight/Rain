@@ -32,7 +32,6 @@ class MainActivity : FlutterActivity() {
         }
     }
 
-    /** Opens Rain app info so the user can adjust battery usage manually. */
     private fun openBatterySettings(): Boolean {
         val appDetailsIntent =
             Intent(Settings.ACTION_APPLICATION_DETAILS_SETTINGS).apply {
@@ -56,7 +55,6 @@ class MainActivity : FlutterActivity() {
         }
     }
 
-    /** Returns the device system font bytes when available. */
     private fun systemFonts(): List<Map<String, Any>>? {
         if (Build.VERSION.SDK_INT < Build.VERSION_CODES.S) return null
         return try {

@@ -3,7 +3,6 @@ import 'package:freezed_annotation/freezed_annotation.dart';
 part 'air_quality_api.freezed.dart';
 part 'air_quality_api.g.dart';
 
-/// Root air quality payload from the Open-Meteo Air Quality API.
 @freezed
 abstract class AirQualityDataApi with _$AirQualityDataApi {
   const factory AirQualityDataApi({required AirQualityHourly hourly}) =
@@ -13,7 +12,6 @@ abstract class AirQualityDataApi with _$AirQualityDataApi {
       _$AirQualityDataApiFromJson(json);
 }
 
-/// Hourly air quality variables returned by Open-Meteo.
 @freezed
 abstract class AirQualityHourly with _$AirQualityHourly {
   const factory AirQualityHourly({

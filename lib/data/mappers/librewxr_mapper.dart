@@ -4,10 +4,10 @@ import 'package:rain/domain/entities/radar.dart';
 final _trailingSlash = RegExp(r'/$');
 final _framePathPattern = RegExp(r'^/v2/[a-z_]+/\d+$');
 
-/// True when [path] is a LibreWXR tile prefix such as `/v2/radar/1773030600`.
+/// True for LibreWXR tile prefixes like `/v2/radar/1773030600`.
 bool isSafeLibreWxrFramePath(String path) => _framePathPattern.hasMatch(path);
 
-/// Accepts an https LibreWXR host, otherwise the default public tile host.
+/// Falls back to the default public tile host unless [raw] is an https LibreWXR host.
 String sanitizeLibreWxrHost(Object? raw) {
   if (raw is! String) return AppConstants.libreWxrDefaultTileHost;
   final host = raw.trim().replaceAll(_trailingSlash, '');
@@ -47,7 +47,6 @@ LibreWxrColorScheme? radarColorSchemeFromJson(Map<String, dynamic> json) {
   );
 }
 
-/// Parses LibreWXR weather-maps JSON into a domain catalog.
 LibreWxrWeatherMaps radarMapsFromJson(Map<String, dynamic> json) {
   final radar = json['radar'];
   final radarMap = radar is Map<String, dynamic> ? radar : const {};
@@ -219,7 +218,7 @@ List<LibreWxrAlertFeature> radarAlertsFromFeature(
   ];
 }
 
-/// Parses alert GeoJSON, skipping malformed features.
+/// Skips malformed alert features.
 List<LibreWxrAlertFeature> radarAlertsFromGeoJson(Map<String, dynamic> json) {
   final features = json['features'];
   if (features is! List) return const [];

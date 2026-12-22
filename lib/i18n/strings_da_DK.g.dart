@@ -339,7 +339,6 @@ class TranslationsDaDk extends Translations with BaseTranslations<AppLocale, Tra
 	@override String get license_packages => 'pakker';
 	@override String get close => 'Luk';
 	@override String get color_palette => 'Farvepalet';
-	@override String get color_palette_system_hint => 'Systemfarver er aktive';
 	@override String get color_palette_purple => 'Lilla';
 	@override String get color_palette_blue => 'Blå';
 	@override String get color_palette_teal => 'Blågrøn';
@@ -413,6 +412,8 @@ class TranslationsDaDk extends Translations with BaseTranslations<AppLocale, Tra
 	@override String get widget_font_condensed => 'Smal';
 	@override String get widget_font_serif => 'Serifskrift';
 	@override String get widget_font_monospace => 'Fast bredde';
+	@override String get astro_sun => 'Sol';
+	@override String get astro_moon => 'Måne';
 	@override String get moonrise => 'Opgang';
 	@override String get moonset => 'Nedgang';
 	@override String moon_phase_label({required Object phase, required Object percent}) => '${phase}, ${percent} % belyst';
@@ -736,7 +737,6 @@ extension on TranslationsDaDk {
 			'license_packages' => 'pakker',
 			'close' => 'Luk',
 			'color_palette' => 'Farvepalet',
-			'color_palette_system_hint' => 'Systemfarver er aktive',
 			'color_palette_purple' => 'Lilla',
 			'color_palette_blue' => 'Blå',
 			'color_palette_teal' => 'Blågrøn',
@@ -810,6 +810,8 @@ extension on TranslationsDaDk {
 			'widget_font_condensed' => 'Smal',
 			'widget_font_serif' => 'Serifskrift',
 			'widget_font_monospace' => 'Fast bredde',
+			'astro_sun' => 'Sol',
+			'astro_moon' => 'Måne',
 			'moonrise' => 'Opgang',
 			'moonset' => 'Nedgang',
 			'moon_phase_label' => ({required Object phase, required Object percent}) => '${phase}, ${percent} % belyst',

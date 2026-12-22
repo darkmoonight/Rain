@@ -339,7 +339,6 @@ class TranslationsGuIn extends Translations with BaseTranslations<AppLocale, Tra
 	@override String get license_packages => 'પેકેજ';
 	@override String get close => 'બંધ કરો';
 	@override String get color_palette => 'રંગ પેલેટ';
-	@override String get color_palette_system_hint => 'સિસ્ટમ રંગો વપરાય છે';
 	@override String get color_palette_purple => 'જાંબલી';
 	@override String get color_palette_blue => 'વાદળી';
 	@override String get color_palette_teal => 'લીલો-વાદળી';
@@ -413,6 +412,8 @@ class TranslationsGuIn extends Translations with BaseTranslations<AppLocale, Tra
 	@override String get widget_font_condensed => 'સંકુચિત';
 	@override String get widget_font_serif => 'સેરિફ';
 	@override String get widget_font_monospace => 'મોનોસ્પેસ';
+	@override String get astro_sun => 'સૂર્ય';
+	@override String get astro_moon => 'ચંદ્ર';
 	@override String get moonrise => 'ચંદ્રોદય';
 	@override String get moonset => 'ચંદ્રાસ્ત';
 	@override String moon_phase_label({required Object phase, required Object percent}) => '${phase} · પ્રકાશિત ${percent}%';
@@ -736,7 +737,6 @@ extension on TranslationsGuIn {
 			'license_packages' => 'પેકેજ',
 			'close' => 'બંધ કરો',
 			'color_palette' => 'રંગ પેલેટ',
-			'color_palette_system_hint' => 'સિસ્ટમ રંગો વપરાય છે',
 			'color_palette_purple' => 'જાંબલી',
 			'color_palette_blue' => 'વાદળી',
 			'color_palette_teal' => 'લીલો-વાદળી',
@@ -810,6 +810,8 @@ extension on TranslationsGuIn {
 			'widget_font_condensed' => 'સંકુચિત',
 			'widget_font_serif' => 'સેરિફ',
 			'widget_font_monospace' => 'મોનોસ્પેસ',
+			'astro_sun' => 'સૂર્ય',
+			'astro_moon' => 'ચંદ્ર',
 			'moonrise' => 'ચંદ્રોદય',
 			'moonset' => 'ચંદ્રાસ્ત',
 			'moon_phase_label' => ({required Object phase, required Object percent}) => '${phase} · પ્રકાશિત ${percent}%',

@@ -6,7 +6,7 @@ import 'package:rain/data/models/air_quality_api.dart';
 import 'package:rain/data/models/weather_api.dart';
 import 'package:rain/domain/entities/radar.dart';
 
-/// Top-level parsers for [Isolate.run] / [compute] (must not capture state).
+/// Top-level so isolate closures cannot capture locals.
 
 WeatherDataApi parseWeatherDataApiJson(Map<String, dynamic> json) =>
     WeatherDataApi.fromJson(json);
@@ -14,19 +14,13 @@ WeatherDataApi parseWeatherDataApiJson(Map<String, dynamic> json) =>
 AirQualityDataApi parseAirQualityDataApiJson(Map<String, dynamic> json) =>
     AirQualityDataApi.fromJson(json);
 
-/// Decodes a JSON string or map and parses weather on a background isolate.
 WeatherDataApi decodeWeatherPayload(Object? data) =>
     parseWeatherDataApiJson(asJsonMap(_decodeJson(data)));
 
-/// Runs [decodeWeatherPayload] on a background isolate.
-///
-/// Kept top-level so the isolate closure cannot capture unsendable locals
-/// from the caller.
 Future<WeatherDataApi> decodeWeatherPayloadInIsolate(Object? data) {
   return Isolate.run(() => decodeWeatherPayload(data));
 }
 
-/// Decodes a JSON string or map and parses air quality on a background isolate.
 AirQualityDataApi decodeAirQualityPayload(Object? data) =>
     parseAirQualityDataApiJson(asJsonMap(_decodeJson(data)));
 
@@ -70,7 +64,6 @@ Future<Map<String, dynamic>> decodeJsonMapInIsolate(String raw) {
   return Isolate.run(() => asJsonMap(jsonDecode(raw)));
 }
 
-/// Normalizes Dio/JSON decode output to [Map<String, dynamic>].
 Map<String, dynamic> asJsonMap(dynamic data) {
   if (data is Map<String, dynamic>) return data;
   if (data is Map) return Map<String, dynamic>.from(data);

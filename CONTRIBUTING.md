@@ -8,7 +8,7 @@ Participation is governed by the [Code of Conduct](CODE_OF_CONDUCT.md). Report i
 
 ## Setup
 
-**Requirements:** Flutter 3.44+, Dart 3.12+ (`pubspec.yaml`)
+**Requirements:** Flutter 3.50+, Dart 3.14+ (`pubspec.yaml`)
 
 ```bash
 git clone https://github.com/darkmoonight/Rain.git && cd Rain
@@ -52,7 +52,7 @@ dart run tool/validate_i18n.dart --fail-on-english
 flutter test
 ```
 
-496 tests in `test/`. If widget tests hang: `flutter test --concurrency=1`.
+682 tests in `test/`. If widget tests hang: `flutter test --concurrency=1`.
 
 **Test helpers:** Isar setup in `test/helpers/` · stubbed APIs via `createFakeWeatherRemoteDatasource()` in `test/helpers/fixtures.dart`
 

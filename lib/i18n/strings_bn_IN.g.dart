@@ -339,7 +339,6 @@ class TranslationsBnIn extends Translations with BaseTranslations<AppLocale, Tra
 	@override String get license_packages => 'প্যাকেজ';
 	@override String get close => 'বন্ধ করুন';
 	@override String get color_palette => 'রঙ প্যালেট';
-	@override String get color_palette_system_hint => 'সিস্টেমের রং ব্যবহৃত হচ্ছে';
 	@override String get color_palette_purple => 'বেগুনি';
 	@override String get color_palette_blue => 'নীল';
 	@override String get color_palette_teal => 'সবুজ-নীল';
@@ -413,6 +412,8 @@ class TranslationsBnIn extends Translations with BaseTranslations<AppLocale, Tra
 	@override String get widget_font_condensed => 'সংকুচিত';
 	@override String get widget_font_serif => 'সেরিফ';
 	@override String get widget_font_monospace => 'মনোস্পেস';
+	@override String get astro_sun => 'সূর্য';
+	@override String get astro_moon => 'চাঁদ';
 	@override String get moonrise => 'চন্দ্রোদয়';
 	@override String get moonset => 'চন্দ্রাস্ত';
 	@override String moon_phase_label({required Object phase, required Object percent}) => '${phase} · আলোকিত ${percent}%';
@@ -736,7 +737,6 @@ extension on TranslationsBnIn {
 			'license_packages' => 'প্যাকেজ',
 			'close' => 'বন্ধ করুন',
 			'color_palette' => 'রঙ প্যালেট',
-			'color_palette_system_hint' => 'সিস্টেমের রং ব্যবহৃত হচ্ছে',
 			'color_palette_purple' => 'বেগুনি',
 			'color_palette_blue' => 'নীল',
 			'color_palette_teal' => 'সবুজ-নীল',
@@ -810,6 +810,8 @@ extension on TranslationsBnIn {
 			'widget_font_condensed' => 'সংকুচিত',
 			'widget_font_serif' => 'সেরিফ',
 			'widget_font_monospace' => 'মনোস্পেস',
+			'astro_sun' => 'সূর্য',
+			'astro_moon' => 'চাঁদ',
 			'moonrise' => 'চন্দ্রোদয়',
 			'moonset' => 'চন্দ্রাস্ত',
 			'moon_phase_label' => ({required Object phase, required Object percent}) => '${phase} · আলোকিত ${percent}%',

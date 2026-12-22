@@ -339,7 +339,6 @@ class TranslationsFrFr extends Translations with BaseTranslations<AppLocale, Tra
 	@override String get license_packages => 'Paquets';
 	@override String get close => 'Fermer';
 	@override String get color_palette => 'Palette de couleurs';
-	@override String get color_palette_system_hint => 'Couleurs système utilisées';
 	@override String get color_palette_purple => 'Pourpre';
 	@override String get color_palette_blue => 'Bleu';
 	@override String get color_palette_teal => 'Sarcelle';
@@ -413,6 +412,8 @@ class TranslationsFrFr extends Translations with BaseTranslations<AppLocale, Tra
 	@override String get widget_font_condensed => 'Condensée';
 	@override String get widget_font_serif => 'Avec empattement';
 	@override String get widget_font_monospace => 'Chasse fixe';
+	@override String get astro_sun => 'Soleil';
+	@override String get astro_moon => 'Lune';
 	@override String get moonrise => 'Lever';
 	@override String get moonset => 'Coucher';
 	@override String moon_phase_label({required Object phase, required Object percent}) => '${phase}, éclairée à ${percent} %';
@@ -736,7 +737,6 @@ extension on TranslationsFrFr {
 			'license_packages' => 'Paquets',
 			'close' => 'Fermer',
 			'color_palette' => 'Palette de couleurs',
-			'color_palette_system_hint' => 'Couleurs système utilisées',
 			'color_palette_purple' => 'Pourpre',
 			'color_palette_blue' => 'Bleu',
 			'color_palette_teal' => 'Sarcelle',
@@ -810,6 +810,8 @@ extension on TranslationsFrFr {
 			'widget_font_condensed' => 'Condensée',
 			'widget_font_serif' => 'Avec empattement',
 			'widget_font_monospace' => 'Chasse fixe',
+			'astro_sun' => 'Soleil',
+			'astro_moon' => 'Lune',
 			'moonrise' => 'Lever',
 			'moonset' => 'Coucher',
 			'moon_phase_label' => ({required Object phase, required Object percent}) => '${phase}, éclairée à ${percent} %',

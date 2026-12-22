@@ -13,7 +13,6 @@ import com.yoshi.rain.R
 import com.yoshi.rain.widget.WidgetDataBridge
 import es.antonborri.home_widget.HomeWidgetPlugin
 
-/** Quick Settings tile showing current temperature and condition from HomeWidget prefs. */
 class RainWeatherTileService : TileService() {
 
     override fun onStartListening() {
@@ -63,7 +62,6 @@ class RainWeatherTileService : TileService() {
     }
 
     companion object {
-        /** Nudges the system to call [onStartListening] after widget prefs change. */
         fun requestRefresh(context: Context) {
             try {
                 requestListeningState(
@@ -71,7 +69,6 @@ class RainWeatherTileService : TileService() {
                     ComponentName(context.applicationContext, RainWeatherTileService::class.java),
                 )
             } catch (_: Exception) {
-                // Tile may not be added yet; ignore.
             }
         }
     }

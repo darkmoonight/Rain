@@ -5,7 +5,6 @@ import 'package:rain/core/utils/place_form_validators.dart';
 import 'package:rain/core/widgets/text_form.dart';
 import 'package:rain/i18n/tr.dart';
 
-/// Trims [controller] and collapses repeated spaces (geolocation form helper).
 void trimPlaceController(TextEditingController controller) {
   controller.text = controller.text.trim();
   while (controller.text.contains('  ')) {
@@ -13,7 +12,6 @@ void trimPlaceController(TextEditingController controller) {
   }
 }
 
-/// Shared latitude, longitude, city, and district fields for place forms.
 class PlaceFormFields extends StatelessWidget {
   const PlaceFormFields({
     super.key,
@@ -46,8 +44,6 @@ class PlaceFormFields extends StatelessWidget {
   final Color? iconColor;
   final bool includeCoordinates;
   final bool includeLabels;
-
-  /// Places lat/lon and city/district side by side on wide layouts.
   final bool usePairRows;
   final ValueChanged<String>? onLatitudeChanged;
   final ValueChanged<String>? onLongitudeChanged;

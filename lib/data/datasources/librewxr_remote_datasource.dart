@@ -13,14 +13,13 @@ import 'package:rain/domain/entities/radar.dart';
 
 final _trailingSlash = RegExp(r'/$');
 
-/// Fetches LibreWXR weather-maps metadata and bbox GeoJSON overlays.
 class LibreWxrRemoteDatasource {
   LibreWxrRemoteDatasource({required this.dio});
 
   final Dio dio;
   LibreWxrWeatherMaps? _weatherMapsMemory;
 
-  /// Loads weather-maps catalog; on failure falls back to last memory/disk copy.
+  /// On failure, falls back to the last memory or disk copy.
   Future<LibreWxrWeatherMaps> fetchWeatherMaps() async {
     try {
       final response = await getWithDeadline(
@@ -46,7 +45,6 @@ class LibreWxrRemoteDatasource {
     }
   }
 
-  /// Applies a WebSocket weather-maps payload without an HTTP round-trip.
   Future<LibreWxrWeatherMaps> applyWeatherMapsJson(
     Map<String, dynamic> json,
   ) async {
@@ -144,7 +142,6 @@ class LibreWxrRemoteDatasource {
     }
   }
 
-  /// Weather alerts for a viewport bbox (clamped; [cancelToken] aborts pans).
   Future<List<LibreWxrAlertFeature>> fetchAlerts({
     required double west,
     required double south,
@@ -212,7 +209,7 @@ class LibreWxrRemoteDatasource {
     return cells.sublist(0, AppConstants.libreWxrStormCellsLimit);
   }
 
-  /// Radar tile URL; query is appended manually so `{z}/{x}/{y}` stay unencoded.
+  /// Query is appended manually so `{z}/{x}/{y}` stay unencoded.
   static String tileUrlTemplate({
     required String host,
     required LibreWxrRadarFrame frame,
@@ -252,7 +249,7 @@ class LibreWxrRemoteDatasource {
     return '$base$path/$tileSize/{z}/{x}/{y}/0/0_0.$ext';
   }
 
-  /// Coverage mask tiles (where radar data exists). Always PNG per LibreWXR docs.
+  /// Coverage tiles are always PNG.
   static String coverageUrlTemplate({
     String host = AppConstants.libreWxrDefaultTileHost,
     int tileSize = AppConstants.libreWxrRadarTileSize,

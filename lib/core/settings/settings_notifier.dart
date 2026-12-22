@@ -5,35 +5,40 @@ import 'package:rain/domain/entities/app_settings.dart';
 import 'package:rain/i18n/locale_utils.dart';
 import 'package:rain/i18n/strings.g.dart';
 
-/// Writable domain [AppSettings] (see [SettingsNotifier]).
 final settingsProvider = NotifierProvider<SettingsNotifier, AppSettings>(
   SettingsNotifier.new,
 );
 
-/// Single writable source of truth for domain [AppSettings].
-///
-/// Reads initial state from bootstrap; after [apply] / [update], [state] is the
-/// persisted snapshot (no revision counter).
+/// After apply or update, state is the persisted snapshot.
 class SettingsNotifier extends Notifier<AppSettings> {
-  /// Loads settings from the domain bootstrap snapshot.
+  Future<void> _applyChain = Future<void>.value();
+
   @override
   AppSettings build() => ref.watch(bootstrapProvider).settings;
 
-  /// Replaces in-memory settings after a repository write outside [apply].
+  /// Updates in-memory state after a repository write outside apply.
   void replace(AppSettings settings) {
     if (!ref.mounted) return;
     state = settings;
   }
 
-  /// Applies [update], persists via the settings repository, and sets [state].
-  Future<void> apply(AppSettings Function(AppSettings settings) update) async {
+  /// Writes are serialized.
+  Future<void> apply(AppSettings Function(AppSettings settings) update) {
+    final run = _applyChain.then((_) => _applyNow(update));
+    _applyChain = run.then((_) {}, onError: (_) {});
+    return run;
+  }
+
+  Future<void> _applyNow(
+    AppSettings Function(AppSettings settings) update,
+  ) async {
     final updated = update(state);
     await ref.read(settingsRepositoryProvider).save(updated);
     if (!ref.mounted) return;
     state = updated;
   }
 
-  /// Mutates named fields, persists, and syncs slang locale when [locale] changes.
+  /// Syncs slang locale when [locale] is set.
   Future<void> update({
     bool? amoledTheme,
     bool? materialColor,

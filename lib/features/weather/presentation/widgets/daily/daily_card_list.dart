@@ -7,7 +7,6 @@ import 'package:rain/core/widgets/app_back_button.dart';
 import 'package:rain/features/weather/presentation/widgets/daily/daily_card.dart';
 import 'package:rain/domain/entities/entities.dart';
 
-/// Scrollable list of all daily forecast summary cards.
 class DailyCardList extends StatefulWidget {
   const DailyCardList({
     super.key,
@@ -20,19 +19,16 @@ class DailyCardList extends StatefulWidget {
   final int dayIndex;
   final int hourIndex;
 
-  /// Creates the [State] for [DailyCardList].
   @override
   State<DailyCardList> createState() => _DailyCardListState();
 }
 
-/// Builds the scrollable list of tappable [DailyCard] rows.
 class _DailyCardListState extends State<DailyCardList> {
   late final DailyForecastAnchor _anchor = DailyForecastAnchor(
     dayIndex: widget.dayIndex,
     hourIndex: widget.hourIndex,
   );
 
-  /// Builds the daily forecast list scaffold with back navigation.
   @override
   Widget build(BuildContext context) {
     final timeDaily = widget.weatherData.timeDaily ?? [];
@@ -58,7 +54,6 @@ class _DailyCardListState extends State<DailyCardList> {
     );
   }
 
-  /// Builds the app bar with a back button and extended forecast title.
   AppBar _buildAppBar(BuildContext context) => AppBar(
     automaticallyImplyLeading: false,
     centerTitle: true,
@@ -69,7 +64,6 @@ class _DailyCardListState extends State<DailyCardList> {
     ),
   );
 
-  /// Builds one tappable [DailyCard] that opens [DailyCardInfo] at [index].
   Widget _buildDailyCardItem(
     BuildContext context,
     SavedPlace weatherData,

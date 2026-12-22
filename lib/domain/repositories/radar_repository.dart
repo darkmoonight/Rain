@@ -1,6 +1,5 @@
 import 'package:rain/domain/entities/radar.dart';
 
-/// Port for LibreWXR radar catalog, overlays, live updates, and tile URLs.
 abstract class RadarRepository {
   Future<LibreWxrWeatherMaps> fetchMaps();
 
@@ -21,7 +20,7 @@ abstract class RadarRepository {
     RadarCancelToken? cancel,
   });
 
-  /// Weather-maps snapshots. Starts the socket on listen and stops on cancel.
+  /// Starts the socket on listen and stops on cancel.
   Stream<RadarMapsUpdate> liveUpdates();
 
   void stopLiveUpdates();

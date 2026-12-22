@@ -3,7 +3,6 @@ package com.yoshi.rain.widget
 import android.appwidget.AppWidgetManager
 import android.os.Bundle
 
-/** Home-screen widget size. */
 data class WidgetSize(
     val widthDp: Int,
     val heightDp: Int,

@@ -1,4 +1,3 @@
-/// Shared layout, timing, cache, and map constants for the app.
 class AppConstants {
   AppConstants._();
 
@@ -49,11 +48,8 @@ class AppConstants {
   static const double iconSizeLarge = 24.0;
   static const double iconSizeXLarge = 32.0;
 
-  /// [Image.asset] scale for icons in the 12-day [DailyCard] list.
+  /// Scale passed to Image.asset for DailyCard icons.
   static const double dailyExtendedListIconScale = 6.5;
-
-  /// [Image.asset] scale for icons in the home-screen daily preview rows.
-  static const double dailyPreviewIconScale = 3.0;
 
   // --- Layout constraints ---
 
@@ -71,22 +67,19 @@ class AppConstants {
 
   // --- Weather cache ---
 
-  /// How long forecast and city-card data stay fresh before background refresh.
   static const Duration cacheExpiry = Duration(hours: 12);
 
-  /// Widget weather refresh interval.
   static const Duration widgetRefreshInterval = Duration(minutes: 30);
 
-  /// Incremented when forecast cache schema changes; triggers a re-save migration.
+  /// Bump when forecast cache schema changes to trigger a re-save migration.
   static const int weatherCacheSchemaVersion = 4;
 
-  /// Bumped when Android forecast notification channels change (requires reschedule).
+  /// Bump when Android forecast channels change; requires reschedule.
   static const int notificationChannelSchemaVersion = 3;
 
-  /// Bumped when cities list needs a one-shot main-location backfill migration.
+  /// Bumped when a one-shot main-location backfill is required.
   static const int citiesSchemaVersion = 1;
 
-  /// Cutoff before which persisted forecast rows are treated as stale.
   static DateTime weatherCacheExpiryThreshold() =>
       DateTime.now().subtract(cacheExpiry);
   static const Duration mapTileCacheDays = Duration(days: 30);
@@ -104,26 +97,21 @@ class AppConstants {
   static const double cardPaddingHorizontal = 10.0;
   static const double cardPaddingVertical = 5.0;
 
-  /// Trailing inset for swipe-to-delete affordances on city cards.
   static const double dismissIconInset = 15.0;
 
-  /// Hides the widget shape layer on Android when saved as a custom background.
+  /// Hides the Android widget shape layer when used as a custom background.
   static const String transparentWidgetColorHex = '#00000000';
 
-  /// Widget background opacity.
   static const int widgetOpacityMax = 100;
   static const int widgetOpacityDefault = 100;
 
-  /// Widget content padding.
   static const int widgetPaddingMax = 24;
   static const int widgetPaddingDefault = 0;
 
   // --- Weather detail grid ---
 
-  /// Desc grid spacing inside [DescContainer].
   static const double descGridSpacing = 8.0;
 
-  /// Desc grid row height inside [DescContainer].
   static const double descGridRowHeight = 90.0;
 
   // --- Time & background work ---
@@ -143,7 +131,7 @@ class AppConstants {
 
   // --- Notification defaults ---
 
-  // Notification interval bounds (matches settings picker items 1–5).
+  /// Must match settings picker items 1–5.
   static const int minNotificationIntervalHours = 1;
   static const int maxNotificationIntervalHours = 5;
 
@@ -160,7 +148,7 @@ class AppConstants {
       'https://openstreetmap.org/copyright';
   static const String mapUserAgentPackageName = 'com.yoshi.rain';
 
-  /// Nominatim reverse geocoding (OpenStreetMap); requires a descriptive User-Agent.
+  /// Nominatim requires a descriptive User-Agent.
   static const String nominatimReverseUrl =
       'https://nominatim.openstreetmap.org/reverse';
   static const String nominatimUserAgent =
@@ -189,7 +177,7 @@ class AppConstants {
   static const Duration libreWxrAlertsTimeout = Duration(seconds: 30);
   static const Duration libreWxrWsReconnectMin = Duration(seconds: 2);
   static const Duration libreWxrWsReconnectMax = Duration(minutes: 2);
-  static const int libreWxrRadarColorSchemeId = 2; // Universal Blue
+  static const int libreWxrRadarColorSchemeId = 2; // Universal Blue.
   static const int libreWxrRadarTileSize = 256;
   static const int libreWxrRadarTileSizeHiDpi = 512;
   static const String libreWxrRadarTileExt = 'webp';
@@ -200,14 +188,13 @@ class AppConstants {
   static const int libreWxrLightningLimit = 400;
   static const int libreWxrStormCellsLimit = 200;
 
-  /// Max lon/lat span for `/v2/alerts` queries (world bbox is too heavy).
+  /// World bbox is too heavy for /v2/alerts queries.
   static const double libreWxrAlertsMaxLonSpan = 60;
   static const double libreWxrAlertsMaxLatSpan = 40;
   static const double libreWxrRadarOpacity = 0.7;
   static const double libreWxrSatelliteOpacity = 0.55;
   static const double libreWxrCoverageOpacity = 0.35;
 
-  /// RainViewer-compatible tile pixel size: 512 on HiDPI, else 256.
   static int libreWxrTileSizeForDpr(double devicePixelRatio) =>
       devicePixelRatio >= 2
       ? libreWxrRadarTileSizeHiDpi

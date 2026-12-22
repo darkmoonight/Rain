@@ -10,26 +10,24 @@ import 'package:rain/features/onboarding/presentation/onboarding_screen.dart';
 import 'package:rain/features/shell/presentation/home_screen.dart';
 import 'package:rain/domain/entities/entities.dart';
 
-/// Forces [appRouterProvider] to re-evaluate redirects from a [WidgetRef].
 void refreshAppRouter(WidgetRef ref) {
   ref.read(_routerRefreshProvider).value++;
 }
 
-/// Forces [appRouterProvider] to re-evaluate redirects from a [Ref].
 void refreshAppRouterFromRef(Ref ref) {
   ref.read(_routerRefreshProvider).value++;
 }
 
-/// Notifier that triggers [appRouterProvider] redirect re-evaluation.
 final _routerRefreshProvider = Provider<ValueNotifier<int>>((ref) {
   final notifier = ValueNotifier(0);
   ref.onDispose(notifier.dispose);
-  ref.listen(settingsProvider, (_, _) => notifier.value++);
+  ref.listen(settingsProvider.select((s) => s.onboard), (_, _) {
+    notifier.value++;
+  });
   ref.listen(locationCacheProvider, (_, _) => notifier.value++);
   return notifier;
 });
 
-/// App-wide [GoRouter] with onboarding and geolocation guards.
 final appRouterProvider = Provider<GoRouter>((ref) {
   final refresh = ref.watch(_routerRefreshProvider);
 
@@ -39,15 +37,11 @@ final appRouterProvider = Provider<GoRouter>((ref) {
     redirect: (context, state) async {
       final container = ProviderScope.containerOf(context);
       final settings = container.read(settingsProvider);
-      final cached = await container
-          .read(weatherRepositoryProvider)
-          .readCache();
-      final location = cached.location ?? container.read(locationCacheProvider);
-      return resolveAppRedirect(
-        settings,
-        location ?? const GeoPlace(),
-        state.uri.path,
-      );
+      final location = container.read(locationCacheProvider);
+      final path = state.uri.hasQuery
+          ? '${state.uri.path}?${state.uri.query}'
+          : state.uri.path;
+      return resolveAppRedirect(settings, location, path);
     },
     routes: [
       GoRoute(
@@ -69,31 +63,30 @@ final appRouterProvider = Provider<GoRouter>((ref) {
   );
 });
 
-/// Returns a redirect when setup is incomplete or when setup routes should be skipped.
 String? resolveAppRedirect(
   AppSettings settings,
   GeoPlace location,
   String path,
 ) {
+  final uri = Uri.parse(path);
   if (!settings.onboard) {
-    return path == AppRoutes.onboarding ? null : AppRoutes.onboarding;
+    return uri.path == AppRoutes.onboarding ? null : AppRoutes.onboarding;
   }
   final needsLocation = !hasResolvedLocation(location);
   if (needsLocation) {
-    return path.startsWith(AppRoutes.geolocation)
+    return uri.path.startsWith(AppRoutes.geolocation)
         ? null
         : AppRoutes.geolocationStart;
   }
-  if (path == AppRoutes.onboarding ||
-      (path.startsWith(AppRoutes.geolocation) && path.contains('start=true'))) {
+  if (uri.path == AppRoutes.onboarding ||
+      (uri.path.startsWith(AppRoutes.geolocation) &&
+          uri.queryParameters['start'] == 'true')) {
     return AppRoutes.home;
   }
   return null;
 }
 
-/// Convenience navigation helpers using slide transitions on the root navigator.
 extension GoRouterNavigation on BuildContext {
-  /// Pushes [page] with a vertical slide transition.
   Future<T?> pushRouteUp<T>(Widget page) =>
       Navigator.of(this)
           .push<T>(slideRoute<T>(child: page, begin: const Offset(0, 1)));

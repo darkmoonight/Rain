@@ -22,7 +22,6 @@ object WidgetIconHelper {
     private const val TAG = "WidgetIconHelper"
     private const val MAX_BACKGROUND_PX = 1024
 
-    /** Decodes a cached icon file and sets it on a widget [RemoteViews] image slot. */
     fun setIcon(views: RemoteViews, viewId: Int, path: String?) {
         if (path.isNullOrEmpty()) return
         try {
@@ -34,7 +33,6 @@ object WidgetIconHelper {
         }
     }
 
-    /** Applies widget text colors. */
     fun applyTextColors(
         context: Context,
         views: RemoteViews,
@@ -62,7 +60,6 @@ object WidgetIconHelper {
         textIds.forEach { views.setTextColor(it, textColor) }
     }
 
-    /** Applies custom or default widget background and text colors. */
     fun applyColors(
         context: Context,
         views: RemoteViews,
@@ -100,7 +97,6 @@ object WidgetIconHelper {
         )
     }
 
-    /** Applies light and dark widget colors for the launcher theme. */
     private fun applyDualToneColors(
         context: Context,
         views: RemoteViews,
@@ -139,7 +135,7 @@ object WidgetIconHelper {
         textIds.forEach { views.setColorInt(it, "setTextColor", lightText, darkText) }
     }
 
-    /** Fixed app or system palette when dual-tone RemoteViews APIs are unavailable. */
+    // Fallback when dual-tone RemoteViews APIs are unavailable.
     private fun applyFixedPaletteColors(
         context: Context,
         views: RemoteViews,
@@ -177,7 +173,6 @@ object WidgetIconHelper {
             resolvedBackground,
             containerViewId,
             size,
-            // Shape colors follow the launcher theme with the system app theme.
             useShapeResource =
                 customBackground == null &&
                     settings.backgroundOpacity == 100 &&

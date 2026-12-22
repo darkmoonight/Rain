@@ -3,7 +3,6 @@ import 'package:iconsax_plus/iconsax_plus.dart';
 import 'package:rain/core/constants/app_constants.dart';
 import 'package:rain/i18n/tr.dart';
 
-/// Mobile drag handle at the top of the place action sheet.
 class PlaceActionDragHandle extends StatelessWidget {
   const PlaceActionDragHandle({
     super.key,
@@ -33,7 +32,6 @@ class PlaceActionDragHandle extends StatelessWidget {
   }
 }
 
-/// Header with icon, title, and save button for [PlaceAction].
 class PlaceActionHeader extends StatelessWidget {
   const PlaceActionHeader({
     super.key,
@@ -101,7 +99,6 @@ class PlaceActionHeader extends StatelessWidget {
   }
 }
 
-/// Save/done button for the place action sheet.
 class PlaceActionSaveButton extends StatelessWidget {
   const PlaceActionSaveButton({
     super.key,

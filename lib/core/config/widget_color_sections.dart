@@ -4,7 +4,6 @@ import 'package:rain/core/config/widget_theme_colors.dart';
 import 'package:rain/core/services/widget_settings_service.dart';
 import 'package:rain/core/settings/app_settings_state.dart';
 
-/// Static layout for a light or dark widget color block on the settings screen.
 class WidgetColorSectionDefinition {
   const WidgetColorSectionDefinition({
     required this.sectionTitleKey,
@@ -24,7 +23,6 @@ class WidgetColorSectionDefinition {
   final Color previewText;
   final bool isLightTheme;
 
-  /// Light Android theme widget colors.
   static const light = WidgetColorSectionDefinition(
     sectionTitleKey: 'light',
     sectionIcon: IconsaxPlusBold.sun_1,
@@ -35,7 +33,6 @@ class WidgetColorSectionDefinition {
     isLightTheme: true,
   );
 
-  /// Dark Android theme widget colors.
   static const dark = WidgetColorSectionDefinition(
     sectionTitleKey: 'dark',
     sectionIcon: IconsaxPlusBold.moon,
@@ -46,11 +43,9 @@ class WidgetColorSectionDefinition {
     isLightTheme: false,
   );
 
-  /// Ordered sections shown on the widget settings screen.
   static const sections = [light, dark];
 }
 
-/// Resolves stored hex values and service callbacks for [WidgetColorSectionDefinition].
 extension WidgetColorSectionDefinitionX on WidgetColorSectionDefinition {
   String backgroundHex(AppSettingsState settings) => isLightTheme
       ? settings.widgetBackgroundColorLight

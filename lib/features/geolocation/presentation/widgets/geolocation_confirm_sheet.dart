@@ -5,7 +5,6 @@ import 'package:rain/core/widgets/button.dart';
 import 'package:rain/core/widgets/place_form_fields.dart';
 import 'package:rain/i18n/tr.dart';
 
-/// Bottom confirm card: title, place fields, and Done.
 class GeolocationConfirmSheet extends StatelessWidget {
   const GeolocationConfirmSheet({
     super.key,

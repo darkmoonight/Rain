@@ -5,7 +5,6 @@ import 'package:rain/core/weather/status_data.dart';
 import 'package:rain/features/weather/presentation/widgets/charts/hourly_chart_metric.dart';
 import 'package:rain/features/weather/presentation/widgets/charts/hourly_chart_series.dart';
 
-/// Bar or line plot for one hourly metric.
 class HourlyMetricChartPlot extends StatelessWidget {
   const HourlyMetricChartPlot({
     super.key,

@@ -1,14 +1,19 @@
 part of 'main_weather_notifier.dart';
 
 mixin _MainWeatherCacheOps on _MainWeatherNotifierCore {
-  /// Loads cached forecast into state, refreshes widgets/notifications, and may
-  /// re-fetch when cache values look like Fahrenheit.
-  ///
-  /// Pass [rescheduleNotifications] after a network fetch so pending alarms pick
-  /// up new forecast text; routine loads top up missing slots only.
+  /// Refetches when cached values look like Fahrenheit; false [rescheduleNotifications] only tops up missing alarm slots.
   Future<void> readCache({bool rescheduleNotifications = false}) => _enqueue(
     () => _readCacheImpl(rescheduleNotifications: rescheduleNotifications),
   );
+
+  @override
+  Future<void> writeMainCache(WeatherForecast forecast, GeoPlace location) =>
+      _enqueue(() async {
+        if (!ref.mounted || _queue.isCancelled) return;
+        await ref
+            .read(weatherRepositoryProvider)
+            .writeCache(forecast, location);
+      });
 
   @override
   Future<void> _readCacheImpl({bool rescheduleNotifications = false}) async {
@@ -92,7 +97,7 @@ mixin _MainWeatherCacheOps on _MainWeatherNotifierCore {
       syncBootstrapLocationCache(ref, location),
       'MainWeatherCache.location',
     );
-    // Widget and notification sync can load many assets; keep off the UI thread.
+    // Keep widget and notification sync off the UI thread.
     fireAndForget(_sideEffects.updateHomeWidgets(), 'MainWeatherCache.widgets');
     final settings = ref.read(settingsProvider);
     if (settings.notifications) {

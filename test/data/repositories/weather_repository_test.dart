@@ -2,13 +2,17 @@ import '../../helpers/fixtures.dart';
 
 import '../../helpers/isar_test_helper.dart';
 
+import 'dart:async';
+
 import 'package:dio/dio.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:rain/core/weather/aqi_series.dart';
 import 'package:rain/data/datasources/air_quality_remote_datasource.dart';
 import 'package:rain/data/datasources/weather_local_datasource.dart';
 import 'package:rain/data/datasources/weather_remote_datasource.dart';
+import 'package:rain/data/models/air_quality_api.dart';
 import 'package:rain/data/repositories/weather_repository.dart';
+import 'package:rain/domain/entities/geo_place.dart';
 import 'package:rain/domain/repositories/weather_repository.dart';
 
 void main() {
@@ -161,5 +165,70 @@ void main() {
         expect(updated, isNull);
       },
     );
+
+    test('backfillMainAirQuality does not restore a city replaced during the fetch', () async {
+      final started = Completer<void>();
+      final release = Completer<void>();
+      final dio = createFakeWeatherDio();
+      final remote = _GatedAirQualityRemote(
+        dio: dio,
+        started: started,
+        release: release.future,
+      );
+      final gated = IsarWeatherRepository(
+        remote,
+        WeatherLocalDatasource(ctx.isar),
+      );
+      final withoutAqi = sampleWeatherForecast().copyWith(
+        europeanAqi: null,
+        usAqi: null,
+        pm25: null,
+        pm10: null,
+        ozone: null,
+        co: null,
+        no2: null,
+        so2: null,
+      );
+      await gated.writeCache(withoutAqi, sampleGeoPlace());
+
+      final pending = gated.backfillMainAirQuality(55.75, 37.62);
+      await started.future;
+      await gated.writeCache(
+        withoutAqi,
+        const GeoPlace(
+          lat: 52.52,
+          lon: 13.41,
+          city: 'Berlin',
+          district: 'Berlin',
+        ),
+      );
+      release.complete();
+
+      expect(await pending, isNull);
+      final cached = await gated.readCache();
+      expect(cached.location?.city, 'Berlin');
+      expect(AqiSeries.hasForecastSeries(cached.weather!), isFalse);
+    });
   });
+}
+
+class _GatedAirQualityRemote extends WeatherRemoteDatasource {
+  _GatedAirQualityRemote({
+    required super.dio,
+    required this.started,
+    required this.release,
+  }) : super(
+         dioLocation: dio,
+         airQuality: AirQualityRemoteDatasource(dio: dio),
+       );
+
+  final Completer<void> started;
+  final Future<void> release;
+
+  @override
+  Future<AirQualityDataApi?> fetchAirQuality(double lat, double lon) async {
+    if (!started.isCompleted) started.complete();
+    await release;
+    return super.fetchAirQuality(lat, lon);
+  }
 }

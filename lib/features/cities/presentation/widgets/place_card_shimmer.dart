@@ -4,11 +4,9 @@ import 'package:rain/core/utils/responsive_utils.dart';
 import 'package:rain/core/widgets/shimmer.dart';
 import 'package:rain/core/widgets/shimmer_bone.dart';
 
-/// Skeleton placeholder matching [PlaceCard] layout while city cards load.
 class PlaceCardShimmer extends StatelessWidget {
   const PlaceCardShimmer({super.key, this.margin});
 
-  /// Defaults to responsive horizontal card margin (phone list).
   final EdgeInsetsGeometry? margin;
 
   @override
@@ -56,7 +54,6 @@ class PlaceCardShimmer extends StatelessWidget {
   }
 }
 
-/// Scrollable skeleton matching [PlaceCardList] column count while cities load.
 class PlaceCardsLoadingView extends StatelessWidget {
   const PlaceCardsLoadingView({super.key, this.count = 4});
 

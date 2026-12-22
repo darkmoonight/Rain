@@ -1,7 +1,6 @@
 import 'package:rain/core/services/notification_weekdays.dart';
 import 'package:rain/i18n/tr.dart';
 
-/// Settings subtitle for [Settings.notificationWeekdaysMask].
 String formatNotificationWeekdaysSummary({
   required int? mask,
   required String languageCode,

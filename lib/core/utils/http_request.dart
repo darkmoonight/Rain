@@ -2,7 +2,7 @@ import 'dart:async';
 
 import 'package:dio/dio.dart';
 
-/// GET with a hard deadline; cancels the Dio request when time runs out.
+/// Cancels the Dio request when the deadline expires.
 Future<Response<T>> getWithDeadline<T>(
   Dio dio,
   String path, {

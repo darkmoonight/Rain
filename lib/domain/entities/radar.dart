@@ -1,4 +1,3 @@
-/// One radar/nowcast or satellite frame from LibreWXR weather-maps metadata.
 class LibreWxrRadarFrame {
   const LibreWxrRadarFrame({
     required this.time,
@@ -8,12 +7,11 @@ class LibreWxrRadarFrame {
 
   final int time;
 
-  /// Tile path prefix, e.g. `/v2/radar/1773030600`.
+  /// Tile path prefix like `/v2/radar/1773030600`.
   final String path;
   final bool isNowcast;
 }
 
-/// Named radar color palette from weather-maps metadata.
 class LibreWxrColorScheme {
   const LibreWxrColorScheme({required this.id, required this.name});
 
@@ -21,7 +19,6 @@ class LibreWxrColorScheme {
   final String name;
 }
 
-/// Parsed LibreWXR `/public/weather-maps.json` payload.
 class LibreWxrWeatherMaps {
   const LibreWxrWeatherMaps({
     required this.host,
@@ -47,22 +44,19 @@ class LibreWxrWeatherMaps {
   }
 }
 
-/// Live catalog update from the LibreWXR websocket or a refresh.
 class RadarMapsUpdate {
   const RadarMapsUpdate(this.maps);
 
   final LibreWxrWeatherMaps maps;
 }
 
-/// Viewport bbox for radar overlay GeoJSON queries.
 typedef RadarBbox = ({double west, double south, double east, double north});
 
-/// Thrown when a radar overlay request is superseded or the map leaves.
+/// Thrown when an overlay request is superseded or the map leaves.
 class RadarRequestCancelled implements Exception {
   const RadarRequestCancelled();
 }
 
-/// Cancellation handle owned by [RadarRepository] callers.
 class RadarCancelToken {
   bool _cancelled = false;
   String? reason;
@@ -91,7 +85,6 @@ class RadarCancelToken {
 
 enum LibreWxrAlertStatus { expected, active, expired }
 
-/// One WMO CAP / NWS alert polygon from LibreWXR `/v2/alerts`.
 class LibreWxrAlertFeature {
   LibreWxrAlertFeature({
     required this.title,
@@ -113,7 +106,7 @@ class LibreWxrAlertFeature {
   /// Outer ring as `[lon, lat]` pairs.
   final List<List<double>> ring;
 
-  /// Event name before NWS-style " issued …" suffix, else [title].
+  /// Event name before an NWS-style " issued …" suffix, else [title].
   String get shortTitle {
     final match = RegExp(
       r'^(.+?)\s+issued\b',
@@ -147,7 +140,7 @@ class LibreWxrAlertFeature {
     return LibreWxrAlertStatus.active;
   }
 
-  /// Hazard chips from title/description keywords (not region lists).
+  /// Hazard chips from title and description keywords, not region lists.
   List<String> get hazardTags {
     final haystack = '$title\n$description'.toLowerCase();
     const catalog = <(String, List<String>)>[
@@ -171,7 +164,6 @@ class LibreWxrAlertFeature {
   }
 }
 
-/// One GOES GLM / MTG LI strike from LibreWXR `/v2/lightning`.
 class LibreWxrLightningStrike {
   const LibreWxrLightningStrike({
     required this.lon,
@@ -186,7 +178,6 @@ class LibreWxrLightningStrike {
   final String? satellite;
 }
 
-/// One convective cell centroid from LibreWXR `/v2/storm-cells`.
 class LibreWxrStormCell {
   const LibreWxrStormCell({
     required this.lon,

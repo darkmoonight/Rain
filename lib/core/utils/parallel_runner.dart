@@ -1,10 +1,8 @@
 import 'package:rain/core/utils/debug_log.dart';
 
-/// Runs async work over a list with a bounded concurrency limit.
 class ParallelRunner {
   const ParallelRunner._();
 
-  /// Runs [run] on each item with at most [concurrency] in-flight calls, returning bool results.
   static Future<List<bool>> mapLimited<T>({
     required List<T> items,
     required Future<bool> Function(T item) run,

@@ -12,7 +12,6 @@ import 'package:rain/features/weather/presentation/widgets/air_quality/air_quali
 import 'package:rain/features/weather/presentation/widgets/charts/hourly_charts_card.dart';
 import 'package:rain/features/weather/presentation/widgets/daily/daily_card_info.dart';
 import 'package:rain/features/weather/presentation/widgets/astro_card.dart';
-import 'package:rain/features/weather/presentation/widgets/moon_card.dart';
 import 'package:rain/features/weather/presentation/widgets/now.dart';
 
 void main() {
@@ -140,6 +139,6 @@ void main() {
     expect(tester.takeException(), isNull);
     expect(find.byType(DailyCardInfo), findsOneWidget);
     expect(find.byType(AstroCard), findsOneWidget);
-    expect(find.byType(MoonCard), findsOneWidget);
+    expect(find.text('Moon'), findsOneWidget);
   });
 }

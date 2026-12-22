@@ -3,10 +3,7 @@ import 'dart:async';
 import 'package:material_ui/material_ui.dart';
 import 'package:rain/core/constants/app_constants.dart';
 
-/// Shows [placeholder] until the enclosing route's push animation finishes.
-///
-/// Prevents heavy child builds from blocking slide transitions when data is
-/// already available (for example from an in-memory cache).
+/// Heavy children wait until the enclosing route's push animation finishes.
 class DeferUntilRouteTransition extends StatefulWidget {
   const DeferUntilRouteTransition({
     super.key,
@@ -24,11 +21,25 @@ class DeferUntilRouteTransition extends StatefulWidget {
 
 class _DeferUntilRouteTransitionState extends State<DeferUntilRouteTransition> {
   bool _ready = false;
+  Animation<double>? _animation;
+  AnimationStatusListener? _statusListener;
+  Completer<void>? _transitionDone;
 
   @override
   void initState() {
     super.initState();
     WidgetsBinding.instance.addPostFrameCallback((_) => _waitForTransition());
+  }
+
+  @override
+  void dispose() {
+    final listener = _statusListener;
+    if (listener != null) {
+      _animation?.removeStatusListener(listener);
+    }
+    final pending = _transitionDone;
+    if (pending != null && !pending.isCompleted) pending.complete();
+    super.dispose();
   }
 
   Future<void> _waitForTransition() async {
@@ -37,17 +48,22 @@ class _DeferUntilRouteTransitionState extends State<DeferUntilRouteTransition> {
     final animation = ModalRoute.of(context)?.animation;
     if (animation != null && animation.status != AnimationStatus.completed) {
       final completer = Completer<void>();
+      _transitionDone = completer;
+      _animation = animation;
       void listener(AnimationStatus status) {
         if (status == AnimationStatus.completed) {
           animation.removeStatusListener(listener);
+          _statusListener = null;
           if (!completer.isCompleted) completer.complete();
         }
       }
 
+      _statusListener = listener;
       animation.addStatusListener(listener);
       if (animation.status == AnimationStatus.completed &&
           !completer.isCompleted) {
         animation.removeStatusListener(listener);
+        _statusListener = null;
         completer.complete();
       }
       await completer.future;

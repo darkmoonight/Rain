@@ -2,18 +2,15 @@ import 'package:rain/core/weather/time_index_helper.dart';
 import 'package:rain/core/weather/weather_icon_theme.dart';
 import 'package:rain/i18n/tr.dart';
 
-/// Maps WMO weather codes to localized text and context-specific icons.
 class StatusWeather {
   StatusWeather({String? assetRoot})
     : assetRoot = assetRoot ?? WeatherIconTheme.assetRoot(null);
 
   final String assetRoot;
 
-  /// Builds a mapper for the persisted [themeId] from settings.
   factory StatusWeather.forTheme(String? themeId) =>
       StatusWeather(assetRoot: WeatherIconTheme.assetRoot(themeId));
 
-  /// Returns the current-condition icon path for day or night.
   String getImageNow(
     int weather,
     String time,
@@ -27,10 +24,8 @@ class StatusWeather {
     _dayNightImagePaths,
   );
 
-  /// Returns a simplified daily-forecast icon path.
   String getImageNowDaily(int? weather) => _getDailyImage(weather);
 
-  /// Returns the today-summary icon path for day or night.
   String getImageToday(
     int weather,
     String time,
@@ -39,13 +34,10 @@ class StatusWeather {
   ) =>
       _getImageBasedOnTime(weather, time, timeDay, timeNight, _todayImagePaths);
 
-  /// Returns a day-variant icon path for the 7-day forecast row.
   String getImage7Day(int? weather) => _getDailyImage(weather, isDay: true);
 
-  /// Returns localized weather description text for [weather].
   String getText(int? weather) => _getWeatherText(weather);
 
-  /// Returns a notification icon filename for day or night.
   String getImageNotification(
     int weather,
     String time,
@@ -59,7 +51,6 @@ class StatusWeather {
     _notificationImagePaths,
   );
 
-  /// Picks a day or night icon from [imagePaths] based on sunrise/sunset.
   String _getImageBasedOnTime(
     int weather,
     String time,
@@ -71,7 +62,6 @@ class StatusWeather {
     return imagePaths[weather]?[isDayTime] ?? '';
   }
 
-  /// Returns a simplified forecast icon path for WMO code [weather].
   String _getDailyImage(int? weather, {bool isDay = false}) {
     switch (weather) {
       case 0:
@@ -113,7 +103,6 @@ class StatusWeather {
     }
   }
 
-  /// Returns localized description text for WMO code [weather].
   String _getWeatherText(int? weather) {
     String t(String key) => trDynamic(key);
     switch (weather) {

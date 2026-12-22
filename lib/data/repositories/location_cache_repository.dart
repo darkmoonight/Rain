@@ -4,7 +4,6 @@ import 'package:rain/data/models/db.dart';
 import 'package:rain/domain/entities/geo_place.dart';
 import 'package:rain/domain/repositories/location_cache_repository.dart';
 
-/// Isar implementation of [LocationCacheRepository].
 class IsarLocationCacheRepository implements LocationCacheRepository {
   IsarLocationCacheRepository(this._isar);
 

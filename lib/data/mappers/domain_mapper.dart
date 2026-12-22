@@ -4,7 +4,6 @@ import 'package:rain/data/mappers/settings_mapper.dart' as settings;
 import 'package:rain/data/models/db.dart';
 import 'package:rain/domain/entities/entities.dart';
 
-/// Maps between Isar persistence models and domain entities.
 class DomainMapper {
   DomainMapper._();
 
@@ -38,7 +37,6 @@ class DomainMapper {
   static WeatherCard cardToIsar(SavedPlace e, {WeatherCard? existing}) =>
       forecast.cardToIsar(e, existing: existing);
 
-  /// Builds a [WeatherForecast] from forecast fields on a [SavedPlace].
   static WeatherForecast forecastFromSavedPlace(SavedPlace place) =>
       forecast.forecastFromSavedPlace(place);
 }

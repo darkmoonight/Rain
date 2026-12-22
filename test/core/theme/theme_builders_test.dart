@@ -14,6 +14,8 @@ void main() {
       await tester.pumpWidget(
         MaterialApp(theme: lightTheme(null, null, false)),
       );
+      await tester.runAsync(() => GoogleFonts.pendingFonts());
+      await tester.pump();
 
       final theme = tester.widget<MaterialApp>(find.byType(MaterialApp)).theme!;
       expect(theme.useMaterial3, isTrue);
@@ -27,6 +29,8 @@ void main() {
   group('darkTheme', () {
     testWidgets('builds inside widget tree', (tester) async {
       await tester.pumpWidget(MaterialApp(theme: darkTheme(null, null, false)));
+      await tester.runAsync(() => GoogleFonts.pendingFonts());
+      await tester.pump();
 
       final theme = tester.widget<MaterialApp>(find.byType(MaterialApp)).theme!;
       expect(theme.useMaterial3, isTrue);

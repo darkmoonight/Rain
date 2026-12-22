@@ -4,7 +4,6 @@ import 'package:rain/core/i18n/locale_format_helper.dart';
 import 'package:rain/domain/entities/saved_place.dart';
 import 'package:rain/i18n/tr.dart';
 
-/// Minimal calendar-style day strip for hourly weather charts.
 class HourlyChartDayStrip extends StatefulWidget {
   const HourlyChartDayStrip({
     super.key,

@@ -9,7 +9,6 @@ import 'package:rain/domain/entities/city_search_result.dart';
 import 'package:rain/features/cities/presentation/widgets/place_action_editing_controller.dart';
 import 'package:rain/i18n/tr.dart';
 
-/// Search + coordinate/city fields used inside [PlaceAction].
 class PlaceActionFormSections extends StatelessWidget {
   const PlaceActionFormSections({
     super.key,
@@ -182,7 +181,6 @@ class _PlaceFieldsSection extends StatelessWidget {
   }
 }
 
-/// Labeled section header with icon used by place-action form blocks.
 class PlaceActionSectionHeader extends StatelessWidget {
   const PlaceActionSectionHeader({
     super.key,

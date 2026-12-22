@@ -339,7 +339,6 @@ class TranslationsNlNl extends Translations with BaseTranslations<AppLocale, Tra
 	@override String get license_packages => 'pakketten';
 	@override String get close => 'Sluiten';
 	@override String get color_palette => 'Kleurenpalet';
-	@override String get color_palette_system_hint => 'Systeemkleuren actief';
 	@override String get color_palette_purple => 'Paars';
 	@override String get color_palette_blue => 'Blauw';
 	@override String get color_palette_teal => 'Blauwgroen';
@@ -413,6 +412,8 @@ class TranslationsNlNl extends Translations with BaseTranslations<AppLocale, Tra
 	@override String get widget_font_condensed => 'Smal';
 	@override String get widget_font_serif => 'Schreef';
 	@override String get widget_font_monospace => 'Vaste breedte';
+	@override String get astro_sun => 'Zon';
+	@override String get astro_moon => 'Maan';
 	@override String get moonrise => 'Opkomst';
 	@override String get moonset => 'Ondergang';
 	@override String moon_phase_label({required Object phase, required Object percent}) => '${phase}, ${percent}% verlicht';
@@ -736,7 +737,6 @@ extension on TranslationsNlNl {
 			'license_packages' => 'pakketten',
 			'close' => 'Sluiten',
 			'color_palette' => 'Kleurenpalet',
-			'color_palette_system_hint' => 'Systeemkleuren actief',
 			'color_palette_purple' => 'Paars',
 			'color_palette_blue' => 'Blauw',
 			'color_palette_teal' => 'Blauwgroen',
@@ -810,6 +810,8 @@ extension on TranslationsNlNl {
 			'widget_font_condensed' => 'Smal',
 			'widget_font_serif' => 'Schreef',
 			'widget_font_monospace' => 'Vaste breedte',
+			'astro_sun' => 'Zon',
+			'astro_moon' => 'Maan',
 			'moonrise' => 'Opkomst',
 			'moonset' => 'Ondergang',
 			'moon_phase_label' => ({required Object phase, required Object percent}) => '${phase}, ${percent}% verlicht',

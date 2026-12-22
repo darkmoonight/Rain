@@ -13,11 +13,9 @@ import 'package:rain/features/settings/presentation/widgets/app_license_page_shi
 import 'package:rain/core/widgets/settings_card_shape.dart';
 import 'package:rain/core/widgets/settings_list_dialog_shell.dart';
 import 'package:rain/features/settings/presentation/widgets/settings_secondary_app_bar.dart';
-import 'package:rain/features/settings/presentation/widgets/settings_section.dart';
 import 'package:rain/features/settings/presentation/widgets/settings_tile.dart';
 import 'package:rain/i18n/tr.dart';
 
-/// Open-source licenses in the same visual language as [SettingsPage].
 class AppLicensePage extends ConsumerWidget {
   const AppLicensePage({super.key});
 
@@ -39,7 +37,18 @@ class AppLicensePage extends ConsumerWidget {
       appBar: SettingsSecondaryAppBar(title: 'license'.tr),
       body: licensesAsync.when(
         loading: () => const AppLicensePageShimmer(),
-        error: (_, _) => const AppLicensePageShimmer(),
+        error: (_, _) => Center(
+          child: Column(
+            mainAxisSize: MainAxisSize.min,
+            children: [
+              Text('error_occurred'.tr),
+              TextButton(
+                onPressed: () => ref.invalidate(packageLicensesProvider),
+                child: Text('retry'.tr),
+              ),
+            ],
+          ),
+        ),
         data: (licenses) => DeferUntilRouteTransition(
           placeholder: const AppLicensePageShimmer(),
           child: _LicensePackageList(
@@ -53,8 +62,7 @@ class AppLicensePage extends ConsumerWidget {
   }
 }
 
-/// Scrollable package list below the app summary header.
-class _LicensePackageList extends StatelessWidget {
+class _LicensePackageList extends ConsumerWidget {
   const _LicensePackageList({
     required this.licenses,
     required this.appVersion,
@@ -66,27 +74,69 @@ class _LicensePackageList extends StatelessWidget {
   final ValueChanged<PackageLicenseInfo> onLicenseTap;
 
   @override
-  Widget build(BuildContext context) {
+  Widget build(BuildContext context, WidgetRef ref) {
     final inset = ResponsiveUtils.isMobile(context)
         ? AppConstants.spacingL
         : ResponsiveUtils.getResponsivePadding(context);
+    final amoledTheme = ref.watch(
+      settingsProvider.select((s) => s.amoledTheme),
+    );
+    final colorScheme = Theme.of(context).colorScheme;
+    final dividerColor = SettingsCardShape.settingsDividerColor(colorScheme);
     return ResponsiveCenter(
       maxWidth: ResponsiveUtils.getFormMaxWidth(context),
-      child: ListView(
+      child: ListView.builder(
         padding: EdgeInsets.symmetric(
           horizontal: inset,
           vertical: AppConstants.spacingM,
         ),
-        children: [
-          _LicenseAppHeader(
-            appVersion: appVersion,
-            packageCount: licenses.length,
-          ),
-          SettingsSection(
-            title: 'licenseDependencies',
-            icon: IconsaxPlusBold.document_text,
-            children: [
-              for (final license in licenses)
+        itemCount: licenses.length + 1,
+        itemBuilder: (context, index) {
+          if (index == 0) {
+            return Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                _LicenseAppHeader(
+                  appVersion: appVersion,
+                  packageCount: licenses.length,
+                ),
+                Padding(
+                  padding: const EdgeInsets.only(
+                    left: AppConstants.spacingL,
+                    bottom: AppConstants.spacingM,
+                  ),
+                  child: Row(
+                    children: [
+                      Icon(
+                        IconsaxPlusBold.document_text,
+                        size: 20,
+                        color: colorScheme.primary,
+                      ),
+                      const SizedBox(width: AppConstants.spacingS),
+                      Text(
+                        'licenseDependencies'.tr,
+                        style: Theme.of(context).textTheme.titleMedium
+                            ?.copyWith(
+                              color: colorScheme.primary,
+                              fontWeight: FontWeight.w600,
+                            ),
+                      ),
+                    ],
+                  ),
+                ),
+              ],
+            );
+          }
+          final license = licenses[index - 1];
+          final isLast = index == licenses.length;
+          return Card(
+            margin: EdgeInsets.zero,
+            shape: SettingsCardShape.cardShape(
+              amoledTheme: amoledTheme,
+              colorScheme: colorScheme,
+            ),
+            child: Column(
+              children: [
                 SettingsTile(
                   leading: const Icon(IconsaxPlusLinear.document),
                   titleText: license.packageName,
@@ -95,15 +145,16 @@ class _LicensePackageList extends StatelessWidget {
                       : '${license.paragraphCount}',
                   onTap: () => onLicenseTap(license),
                 ),
-            ],
-          ),
-        ],
+                if (!isLast) Divider(height: 1, color: dividerColor),
+              ],
+            ),
+          );
+        },
       ),
     );
   }
 }
 
-/// Dialog that loads one package's license text on demand.
 class _LicenseDetailDialog extends StatefulWidget {
   const _LicenseDetailDialog({required this.license});
 
@@ -169,7 +220,6 @@ class _LicenseDetailDialogState extends State<_LicenseDetailDialog> {
   }
 }
 
-/// Shared body style for license detail text.
 TextStyle _licenseBodyStyle(BuildContext context, ColorScheme colorScheme) =>
     Theme.of(context).textTheme.bodyMedium!.copyWith(
       color: colorScheme.onSurfaceVariant,
@@ -177,7 +227,6 @@ TextStyle _licenseBodyStyle(BuildContext context, ColorScheme colorScheme) =>
       height: 1.5,
     );
 
-/// App icon, version, and package count above the dependency list.
 class _LicenseAppHeader extends ConsumerWidget {
   const _LicenseAppHeader({
     required this.appVersion,
@@ -290,7 +339,6 @@ class _LicenseAppHeader extends ConsumerWidget {
   }
 }
 
-/// Compact version label shown under the app name.
 class _AppVersionChip extends StatelessWidget {
   const _AppVersionChip({required this.version});
 

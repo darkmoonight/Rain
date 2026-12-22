@@ -1,6 +1,5 @@
 import 'package:material_ui/material_ui.dart';
 
-/// Long-press tooltip for weather metric help text (theme-aware bubble).
 class MetricHelpTooltip extends StatelessWidget {
   const MetricHelpTooltip({
     super.key,
@@ -11,7 +10,6 @@ class MetricHelpTooltip extends StatelessWidget {
   final String message;
   final Widget child;
 
-  /// Wraps [child] when [message] is non-empty; otherwise returns [child] as-is.
   static Widget maybe({required String? message, required Widget child}) {
     final help = message?.trim();
     if (help == null || help.isEmpty) return child;

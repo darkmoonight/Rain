@@ -1,10 +1,9 @@
 import 'package:rain/core/utils/debug_log.dart';
 
-/// Chooses between a network fetch and falling back to cached data.
 class NetworkCacheHandler {
   const NetworkCacheHandler._();
 
-  /// Fetches when online; on offline or error, runs [onUseCache] and returns false.
+  /// Returns false after falling back to cache on offline or fetch error.
   static Future<bool> fetchOrKeepCache({
     required Future<void> Function() onNetworkFetch,
     required Future<void> Function() onUseCache,

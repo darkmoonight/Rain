@@ -9,7 +9,7 @@
 
     <application
         android:label="Rain"
-        android:name="${applicationName}"
+        android:name=".RainApplication"
         android:icon="@mipmap/ic_launcher"
         android:allowBackup="false"
         android:fullBackupContent="false">

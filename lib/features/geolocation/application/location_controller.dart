@@ -5,17 +5,14 @@ import 'package:rain/core/services/location_permission_failure.dart';
 import 'package:rain/core/utils/debug_log.dart';
 import 'package:rain/features/weather/application/main_weather_notifier.dart';
 
-/// Outcome of a geolocation request from [LocationController].
 sealed class LocationResult {
   const LocationResult();
 }
 
-/// Device location services are turned off.
 class LocationServiceDisabled extends LocationResult {
   const LocationServiceDisabled();
 }
 
-/// The user denied location permission.
 class LocationPermissionDenied extends LocationResult {
   const LocationPermissionDenied({
     required this.deniedForever,
@@ -26,7 +23,6 @@ class LocationPermissionDenied extends LocationResult {
   final String? messageKey;
 }
 
-/// GPS resolved a place, possibly after reverse geocoding.
 class LocationPlace extends LocationResult {
   const LocationPlace({
     required this.lat,
@@ -41,28 +37,23 @@ class LocationPlace extends LocationResult {
   final String district;
 }
 
-/// Foreground GPS refresh of the main weather location (in-app, location on).
 class LocationMainRefreshed extends LocationResult {
   const LocationMainRefreshed();
 }
 
-/// Location lookup failed for a reason other than permission or services.
 class LocationLookupFailed extends LocationResult {
   const LocationLookupFailed();
 }
 
-/// Provides [LocationController].
 final locationControllerProvider =
     NotifierProvider<LocationController, LocationResult?>(
       LocationController.new,
     );
 
-/// Resolves GPS / permission outcomes for the geolocation screen.
 class LocationController extends Notifier<LocationResult?> {
   @override
   LocationResult? build() => null;
 
-  /// Requests the current place, or reports why it could not be obtained.
   Future<LocationResult> locate({
     required bool isStart,
     required bool refreshMainWhenEnabled,

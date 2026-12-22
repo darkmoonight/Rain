@@ -8,13 +8,12 @@ import 'package:rain/domain/entities/entities.dart';
 import 'package:rain/features/cities/application/cities_notifier.dart';
 import 'package:rain/features/weather/application/main_weather_notifier.dart';
 
-/// Syncs main weather cache and the cities list without circular notifier imports.
+/// Syncs main weather and the cities list without circular notifier imports.
 class MainCitiesSync {
   MainCitiesSync(this._ref);
 
   final Ref _ref;
 
-  /// Promotes [place] to main cache, disables GPS, refreshes UI/widgets.
   Future<void> promotePlaceToMain(SavedPlace place) async {
     if (_ref.read(settingsProvider).location) {
       await persistSettings(_ref, (s) => s.copyWith(location: false));
@@ -28,7 +27,13 @@ class MainCitiesSync {
       city: place.city,
       district: place.district,
     );
-    await _ref.read(weatherRepositoryProvider).writeCache(forecast, location);
+    if (_ref.read(mainWeatherNotifierProvider.exists)) {
+      await _ref
+          .read(mainWeatherNotifierProvider.notifier)
+          .writeMainCache(forecast, location);
+    } else {
+      await _ref.read(weatherRepositoryProvider).writeCache(forecast, location);
+    }
     if (!_ref.mounted) return;
     await persistClockSkew(_ref, place.clockSkewSeconds ?? 0);
     if (!_ref.mounted) return;
@@ -43,7 +48,6 @@ class MainCitiesSync {
     await _ref.read(widgetSettingsServiceProvider).refreshWidgets();
   }
 
-  /// Upserts cities list-top from main forecast data.
   Future<void> upsertCitiesFromMain({
     WeatherForecast? forecast,
     GeoPlace? location,
@@ -58,7 +62,7 @@ class MainCitiesSync {
         createIfMissing: createIfMissing,
       );
 
-  /// After GPS write to main: upsert cities (create only if list empty).
+  /// Creates a cities card only when the list is empty.
   Future<void> syncCitiesAfterGpsWrite({
     required WeatherForecast forecast,
     required GeoPlace location,
@@ -76,7 +80,6 @@ class MainCitiesSync {
     );
   }
 
-  /// Sets main location from search/geo. Returns false if the fetch fails.
   Future<bool> setMainLocation({
     required double latitude,
     required double longitude,

@@ -2,10 +2,8 @@ import 'package:material_ui/material_ui.dart';
 import 'package:rain/core/utils/responsive_utils.dart';
 import 'package:rain/core/constants/app_constants.dart';
 
-/// Visual style variants for [MyTextForm].
 enum TextFieldVariant { outlined, filled, card }
 
-/// Styled text field with icon, validation, and responsive sizing.
 class MyTextForm extends StatelessWidget {
   const MyTextForm({
     super.key,
@@ -52,7 +50,6 @@ class MyTextForm extends StatelessWidget {
   final TextStyle? style;
   final EdgeInsetsGeometry? contentPadding;
 
-  /// Builds the text field wrapped in a card or padded container.
   @override
   Widget build(BuildContext context) {
     final colorScheme = Theme.of(context).colorScheme;
@@ -76,7 +73,6 @@ class MyTextForm extends StatelessWidget {
     );
   }
 
-  /// Builds the underlying [TextFormField] with keyboard and validation.
   Widget _buildTextFormField(
     BuildContext context,
     ColorScheme colorScheme,
@@ -103,7 +99,6 @@ class MyTextForm extends StatelessWidget {
     );
   }
 
-  /// Builds the input decoration for the selected [variant].
   InputDecoration _buildInputDecoration(
     BuildContext context,
     ColorScheme colorScheme,

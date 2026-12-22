@@ -1,18 +1,14 @@
 import 'package:rain/domain/entities/entities.dart';
 
-/// Validates persisted main-weather cache rows.
 class WeatherCacheValidator {
   const WeatherCacheValidator._();
 
-  /// True when [time] has at least one hourly forecast timestamp.
   static bool hasHourlyTimestamps(List<String>? time) =>
       time != null && time.isNotEmpty;
 
-  /// True when [cache] has the hourly and daily fields required by the main screen.
   static bool hasMainDisplayData(WeatherForecast cache) =>
       cache.hasDisplayableForecast;
 
-  /// True when [cache] has the fields required to build forecast notification slots.
   static bool hasNotificationSlotData(WeatherForecast cache) {
     if (!hasHourlyTimestamps(cache.time)) return false;
     final daily = cache.timeDaily;
@@ -25,11 +21,10 @@ class WeatherCacheValidator {
     return cache.hasConsistentHourly && cache.hasConsistentDaily;
   }
 
-  /// True when [cache] can drive the ongoing current-weather notification.
   static bool hasPersistentNotificationData(WeatherForecast cache) =>
       hasNotificationSlotData(cache) && cache.timezone != null;
 
-  /// True when max temperature suggests values were stored as Fahrenheit, not Celsius.
+  /// Hourly max above 60 is treated as Fahrenheit rather than Celsius.
   static bool isLikelyFahrenheit(WeatherForecast cache) {
     final temps = cache.temperature2M;
     if (temps == null || temps.isEmpty) return false;

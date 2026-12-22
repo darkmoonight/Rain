@@ -5,11 +5,7 @@ import 'package:rain/core/i18n/locale_format_helper.dart';
 import 'package:timezone/timezone.dart' as tz;
 import 'package:rain/domain/entities/entities.dart';
 
-/// Open-Meteo timezone metadata used for wall-clock calculations.
-///
-/// Prefer [utcOffsetSeconds] from the API; [timezone] is a fallback when offset
-/// is missing. [clockSkewSeconds] corrects a wrong device clock using the HTTP
-/// `Date` header from the last weather fetch.
+/// Prefer [utcOffsetSeconds]; [clockSkewSeconds] corrects a wrong device clock.
 class LocationClock {
   const LocationClock({
     this.timezone,
@@ -21,10 +17,7 @@ class LocationClock {
   final int? utcOffsetSeconds;
   final int clockSkewSeconds;
 
-  /// Builds a clock context from cached forecast metadata.
-  ///
-  /// Uses per-fetch [clockSkewSeconds] when present; otherwise falls back to
-  /// [settingsClockSkewSeconds] from the last successful network refresh.
+  /// Falls back to [settingsClockSkewSeconds] when per-fetch skew is missing.
   factory LocationClock.fromCache({
     required String? timezone,
     int? utcOffsetSeconds,
@@ -57,9 +50,7 @@ class LocationClock {
   );
 }
 
-/// Resolves hourly/daily indices and formats times in the location timezone.
 class TimeIndexHelper {
-  /// Index of the current hour in an ISO time series for [clock].
   static int getTime(List<String> time, LocationClock clock) {
     if (time.isEmpty) return 0;
 
@@ -88,7 +79,6 @@ class TimeIndexHelper {
     return fallback;
   }
 
-  /// Index of today in a daily date series for [clock].
   static int getDay(List<DateTime> time, LocationClock clock) {
     if (time.isEmpty) return 0;
 
@@ -116,7 +106,6 @@ class TimeIndexHelper {
     return time.length - 1;
   }
 
-  /// Index of a calendar day in [days] matching [date]'s year/month/day.
   static int indexOfCalendarDay(List<DateTime> days, DateTime date) {
     return days.indexWhere(
       (entry) =>
@@ -126,14 +115,12 @@ class TimeIndexHelper {
     );
   }
 
-  /// Resolves the current hourly and daily slot indices for [clock].
   static ({int hour, int day}) currentIndices({
     required List<String> hourly,
     required List<DateTime> daily,
     required LocationClock clock,
   }) => (hour: getTime(hourly, clock), day: getDay(daily, clock));
 
-  /// Daylight span between location-local sunrise/sunset strings.
   static Duration? daylightDuration(String sunrise, String sunset) {
     final rise = _parseLocalSunTime(sunrise);
     final set = _parseLocalSunTime(sunset);
@@ -143,7 +130,7 @@ class TimeIndexHelper {
     return duration;
   }
 
-  /// Parses Open-Meteo sun times as UTC so length ignores device timezone.
+  /// Parses sun times as UTC so duration ignores the device timezone.
   static DateTime? _parseLocalSunTime(String value) {
     final raw = value.contains('T')
         ? value
@@ -151,7 +138,6 @@ class TimeIndexHelper {
     return DateTime.tryParse(raw.endsWith('Z') ? raw : '${raw}Z');
   }
 
-  /// Whether [hourIndex]/[dayIndex] match [clock]'s current forecast slots.
   static bool isCurrentTimeSlot({
     required List<String> hourly,
     required List<DateTime> daily,
@@ -163,10 +149,7 @@ class TimeIndexHelper {
     return hourIndex == current.hour && dayIndex == current.day;
   }
 
-  /// Current wall clock in the location, aligned with Open-Meteo offsets.
-  ///
-  /// Returns a naive [DateTime] whose components match the location wall clock
-  /// (same convention as [parseForecastDateTime]) — never UTC-marked.
+  /// Returns a naive location-local [DateTime], never UTC-marked.
   static DateTime wallClockNow(LocationClock clock) {
     final utc = DateTime.now().toUtc().add(
       Duration(seconds: clock.clockSkewSeconds),
@@ -196,16 +179,12 @@ class TimeIndexHelper {
     return utc.toLocal();
   }
 
-  /// Calendar date from an Open-Meteo hourly ISO string (location-local).
   static DateTime parseForecastDate(String iso) {
     final parts = _parseIsoParts(iso);
     return DateTime(parts.year, parts.month, parts.day);
   }
 
-  /// Location-local naive date-time from an Open-Meteo hourly ISO string.
-  ///
-  /// Unlike [DateTime.parse], this ignores the device timezone and keeps the
-  /// wall-clock components from the forecast (matching [wallClockNow]).
+  /// Keeps Open-Meteo wall-clock components as a naive location-local [DateTime].
   static DateTime parseForecastDateTime(String iso) {
     final parts = _parseIsoParts(iso);
     return DateTime(
@@ -217,11 +196,9 @@ class TimeIndexHelper {
     );
   }
 
-  /// Formats a calendar [date] for the app locale (ignores device timezone).
   static String formatCalendarDate(DateTime date, String languageCode) =>
       LocaleFormatHelper.calendarDate(date, languageCode);
 
-  /// Formats when forecast data was last saved to cache (date + clock time).
   static String formatUpdatedAt(
     DateTime updatedAt,
     AppSettings settings,
@@ -232,7 +209,6 @@ class TimeIndexHelper {
     return '$date, $time';
   }
 
-  /// Whether [currentTime] falls between [sunrise] and [sunset].
   static bool isDaytime(String currentTime, String sunrise, String sunset) {
     final current = _minutesOfDay(_timePart(currentTime));
     final rise = _minutesOfDay(_timePart(sunrise));
@@ -240,17 +216,13 @@ class TimeIndexHelper {
     return current >= rise && current < set;
   }
 
-  /// Location wall clock as `HH:mm` for day/night icon comparisons.
-  ///
-  /// Prefer this over the hourly forecast slot timestamp for live "current"
-  /// surfaces so icons flip at the real sunrise/sunset minute.
+  /// Live day/night icons should use this minute, not the hourly slot timestamp.
   static String wallClockTimeString(LocationClock clock) {
     final now = wallClockNow(clock);
     return '${now.hour.toString().padLeft(2, '0')}:'
         '${now.minute.toString().padLeft(2, '0')}';
   }
 
-  /// Parses a time string in 12h, 24h, or ISO form into [TimeOfDay].
   static TimeOfDay parseTime(String? timeStr) {
     if (timeStr == null || timeStr.isEmpty) {
       return const TimeOfDay(hour: 0, minute: 0);
@@ -271,15 +243,12 @@ class TimeIndexHelper {
     );
   }
 
-  /// Formats [time] as an HH:mm string for storage.
   static String timeTo24h(TimeOfDay time) =>
       '${time.hour.toString().padLeft(2, '0')}:${time.minute.toString().padLeft(2, '0')}';
 
-  /// Whether the user prefers 12-hour clock display.
   static bool is12HourFormat(AppSettings settings) =>
       settings.timeformat == '12';
 
-  /// Returns the [DateFormat] for app time display in [languageCode].
   static DateFormat appTimeFormat(AppSettings settings, String languageCode) {
     if (is12HourFormat(settings)) {
       return cachedDateFormat('h:mm a', languageCode);
@@ -287,16 +256,12 @@ class TimeIndexHelper {
     return cachedDateFormat('HH:mm', languageCode);
   }
 
-  /// Formats [dateTime] using the user's 12/24-hour preference.
   static String formatDateTime(
     DateTime dateTime,
     AppSettings settings,
     String languageCode,
   ) => appTimeFormat(settings, languageCode).format(dateTime);
 
-  /// Formats a location wall clock for display.
-  ///
-  /// Uses a fixed calendar date so only the clock components affect formatting.
   static String formatWallClock(
     DateTime wallClock,
     AppSettings settings,
@@ -307,11 +272,9 @@ class TimeIndexHelper {
     languageCode,
   );
 
-  /// Whether [a] and [b] are the same location calendar day (year/month/day).
   static bool isSameCalendarDay(DateTime a, DateTime b) =>
       a.year == b.year && a.month == b.month && a.day == b.day;
 
-  /// Formats a forecast slot for notifications: time only today, date + time otherwise.
   static String formatForecastSlotLabel({
     required DateTime notificationTime,
     required DateTime wallNow,
@@ -323,9 +286,6 @@ class TimeIndexHelper {
     return '${formatCalendarDate(notificationTime, languageCode)} · $time';
   }
 
-  /// Formats a time-only string using the user's clock preference.
-  ///
-  /// Uses a dummy date so [DateFormat] only formats hours and minutes.
   static String formatTime(
     String? timeStr,
     AppSettings settings,
@@ -336,7 +296,6 @@ class TimeIndexHelper {
     return formatDateTime(dateTime, settings, languageCode);
   }
 
-  /// Extracts wall-clock parts from an Open-Meteo ISO string (location-local).
   static _IsoParts _parseIsoParts(String value) {
     final datePart = value.contains('T') ? value.split('T').first : value;
     final timePart = value.contains('T')
@@ -353,7 +312,6 @@ class TimeIndexHelper {
     );
   }
 
-  /// Strips the date portion from an ISO or plain time string.
   static String _timePart(String value) {
     if (value.contains('T')) {
       final part = value.split('T').last;
@@ -362,16 +320,13 @@ class TimeIndexHelper {
     return value;
   }
 
-  /// Converts a time string to minutes since midnight.
   static int _minutesOfDay(String value) {
     final time = parseTime(value);
     return time.hour * 60 + time.minute;
   }
 }
 
-/// Parsed year, month, day, hour, and minute from an ISO time string.
 class _IsoParts {
-  /// Creates ISO date-time parts for index calculations.
   const _IsoParts(
     this.year,
     this.month,

@@ -5,7 +5,6 @@ import 'package:rain/core/theme/color_palette.dart';
 import 'package:rain/core/weather/weather_icon_theme.dart';
 import 'package:rain/domain/entities/app_settings.dart';
 
-/// Catalog-driven appearance picker saved via [SettingsSaveActions].
 class SettingAppearancePickerDefinition {
   const SettingAppearancePickerDefinition({
     required this.titleKey,
@@ -32,11 +31,9 @@ class SettingAppearancePickerDefinition {
   final bool refreshWidgets;
   final bool syncNotificationContent;
 
-  /// Optional work after the picker value is saved.
   final Future<void> Function(AppSettings settings)? afterSave;
 }
 
-/// String-enum appearance pickers on the settings appearance section.
 final settingAppearanceCatalogPickers = [
   SettingAppearancePickerDefinition(
     titleKey: 'colorPalette',

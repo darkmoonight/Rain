@@ -3,7 +3,6 @@ package com.yoshi.rain.widget
 import androidx.annotation.LayoutRes
 import com.yoshi.rain.R
 
-/** Widget font layouts. */
 object WidgetFonts {
     const val DEFAULT = "system"
 

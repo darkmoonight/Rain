@@ -3,9 +3,7 @@ import 'package:rain/core/constants/app_constants.dart';
 import 'package:rain/core/weather/weather_cache_validator.dart';
 import 'package:rain/data/models/db.dart';
 
-/// Re-saves weather caches when the Isar schema changes (Isar migration recipe).
-///
-/// Returns `true` when migration ran and [settings] was persisted.
+/// Re-saves weather caches when the schema version changes.
 Future<bool> performWeatherCacheMigrationIfNeeded(
   Isar isar,
   Settings settings,

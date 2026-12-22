@@ -4,7 +4,6 @@ import 'package:rain/features/weather/presentation/widgets/desc/desc_container.d
 import 'package:rain/i18n/tr.dart';
 import 'package:rain/domain/entities/entities.dart';
 
-/// AQI card and/or hourly weather variables for one forecast hour.
 class WeatherHourlySections extends StatelessWidget {
   const WeatherHourlySections({
     super.key,
@@ -29,14 +28,14 @@ class WeatherHourlySections extends StatelessWidget {
     children: [
       if (showAirQuality)
         AirQualityCard(
-          key: ValueKey('aqi-$hourIndex'),
+          key: const ValueKey('aqi'),
           weatherCard: weatherCard,
           hourIndex: hourIndex,
           aqiStandard: aqiStandard,
         ),
       if (showHourlyVariables)
         DescContainer.fromHourlySlot(
-          key: ValueKey('hourly-vars-$hourIndex'),
+          key: const ValueKey('hourly-vars'),
           card: weatherCard,
           hourIndex: hourIndex,
           initiallyExpanded: hourlyVariablesExpanded,

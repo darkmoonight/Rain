@@ -238,7 +238,6 @@ class TranslationsRuRu extends Translations with BaseTranslations<AppLocale, Tra
 	@override String get m_s => 'м/с';
 	@override String get material_color => 'Динамические цвета';
 	@override String get color_palette => 'Цветовая палитра';
-	@override String get color_palette_system_hint => 'Используются системные цвета';
 	@override String get color_palette_purple => 'Фиолетовый';
 	@override String get color_palette_blue => 'Синий';
 	@override String get color_palette_teal => 'Бирюзовый';
@@ -413,6 +412,8 @@ class TranslationsRuRu extends Translations with BaseTranslations<AppLocale, Tra
 	@override String get location_permission_denied_forever => 'Геолокация запрещена навсегда. Разрешите доступ в настройках.';
 	@override String get radar_palette_default => 'Универсальный синий';
 	@override String get alpha => 'А';
+	@override String get astro_sun => 'Солнце';
+	@override String get astro_moon => 'Луна';
 	@override String get moonrise => 'Восход';
 	@override String get moonset => 'Заход';
 	@override String moon_phase_label({required Object phase, required Object percent}) => '${phase}, освещено ${percent}%';
@@ -635,7 +636,6 @@ extension on TranslationsRuRu {
 			'm_s' => 'м/с',
 			'material_color' => 'Динамические цвета',
 			'color_palette' => 'Цветовая палитра',
-			'color_palette_system_hint' => 'Используются системные цвета',
 			'color_palette_purple' => 'Фиолетовый',
 			'color_palette_blue' => 'Синий',
 			'color_palette_teal' => 'Бирюзовый',
@@ -810,6 +810,8 @@ extension on TranslationsRuRu {
 			'location_permission_denied_forever' => 'Геолокация запрещена навсегда. Разрешите доступ в настройках.',
 			'radar_palette_default' => 'Универсальный синий',
 			'alpha' => 'А',
+			'astro_sun' => 'Солнце',
+			'astro_moon' => 'Луна',
 			'moonrise' => 'Восход',
 			'moonset' => 'Заход',
 			'moon_phase_label' => ({required Object phase, required Object percent}) => '${phase}, освещено ${percent}%',

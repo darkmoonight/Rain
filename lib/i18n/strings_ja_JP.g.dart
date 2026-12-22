@@ -339,7 +339,6 @@ class TranslationsJaJp extends Translations with BaseTranslations<AppLocale, Tra
 	@override String get license_packages => 'パッケージ';
 	@override String get close => '閉じる';
 	@override String get color_palette => 'カラーパレット';
-	@override String get color_palette_system_hint => 'システムの色を使用中';
 	@override String get color_palette_purple => '紫';
 	@override String get color_palette_blue => '青';
 	@override String get color_palette_teal => 'ティール';
@@ -413,6 +412,8 @@ class TranslationsJaJp extends Translations with BaseTranslations<AppLocale, Tra
 	@override String get widget_font_condensed => 'コンデンス';
 	@override String get widget_font_serif => 'セリフ';
 	@override String get widget_font_monospace => '等幅';
+	@override String get astro_sun => '太陽';
+	@override String get astro_moon => '月';
 	@override String get moonrise => '月の出';
 	@override String get moonset => '月の入り';
 	@override String moon_phase_label({required Object phase, required Object percent}) => '${phase} · 輝面 ${percent}%';
@@ -736,7 +737,6 @@ extension on TranslationsJaJp {
 			'license_packages' => 'パッケージ',
 			'close' => '閉じる',
 			'color_palette' => 'カラーパレット',
-			'color_palette_system_hint' => 'システムの色を使用中',
 			'color_palette_purple' => '紫',
 			'color_palette_blue' => '青',
 			'color_palette_teal' => 'ティール',
@@ -810,6 +810,8 @@ extension on TranslationsJaJp {
 			'widget_font_condensed' => 'コンデンス',
 			'widget_font_serif' => 'セリフ',
 			'widget_font_monospace' => '等幅',
+			'astro_sun' => '太陽',
+			'astro_moon' => '月',
 			'moonrise' => '月の出',
 			'moonset' => '月の入り',
 			'moon_phase_label' => ({required Object phase, required Object percent}) => '${phase} · 輝面 ${percent}%',

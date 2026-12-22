@@ -11,7 +11,7 @@ import 'package:rain/features/map/application/radar_live_updates.dart';
 import 'package:rain/features/map/application/radar_overlay_state.dart';
 import 'package:rain/features/map/application/radar_prefs_persister.dart';
 
-/// Tracks in-flight bbox GeoJSON requests so newer calls supersede older ones.
+/// Newer bbox requests supersede older in-flight ones.
 class _BboxRequestGate {
   RadarCancelToken? token;
   int requestId = 0;
@@ -31,7 +31,6 @@ class _BboxRequestGate {
   bool isCurrent(int id) => id == requestId;
 }
 
-/// LibreWXR map overlay: catalog, timeline, layers, and live refresh.
 class RadarOverlayNotifier extends Notifier<RadarOverlayState> {
   Timer? _autoplayTimer;
   Timer? _viewportDebounce;
@@ -53,7 +52,7 @@ class RadarOverlayNotifier extends Notifier<RadarOverlayState> {
       _live = null;
     });
 
-    // Cold start keeps the stack off; style prefs apply immediately.
+    // Cold start keeps the stack off while style prefs still apply.
     final settings = ref.read(settingsProvider);
     final colorId = settings.radarColorSchemeId <= 0
         ? AppConstants.libreWxrRadarColorSchemeId
@@ -76,7 +75,6 @@ class RadarOverlayNotifier extends Notifier<RadarOverlayState> {
   Future<void> _persistPrefs({required bool includeOverlays}) =>
       _prefs.persist(state, includeOverlays: includeOverlays);
 
-  /// Stops websocket, polling, and autoplay while the map is off screen.
   /// Layer state is kept because this notifier is not auto-disposed.
   void pause() {
     _paused = true;
@@ -85,7 +83,6 @@ class RadarOverlayNotifier extends Notifier<RadarOverlayState> {
     _stopLiveUpdates();
   }
 
-  /// Restarts live updates after [pause] without resetting layer toggles.
   void resume() {
     if (!_paused) return;
     _paused = false;
@@ -102,7 +99,7 @@ class RadarOverlayNotifier extends Notifier<RadarOverlayState> {
     }
   }
 
-  /// Enables radar tiles (and restores saved overlays when starting from idle).
+  /// Restores saved overlays when starting from idle.
   Future<void> setEnabled(bool enabled) async {
     if (!enabled) {
       _stopAutoplay();
@@ -125,13 +122,14 @@ class RadarOverlayNotifier extends Notifier<RadarOverlayState> {
     );
     await _persistPrefs(includeOverlays: true);
     await refresh(force: true);
-    _ensureLiveUpdates();
+    if (!ref.mounted || !state.enabled) return;
+    _syncLiveUpdates();
     if (wasIdle && prefs.radarAutoplay) {
       setAutoplay(true);
     }
   }
 
-  /// Clears the whole stack after persisting overlay prefs.
+  /// Persists overlay prefs before clearing the stack.
   Future<void> shutdownStack() async {
     if (state.stackIdle) return;
     _stopAutoplay();
@@ -155,7 +153,6 @@ class RadarOverlayNotifier extends Notifier<RadarOverlayState> {
     _syncLiveUpdates();
   }
 
-  /// Map FAB: shutdown when active, otherwise enable radar + saved overlays.
   Future<void> toggle() {
     if (!state.stackIdle) return shutdownStack();
     return setEnabled(true);
@@ -164,6 +161,7 @@ class RadarOverlayNotifier extends Notifier<RadarOverlayState> {
   void selectFrame(int index) {
     if (state.usesSatelliteTimeline) {
       if (state.satelliteFrames.isEmpty) return;
+      final wasAutoplay = state.autoplay;
       _stopAutoplay();
       state = state.copyWith(
         selectedSatelliteIndex: index.clamp(
@@ -172,22 +170,27 @@ class RadarOverlayNotifier extends Notifier<RadarOverlayState> {
         ),
         autoplay: false,
       );
-      fireAndForget(
-        _persistPrefs(includeOverlays: true),
-        'RadarOverlayNotifier.persist',
-      );
+      if (wasAutoplay) {
+        fireAndForget(
+          _persistPrefs(includeOverlays: true),
+          'RadarOverlayNotifier.persist',
+        );
+      }
       return;
     }
     if (state.frames.isEmpty) return;
+    final wasAutoplay = state.autoplay;
     _stopAutoplay();
     state = state.copyWith(
       selectedIndex: index.clamp(0, state.frames.length - 1),
       autoplay: false,
     );
-    fireAndForget(
-      _persistPrefs(includeOverlays: true),
-      'RadarOverlayNotifier.persist',
-    );
+    if (wasAutoplay) {
+      fireAndForget(
+        _persistPrefs(includeOverlays: true),
+        'RadarOverlayNotifier.persist',
+      );
+    }
   }
 
   void setColorSchemeId(int id) {
@@ -339,9 +342,19 @@ class RadarOverlayNotifier extends Notifier<RadarOverlayState> {
     state = state.copyWith(loading: true, clearError: true);
     try {
       final maps = await _radar.fetchMaps();
+      if (!ref.mounted) return;
+      if (!state.enabled && !state.showSatellite) {
+        state = state.copyWith(loading: false);
+        return;
+      }
       _applyWeatherMaps(maps);
     } catch (e, st) {
       debugLogError('RadarOverlayNotifier.refresh', e, st);
+      if (!ref.mounted) return;
+      if (!state.enabled && !state.showSatellite) {
+        state = state.copyWith(loading: false);
+        return;
+      }
       state = state.copyWith(loading: false, errorKey: 'error_occurred');
     }
   }
@@ -395,7 +408,6 @@ class RadarOverlayNotifier extends Notifier<RadarOverlayState> {
     _scheduleViewportFetches();
   }
 
-  /// Debounced viewport reload for alerts, lightning, and storm cells.
   void scheduleViewportRefresh({
     required double west,
     required double south,
@@ -446,6 +458,9 @@ class RadarOverlayNotifier extends Notifier<RadarOverlayState> {
       if (!gate.isCurrent(requestId)) return null;
       if (e is RadarRequestCancelled) return null;
       debugLogError(logTag, e, st);
+      if (ref.mounted) {
+        state = state.copyWith(errorKey: 'error_occurred');
+      }
       return null;
     }
   }
@@ -463,7 +478,10 @@ class RadarOverlayNotifier extends Notifier<RadarOverlayState> {
       if (e is RadarRequestCancelled) return;
       debugLogError('RadarOverlayNotifier.refreshAlerts', e, st);
       if (state.showAlerts) {
-        state = state.copyWith(alertsLoading: false);
+        state = state.copyWith(
+          alertsLoading: false,
+          errorKey: 'error_occurred',
+        );
       }
     }
   }

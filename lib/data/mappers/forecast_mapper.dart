@@ -2,7 +2,6 @@ import 'package:isar_community/isar.dart';
 import 'package:rain/data/models/db.dart';
 import 'package:rain/domain/entities/entities.dart';
 
-/// Maps a persisted main-weather cache row to a domain forecast.
 WeatherForecast forecastToDomain(MainWeatherCache c) => WeatherForecast(
   time: c.time,
   weathercode: c.weathercode,
@@ -54,7 +53,6 @@ WeatherForecast forecastToDomain(MainWeatherCache c) => WeatherForecast(
   timestamp: c.timestamp,
 );
 
-/// Builds an Isar main-weather cache row from a domain forecast.
 MainWeatherCache forecastToIsar(
   WeatherForecast e, {
   MainWeatherCache? existing,
@@ -111,7 +109,6 @@ MainWeatherCache forecastToIsar(
   return c;
 }
 
-/// Maps a persisted weather card to a domain saved place.
 SavedPlace cardToDomain(WeatherCard c) => SavedPlace(
   time: c.time,
   weathercode: c.weathercode,
@@ -169,7 +166,6 @@ SavedPlace cardToDomain(WeatherCard c) => SavedPlace(
   id: c.id == Isar.autoIncrement ? null : c.id,
 );
 
-/// Builds an Isar weather card from a domain saved place.
 WeatherCard cardToIsar(SavedPlace e, {WeatherCard? existing}) {
   final c = existing ?? WeatherCard();
   c.time = e.time;
@@ -229,5 +225,4 @@ WeatherCard cardToIsar(SavedPlace e, {WeatherCard? existing}) {
   return c;
 }
 
-/// Builds a [WeatherForecast] from forecast fields on a [SavedPlace].
 WeatherForecast forecastFromSavedPlace(SavedPlace place) => place.toForecast();

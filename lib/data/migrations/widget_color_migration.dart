@@ -1,9 +1,7 @@
 import 'package:isar_community/isar.dart';
 import 'package:rain/data/models/db.dart';
 
-/// Copies legacy single-theme widget colors into light/dark fields when needed.
-///
-/// Returns `true` when [settings] was modified and persisted.
+/// Copies legacy single-theme widget colors into light and dark fields.
 Future<bool> migrateWidgetThemeColorsIfNeeded(
   Isar isar,
   Settings settings,

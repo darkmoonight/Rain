@@ -339,7 +339,6 @@ class TranslationsArSa extends Translations with BaseTranslations<AppLocale, Tra
 	@override String get license_packages => 'حزم';
 	@override String get close => 'إغلاق';
 	@override String get color_palette => 'لوحة الألوان';
-	@override String get color_palette_system_hint => 'يتم استخدام ألوان النظام';
 	@override String get color_palette_purple => 'بنفسجي';
 	@override String get color_palette_blue => 'أزرق';
 	@override String get color_palette_teal => 'تركواز';
@@ -413,6 +412,8 @@ class TranslationsArSa extends Translations with BaseTranslations<AppLocale, Tra
 	@override String get widget_font_condensed => 'مضغوط';
 	@override String get widget_font_serif => 'مذيل';
 	@override String get widget_font_monospace => 'ثابت العرض';
+	@override String get astro_sun => 'الشمس';
+	@override String get astro_moon => 'القمر';
 	@override String get moonrise => 'شروق';
 	@override String get moonset => 'غروب';
 	@override String moon_phase_label({required Object phase, required Object percent}) => '${phase} · إضاءة ${percent}%';
@@ -736,7 +737,6 @@ extension on TranslationsArSa {
 			'license_packages' => 'حزم',
 			'close' => 'إغلاق',
 			'color_palette' => 'لوحة الألوان',
-			'color_palette_system_hint' => 'يتم استخدام ألوان النظام',
 			'color_palette_purple' => 'بنفسجي',
 			'color_palette_blue' => 'أزرق',
 			'color_palette_teal' => 'تركواز',
@@ -810,6 +810,8 @@ extension on TranslationsArSa {
 			'widget_font_condensed' => 'مضغوط',
 			'widget_font_serif' => 'مذيل',
 			'widget_font_monospace' => 'ثابت العرض',
+			'astro_sun' => 'الشمس',
+			'astro_moon' => 'القمر',
 			'moonrise' => 'شروق',
 			'moonset' => 'غروب',
 			'moon_phase_label' => ({required Object phase, required Object percent}) => '${phase} · إضاءة ${percent}%',

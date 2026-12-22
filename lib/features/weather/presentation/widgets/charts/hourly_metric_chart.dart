@@ -7,7 +7,6 @@ import 'package:rain/features/weather/presentation/widgets/charts/hourly_chart_m
 import 'package:rain/features/weather/presentation/widgets/charts/hourly_chart_series.dart';
 import 'package:rain/features/weather/presentation/widgets/charts/hourly_metric_chart_plot.dart';
 
-/// Line or bar chart for one [HourlyChartMetric] over a forecast day.
 class HourlyMetricChart extends ConsumerStatefulWidget {
   const HourlyMetricChart({
     super.key,

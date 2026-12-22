@@ -5,7 +5,6 @@ import 'package:rain/core/weather/status_data.dart';
 import 'package:rain/core/weather/status_weather.dart';
 import 'package:rain/core/weather/time_index_helper.dart';
 
-/// Single hour column in the horizontal hourly forecast strip.
 class Hourly extends StatelessWidget {
   const Hourly({
     super.key,
@@ -28,7 +27,6 @@ class Hourly extends StatelessWidget {
   final StatusWeather statusWeather;
   final Locale locale;
 
-  /// Builds the time, icon, and temperature column for one forecast hour.
   @override
   Widget build(BuildContext context) {
     final textTheme = Theme.of(context).textTheme;
@@ -43,7 +41,6 @@ class Hourly extends StatelessWidget {
     );
   }
 
-  /// Displays the formatted hour and weekday abbreviation for [time].
   Widget _buildTimeText(TextTheme textTheme) {
     final date = TimeIndexHelper.parseForecastDate(time);
 
@@ -60,7 +57,6 @@ class Hourly extends StatelessWidget {
     );
   }
 
-  /// Renders the weather icon for this hour using [statusWeather].
   Widget _buildWeatherImage() => Builder(
     builder: (context) => Image.asset(
       statusWeather.getImageToday(weather, time, timeDay, timeNight),
@@ -71,7 +67,6 @@ class Hourly extends StatelessWidget {
     ),
   );
 
-  /// Displays the formatted temperature for this hour.
   Widget _buildTemperatureText(TextTheme textTheme) => Text(
     statusData.getDegree(degree),
     style: textTheme.titleMedium?.copyWith(fontWeight: FontWeight.w600),

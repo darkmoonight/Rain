@@ -339,7 +339,6 @@ class TranslationsHeIl extends Translations with BaseTranslations<AppLocale, Tra
 	@override String get license_packages => 'חבילות';
 	@override String get close => 'סגור';
 	@override String get color_palette => 'פלטת צבעים';
-	@override String get color_palette_system_hint => 'נעשה שימוש בצבעי המערכת';
 	@override String get color_palette_purple => 'סגול';
 	@override String get color_palette_blue => 'כחול';
 	@override String get color_palette_teal => 'טורקיז';
@@ -413,6 +412,8 @@ class TranslationsHeIl extends Translations with BaseTranslations<AppLocale, Tra
 	@override String get widget_font_condensed => 'צר';
 	@override String get widget_font_serif => 'עם תגים';
 	@override String get widget_font_monospace => 'ברוחב קבוע';
+	@override String get astro_sun => 'שמש';
+	@override String get astro_moon => 'ירח';
 	@override String get moonrise => 'זריחת ירח';
 	@override String get moonset => 'שקיעת ירח';
 	@override String moon_phase_label({required Object phase, required Object percent}) => '${phase} · מואר ${percent}%';
@@ -736,7 +737,6 @@ extension on TranslationsHeIl {
 			'license_packages' => 'חבילות',
 			'close' => 'סגור',
 			'color_palette' => 'פלטת צבעים',
-			'color_palette_system_hint' => 'נעשה שימוש בצבעי המערכת',
 			'color_palette_purple' => 'סגול',
 			'color_palette_blue' => 'כחול',
 			'color_palette_teal' => 'טורקיז',
@@ -810,6 +810,8 @@ extension on TranslationsHeIl {
 			'widget_font_condensed' => 'צר',
 			'widget_font_serif' => 'עם תגים',
 			'widget_font_monospace' => 'ברוחב קבוע',
+			'astro_sun' => 'שמש',
+			'astro_moon' => 'ירח',
 			'moonrise' => 'זריחת ירח',
 			'moonset' => 'שקיעת ירח',
 			'moon_phase_label' => ({required Object phase, required Object percent}) => '${phase} · מואר ${percent}%',

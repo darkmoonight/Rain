@@ -7,15 +7,13 @@ import 'package:rain/core/constants/app_constants.dart';
 import 'package:rain/core/utils/debug_log.dart';
 import 'package:rain/data/datasources/json_isolate_parsers.dart';
 
-/// Callback for LibreWXR WebSocket topic payloads (`snapshot` / `update`).
+/// Payloads are `snapshot` / `update` topic maps.
 typedef LibreWxrWsPayloadHandler = void Function(
   String topic,
   Map<String, dynamic> data,
 );
 
-/// Push client for `wss://…/v2/ws` with reconnect backoff.
-///
-/// Default topic is `weather-maps`; bbox topics stay on HTTP.
+/// Reconnects with backoff; default topic is `weather-maps` and bbox topics stay on HTTP.
 class LibreWxrWsClient {
   LibreWxrWsClient({
     this.url = AppConstants.libreWxrWsUrl,
@@ -36,6 +34,7 @@ class LibreWxrWsClient {
   bool _wanted = false;
   int _attempt = 0;
   bool _connected = false;
+  int _generation = 0;
 
   void start() {
     if (_disposed) return;
@@ -46,6 +45,7 @@ class LibreWxrWsClient {
 
   void stop() {
     _wanted = false;
+    _generation++;
     _reconnectTimer?.cancel();
     _reconnectTimer = null;
     unawaited(_closeSocket());
@@ -58,15 +58,19 @@ class LibreWxrWsClient {
 
   Future<void> _connect() async {
     if (_disposed || !_wanted) return;
+    final generation = ++_generation;
     await _closeSocket();
+    if (_disposed || !_wanted || generation != _generation) return;
     try {
       final uri = Uri.parse(url)
           .replace(queryParameters: {'topics': topics.join(',')});
-      final socket = await WebSocket.connect(uri.toString());
-      if (_disposed || !_wanted) {
+      final socket = await WebSocket.connect(uri.toString())
+          .timeout(const Duration(seconds: 15));
+      if (_disposed || !_wanted || generation != _generation) {
         await socket.close();
         return;
       }
+      socket.pingInterval = const Duration(seconds: 30);
       _socket = socket;
       _attempt = 0;
       _setConnected(true);
@@ -86,7 +90,7 @@ class LibreWxrWsClient {
     }
   }
 
-  /// Size limit for parsing a frame on the caller isolate.
+  /// Frames this size or smaller are parsed on the caller isolate.
   static const int _uiJsonLimit = 2048;
 
   void _onMessage(dynamic raw) {

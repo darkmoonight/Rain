@@ -2,12 +2,11 @@ import 'package:material_ui/material_ui.dart';
 import 'package:rain/core/theme/theme_text.dart';
 import 'package:rain/core/widgets/app_back_button.dart';
 
-/// App bar for settings sub-screens opened with [GoRouterNavigation.pushRouteUp].
 class SettingsSecondaryAppBar extends StatelessWidget
     implements PreferredSizeWidget {
   const SettingsSecondaryAppBar({super.key, required this.title});
 
-  /// Already localized title text.
+  /// Already localized; not passed through `.tr`.
   final String title;
 
   @override

@@ -8,7 +8,6 @@ import 'package:rain/core/utils/url_launcher_util.dart';
 import 'package:rain/features/map/application/radar_overlay_notifier.dart';
 import 'package:rain/i18n/tr.dart';
 
-/// LibreWXR layers and style bottom sheet.
 class RadarLayersSheet extends ConsumerWidget {
   const RadarLayersSheet({super.key});
 

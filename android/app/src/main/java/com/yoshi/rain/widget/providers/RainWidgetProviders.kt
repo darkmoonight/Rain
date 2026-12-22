@@ -7,7 +7,6 @@ import com.yoshi.rain.widget.WidgetBinders
 import com.yoshi.rain.widget.WidgetBundle
 import com.yoshi.rain.widget.WidgetSize
 
-/** Thin [RainHomeWidgetProvider] subclasses mapped to [WidgetBinders]. */
 class WidgetMaterialYouForecast1x1Provider : RainHomeWidgetProvider() {
     override fun buildViews(context: Context, bundle: WidgetBundle, size: WidgetSize): RemoteViews =
         WidgetBinders.materialYouForecast1x1(context, bundle, size)

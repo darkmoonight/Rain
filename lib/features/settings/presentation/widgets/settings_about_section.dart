@@ -12,7 +12,6 @@ import 'package:rain/features/settings/presentation/widgets/settings_tile.dart';
 import 'package:rain/i18n/tr.dart';
 import 'package:gap/gap.dart';
 
-/// About, license, and project links in settings.
 class SettingsAboutSection extends ConsumerWidget {
   const SettingsAboutSection({super.key});
 

@@ -12,7 +12,6 @@ import 'package:rain/features/settings/presentation/widgets/settings_tile.dart';
 import 'package:rain/i18n/tr.dart';
 import 'package:rain/domain/entities/app_settings.dart';
 
-/// Theme, palette, font, and icon appearance settings.
 class SettingsAppearanceSection extends ConsumerStatefulWidget {
   const SettingsAppearanceSection({super.key});
 

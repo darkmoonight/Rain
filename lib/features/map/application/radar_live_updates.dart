@@ -5,7 +5,6 @@ import 'package:rain/core/utils/debug_log.dart';
 import 'package:rain/domain/entities/radar.dart';
 import 'package:rain/domain/repositories/radar_repository.dart';
 
-/// Owns websocket subscription and catalog polling for the radar overlay.
 class RadarLiveUpdates {
   RadarLiveUpdates(this._repository);
 

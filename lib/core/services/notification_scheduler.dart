@@ -5,9 +5,7 @@ import 'package:rain/core/services/notification_channels.dart';
 import 'package:rain/core/utils/debug_log.dart';
 import 'package:timezone/timezone.dart' as tz;
 
-/// Schedules zoned forecast alert notifications on Android/iOS.
 class NotificationScheduler {
-  /// Android details for a forecast alert; sound uses the active sound channel.
   static AndroidNotificationDetails forecastAndroidDetails(
     String imagePath, {
     required bool playSound,

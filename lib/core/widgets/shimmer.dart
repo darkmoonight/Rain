@@ -3,17 +3,15 @@ import 'package:rain/core/constants/app_constants.dart';
 import 'package:rain/core/widgets/shimmer_bone.dart';
 import 'package:shimmer/shimmer.dart';
 
-/// Placeholder card with shimmer animation while content loads.
 class MyShimmer extends StatelessWidget {
   const MyShimmer({super.key, required this.height, this.margin});
 
   final double height;
   final EdgeInsets? margin;
 
-  /// Opaque mask color for shimmer shapes; the gradient supplies visible tones.
+  /// Opaque mask; the shimmer gradient supplies the visible tones.
   static Color shimmerMaskColor(BuildContext context) => Colors.white;
 
-  /// Skeleton tone slightly above [cardColor] / scaffold for the current theme.
   static Color _surfaceTone(
     BuildContext context, {
     required double onSurfaceAlpha,
@@ -34,7 +32,6 @@ class MyShimmer extends StatelessWidget {
     return tone;
   }
 
-  /// Shimmer gradient tuned to scaffold/card colors with a subtle primary sweep.
   static (Color base, Color highlight) shimmerGradientColors(
     BuildContext context,
   ) {
@@ -51,7 +48,6 @@ class MyShimmer extends StatelessWidget {
     );
   }
 
-  /// Wraps [child] with the app shimmer colors.
   static Widget wrap(BuildContext context, Widget child) {
     final (base, highlight) = shimmerGradientColors(context);
     return Shimmer.fromColors(
@@ -61,12 +57,10 @@ class MyShimmer extends StatelessWidget {
     );
   }
 
-  /// Builds the shimmer placeholder card with the configured [height].
   @override
   Widget build(BuildContext context) =>
       wrap(context, _buildPlaceholder(context));
 
-  /// Visible block used as the shimmer skeleton (not the page background).
   Widget _buildPlaceholder(BuildContext context) => Container(
     margin: margin,
     height: height,
@@ -78,7 +72,6 @@ class MyShimmer extends StatelessWidget {
   );
 }
 
-/// Full-width loading skeleton for the main weather tab.
 class MainWeatherLoadingShimmer extends StatelessWidget {
   const MainWeatherLoadingShimmer({super.key});
 

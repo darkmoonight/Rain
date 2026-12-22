@@ -7,7 +7,6 @@ import 'package:rain/features/cities/presentation/widgets/place_card.dart';
 import 'package:rain/i18n/tr.dart';
 import 'package:rain/domain/entities/entities.dart';
 
-/// Renders a saved card as [PlaceCard] or a retry placeholder when incomplete.
 class WeatherCardTile extends ConsumerWidget {
   const WeatherCardTile({
     super.key,
@@ -18,13 +17,10 @@ class WeatherCardTile extends ConsumerWidget {
 
   final SavedPlace card;
 
-  /// Whether this is the default/home city card.
   final bool isDefault;
 
-  /// Outer card margin.
   final EdgeInsetsGeometry margin;
 
-  /// Builds a [PlaceCard] or [InvalidWeatherCard] for the given [card].
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final placeCard = PlaceCard.tryFromSavedPlace(
@@ -37,7 +33,6 @@ class WeatherCardTile extends ConsumerWidget {
   }
 }
 
-/// Fallback tile shown when a saved card lacks complete forecast data.
 class InvalidWeatherCard extends ConsumerWidget {
   const InvalidWeatherCard({
     super.key,
@@ -47,10 +42,8 @@ class InvalidWeatherCard extends ConsumerWidget {
 
   final SavedPlace card;
 
-  /// Outer card margin.
   final EdgeInsetsGeometry margin;
 
-  /// Builds an error tile with location label and a refresh action.
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final label = formatLocationLabel(card.city, card.district);

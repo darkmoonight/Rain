@@ -12,22 +12,16 @@ final ThemeData baseDark = ThemeData.dark();
 const _noSplashFactory = NoSplash.splashFactory;
 const _transparentOverlay = WidgetStatePropertyAll<Color>(Colors.transparent);
 
-/// Shared overrides for Material buttons (ripple and overlay disabled).
 ButtonStyle _noSplashButtonStyle() => const ButtonStyle(
   splashFactory: _noSplashFactory,
   overlayColor: _transparentOverlay,
 );
-
-// Colors
 
 const Color oledColor = Colors.black;
 
 ColorScheme colorSchemeLight = AppColorPalette.of(null).lightScheme();
 ColorScheme colorSchemeDark = AppColorPalette.of(null).darkScheme();
 
-// Theme builders
-
-/// Builds the light app theme with optional accent and dynamic color scheme.
 ThemeData lightTheme(
   Color? color,
   ColorScheme? colorScheme,
@@ -42,7 +36,6 @@ ThemeData lightTheme(
   appFont: appFont,
 );
 
-/// Builds the dark app theme with optional accent and dynamic color scheme.
 ThemeData darkTheme(
   Color? color,
   ColorScheme? colorScheme,
@@ -57,7 +50,6 @@ ThemeData darkTheme(
   appFont: appFont,
 );
 
-/// Harmonizes semantic colors toward [scheme.primary] (Material You).
 ColorScheme _harmonizeColorScheme(ColorScheme scheme) {
   Color harmonize(Color color) =>
       Color(Blend.harmonize(color.toARGB32(), scheme.primary.toARGB32()));
@@ -70,7 +62,6 @@ ColorScheme _harmonizeColorScheme(ColorScheme scheme) {
   );
 }
 
-/// Assembles a full [ThemeData] from base tokens and optional accent colors.
 ThemeData _buildTheme({
   required ThemeData baseTheme,
   required Brightness brightness,
@@ -130,9 +121,6 @@ ThemeData _buildTheme({
   );
 }
 
-// Component themes
-
-/// Builds app bar styling including edge-to-edge system overlay colors.
 AppBarTheme _buildAppBarTheme(
   Color? color,
   ColorScheme? colorScheme,
@@ -161,7 +149,6 @@ AppBarTheme _buildAppBarTheme(
   ),
 );
 
-/// Builds chip styling with OLED-aware surface tint handling.
 ChipThemeData _buildChipTheme(Color? color, ColorScheme? colorScheme) =>
     ChipThemeData(
       side: BorderSide.none,
@@ -173,7 +160,6 @@ ChipThemeData _buildChipTheme(Color? color, ColorScheme? colorScheme) =>
       shadowColor: Colors.transparent,
     );
 
-/// Builds card styling with OLED-aware surface tint handling.
 CardThemeData _buildCardTheme(Color? color, ColorScheme? colorScheme) =>
     CardThemeData(
       color: color,
@@ -186,7 +172,6 @@ CardThemeData _buildCardTheme(Color? color, ColorScheme? colorScheme) =>
       shadowColor: Colors.transparent,
     );
 
-/// Builds bottom sheet background and tint colors.
 BottomSheetThemeData _buildBottomSheetTheme(
   Color? color,
   ColorScheme? colorScheme,
@@ -197,7 +182,6 @@ BottomSheetThemeData _buildBottomSheetTheme(
       : colorScheme?.surfaceTint,
 );
 
-/// Builds navigation bar background and label text styling.
 NavigationBarThemeData _buildNavigationBarTheme(
   Color? color,
   ColorScheme? colorScheme,
@@ -212,7 +196,6 @@ NavigationBarThemeData _buildNavigationBarTheme(
   ),
 );
 
-/// Builds rounded outline borders for text fields.
 InputDecorationTheme _buildInputDecorationTheme(ThemeData baseTheme) =>
     InputDecorationTheme(
       labelStyle: WidgetStateTextStyle.resolveWith(
@@ -228,10 +211,8 @@ InputDecorationTheme _buildInputDecorationTheme(ThemeData baseTheme) =>
       ),
     );
 
-/// Light and dark themes for the current appearance and font settings.
 typedef AppThemes = ({ThemeData light, ThemeData dark});
 
-/// Picks surface colors and schemes from dynamic color and palette settings.
 AppThemes resolveAppThemes({
   required bool materialColor,
   required bool amoledTheme,

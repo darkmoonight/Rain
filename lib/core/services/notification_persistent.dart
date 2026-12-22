@@ -9,7 +9,6 @@ import 'package:rain/core/utils/debug_log.dart';
 import 'package:rain/core/weather/weather_icon_theme.dart';
 import 'package:rain/domain/entities/entities.dart';
 
-/// Shows and cancels the ongoing "current weather" status-bar notification.
 class NotificationPersistent {
   NotificationPersistent(this._assets, {required this.onShown});
 

@@ -11,7 +11,6 @@ import 'package:rain/domain/entities/city_search_result.dart';
 import 'package:rain/domain/services/weather_card_validator.dart';
 import 'package:rain/i18n/tr.dart';
 
-/// Inline city search field shown in the weather tab app bar.
 class HomeWeatherTabSearchField extends ConsumerStatefulWidget {
   const HomeWeatherTabSearchField({
     super.key,

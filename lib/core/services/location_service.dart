@@ -5,23 +5,15 @@ import 'package:rain/core/services/location_permission_failure.dart';
 import 'package:rain/core/utils/debug_log.dart';
 import 'package:rain/core/utils/location_label.dart';
 
-/// Wraps Geolocator and geocoding — the only layer that talks to platform GPS APIs.
-///
-/// Callers enabling location should check [isServiceEnabled] before
-/// [getCurrentPlace] or [determinePosition] so the UI can prompt the user.
+/// Callers should check [isServiceEnabled] before [getCurrentPlace] or [determinePosition].
 class LocationService {
-  /// Creates a location service.
-  ///
-  /// [geocoding] is optional so tests/fakes can avoid constructing the real
-  /// plugin (which requires a platform factory). Production code lazy-inits.
+  /// Optional [geocoding] lets tests skip the real plugin, which needs a platform factory.
   LocationService({Geocoding? geocoding}) : _geocodingOrNull = geocoding;
 
   Geocoding? _geocodingOrNull;
 
   Geocoding get _geocoding => _geocodingOrNull ??= Geocoding();
 
-  /// Returns the current GPS position after requesting permissions if needed.
-  ///
   /// Throws [LocationPermissionFailure] when access is denied.
   Future<Position> determinePosition() async {
     var permission = await Geolocator.checkPermission();
@@ -41,11 +33,7 @@ class LocationService {
     );
   }
 
-  /// Resolves coordinates and a human-readable city/district label.
-  ///
-  /// Platform reverse geocoding runs first; when it fails, [resolveLabels] (e.g.
-  /// Nominatim) is used. Falls back to a coordinate label when GPS succeeds but
-  /// labels cannot be resolved, so callers keep a usable place.
+  /// Prefers platform reverse geocoding, then [resolveLabels], then a coordinate label.
   Future<({double lat, double lon, String city, String district})?>
   getCurrentPlace({
     Future<({String city, String district})?> Function(double lat, double lon)?
@@ -95,7 +83,7 @@ class LocationService {
     );
   }
 
-  /// Builds a place record from GPS coordinates and geocoding results.
+  /// Prefers locality over coarser placemark fields; null if city and district are empty.
   @visibleForTesting
   static ({double lat, double lon, String city, String district})?
   parsePlaceFromPlacemarks(Position position, List<Placemark> placemarks) {
@@ -120,9 +108,7 @@ class LocationService {
     );
   }
 
-  /// Whether the device location service is enabled at the OS level.
   Future<bool> isServiceEnabled() => Geolocator.isLocationServiceEnabled();
 
-  /// Opens the system location settings screen.
   Future<bool> openLocationSettings() => Geolocator.openLocationSettings();
 }

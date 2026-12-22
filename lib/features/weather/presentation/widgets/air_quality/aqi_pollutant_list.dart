@@ -4,7 +4,6 @@ import 'package:rain/core/weather/aqi_helper.dart';
 import 'package:rain/features/weather/presentation/widgets/air_quality/aqi_pollutant_bar.dart';
 import 'package:rain/domain/entities/entities.dart';
 
-/// Vertical list of pollutant concentration bars for one forecast hour.
 class AqiPollutantList extends StatelessWidget {
   const AqiPollutantList({
     super.key,

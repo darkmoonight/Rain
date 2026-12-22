@@ -1,7 +1,6 @@
 import 'package:rain/core/constants/app_constants.dart';
 import 'package:rain/domain/entities/radar.dart';
 
-/// Session state for the LibreWXR map overlay stack.
 class RadarOverlayState {
   const RadarOverlayState({
     this.enabled = false,
@@ -65,11 +64,9 @@ class RadarOverlayState {
     return satelliteFrames[index];
   }
 
-  /// True when scrubbing satellite frames instead of radar.
   bool get usesSatelliteTimeline =>
       !enabled && showSatellite && satelliteFrames.isNotEmpty;
 
-  /// True when no LibreWXR layer is active this session.
   bool get stackIdle =>
       !enabled &&
       !showArrows &&
@@ -79,7 +76,6 @@ class RadarOverlayState {
       !showSatellite &&
       !showCoverage;
 
-  /// Whether the frame scrubber (and layers affordance) should show.
   bool get showScrubber =>
       (enabled && frames.isNotEmpty) ||
       showSatellite ||

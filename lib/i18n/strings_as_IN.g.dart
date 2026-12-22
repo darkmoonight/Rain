@@ -339,7 +339,6 @@ class TranslationsAsIn extends Translations with BaseTranslations<AppLocale, Tra
 	@override String get license_packages => 'পেকেজ';
 	@override String get close => 'বন্ধ কৰক';
 	@override String get color_palette => 'ৰং পেলেট';
-	@override String get color_palette_system_hint => 'ছিষ্টেমৰ ৰং ব্যৱহাৰ হৈছে';
 	@override String get color_palette_purple => 'বেগুনি';
 	@override String get color_palette_blue => 'নীলা';
 	@override String get color_palette_teal => 'সেউজ-নীলা';
@@ -413,6 +412,8 @@ class TranslationsAsIn extends Translations with BaseTranslations<AppLocale, Tra
 	@override String get widget_font_condensed => 'সংকুচিত';
 	@override String get widget_font_serif => 'চেৰিফ';
 	@override String get widget_font_monospace => 'মন\'স্পেচ';
+	@override String get astro_sun => 'সূৰ্য';
+	@override String get astro_moon => 'চন্দ্ৰ';
 	@override String get moonrise => 'চন্দ্ৰোদয়';
 	@override String get moonset => 'চন্দ্ৰাস্ত';
 	@override String moon_phase_label({required Object phase, required Object percent}) => '${phase} · পোহৰ ${percent}%';
@@ -736,7 +737,6 @@ extension on TranslationsAsIn {
 			'license_packages' => 'পেকেজ',
 			'close' => 'বন্ধ কৰক',
 			'color_palette' => 'ৰং পেলেট',
-			'color_palette_system_hint' => 'ছিষ্টেমৰ ৰং ব্যৱহাৰ হৈছে',
 			'color_palette_purple' => 'বেগুনি',
 			'color_palette_blue' => 'নীলা',
 			'color_palette_teal' => 'সেউজ-নীলা',
@@ -810,6 +810,8 @@ extension on TranslationsAsIn {
 			'widget_font_condensed' => 'সংকুচিত',
 			'widget_font_serif' => 'চেৰিফ',
 			'widget_font_monospace' => 'মন\'স্পেচ',
+			'astro_sun' => 'সূৰ্য',
+			'astro_moon' => 'চন্দ্ৰ',
 			'moonrise' => 'চন্দ্ৰোদয়',
 			'moonset' => 'চন্দ্ৰাস্ত',
 			'moon_phase_label' => ({required Object phase, required Object percent}) => '${phase} · পোহৰ ${percent}%',

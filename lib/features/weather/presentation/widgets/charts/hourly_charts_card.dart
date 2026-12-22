@@ -11,7 +11,6 @@ import 'package:rain/features/weather/presentation/widgets/charts/hourly_chart_m
 import 'package:rain/features/weather/presentation/widgets/charts/hourly_metric_chart.dart';
 import 'package:rain/i18n/tr.dart';
 
-/// Collapsible day overview card with day/metric pickers and an hourly chart.
 class HourlyChartsCard extends ConsumerStatefulWidget {
   const HourlyChartsCard({
     super.key,

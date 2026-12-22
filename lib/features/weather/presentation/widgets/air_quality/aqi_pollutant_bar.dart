@@ -4,7 +4,6 @@ import 'package:rain/core/constants/app_constants.dart';
 import 'package:rain/core/weather/aqi_helper.dart';
 import 'package:rain/i18n/tr.dart';
 
-/// Single pollutant row with label, concentration, and a colored progress bar.
 class AqiPollutantBar extends StatelessWidget {
   const AqiPollutantBar({
     super.key,

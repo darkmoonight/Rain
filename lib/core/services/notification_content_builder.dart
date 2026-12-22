@@ -22,15 +22,13 @@ class WeatherNotificationSlot {
   final String title;
   final String body;
 
-  /// Forecast hour in location wall-clock (naive, same as Open-Meteo `time` strings).
+  /// Naive location wall-clock, same format as Open-Meteo hourly `time` strings.
   final DateTime time;
   final String icon;
 
-  /// UTC epoch used with [flutter_local_notifications] for this hour.
   final int scheduleEpochMillis;
 }
 
-/// Text and icon for the ongoing persistent weather notification.
 class PersistentNotificationContent {
   const PersistentNotificationContent({
     required this.title,
@@ -48,7 +46,6 @@ typedef ForecastNotificationPlan = ({
   List<WeatherNotificationSlot> slots,
 });
 
-/// Shared [StatusWeather] / [StatusData] formatters for notification text.
 ({StatusWeather weather, StatusData data}) _notificationFormatters(
   AppSettings settings,
 ) => (
@@ -109,10 +106,7 @@ WeatherNotificationSlot _buildNotificationSlot({
   );
 }
 
-/// Builds notification slots from cached hourly forecast data.
-///
-/// Only forecast hours whose start is still in the future are included — enabling
-/// notifications mid-hour does not fire a catch-up alert for that hour.
+/// Enabling notifications mid-hour does not fire a catch-up alert for that hour.
 List<WeatherNotificationSlot> buildWeatherNotificationSlots({
   required WeatherForecast cache,
   required AppSettings settings,
@@ -188,7 +182,6 @@ List<WeatherNotificationSlot> buildWeatherNotificationSlots({
   return slots;
 }
 
-/// Builds the alarm context and notification slots for the current cache.
 ForecastNotificationPlan buildForecastNotificationPlan({
   required WeatherForecast cache,
   required AppSettings settings,

@@ -12,7 +12,6 @@ import 'package:rain/features/weather/presentation/widgets/daily/daily_forecast_
 import 'package:rain/i18n/tr.dart';
 import 'package:rain/domain/entities/entities.dart';
 
-/// Daily forecast preview embedded in the main weather detail view.
 class DailyContainer extends ConsumerStatefulWidget {
   const DailyContainer({
     super.key,
@@ -31,7 +30,6 @@ class DailyContainer extends ConsumerStatefulWidget {
   ConsumerState<DailyContainer> createState() => _DailyContainerState();
 }
 
-/// Renders the preview list and more-info action for [DailyContainer].
 class _DailyContainerState extends ConsumerState<DailyContainer> {
   static const _inkWellBorderRadius = BorderRadius.all(Radius.circular(16));
 
@@ -81,7 +79,6 @@ class _DailyContainerState extends ConsumerState<DailyContainer> {
     );
   }
 
-  /// Builds one tappable daily row that opens [DailyCardInfo] at [index].
   Widget _buildDailyItem(
     SavedPlace weatherData,
     int index,
@@ -123,7 +120,6 @@ class _DailyContainerState extends ConsumerState<DailyContainer> {
     ),
   );
 
-  /// Displays the weather icon and description for the day at [index].
   Widget _buildWeatherInfo(
     SavedPlace weatherData,
     int index,
@@ -165,7 +161,6 @@ class _DailyContainerState extends ConsumerState<DailyContainer> {
     );
   }
 
-  /// Displays the formatted high and low temperatures for the day at [index].
   Widget _buildTemperatureRange(
     SavedPlace weatherData,
     int index,
@@ -185,7 +180,6 @@ class _DailyContainerState extends ConsumerState<DailyContainer> {
     );
   }
 
-  /// Builds the tappable footer that opens the full daily forecast list.
   Widget _buildMoreInfoButton(BuildContext context) => InkWell(
     borderRadius: _inkWellBorderRadius,
     onTap: widget.onTap,

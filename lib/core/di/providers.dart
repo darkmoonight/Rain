@@ -1,8 +1,4 @@
-/// Barrel export for core Riverpod providers and notifiers.
-///
-/// Import this from screens and notifiers. Leaf widgets that only need a single
-/// provider should import [provider_refs.dart] directly to avoid pulling in
-/// notifier exports.
+/// Leaf widgets should import provider_refs.dart directly to avoid notifier exports.
 library;
 
 export 'package:rain/core/di/city_clock_provider.dart';

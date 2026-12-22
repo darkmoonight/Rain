@@ -44,7 +44,6 @@ data class WidgetBundle(
 object WidgetDataBridge {
     private const val TAG = "WidgetDataBridge"
 
-    /** Loads widget weather payload and appearance settings from HomeWidget prefs. */
     fun load(
         context: Context,
         prefs: SharedPreferences,
@@ -66,7 +65,7 @@ object WidgetDataBridge {
                 settings = settings,
             )
         } catch (e: Exception) {
-            Log.w(TAG, "Failed to parse widget_bundle", e)
+            Log.w(TAG, "Failed to parse widget_bundle")
             WidgetBundle(current = null, settings = settings)
         }
     }
@@ -76,7 +75,6 @@ object WidgetDataBridge {
         prefs: SharedPreferences,
         configuration: Configuration,
     ): WidgetSettings {
-        // Theme mode comes from Flutter; palette slot follows device when mode is `system`.
         val themeMode = prefs.getString("widget_theme_mode", "system") ?: "system"
         val useDarkPalette = WidgetPalette.useDarkPalette(themeMode, configuration)
         return WidgetSettings(
@@ -133,7 +131,6 @@ object WidgetDataBridge {
         return slots
     }
 
-    /** Selects the hourly slot for the current time. */
     private fun selectCurrent(
         current: WidgetCurrent?,
         hourly: List<WidgetHourly>,

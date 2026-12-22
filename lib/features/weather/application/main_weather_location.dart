@@ -1,13 +1,16 @@
 part of 'main_weather_notifier.dart';
 
 mixin _MainWeatherLocationOps on _MainWeatherNotifierCore {
-  /// Chooses GPS, cached, or remote fetch based on settings, cache age, and connectivity.
   @override
   Future<void> setLocation() => _enqueue(_setLocationImpl);
 
   Future<void> _setLocationImpl() async {
     final settings = ref.read(settingsProvider);
     if (settings.location) {
+      if (!_hasDisplayableForecast) {
+        await _readCacheImpl();
+        if (!ref.mounted || _queue.isCancelled) return;
+      }
       await _getCurrentLocationImpl();
       return;
     }
@@ -38,10 +41,7 @@ mixin _MainWeatherLocationOps on _MainWeatherNotifierCore {
     }
   }
 
-  /// Fetches weather from GPS when online and location is enabled; otherwise shows a snackbar and loads cache.
-  ///
-  /// Pass [forceLoading] when switching to GPS so the main tab shows a loader
-  /// instead of the previous manual city's forecast.
+  /// [forceLoading] shows a loader instead of the previous city's forecast.
   Future<void> getCurrentLocation({
     bool showLoading = true,
     bool forceLoading = false,
@@ -49,7 +49,7 @@ mixin _MainWeatherLocationOps on _MainWeatherNotifierCore {
     () => _getCurrentLocationImpl(
       showLoading: showLoading,
       forceLoading: forceLoading,
-      // Explicit GPS actions (settings toggle / geo button) may create a card.
+      // Explicit GPS actions may create a cities card.
       createCitiesCard: true,
     ),
   );
@@ -93,7 +93,6 @@ mixin _MainWeatherLocationOps on _MainWeatherNotifierCore {
     }
   }
 
-  /// Fetches weather for coordinates; returns whether the cache was updated.
   Future<bool> getLocation(
     double latitude,
     double longitude,
@@ -144,7 +143,6 @@ mixin _MainWeatherLocationOps on _MainWeatherNotifierCore {
     }
   }
 
-  /// Resolves the current GPS position and persists its forecast.
   @override
   Future<void> _fetchFromGps({bool createCitiesCard = false}) async {
     if (!ref.mounted || _queue.isCancelled) return;
@@ -182,7 +180,6 @@ mixin _MainWeatherLocationOps on _MainWeatherNotifierCore {
         .reverseGeocode(lat, lon, languageCode: languageCode);
   }
 
-  /// Fetches remote data, writes cache, and reloads local state.
   @override
   Future<void> _fetchAndSave(
     double lat,
@@ -223,20 +220,13 @@ mixin _MainWeatherLocationOps on _MainWeatherNotifierCore {
     );
     await ref.read(weatherRepositoryProvider).writeCache(weather, location);
     if (!ref.mounted || _queue.isCancelled) return;
-    if (!AqiSeries.hasForecastSeries(weather)) {
-      final filled = await ref
-          .read(weatherRepositoryProvider)
-          .backfillMainAirQuality(lat, lon);
-      if (!ref.mounted || _queue.isCancelled) return;
-      if (filled != null) weather = filled;
-    }
     await persistClockSkew(ref, weather.clockSkewSeconds ?? 0);
     if (!ref.mounted || _queue.isCancelled) return;
     await syncBootstrapLocationCache(ref, location);
     refreshAppRouterFromRef(ref);
     await _readCacheImpl(rescheduleNotifications: true);
     if (!ref.mounted || _queue.isCancelled) return;
-    // Only GPS paths pass [syncCities]; manual city pick syncs from UI.
+    // Only GPS paths sync cities here; a manual city pick syncs from the UI.
     if (syncCities) {
       await ref
           .read(mainCitiesSyncProvider)
@@ -248,7 +238,6 @@ mixin _MainWeatherLocationOps on _MainWeatherNotifierCore {
     }
   }
 
-  /// Fills missing city or district labels via reverse geocoding when needed.
   Future<({String city, String district})> _resolveMissingLabels(
     double lat,
     double lon,

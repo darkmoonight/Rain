@@ -9,12 +9,10 @@ import android.graphics.Typeface
 import android.graphics.drawable.Icon
 import kotlin.math.roundToInt
 
-/** Builds a tintable white-on-alpha QS tile icon with a short temperature string. */
 object QsTemperatureIcon {
 
     private val tempNumber = Regex("""-?\d+(?:[.,]\d+)?""")
 
-    /** Returns an [Icon] showing [temperature] as e.g. `21°` for the Quick Settings tile. */
     fun create(context: Context, temperature: String): Icon {
         val density = context.resources.displayMetrics.density
         val size = (24f * density).roundToInt().coerceAtLeast(24)
@@ -29,7 +27,7 @@ object QsTemperatureIcon {
                 textAlign = Paint.Align.CENTER
             }
 
-        // Fit longer values (e.g. -10°) without clipping the 24dp tile icon.
+        // Shrink longer temperature strings so they fit the 24dp tile icon.
         var textSizePx = 14f * density
         paint.textSize = textSizePx
         while (textSizePx > 8f * density && paint.measureText(text) > size * 0.92f) {
@@ -43,7 +41,7 @@ object QsTemperatureIcon {
         return Icon.createWithBitmap(bitmap)
     }
 
-    /** Normalizes prefs text like `21°C` / `70°F` to a compact `21°` for the icon. */
+    // Drop unit letters so the tile icon stays a compact rounded degree string.
     internal fun shortTemperature(raw: String): String {
         if (raw.isBlank() || raw == "--°") return "--°"
         val number =

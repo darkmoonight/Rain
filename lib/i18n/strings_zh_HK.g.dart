@@ -339,7 +339,6 @@ class TranslationsZhHk extends Translations with BaseTranslations<AppLocale, Tra
 	@override String get license_packages => '個套件';
 	@override String get close => '關閉';
 	@override String get color_palette => '調色盤';
-	@override String get color_palette_system_hint => '使用系統顏色';
 	@override String get color_palette_purple => '紫色';
 	@override String get color_palette_blue => '藍色';
 	@override String get color_palette_teal => '藍綠色';
@@ -413,6 +412,8 @@ class TranslationsZhHk extends Translations with BaseTranslations<AppLocale, Tra
 	@override String get widget_font_condensed => '窄體';
 	@override String get widget_font_serif => '襯線';
 	@override String get widget_font_monospace => '等寬';
+	@override String get astro_sun => '太陽';
+	@override String get astro_moon => '月亮';
 	@override String get moonrise => '月出';
 	@override String get moonset => '月落';
 	@override String moon_phase_label({required Object phase, required Object percent}) => '${phase} · 照亮 ${percent}%';
@@ -736,7 +737,6 @@ extension on TranslationsZhHk {
 			'license_packages' => '個套件',
 			'close' => '關閉',
 			'color_palette' => '調色盤',
-			'color_palette_system_hint' => '使用系統顏色',
 			'color_palette_purple' => '紫色',
 			'color_palette_blue' => '藍色',
 			'color_palette_teal' => '藍綠色',
@@ -810,6 +810,8 @@ extension on TranslationsZhHk {
 			'widget_font_condensed' => '窄體',
 			'widget_font_serif' => '襯線',
 			'widget_font_monospace' => '等寬',
+			'astro_sun' => '太陽',
+			'astro_moon' => '月亮',
 			'moonrise' => '月出',
 			'moonset' => '月落',
 			'moon_phase_label' => ({required Object phase, required Object percent}) => '${phase} · 照亮 ${percent}%',

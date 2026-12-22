@@ -13,7 +13,6 @@ import 'package:rain/core/utils/url_launcher_util.dart';
 import 'package:rain/domain/entities/radar.dart';
 import 'package:rain/i18n/tr.dart';
 
-/// On-disk cache for OpenStreetMap tiles.
 Future<FileCacheStore> openMapTilesCacheStore() async {
   final dir = await getTemporaryDirectory();
   return FileCacheStore(
@@ -21,7 +20,6 @@ Future<FileCacheStore> openMapTilesCacheStore() async {
   );
 }
 
-/// On-disk cache for LibreWXR radar / satellite / coverage tiles.
 Future<FileCacheStore> openRadarTilesCacheStore() async {
   final dir = await getTemporaryDirectory();
   return FileCacheStore(
@@ -48,14 +46,12 @@ CachedTileProvider? _radarTileProvider(CacheStore? cacheStore) {
   );
 }
 
-/// OpenStreetMap base [TileLayer].
 TileLayer buildRainMapTileLayer({CacheStore? cacheStore}) => TileLayer(
   urlTemplate: AppConstants.mapTileUrlTemplate,
   userAgentPackageName: AppConstants.mapUserAgentPackageName,
   tileProvider: _osmTileProvider(cacheStore),
 );
 
-/// Semi-transparent LibreWXR radar [TileLayer] for [frame].
 TileLayer buildLibreWxrRadarTileLayer({
   required String urlTemplate,
   CacheStore? cacheStore,
@@ -70,7 +66,6 @@ TileLayer buildLibreWxrRadarTileLayer({
   tileProvider: _radarTileProvider(cacheStore),
 );
 
-/// Semi-transparent LibreWXR satellite [TileLayer] for [frame].
 TileLayer buildLibreWxrSatelliteTileLayer({
   required String urlTemplate,
   CacheStore? cacheStore,
@@ -84,7 +79,6 @@ TileLayer buildLibreWxrSatelliteTileLayer({
   tileProvider: _radarTileProvider(cacheStore),
 );
 
-/// Semi-transparent LibreWXR coverage mask [TileLayer].
 TileLayer buildLibreWxrCoverageTileLayer({
   required String urlTemplate,
   CacheStore? cacheStore,
@@ -98,7 +92,7 @@ TileLayer buildLibreWxrCoverageTileLayer({
   tileProvider: _radarTileProvider(cacheStore),
 );
 
-/// Alert polygons; [hitValue] is the alert feature.
+/// [hitValue] is the alert feature.
 List<Polygon<LibreWxrAlertFeature>> buildLibreWxrAlertPolygons({
   required List<LibreWxrAlertFeature> alerts,
   required Color fill,
@@ -114,7 +108,6 @@ List<Polygon<LibreWxrAlertFeature>> buildLibreWxrAlertPolygons({
     ),
 ];
 
-/// Applies the shared dark-mode color filter when [isDark] is true.
 Widget buildRainMapDarkModeFilter({
   required bool isDark,
   required Widget child,
@@ -128,7 +121,6 @@ Widget buildRainMapDarkModeFilter({
   );
 }
 
-/// Expandable OSM attribution with optional LibreWXR / lightning credits.
 Widget buildRainMapAttribution({
   Alignment alignment = Alignment.bottomLeft,
   bool includeLibreWxr = false,

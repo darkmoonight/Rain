@@ -3,10 +3,7 @@ import 'package:rain/core/bootstrap/background_bootstrap.dart';
 import 'package:rain/core/constants/app_constants.dart';
 import 'package:rain/data/models/db.dart';
 
-/// Deletes legacy Android forecast channels and bumps [Settings.notificationChannelVersion].
-///
-/// Returns `reschedule: true` when migration ran and forecast notifications are
-/// enabled — pending alarms must be replanned because channel ids changed.
+/// Reschedule is needed because channel ids changed.
 Future<({bool migrated, bool reschedule})>
 performNotificationChannelMigrationIfNeeded(
   Isar isar,

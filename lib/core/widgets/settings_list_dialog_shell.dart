@@ -7,7 +7,6 @@ import 'package:rain/core/utils/responsive_utils.dart';
 import 'package:rain/core/widgets/settings_card_shape.dart';
 import 'package:rain/i18n/tr.dart';
 
-/// Shared shell for settings-style modal dialogs.
 class SettingsListDialogShell extends StatelessWidget {
   const SettingsListDialogShell({
     super.key,
@@ -22,7 +21,6 @@ class SettingsListDialogShell extends StatelessWidget {
   final Widget? footer;
   final double maxHeightFraction;
 
-  /// Horizontal body padding used by scrollable settings dialogs.
   static const EdgeInsets dialogBodyPadding = EdgeInsets.fromLTRB(
     AppConstants.spacingXXL,
     0,
@@ -75,7 +73,7 @@ class SettingsListDialogHeader extends StatelessWidget {
     required this.icon,
   });
 
-  /// Already localized title text.
+  /// Already localized; not an i18n key.
   final String title;
   final IconData icon;
 
@@ -118,11 +116,9 @@ class SettingsListDialogHeader extends StatelessWidget {
   }
 }
 
-/// Single dismiss action for read-only settings dialogs.
 class SettingsListDialogDismissAction extends StatelessWidget {
   const SettingsListDialogDismissAction({super.key, this.labelKey = 'close'});
 
-  /// i18n key for the dismiss button (defaults to [close]).
   final String labelKey;
 
   @override
@@ -193,10 +189,7 @@ class SettingsListDialogCancelSaveActions extends StatelessWidget {
 
   final VoidCallback onSave;
 
-  /// i18n key for the confirm button (defaults to [save]).
   final String confirmLabelKey;
-
-  /// Optional action before cancel/save (e.g. reset).
   final Widget? leading;
 
   @override
@@ -226,7 +219,6 @@ class SettingsListDialogCancelSaveActions extends StatelessWidget {
   }
 }
 
-/// Cancel and confirm action row for settings dialogs.
 class SettingsListDialogConfirmActions extends StatelessWidget {
   const SettingsListDialogConfirmActions({
     super.key,
@@ -242,15 +234,11 @@ class SettingsListDialogConfirmActions extends StatelessWidget {
   final VoidCallback onConfirm;
   final VoidCallback? onCancel;
 
-  /// i18n key for the confirm button (defaults to [confirm]).
   final String confirmLabelKey;
 
-  /// i18n key for the cancel button (defaults to [cancel]).
   final String cancelLabelKey;
   final bool isDestructive;
   final bool showCancelButton;
-
-  /// Value passed to [NavigationHelper.back] when cancel is pressed.
   final Object? cancelResult;
 
   @override
@@ -301,7 +289,6 @@ class SettingsListDialogConfirmActions extends StatelessWidget {
   }
 }
 
-/// Bottom padding wrapper shared by settings dialog action rows.
 class SettingsListDialogActionsFooter extends StatelessWidget {
   const SettingsListDialogActionsFooter({super.key, required this.child});
 
@@ -319,7 +306,6 @@ class SettingsListDialogActionsFooter extends StatelessWidget {
   );
 }
 
-/// Primary tonal button used in settings dialogs.
 class SettingsListDialogTonalButton extends StatelessWidget {
   const SettingsListDialogTonalButton({
     super.key,

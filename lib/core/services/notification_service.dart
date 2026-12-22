@@ -23,26 +23,25 @@ import 'package:rain/domain/entities/entities.dart';
 export 'package:rain/core/services/notification_content_builder.dart';
 
 class NotificationService {
-  NotificationService(this._assets);
+  NotificationService(this._assets, {this.notificationsEnabled});
 
   final AssetCacheService _assets;
+
+  /// Live notifications flag; falls back to the snapshot passed into scheduling.
+  final bool Function()? notificationsEnabled;
   Future<void>? _rescheduleInFlight;
 
-  /// Last [AppSettings.notificationSound] used when slots were scheduled on this isolate.
+  /// Isolate-local; persisted sound/channel lives on disk.
   bool? _scheduledWithSound;
 
-  /// Last sound channel id used when slots were scheduled on this isolate.
   String? _scheduledSoundChannelId;
 
-  /// Last slot count passed to [_scheduleSlots]; for tests only.
   @visibleForTesting
   int lastScheduledSlotCount = 0;
 
-  /// Whether the last successful schedule used the sound channel; for tests only.
   @visibleForTesting
   bool? get scheduledWithSound => _scheduledWithSound;
 
-  /// Sound channel id from the last successful schedule; for tests only.
   @visibleForTesting
   String? get scheduledSoundChannelId => _scheduledSoundChannelId;
 
@@ -56,7 +55,6 @@ class NotificationService {
     List<PendingNotificationRequest> pending,
   ) => forecast_ids.pendingForecastNotificationIds(pending);
 
-  /// Forecast ids among [candidateIds] that should be cancelled.
   @visibleForTesting
   static Set<int> forecastNotificationIdsToCancel({
     required Iterable<int> candidateIds,
@@ -66,27 +64,23 @@ class NotificationService {
     keepIds: keepIds,
   );
 
-  /// Active forecast ids to drop so at most the newest remains in the shade.
   @visibleForTesting
   static Set<int> olderActiveForecastIdsToCancel(Iterable<int> activeIds) =>
       forecast_ids.olderActiveForecastIdsToCancel(activeIds);
 
-  /// Whether [notification] is a delivered hourly forecast alert (not persistent).
+  /// Excludes the persistent notification; a missing channel id still counts.
   @visibleForTesting
   static bool isForecastActiveNotification(ActiveNotification notification) =>
       forecast_ids.isForecastActiveNotification(notification);
 
-  /// Whether [channelId] is a current or legacy forecast sound channel.
   @visibleForTesting
   static bool isForecastSoundChannelId(String channelId) =>
       forecast_ids.isForecastSoundChannelId(channelId);
 
-  /// Ids of delivered forecast alerts from [active].
   @visibleForTesting
   static List<int> activeForecastIdsFrom(Iterable<ActiveNotification> active) =>
       forecast_ids.activeForecastIdsFrom(active);
 
-  /// Active forecast ids to cancel: all of them, or all but the newest.
   @visibleForTesting
   static Set<int> activeForecastIdsToCancel({
     required Iterable<int> activeForecastIds,
@@ -99,10 +93,7 @@ class NotificationService {
   AndroidFlutterLocalNotificationsPlugin? get _android =>
       androidNotificationsPlugin;
 
-  /// Cancels pending and active forecast notifications whose ids are not in [keepIds].
-  ///
-  /// Does not await [_rescheduleInFlight] — safe to call from inside a reschedule.
-  /// Never cancels [NotificationChannels.persistentNotificationId].
+  /// Does not wait for an in-flight reschedule and never cancels the persistent notification.
   Future<void> _cancelForecastNotificationsExcept(Set<int> keepIds) async {
     if (keepIds.isEmpty) {
       await cancelScheduled();
@@ -146,7 +137,6 @@ class NotificationService {
     }
   }
 
-  /// Cancels delivered forecast alerts. When [clearAll] is false, keeps newest.
   Future<void> _cancelActiveForecast({
     required bool clearAll,
     Set<int> keepIds = const {},
@@ -181,10 +171,9 @@ class NotificationService {
     ]);
   }
 
-  /// Tops up missing forecast alarms; prunes shade (all if persistent, else newest).
+  /// Shade prune clears all hourly alerts when persistent is on, otherwise keeps the newest.
   ///
-  /// Reschedules when sound/channel differs from last schedule. Skipped briefly
-  /// after [rescheduleForWeather].
+  /// Skips during the cross-isolate cooldown after [rescheduleForWeather].
   Future<void> ensureForecastNotificationsScheduled({
     required WeatherForecast cache,
     required AppSettings settings,
@@ -210,7 +199,6 @@ class NotificationService {
       settings: settings,
     );
 
-    // Reschedule if sound/channel differs from last schedule.
     final scheduled = await _resolvedScheduledSoundState();
     if (plan.slots.isNotEmpty &&
         scheduled != null &&
@@ -286,8 +274,9 @@ class NotificationService {
     var scheduledCount = 0;
     for (var i = 0; i < slots.length; i++) {
       final slot = slots[i];
-      // Notifications may be disabled while async asset loading runs.
-      if (!settings.notifications) break;
+      // Live flag may change while icons load.
+      final enabled = notificationsEnabled?.call() ?? settings.notifications;
+      if (!enabled) break;
       final scheduleMillis = resolveAlarmEpochMillis(
         nowMillis: alarm.nowMillis,
         deviceNowMillis: deviceNowMillis,
@@ -307,7 +296,7 @@ class NotificationService {
         playSound: settings.notificationSound,
       );
       scheduledCount++;
-      // Yield so long replans do not block input on the main isolate.
+      // Yield so a long replan does not stall the main isolate.
       if (i.isOdd) {
         await Future<void>.delayed(Duration.zero);
       }
@@ -335,7 +324,6 @@ class NotificationService {
     return readScheduledNotificationSoundState();
   }
 
-  /// True when persisted/in-memory schedule disagrees with current settings/channel.
   @visibleForTesting
   static bool scheduledSoundStateMismatchesSettings(
     ScheduledNotificationSoundState scheduled,
@@ -356,9 +344,7 @@ class NotificationService {
     AppSettings settings,
   ) => scheduledSoundStateMismatchesSettings(scheduled, settings);
 
-  /// Cancels pending forecast alarms whose hour start is past the grace window.
-  ///
-  /// Prevents Doze-delayed alarms from firing hours late (e.g. a 23:00 alert at 01:00).
+  /// Drops pending alarms past the grace window so delayed delivery is not hours late.
   Future<void> cancelExpiredPendingForecastNotifications({
     required WeatherForecast cache,
     required AppSettings settings,
@@ -385,7 +371,7 @@ class NotificationService {
     }
   }
 
-  /// Stable positive notification id for a forecast hour epoch.
+  /// Stays above the persistent notification id.
   @visibleForTesting
   static int notificationIdForEpoch(int scheduleEpochMillis) {
     var id = scheduleEpochMillis & 0x7fffffff;
@@ -395,16 +381,13 @@ class NotificationService {
     return id;
   }
 
-  /// Stable positive notification id for [slot] (UTC epoch of the forecast hour).
-  ///
-  /// Uses [scheduleEpochMillis] so the same wall-clock hour on different calendar
-  /// days keeps distinct ids. Stays above [NotificationChannels.persistentNotificationId].
+  /// Uses the UTC epoch so the same wall-clock hour on different days keeps distinct ids.
   @visibleForTesting
   static int notificationIdFor(WeatherNotificationSlot slot) {
     return notificationIdForEpoch(slot.scheduleEpochMillis);
   }
 
-  /// Cancel + reschedule from plan; keep pending if cache has no hourly data.
+  /// Leaves pending alarms untouched when the cache has no hourly data.
   Future<void> rescheduleForWeather({
     required WeatherForecast cache,
     required AppSettings settings,
@@ -428,7 +411,6 @@ class NotificationService {
       final done = Completer<void>();
       _rescheduleInFlight = done.future;
       try {
-        // Mark complete early so concurrent ensures skip.
         await markForecastRescheduleCompleted();
         await _cancelForecastNotificationsExcept(const {});
         await _clearScheduledSoundFlag();
@@ -482,7 +464,7 @@ class NotificationService {
     }
   }
 
-  /// Clears pending/visible hourly forecasts (not persistent); waits for reschedule.
+  /// Leaves the persistent notification; waits for an in-flight reschedule.
   Future<void> cancelForecastNotifications() async {
     await _awaitRescheduleIdle();
     try {
@@ -505,7 +487,6 @@ class NotificationService {
 
   Future<void> cancelAll() => flutterLocalNotificationsPlugin.cancelAll();
 
-  /// Android details for a forecast alert; sound uses [NotificationChannels.forecastSoundChannelId].
   @visibleForTesting
   static AndroidNotificationDetails forecastAndroidDetails(
     String imagePath, {

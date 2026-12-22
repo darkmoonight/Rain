@@ -4,7 +4,6 @@ import 'package:rain/core/utils/location_label.dart';
 import 'package:rain/features/weather/application/main_weather_notifier.dart';
 import 'package:rain/i18n/tr.dart';
 
-/// App bar title for the main shell, including inline weather-tab search.
 class HomeShellAppBarTitle extends StatelessWidget {
   const HomeShellAppBarTitle({
     super.key,
@@ -54,7 +53,7 @@ class HomeShellAppBarTitle extends StatelessWidget {
   }
 }
 
-/// Narrow weather slice watched by the shell app bar.
+/// Narrow slice so the app bar does not rebuild on every weather field.
 typedef HomeShellWeatherAppBarData = ({
   bool isLoading,
   String? city,

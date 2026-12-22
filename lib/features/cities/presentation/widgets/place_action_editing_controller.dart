@@ -1,6 +1,5 @@
 import 'package:flutter/foundation.dart';
 
-/// Tracks field changes and whether the place form is complete enough to save.
 class PlaceActionEditingController extends ChangeNotifier {
   PlaceActionEditingController(
     this._initialLat,
@@ -31,7 +30,6 @@ class PlaceActionEditingController extends ChangeNotifier {
 
   final _canCompose = ValueNotifier<bool>(false);
 
-  /// Whether all fields are filled and differ from their initial values.
   ValueListenable<bool> get canCompose => _canCompose;
 
   void _updateCanCompose() {

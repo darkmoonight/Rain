@@ -3,18 +3,10 @@ import 'package:flutter/foundation.dart';
 import 'package:flutter/services.dart';
 import 'package:material_ui/material_ui.dart';
 
-/// Loads system dynamic colors as `material_ui` [ColorScheme]s via seed colors.
-///
-/// Uses [DynamicColorPlugin.getCorePalette] / [DynamicColorPlugin.getAccentColor]
-/// and [ColorScheme.fromSeed] so the app never converts Flutter SDK schemes on
-/// the theme hot path. Prefer this over `dynamic_system_colors`'s
-/// [DynamicColorBuilder], which returns `package:flutter/material.dart`
-/// schemes.
+/// Builds `material_ui` schemes from a seed so Flutter material schemes are not converted on the theme hot path.
 class MaterialUiDynamicColorBuilder extends StatefulWidget {
-  /// Creates a builder that supplies optional light/dark dynamic schemes.
   const MaterialUiDynamicColorBuilder({super.key, required this.builder});
 
-  /// Builds UI from optional dynamic light and dark color schemes.
   final Widget Function(ColorScheme? lightDynamic, ColorScheme? darkDynamic)
   builder;
 

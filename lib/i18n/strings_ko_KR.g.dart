@@ -339,7 +339,6 @@ class TranslationsKoKr extends Translations with BaseTranslations<AppLocale, Tra
 	@override String get license_packages => '패키지';
 	@override String get close => '닫기';
 	@override String get color_palette => '색상 팔레트';
-	@override String get color_palette_system_hint => '시스템 색상 사용 중';
 	@override String get color_palette_purple => '보라';
 	@override String get color_palette_blue => '파랑';
 	@override String get color_palette_teal => '청록';
@@ -413,6 +412,8 @@ class TranslationsKoKr extends Translations with BaseTranslations<AppLocale, Tra
 	@override String get widget_font_condensed => '콘덴스드';
 	@override String get widget_font_serif => '세리프';
 	@override String get widget_font_monospace => '고정폭';
+	@override String get astro_sun => '해';
+	@override String get astro_moon => '달';
 	@override String get moonrise => '월출';
 	@override String get moonset => '월몰';
 	@override String moon_phase_label({required Object phase, required Object percent}) => '${phase} · 밝기 ${percent}%';
@@ -736,7 +737,6 @@ extension on TranslationsKoKr {
 			'license_packages' => '패키지',
 			'close' => '닫기',
 			'color_palette' => '색상 팔레트',
-			'color_palette_system_hint' => '시스템 색상 사용 중',
 			'color_palette_purple' => '보라',
 			'color_palette_blue' => '파랑',
 			'color_palette_teal' => '청록',
@@ -810,6 +810,8 @@ extension on TranslationsKoKr {
 			'widget_font_condensed' => '콘덴스드',
 			'widget_font_serif' => '세리프',
 			'widget_font_monospace' => '고정폭',
+			'astro_sun' => '해',
+			'astro_moon' => '달',
 			'moonrise' => '월출',
 			'moonset' => '월몰',
 			'moon_phase_label' => ({required Object phase, required Object percent}) => '${phase} · 밝기 ${percent}%',

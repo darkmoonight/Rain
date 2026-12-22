@@ -3,10 +3,9 @@ import 'package:rain/core/constants/app_constants.dart';
 import 'package:rain/data/models/db.dart';
 import 'package:rain/domain/entities/app_settings.dart';
 
-/// Missing numeric widget settings from older rows.
+/// Isar null long sentinel for missing widget settings.
 const _isarNullLong = -9223372036854775808;
 
-/// Restores a valid widget opacity.
 int normalizeWidgetBackgroundOpacity(int value) {
   if (value == _isarNullLong ||
       value < 0 ||
@@ -16,7 +15,6 @@ int normalizeWidgetBackgroundOpacity(int value) {
   return value;
 }
 
-/// Restores a valid widget padding.
 int normalizeWidgetPadding(int value) {
   if (value == _isarNullLong ||
       value < 0 ||
@@ -26,10 +24,8 @@ int normalizeWidgetPadding(int value) {
   return value;
 }
 
-/// Restores a known widget font.
 String normalizeWidgetFont(String value) => WidgetFont.resolve(value);
 
-/// Maps persisted [Settings] rows to domain [AppSettings].
 AppSettings settingsToDomain(Settings s) => AppSettings(
   onboard: s.onboard,
   theme: s.theme,
@@ -85,7 +81,6 @@ AppSettings settingsToDomain(Settings s) => AppSettings(
   clockSkewSeconds: s.clockSkewSeconds,
 );
 
-/// Copies domain settings onto an Isar [Settings] row.
 void applySettingsToIsar(AppSettings e, Settings s) {
   s.onboard = e.onboard;
   s.theme = e.theme;
@@ -141,7 +136,6 @@ void applySettingsToIsar(AppSettings e, Settings s) {
   s.clockSkewSeconds = e.clockSkewSeconds;
 }
 
-/// Builds an Isar [Settings] row from domain settings.
 Settings settingsToIsar(AppSettings e, {Settings? existing}) {
   final s = existing ?? Settings();
   applySettingsToIsar(e, s);

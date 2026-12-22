@@ -266,7 +266,7 @@ void main() {
 
       final notifier = container.read(citiesNotifierProvider.notifier);
       await notifier.refresh(all: false);
-      await notifier.reorder(0, 2);
+      await notifier.reorder(0, 1);
 
       final cards = container.read(citiesNotifierProvider).cards;
       expect(cards, hasLength(2));
@@ -306,7 +306,7 @@ void main() {
       expect(container.read(settingsProvider).location, isTrue);
       expect(container.read(locationCacheProvider).city, 'Moscow');
 
-      await notifier.reorder(0, 2);
+      await notifier.reorder(0, 1);
 
       final cards = container.read(citiesNotifierProvider).cards;
       expect(cards.first.city, 'Berlin');

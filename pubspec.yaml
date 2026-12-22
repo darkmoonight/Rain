@@ -119,6 +119,6 @@ flutter:
   uses-material-design: true
 
   assets:
-    - assets/
+    - assets/google_fonts/
     - assets/icons/
     - assets/weather_icons/classic/

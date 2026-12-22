@@ -2,7 +2,6 @@ import 'package:material_ui/material_ui.dart';
 import 'package:rain/core/utils/responsive_utils.dart';
 import 'package:rain/core/constants/app_constants.dart';
 
-/// Full-width primary or outlined action button with optional icon.
 class MyTextButton extends StatelessWidget {
   const MyTextButton({
     super.key,
@@ -21,10 +20,9 @@ class MyTextButton extends StatelessWidget {
   final bool isOutlined;
   final bool isLoading;
 
-  /// Builds a filled or outlined full-width button based on [isOutlined].
   @override
   Widget build(BuildContext context) {
-    final buttonHeight = height ?? 52.0;
+    final buttonHeight = height ?? AppConstants.buttonHeight;
 
     if (isOutlined) {
       return _buildOutlinedButton(context, buttonHeight);
@@ -33,7 +31,6 @@ class MyTextButton extends StatelessWidget {
     return _buildFilledButton(context, buttonHeight);
   }
 
-  /// Builds the primary filled button with responsive padding and states.
   Widget _buildFilledButton(BuildContext context, double buttonHeight) {
     final colorScheme = Theme.of(context).colorScheme;
     final padding = ResponsiveUtils.getResponsivePadding(context);
@@ -90,7 +87,6 @@ class MyTextButton extends StatelessWidget {
     );
   }
 
-  /// Builds the outlined variant with border and hover/pressed styling.
   Widget _buildOutlinedButton(BuildContext context, double buttonHeight) {
     final colorScheme = Theme.of(context).colorScheme;
     final padding = ResponsiveUtils.getResponsivePadding(context);
@@ -135,7 +131,6 @@ class MyTextButton extends StatelessWidget {
     );
   }
 
-  /// Builds the label row, optionally prefixed with [icon] or a loading spinner.
   Widget _buildButtonContent(BuildContext context) {
     if (isLoading) {
       return SizedBox(

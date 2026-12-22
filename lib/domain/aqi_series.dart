@@ -1,22 +1,18 @@
 import 'package:rain/domain/entities/entities.dart';
 
-/// Detects and copies hourly air-quality series between forecasts / cards.
 class AqiSeries {
   AqiSeries._();
 
-  /// True when [europeanAqi] or [usAqi] has at least one non-null sample.
   static bool hasSeries({List<double?>? europeanAqi, List<double?>? usAqi}) =>
       _hasNonNull(europeanAqi) || _hasNonNull(usAqi);
 
-  /// Whether [forecast] carries a usable AQI series.
   static bool hasForecastSeries(WeatherForecast forecast) =>
       hasSeries(europeanAqi: forecast.europeanAqi, usAqi: forecast.usAqi);
 
-  /// Whether [place] carries a usable AQI series.
   static bool hasPlaceSeries(SavedPlace place) =>
       hasSeries(europeanAqi: place.europeanAqi, usAqi: place.usAqi);
 
-  /// Keeps previous AQI/pollutant fields when [incoming] has none.
+  /// Keeps previous AQI fields when [incoming] has none.
   static WeatherForecast preserveForecast(
     WeatherForecast incoming,
     WeatherForecast? previous,
@@ -38,7 +34,7 @@ class AqiSeries {
     );
   }
 
-  /// Keeps previous AQI/pollutant fields when [incoming] has none.
+  /// Keeps previous AQI fields when [incoming] has none.
   static SavedPlace preservePlace(SavedPlace incoming, SavedPlace previous) {
     if (hasPlaceSeries(incoming) || !hasPlaceSeries(previous)) {
       return incoming;

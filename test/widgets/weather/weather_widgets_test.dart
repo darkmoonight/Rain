@@ -11,9 +11,9 @@ import 'package:rain/domain/entities/entities.dart';
 import 'package:rain/features/weather/presentation/widgets/desc/desc.dart';
 import 'package:rain/features/weather/presentation/widgets/desc/desc_container.dart';
 import 'package:rain/features/weather/presentation/widgets/hourly.dart';
+import 'package:rain/features/weather/presentation/widgets/hourly_strip.dart';
 import 'package:rain/features/weather/presentation/widgets/now.dart';
 import 'package:rain/features/weather/presentation/widgets/astro_card.dart';
-import 'package:rain/features/weather/presentation/widgets/moon_card.dart';
 import 'package:rain/features/weather/presentation/widgets/daily/daily_card.dart';
 import 'package:rain/features/weather/presentation/widgets/daily/daily_card_list.dart';
 import 'package:rain/features/weather/presentation/widgets/air_quality/air_quality_card.dart';
@@ -119,6 +119,38 @@ void main() {
     expect(find.byType(Column), findsWidgets);
   });
 
+  testWidgets('Hourly strip fits large text scale', (tester) async {
+    tester.platformDispatcher.textScaleFactorTestValue = 1.3;
+    addTearDown(tester.platformDispatcher.clearTextScaleFactorTestValue);
+
+    await pumpRainWidget(
+      tester,
+      HourlyStripCard(
+        child: Hourly(
+          time: card.time!.first,
+          weather: card.weathercode!.first,
+          degree: card.temperature2M!.first,
+          timeDay: card.sunrise!.first,
+          timeNight: card.sunset!.first,
+          statusData: StatusData(
+            settings: const AppSettings(),
+            locale: const Locale('ar'),
+            units: UnitFormat.fromSettings(const AppSettings()),
+          ),
+          statusWeather: StatusWeather(),
+          locale: const Locale('ar'),
+        ),
+      ),
+      bootstrap: ctx.bootstrap,
+    );
+
+    expect(tester.takeException(), isNull);
+    expect(
+      tester.getSize(find.byType(HourlyStripCard)).height,
+      greaterThan(135),
+    );
+  });
+
   testWidgets('AstroCard renders sun and moon in one card', (tester) async {
     await pumpRainWidget(
       tester,
@@ -133,10 +165,29 @@ void main() {
     );
 
     expect(find.byType(Card), findsOneWidget);
+    expect(find.text('Sun'), findsOneWidget);
+    expect(find.text('Moon'), findsOneWidget);
     expect(find.text('Sunrise'), findsOneWidget);
     expect(find.text('Sunset'), findsOneWidget);
+    expect(find.text('Moonrise'), findsNothing);
+    expect(find.text('Moonset'), findsNothing);
+    expect(find.textContaining('Day length'), findsOneWidget);
+    expect(find.textContaining('Full moon'), findsNothing);
+    expect(find.byType(Divider), findsOneWidget);
+
+    final sunrise = tester.getTopLeft(find.text('Sunrise'));
+    final sunset = tester.getTopLeft(find.text('Sunset'));
+    expect(sunset.dx, greaterThan(sunrise.dx));
+    expect((sunset.dy - sunrise.dy).abs(), lessThan(8));
+
+    await tester.tap(find.text('Moon'));
+    await tester.pumpAndSettle();
+
     expect(find.text('Moonrise'), findsOneWidget);
     expect(find.text('Moonset'), findsOneWidget);
+    expect(find.text('Sunrise'), findsNothing);
+    expect(find.textContaining('Full moon'), findsOneWidget);
+    expect(find.textContaining('Day length'), findsNothing);
     expect(
       find.byWidgetPredicate((widget) => _usesAsset(widget, 'moonrise.png')),
       findsOneWidget,
@@ -145,23 +196,6 @@ void main() {
       find.byWidgetPredicate((widget) => _usesAsset(widget, 'moonset.png')),
       findsOneWidget,
     );
-    expect(find.textContaining('Full moon'), findsOneWidget);
-    expect(find.textContaining('Day length'), findsOneWidget);
-    expect(find.byType(Divider), findsOneWidget);
-
-    final sunrise = tester.getTopLeft(find.text('Sunrise'));
-    final moonrise = tester.getTopLeft(find.text('Moonrise'));
-    final dayLength = tester.getTopLeft(find.textContaining('Day length'));
-    final phase = tester.getTopRight(find.textContaining('Full moon'));
-    final sunsetIcon = tester.getTopRight(
-      find.byWidgetPredicate((widget) => _usesAsset(widget, 'sunset.png')),
-    );
-    expect(moonrise.dy, greaterThan(sunrise.dy));
-    expect(dayLength.dy, greaterThan(moonrise.dy));
-    expect((phase.dy - dayLength.dy).abs(), lessThan(8));
-    expect(phase.dx, greaterThan(dayLength.dx));
-    expect(dayLength.dx, closeTo(sunrise.dx, 1));
-    expect(phase.dx, closeTo(sunsetIcon.dx, 1));
   });
 
   testWidgets('AstroCard hides the moon section without moon data', (
@@ -178,7 +212,9 @@ void main() {
 
     expect(find.byType(Card), findsOneWidget);
     expect(find.text('Sunrise'), findsOneWidget);
-    expect(find.byType(MoonCard), findsNothing);
+    expect(find.text('Sunset'), findsOneWidget);
+    expect(find.text('Sun'), findsNothing);
+    expect(find.text('Moon'), findsNothing);
     expect(find.text('Moonrise'), findsNothing);
     expect(find.textContaining('Day length'), findsOneWidget);
     expect(find.textContaining('Full moon'), findsNothing);
@@ -322,16 +358,14 @@ void main() {
     expect(find.byType(DescContainer), findsOneWidget);
     expect(find.byType(HourlyChartsCard), findsOneWidget);
     expect(find.byType(AstroCard), findsOneWidget);
-    expect(find.byType(MoonCard), findsOneWidget);
     final astro = tester.getTopLeft(find.byType(AstroCard));
-    final moon = tester.getTopLeft(find.byType(MoonCard));
+    final astroBottom = tester.getBottomLeft(find.byType(AstroCard)).dy;
     final variables = tester.getTopLeft(find.byType(DescContainer));
     final charts = tester.getTopLeft(find.byType(HourlyChartsCard));
     expect(variables.dx, lessThan(daily.dx - 50));
-    expect(moon.dy, greaterThan(astro.dy));
-    expect(aqi.dy, greaterThan(moon.dy));
+    expect(aqi.dy, greaterThan(astro.dy));
     expect(variables.dy, greaterThan(aqi.dy));
-    expect(variables.dy - moon.dy, lessThan(400));
+    expect(variables.dy - astroBottom, lessThan(400));
     expect(charts.dx, greaterThan(variables.dx + 100));
   });
 

@@ -1,12 +1,13 @@
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter_map/flutter_map.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:iconsax_plus/iconsax_plus.dart';
 import 'package:latlong2/latlong.dart';
 import 'package:rain/core/constants/app_constants.dart';
+import 'package:rain/core/di/provider_refs.dart';
 import 'package:rain/core/widgets/map_tiles.dart';
 
-/// Full-bleed map with an optional pin; long-press reports coordinates.
-class GeolocationMapPane extends StatelessWidget {
+class GeolocationMapPane extends ConsumerWidget {
   const GeolocationMapPane({
     super.key,
     required this.mapController,
@@ -19,9 +20,10 @@ class GeolocationMapPane extends StatelessWidget {
   final void Function(double latitude, double longitude) onLongPress;
 
   @override
-  Widget build(BuildContext context) {
+  Widget build(BuildContext context, WidgetRef ref) {
     final isDark = Theme.of(context).brightness == Brightness.dark;
     final point = selectedPoint;
+    final mapCache = ref.watch(mapTileCachesProvider).asData?.value.map;
     return FlutterMap(
       mapController: mapController,
       options: MapOptions(
@@ -43,7 +45,7 @@ class GeolocationMapPane extends StatelessWidget {
       children: [
         buildRainMapDarkModeFilter(
           isDark: isDark,
-          child: buildRainMapTileLayer(),
+          child: buildRainMapTileLayer(cacheStore: mapCache),
         ),
         if (point != null)
           MarkerLayer(

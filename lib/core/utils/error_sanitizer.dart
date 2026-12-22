@@ -2,10 +2,7 @@ import 'dart:async';
 
 import 'package:dio/dio.dart';
 
-/// Maps an exception to a stable, non-PII error code for persistence and UI.
-///
-/// Avoids storing Dio request URIs (which can include lat/lon) or raw
-/// [Object.toString] output that may leak location or paths.
+/// Persistable error codes must not include Dio URIs or lat/lon.
 String sanitizeErrorCode(Object error) {
   if (error is DioException) {
     return switch (error.type) {
