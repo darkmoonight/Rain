@@ -15,8 +15,7 @@ T _$identity<T>(T value) => value;
 /// @nodoc
 mixin _$AppSettings {
 
- bool get onboard; String? get theme; bool get location; bool get notifications; bool get notificationSound; int? get notificationWeekdaysMask; bool get persistentNotification; bool get materialColor; String get colorPalette; bool get amoledTheme; bool get roundDegree; bool get largeElement; bool get hideMap; bool get hideWeatherCharts;/// LibreWXR map overlay preferences (persisted across launches).
- bool get radarEnabled; int get radarColorSchemeId; bool get radarSmooth; bool get radarSnow; bool get radarArrows; bool get radarCells; bool get radarLightning; bool get radarAlerts; bool get radarSatellite; bool get radarCoverage; bool get radarAutoplay;/// Isar [WeatherCard] id for home widgets; null = main location.
+ bool get onboard; String? get theme; bool get location; bool get notifications; bool get notificationSound; int? get notificationWeekdaysMask; bool get persistentNotification; bool get materialColor; String get colorPalette; bool get amoledTheme; bool get roundDegree; bool get largeElement; bool get hideMap; bool get hideWeatherCharts; bool get radarEnabled; int get radarColorSchemeId; bool get radarSmooth; bool get radarSnow; bool get radarArrows; bool get radarCells; bool get radarLightning; bool get radarAlerts; bool get radarSatellite; bool get radarCoverage; bool get radarAutoplay;/// Null means the main location.
  int? get widgetPlaceId; String? get widgetBackgroundColor; String? get widgetTextColor; String? get widgetBackgroundColorLight; String? get widgetBackgroundColorDark; String? get widgetTextColorLight; String? get widgetTextColorDark; int get widgetBackgroundOpacity; int get widgetPadding; String get widgetFont; String get measurements; String get degrees; String get wind; String get pressure; String get timeformat; String get appFont; String get weatherIconTheme; String get aqiStandard; String? get language; int? get timeRange; String? get timeStart; String? get timeEnd; int get weatherCacheVersion; int get notificationChannelVersion; int get clockSkewSeconds;
 /// Create a copy of AppSettings
 /// with the given fields replaced by the non-null parameter values.
@@ -280,7 +279,6 @@ class _AppSettings implements AppSettings {
 @override@JsonKey() final  bool largeElement;
 @override@JsonKey() final  bool hideMap;
 @override@JsonKey() final  bool hideWeatherCharts;
-/// LibreWXR map overlay preferences (persisted across launches).
 @override@JsonKey() final  bool radarEnabled;
 @override@JsonKey() final  int radarColorSchemeId;
 @override@JsonKey() final  bool radarSmooth;
@@ -292,7 +290,7 @@ class _AppSettings implements AppSettings {
 @override@JsonKey() final  bool radarSatellite;
 @override@JsonKey() final  bool radarCoverage;
 @override@JsonKey() final  bool radarAutoplay;
-/// Isar [WeatherCard] id for home widgets; null = main location.
+/// Null means the main location.
 @override final  int? widgetPlaceId;
 @override final  String? widgetBackgroundColor;
 @override final  String? widgetTextColor;
