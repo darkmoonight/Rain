@@ -173,7 +173,6 @@ void main() {
     expect(find.text('Moonset'), findsNothing);
     expect(find.textContaining('Day length'), findsOneWidget);
     expect(find.textContaining('Full moon'), findsNothing);
-    expect(find.byType(Divider), findsOneWidget);
 
     final sunrise = tester.getTopLeft(find.text('Sunrise'));
     final sunset = tester.getTopLeft(find.text('Sunset'));
@@ -218,7 +217,6 @@ void main() {
     expect(find.text('Moonrise'), findsNothing);
     expect(find.textContaining('Day length'), findsOneWidget);
     expect(find.textContaining('Full moon'), findsNothing);
-    expect(find.byType(Divider), findsOneWidget);
   });
 
   testWidgets('DescWeather toggles description on tap', (tester) async {

@@ -65,9 +65,9 @@ class _AstroCardState extends ConsumerState<AstroCard> {
       child: Padding(
         padding: EdgeInsets.fromLTRB(
           AppConstants.cardPaddingHorizontal,
-          _hasMoon ? AppConstants.spacingS : AppConstants.spacingXL,
+          _hasMoon ? AppConstants.spacingXS : AppConstants.spacingL,
           AppConstants.cardPaddingHorizontal,
-          AppConstants.spacingXL,
+          AppConstants.spacingL,
         ),
         child: Column(
           mainAxisSize: MainAxisSize.min,
@@ -77,7 +77,8 @@ class _AstroCardState extends ConsumerState<AstroCard> {
                 moonSelected: _moonTab,
                 onSelect: (moon) => setState(() => _moonTab = moon),
               ),
-              const SizedBox(height: AppConstants.spacingM),
+              const _AstroFadeRule(),
+              const SizedBox(height: AppConstants.spacingS),
             ],
             AnimatedSize(
               duration: _astroSwitchDuration,
@@ -173,12 +174,9 @@ class _AstroCardState extends ConsumerState<AstroCard> {
                               ],
                       ),
                       if (showFooter) ...[
-                        const Padding(
-                          padding: EdgeInsets.symmetric(
-                            vertical: AppConstants.spacingM,
-                          ),
-                          child: Divider(height: 1),
-                        ),
+                        const SizedBox(height: AppConstants.spacingS),
+                        const _AstroFadeRule(),
+                        const SizedBox(height: AppConstants.spacingS),
                         _AstroFooter(
                           dayLength: showMoon ? null : dayLength,
                           moonPhase: showMoon ? widget.moonPhase : null,
@@ -201,6 +199,33 @@ class _AstroCardState extends ConsumerState<AstroCard> {
   }
 }
 
+class _AstroFadeRule extends StatelessWidget {
+  const _AstroFadeRule();
+
+  @override
+  Widget build(BuildContext context) {
+    final color = Theme.of(context).colorScheme.outlineVariant;
+    return Padding(
+      padding: const EdgeInsets.symmetric(horizontal: AppConstants.spacingXL),
+      child: SizedBox(
+        height: 1,
+        width: double.infinity,
+        child: DecoratedBox(
+          decoration: BoxDecoration(
+            gradient: LinearGradient(
+              colors: [
+                color.withValues(alpha: 0),
+                color.withValues(alpha: 0.7),
+                color.withValues(alpha: 0),
+              ],
+            ),
+          ),
+        ),
+      ),
+    );
+  }
+}
+
 class _AstroTabs extends StatelessWidget {
   const _AstroTabs({required this.moonSelected, required this.onSelect});
 
@@ -209,99 +234,24 @@ class _AstroTabs extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final theme = Theme.of(context);
-    final labelStyle = theme.textTheme.titleSmall!.copyWith(
-      fontWeight: FontWeight.w600,
-    );
-    final direction = Directionality.of(context);
-    final scaler = MediaQuery.textScalerOf(context);
-    final indicatorWidth = [
-      _labelWidth(t.astro_sun, labelStyle, direction, scaler),
-      _labelWidth(t.astro_moon, labelStyle, direction, scaler),
-    ].reduce((a, b) => a > b ? a : b);
-
-    return Column(
+    return Row(
       children: [
-        Row(
-          children: [
-            Expanded(
-              child: _AstroTab(
-                label: t.astro_sun,
-                selected: !moonSelected,
-                onTap: () => onSelect(false),
-              ),
-            ),
-            Expanded(
-              child: _AstroTab(
-                label: t.astro_moon,
-                selected: moonSelected,
-                onTap: () => onSelect(true),
-              ),
-            ),
-          ],
+        Expanded(
+          child: _AstroTab(
+            label: t.astro_sun,
+            selected: !moonSelected,
+            onTap: () => onSelect(false),
+          ),
         ),
-        const SizedBox(height: AppConstants.spacingXS),
-        LayoutBuilder(
-          builder: (context, constraints) {
-            return SizedBox(
-              height: 3,
-              width: double.infinity,
-              child: Stack(
-                alignment: Alignment.centerLeft,
-                children: [
-                  Align(
-                    alignment: Alignment.bottomCenter,
-                    child: Container(
-                      height: 1,
-                      color: theme.colorScheme.outlineVariant.withValues(
-                        alpha: 0.55,
-                      ),
-                    ),
-                  ),
-                  AnimatedAlign(
-                    duration: _astroSwitchDuration,
-                    curve: _astroSwitchCurve,
-                    alignment: moonSelected
-                        ? AlignmentDirectional.centerEnd
-                        : AlignmentDirectional.centerStart,
-                    child: SizedBox(
-                      width: constraints.maxWidth / 2,
-                      child: Center(
-                        child: Container(
-                          width: indicatorWidth,
-                          height: 3,
-                          decoration: BoxDecoration(
-                            color: theme.colorScheme.primary,
-                            borderRadius: BorderRadius.circular(99),
-                          ),
-                        ),
-                      ),
-                    ),
-                  ),
-                ],
-              ),
-            );
-          },
+        Expanded(
+          child: _AstroTab(
+            label: t.astro_moon,
+            selected: moonSelected,
+            onTap: () => onSelect(true),
+          ),
         ),
       ],
     );
-  }
-
-  double _labelWidth(
-    String label,
-    TextStyle style,
-    TextDirection direction,
-    TextScaler scaler,
-  ) {
-    final painter = TextPainter(
-      text: TextSpan(text: label, style: style),
-      textDirection: direction,
-      textScaler: scaler,
-      maxLines: 1,
-    )..layout();
-    final width = painter.width;
-    painter.dispose();
-    return width;
   }
 }
 
@@ -330,20 +280,14 @@ class _AstroTab extends StatelessWidget {
         onTap: onTap,
         borderRadius: BorderRadius.circular(AppConstants.borderRadiusSmall),
         child: ConstrainedBox(
-          constraints: const BoxConstraints(minHeight: 48),
-          child: Padding(
-            padding: const EdgeInsets.symmetric(
-              vertical: AppConstants.spacingXS,
-            ),
-            child: Center(
-              child: AnimatedDefaultTextStyle(
-                duration: _astroSwitchDuration,
-                curve: _astroSwitchCurve,
-                style: theme.textTheme.titleSmall!.copyWith(
-                  color: color,
-                  fontWeight: selected ? FontWeight.w600 : FontWeight.w500,
-                ),
-                child: Text(label, textAlign: TextAlign.center),
+          constraints: const BoxConstraints(minHeight: 32),
+          child: Center(
+            child: Text(
+              label,
+              textAlign: TextAlign.center,
+              style: theme.textTheme.titleSmall!.copyWith(
+                color: color,
+                fontWeight: selected ? FontWeight.w600 : FontWeight.w500,
               ),
             ),
           ),
