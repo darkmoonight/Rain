@@ -55,7 +55,10 @@ class _MapPageState extends ConsumerState<MapPage>
   late final Animation<double> _fabClearanceAnimation;
   static const _useTransformerId = 'useTransformerId';
   static const _cardFabClearance = 128.0;
-  static const _scrubberFabClearance = 100.0;
+  static const _fabSize = 56.0;
+  static const _scrubberFabGap = 12.0;
+  static const _scrubberRowHeight = 48.0;
+  static const _scrubberSliderHeight = 28.0;
 
   final _focusNode = FocusNode();
   late final TextEditingController _controllerSearch = TextEditingController();
@@ -241,25 +244,73 @@ class _MapPageState extends ConsumerState<MapPage>
     );
   }
 
-  Widget _buildMapFab({required double lat, required double lon}) {
-    final (:stackActive, :showScrubber) = ref.watch(
+  double _mapFabBottom(
+    BuildContext context, {
+    required bool showScrubber,
+    required bool hasFrames,
+    required double mapWidth,
+  }) {
+    final clearance = ResponsiveUtils.isMobile(context)
+        ? _fabClearanceAnimation.value
+        : 0.0;
+    if (!showScrubber) return clearance;
+
+    final inset = ResponsiveUtils.getResponsivePadding(context);
+    final available = mapWidth - inset * 2;
+    final maxWidth = ResponsiveUtils.getFormMaxWidth(context);
+    final scrubberWidth = maxWidth < available ? maxWidth : available;
+    final scrubberRight = inset + (available + scrubberWidth) / 2;
+    final padding = MediaQuery.paddingOf(context);
+    final fabLeft =
+        mapWidth - kFloatingActionButtonMargin - padding.right - _fabSize;
+    if (scrubberRight + _scrubberFabGap <= fabLeft) return clearance;
+
+    final cardInset = ResponsiveUtils.isMobile(context) ? 0.0 : inset;
+    final scrubberHeight =
+        AppConstants.spacingS * 2 +
+        _scrubberRowHeight +
+        (hasFrames ? _scrubberSliderHeight : 0);
+    final lift =
+        cardInset +
+        _fabClearanceAnimation.value +
+        inset +
+        scrubberHeight +
+        _scrubberFabGap -
+        kFloatingActionButtonMargin -
+        padding.bottom;
+    return lift < 0 ? 0 : lift;
+  }
+
+  Widget _buildMapFab({
+    required double lat,
+    required double lon,
+    required double mapWidth,
+  }) {
+    final (:stackActive, :showScrubber, :hasFrames) = ref.watch(
       radarOverlayProvider.select(
-        (s) => (stackActive: !s.stackIdle, showScrubber: s.showScrubber),
+        (s) => (
+          stackActive: !s.stackIdle,
+          showScrubber: s.showScrubber,
+          hasFrames: (s.usesSatelliteTimeline ? s.satelliteFrames : s.frames)
+              .isNotEmpty,
+        ),
       ),
     );
     return AnimatedBuilder(
       animation: _fabClearanceAnimation,
       builder: (context, _) {
-        final clearance = ResponsiveUtils.isMobile(context)
-            ? _fabClearanceAnimation.value
-            : 0.0;
-        final scrubberLift = showScrubber ? _scrubberFabClearance : 0.0;
+        final bottom = _mapFabBottom(
+          context,
+          showScrubber: showScrubber,
+          hasFrames: hasFrames,
+          mapWidth: mapWidth,
+        );
         return ExpandableFab(
           key: _fabKey,
           pos: ExpandableFabPos.right,
           type: ExpandableFabType.up,
           distance: 70,
-          margin: EdgeInsets.only(bottom: clearance + scrubberLift),
+          margin: EdgeInsets.only(bottom: bottom),
           openButtonBuilder: RotateFloatingActionButtonBuilder(
             child: const Icon(IconsaxPlusLinear.menu),
             fabSize: ExpandableFabSize.regular,
@@ -393,57 +444,63 @@ class _MapPageState extends ConsumerState<MapPage>
 
     final mapCache = ref.watch(mapTileCachesProvider).asData?.value.map;
 
-    return Scaffold(
-      body: Stack(
-        children: [
-          FlutterMap(
-            mapController: _animatedMapController.mapController,
-            options: _optionsFor(lat, lon),
-            children: [
-              buildRainMapDarkModeFilter(
-                isDark: Theme.of(context).brightness == Brightness.dark,
-                child: buildRainMapTileLayer(cacheStore: mapCache),
-              ),
-              const CoverageTileLayer(),
-              const SatelliteTileLayer(),
-              const RadarTileLayer(),
-              AlertsLayer(hitNotifier: _alertHitNotifier),
-              const StormCellsLayer(),
-              const LightningLayer(),
-              buildRainMapAttribution(
-                includeLibreWxr: includeLibreWxr,
-                includeLightning: radarChrome.showLightning,
-              ),
-              MapWeatherMarkers(onMarkerTap: _onMarkerTap),
-            ],
-          ),
-          Positioned(
-            left: cardInset,
-            right: cardInset,
-            bottom: cardInset,
-            child: _constrainMapChrome(
-              _buildSavedPlace(),
-              alignment: Alignment.bottomCenter,
+    return LayoutBuilder(
+      builder: (context, constraints) => Scaffold(
+        body: Stack(
+          children: [
+            FlutterMap(
+              mapController: _animatedMapController.mapController,
+              options: _optionsFor(lat, lon),
+              children: [
+                buildRainMapDarkModeFilter(
+                  isDark: Theme.of(context).brightness == Brightness.dark,
+                  child: buildRainMapTileLayer(cacheStore: mapCache),
+                ),
+                const CoverageTileLayer(),
+                const SatelliteTileLayer(),
+                const RadarTileLayer(),
+                AlertsLayer(hitNotifier: _alertHitNotifier),
+                const StormCellsLayer(),
+                const LightningLayer(),
+                buildRainMapAttribution(
+                  includeLibreWxr: includeLibreWxr,
+                  includeLightning: radarChrome.showLightning,
+                ),
+                MapWeatherMarkers(onMarkerTap: _onMarkerTap),
+              ],
             ),
-          ),
-          RadarScrubber(
-            bottomInset: cardInset,
-            fabClearance: _fabClearanceAnimation,
-            constrain: (child) =>
-                _constrainMapChrome(child, alignment: Alignment.bottomCenter),
-          ),
-          MapSearchBar(
-            lat: lat,
-            lon: lon,
-            controller: _controllerSearch,
-            focusNode: _focusNode,
-            mapController: _animatedMapController,
-            constrain: _constrainMapChrome,
-          ),
-        ],
+            Positioned(
+              left: cardInset,
+              right: cardInset,
+              bottom: cardInset,
+              child: _constrainMapChrome(
+                _buildSavedPlace(),
+                alignment: Alignment.bottomCenter,
+              ),
+            ),
+            RadarScrubber(
+              bottomInset: cardInset,
+              fabClearance: _fabClearanceAnimation,
+              constrain: (child) =>
+                  _constrainMapChrome(child, alignment: Alignment.bottomCenter),
+            ),
+            MapSearchBar(
+              lat: lat,
+              lon: lon,
+              controller: _controllerSearch,
+              focusNode: _focusNode,
+              mapController: _animatedMapController,
+              constrain: _constrainMapChrome,
+            ),
+          ],
+        ),
+        floatingActionButtonLocation: ExpandableFab.location,
+        floatingActionButton: _buildMapFab(
+          lat: lat,
+          lon: lon,
+          mapWidth: constraints.maxWidth,
+        ),
       ),
-      floatingActionButtonLocation: ExpandableFab.location,
-      floatingActionButton: _buildMapFab(lat: lat, lon: lon),
     );
   }
 }

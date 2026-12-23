@@ -9,6 +9,7 @@ class NotificationScheduler {
   static AndroidNotificationDetails forecastAndroidDetails(
     String imagePath, {
     required bool playSound,
+    int? timeoutAfter,
   }) {
     if (playSound) {
       return AndroidNotificationDetails(
@@ -26,6 +27,7 @@ class NotificationScheduler {
         ),
         audioAttributesUsage: AudioAttributesUsage.notification,
         largeIcon: FilePathAndroidBitmap(imagePath),
+        timeoutAfter: timeoutAfter,
       );
     }
 
@@ -40,6 +42,7 @@ class NotificationScheduler {
       enableVibration: false,
       silent: true,
       largeIcon: FilePathAndroidBitmap(imagePath),
+      timeoutAfter: timeoutAfter,
     );
   }
 
@@ -53,6 +56,7 @@ class NotificationScheduler {
     required tz.Location tzLocation,
     required int deviceNowMillis,
     required bool playSound,
+    required int timeoutAfter,
   }) async {
     final aligned = alignScheduleEpochForPlugin(
       scheduleEpochMillis: scheduleEpochMillis,
@@ -70,7 +74,11 @@ class NotificationScheduler {
           aligned,
         ),
         notificationDetails: NotificationDetails(
-          android: forecastAndroidDetails(imagePath, playSound: playSound),
+          android: forecastAndroidDetails(
+            imagePath,
+            playSound: playSound,
+            timeoutAfter: timeoutAfter,
+          ),
           iOS: DarwinNotificationDetails(
             presentSound: playSound,
             sound: playSound ? 'default' : null,

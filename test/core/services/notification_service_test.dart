@@ -330,6 +330,62 @@ void main() {
       },
     );
 
+    test('forecast details keep timeoutAfter for silent and sound alerts', () {
+      const timeoutAfter = 60 * 60 * 1000;
+      final silent = NotificationService.forecastAndroidDetails(
+        '/tmp/icon.png',
+        playSound: false,
+        timeoutAfter: timeoutAfter,
+      );
+      final sound = NotificationService.forecastAndroidDetails(
+        '/tmp/icon.png',
+        playSound: true,
+        timeoutAfter: timeoutAfter,
+      );
+      expect(silent.timeoutAfter, timeoutAfter);
+      expect(sound.timeoutAfter, timeoutAfter);
+    });
+
+    test('forecastTimeoutAfterMillis lasts until the next slot', () {
+      WeatherNotificationSlot slot(int epoch) => WeatherNotificationSlot(
+        title: 't',
+        body: 'b',
+        time: DateTime.fromMillisecondsSinceEpoch(epoch, isUtc: true),
+        icon: 'icon',
+        scheduleEpochMillis: epoch,
+      );
+      final slots = [
+        slot(1_000),
+        slot(1_000 + 3_600_000),
+        slot(1_000 + 10_800_000),
+      ];
+
+      expect(
+        NotificationService.forecastTimeoutAfterMillis(
+          slots: slots,
+          index: 0,
+          intervalHours: 1,
+        ),
+        3_600_000,
+      );
+      expect(
+        NotificationService.forecastTimeoutAfterMillis(
+          slots: slots,
+          index: 1,
+          intervalHours: 1,
+        ),
+        7_200_000,
+      );
+      expect(
+        NotificationService.forecastTimeoutAfterMillis(
+          slots: slots,
+          index: 2,
+          intervalHours: 2,
+        ),
+        7_200_000,
+      );
+    });
+
     test('persisted sound schedule round-trips with channel id', () async {
       expect(await readScheduledNotificationSoundState(), isNull);
 

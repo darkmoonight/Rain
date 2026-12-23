@@ -11,7 +11,11 @@ import 'package:rain/features/weather/application/main_weather_notifier.dart';
 import 'package:rain/features/cities/application/cities_notifier.dart';
 import 'package:rain/core/widgets/city_search_field.dart';
 import 'package:rain/domain/entities/entities.dart';
+import 'package:rain/domain/entities/radar.dart';
+import 'package:rain/features/map/application/radar_overlay_notifier.dart';
+import 'package:rain/features/map/application/radar_overlay_state.dart';
 import 'package:rain/features/map/presentation/map_screen.dart';
+import 'package:rain/features/map/presentation/widgets/radar_frame_scrubber.dart';
 
 List _mapOverrides({List<SavedPlace>? cards}) => [
   mainWeatherNotifierProvider.overrideWith(LoadedMainWeatherNotifier.new),
@@ -24,6 +28,24 @@ List _mapOverrides({List<SavedPlace>? cards}) => [
     createFakeWeatherRemoteDatasource(),
   ),
 ];
+
+class _RadarScrubberNotifier extends RadarOverlayNotifier {
+  @override
+  RadarOverlayState build() => const RadarOverlayState(
+    enabled: true,
+    host: 'https://tile.librewxr.net',
+    frames: [
+      LibreWxrRadarFrame(time: 1000, path: '/v2/radar/1000'),
+      LibreWxrRadarFrame(time: 2000, path: '/v2/radar/2000'),
+    ],
+  );
+
+  @override
+  void resume() {}
+
+  @override
+  void pause() {}
+}
 
 void main() {
   late TestBootstrapContext ctx;
@@ -109,5 +131,71 @@ void main() {
     final searchWidth = tester.getSize(find.byType(CitySearchField)).width;
     expect(searchWidth, lessThanOrEqualTo(520));
     expect(find.byIcon(IconsaxPlusLinear.location), findsOneWidget);
+  });
+
+  Future<({Rect scrubber, Rect fab})> pumpRadarMap(
+    WidgetTester tester, {
+    required Size size,
+  }) async {
+    tester.view.physicalSize = size;
+    tester.view.devicePixelRatio = 1.0;
+    addTearDown(tester.view.resetPhysicalSize);
+    addTearDown(tester.view.resetDevicePixelRatio);
+
+    await pumpRainWidget(
+      tester,
+      SizedBox(width: size.width, height: size.height, child: const MapPage()),
+      bootstrap: ctx.bootstrap,
+      overrides: [
+        ..._mapOverrides(),
+        radarOverlayProvider.overrideWith(_RadarScrubberNotifier.new),
+      ],
+    );
+    await tester.pump();
+
+    return (
+      scrubber: tester.getRect(find.byType(RadarFrameScrubber)),
+      fab: tester.getRect(
+        find.ancestor(
+          of: find.byIcon(IconsaxPlusLinear.menu),
+          matching: find.byType(FloatingActionButton),
+        ),
+      ),
+    );
+  }
+
+  Future<void> expectMenuAboveScrubber(
+    WidgetTester tester, {
+    required Size size,
+  }) async {
+    final (:scrubber, :fab) = await pumpRadarMap(tester, size: size);
+    expect(fab.overlaps(scrubber), isFalse);
+    expect(fab.bottom, lessThanOrEqualTo(scrubber.top));
+    expect(scrubber.top - fab.bottom, inInclusiveRange(8, 20));
+  }
+
+  testWidgets(
+    'map menu button stays above the radar scrubber on a narrow landscape',
+    (tester) async {
+      await expectMenuAboveScrubber(tester, size: const Size(900, 600));
+    },
+  );
+
+  testWidgets(
+    'map menu button stays at the bottom when the scrubber leaves room',
+    (tester) async {
+      const size = Size(1280, 800);
+      final (:scrubber, :fab) = await pumpRadarMap(tester, size: size);
+      expect(fab.overlaps(scrubber), isFalse);
+      expect(fab.left, greaterThanOrEqualTo(scrubber.right));
+      expect(fab.bottom, greaterThan(scrubber.top));
+      expect(fab.bottom, closeTo(size.height - 16, 1));
+    },
+  );
+
+  testWidgets('map menu button stays above the radar scrubber on a phone', (
+    tester,
+  ) async {
+    await expectMenuAboveScrubber(tester, size: const Size(390, 844));
   });
 }

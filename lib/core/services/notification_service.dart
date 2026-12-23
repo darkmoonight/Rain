@@ -234,16 +234,37 @@ class NotificationService {
     if (missingSlots.isEmpty) return;
 
     await _scheduleSlots(
-      plan: (alarm: plan.alarm, slots: missingSlots),
+      plan: plan,
       cache: cache,
       settings: settings,
+      appSettings: appSettings,
+      onlyIds: {for (final slot in missingSlots) notificationIdFor(slot)},
     );
+  }
+
+  /// Lifetime of a forecast alert: until the next planned slot, or [intervalHours].
+  @visibleForTesting
+  static int forecastTimeoutAfterMillis({
+    required List<WeatherNotificationSlot> slots,
+    required int index,
+    required int intervalHours,
+  }) {
+    if (index >= 0 && index + 1 < slots.length) {
+      final delta =
+          slots[index + 1].scheduleEpochMillis -
+          slots[index].scheduleEpochMillis;
+      if (delta > 0) return delta;
+    }
+    final hours = intervalHours < 1 ? 1 : intervalHours;
+    return hours * Duration.millisecondsPerHour;
   }
 
   Future<void> _scheduleSlots({
     required ForecastNotificationPlan plan,
     required WeatherForecast cache,
     required AppSettings settings,
+    required AppSettingsState appSettings,
+    Set<int>? onlyIds,
   }) async {
     final slots = plan.slots;
     if (slots.isEmpty) {
@@ -274,6 +295,8 @@ class NotificationService {
     var scheduledCount = 0;
     for (var i = 0; i < slots.length; i++) {
       final slot = slots[i];
+      final id = notificationIdFor(slot);
+      if (onlyIds != null && !onlyIds.contains(id)) continue;
       // Live flag may change while icons load.
       final enabled = notificationsEnabled?.call() ?? settings.notifications;
       if (!enabled) break;
@@ -285,7 +308,7 @@ class NotificationService {
       if (scheduleMillis == null) continue;
 
       await _showScheduled(
-        notificationIdFor(slot),
+        id,
         slot.title,
         slot.body,
         imagePath: iconPaths[slot.icon]!,
@@ -294,6 +317,11 @@ class NotificationService {
         tzLocation: tzLocation,
         deviceNowMillis: deviceNowMillis,
         playSound: settings.notificationSound,
+        timeoutAfter: forecastTimeoutAfterMillis(
+          slots: slots,
+          index: i,
+          intervalHours: appSettings.timeRange,
+        ),
       );
       scheduledCount++;
       // Yield so a long replan does not stall the main isolate.
@@ -428,7 +456,12 @@ class NotificationService {
     try {
       await markForecastRescheduleCompleted();
       await _cancelForecastNotificationsExcept(const {});
-      await _scheduleSlots(plan: plan, cache: cache, settings: settings);
+      await _scheduleSlots(
+        plan: plan,
+        cache: cache,
+        settings: settings,
+        appSettings: appSettings,
+      );
     } finally {
       await markForecastRescheduleCompleted();
       done.complete();
@@ -491,9 +524,11 @@ class NotificationService {
   static AndroidNotificationDetails forecastAndroidDetails(
     String imagePath, {
     required bool playSound,
+    int? timeoutAfter,
   }) => NotificationScheduler.forecastAndroidDetails(
     imagePath,
     playSound: playSound,
+    timeoutAfter: timeoutAfter,
   );
 
   Future<void> _showScheduled(
@@ -506,6 +541,7 @@ class NotificationService {
     required tz.Location tzLocation,
     required int deviceNowMillis,
     required bool playSound,
+    required int timeoutAfter,
   }) => NotificationScheduler.showScheduled(
     id: id,
     title: title,
@@ -516,6 +552,7 @@ class NotificationService {
     tzLocation: tzLocation,
     deviceNowMillis: deviceNowMillis,
     playSound: playSound,
+    timeoutAfter: timeoutAfter,
   );
 
   Future<AndroidScheduleMode> _androidScheduleMode() =>
