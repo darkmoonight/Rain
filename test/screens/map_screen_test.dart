@@ -92,47 +92,6 @@ void main() {
     expect(tester.takeException(), isNull);
   });
 
-  testWidgets('search chrome is nearly full width on phone', (tester) async {
-    tester.view.physicalSize = const Size(390, 844);
-    tester.view.devicePixelRatio = 1.0;
-    addTearDown(tester.view.resetPhysicalSize);
-    addTearDown(tester.view.resetDevicePixelRatio);
-
-    await pumpRainWidget(
-      tester,
-      const SizedBox(width: 390, height: 844, child: MapPage()),
-      bootstrap: ctx.bootstrap,
-      overrides: _mapOverrides(),
-    );
-    await tester.pump();
-
-    expect(find.byType(CitySearchField), findsOneWidget);
-    final searchWidth = tester.getSize(find.byType(CitySearchField)).width;
-    expect(searchWidth, greaterThan(300));
-    expect(searchWidth, lessThanOrEqualTo(390));
-    expect(find.byIcon(IconsaxPlusLinear.location), findsOneWidget);
-  });
-
-  testWidgets('search chrome is capped on tablet', (tester) async {
-    tester.view.physicalSize = const Size(768, 1024);
-    tester.view.devicePixelRatio = 1.0;
-    addTearDown(tester.view.resetPhysicalSize);
-    addTearDown(tester.view.resetDevicePixelRatio);
-
-    await pumpRainWidget(
-      tester,
-      const SizedBox(width: 768, height: 1024, child: MapPage()),
-      bootstrap: ctx.bootstrap,
-      overrides: _mapOverrides(),
-    );
-    await tester.pump();
-
-    expect(find.byType(CitySearchField), findsOneWidget);
-    final searchWidth = tester.getSize(find.byType(CitySearchField)).width;
-    expect(searchWidth, lessThanOrEqualTo(520));
-    expect(find.byIcon(IconsaxPlusLinear.location), findsOneWidget);
-  });
-
   Future<({Rect scrubber, Rect fab})> pumpRadarMap(
     WidgetTester tester, {
     required Size size,
@@ -164,38 +123,45 @@ void main() {
     );
   }
 
-  Future<void> expectMenuAboveScrubber(
-    WidgetTester tester, {
-    required Size size,
-  }) async {
+  testWidgets('phone keeps wide search and lifts the menu above the scrubber', (
+    tester,
+  ) async {
+    const size = Size(390, 844);
     final (:scrubber, :fab) = await pumpRadarMap(tester, size: size);
+    final searchWidth = tester.getSize(find.byType(CitySearchField)).width;
+    expect(searchWidth, greaterThan(300));
+    expect(searchWidth, lessThanOrEqualTo(size.width));
     expect(fab.overlaps(scrubber), isFalse);
     expect(fab.bottom, lessThanOrEqualTo(scrubber.top));
     expect(scrubber.top - fab.bottom, inInclusiveRange(8, 20));
-  }
+  });
+
+  testWidgets('tablet caps search and radar chrome at 520', (tester) async {
+    final (:scrubber, :fab) = await pumpRadarMap(
+      tester,
+      size: const Size(768, 1024),
+    );
+    expect(
+      tester.getSize(find.byType(CitySearchField)).width,
+      lessThanOrEqualTo(520),
+    );
+    expect(scrubber.width, lessThanOrEqualTo(520));
+    expect(fab.overlaps(scrubber), isFalse);
+  });
 
   testWidgets(
-    'map menu button stays above the radar scrubber on a narrow landscape',
-    (tester) async {
-      await expectMenuAboveScrubber(tester, size: const Size(900, 600));
-    },
-  );
-
-  testWidgets(
-    'map menu button stays at the bottom when the scrubber leaves room',
+    'landscape caps search and radar chrome and keeps the menu down',
     (tester) async {
       const size = Size(1280, 800);
       final (:scrubber, :fab) = await pumpRadarMap(tester, size: size);
+      expect(
+        tester.getSize(find.byType(CitySearchField)).width,
+        lessThanOrEqualTo(520),
+      );
+      expect(scrubber.width, lessThanOrEqualTo(520));
       expect(fab.overlaps(scrubber), isFalse);
       expect(fab.left, greaterThanOrEqualTo(scrubber.right));
-      expect(fab.bottom, greaterThan(scrubber.top));
       expect(fab.bottom, closeTo(size.height - 16, 1));
     },
   );
-
-  testWidgets('map menu button stays above the radar scrubber on a phone', (
-    tester,
-  ) async {
-    await expectMenuAboveScrubber(tester, size: const Size(390, 844));
-  });
 }

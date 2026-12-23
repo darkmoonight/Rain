@@ -59,6 +59,7 @@ class _MapPageState extends ConsumerState<MapPage>
   static const _scrubberFabGap = 12.0;
   static const _scrubberRowHeight = 48.0;
   static const _scrubberSliderHeight = 28.0;
+  static const _mapChromeMaxWidth = 520.0;
 
   final _focusNode = FocusNode();
   late final TextEditingController _controllerSearch = TextEditingController();
@@ -257,7 +258,7 @@ class _MapPageState extends ConsumerState<MapPage>
 
     final inset = ResponsiveUtils.getResponsivePadding(context);
     final available = mapWidth - inset * 2;
-    final maxWidth = ResponsiveUtils.getFormMaxWidth(context);
+    final maxWidth = _narrowChromeMaxWidth(context);
     final scrubberWidth = maxWidth < available ? maxWidth : available;
     final scrubberRight = inset + (available + scrubberWidth) / 2;
     final padding = MediaQuery.paddingOf(context);
@@ -365,13 +366,22 @@ class _MapPageState extends ConsumerState<MapPage>
     );
   }
 
-  Widget _constrainMapChrome(Widget child, {required Alignment alignment}) {
-    final maxWidth = ResponsiveUtils.getFormMaxWidth(context);
-    if (maxWidth == double.infinity) return child;
+  double _narrowChromeMaxWidth(BuildContext context) =>
+      ResponsiveUtils.preferGeolocationSidebar(context)
+      ? _mapChromeMaxWidth
+      : double.infinity;
+
+  Widget _constrainMapChrome(
+    Widget child, {
+    required Alignment alignment,
+    double? maxWidth,
+  }) {
+    final width = maxWidth ?? ResponsiveUtils.getFormMaxWidth(context);
+    if (width == double.infinity) return child;
     return Align(
       alignment: alignment,
       child: ConstrainedBox(
-        constraints: BoxConstraints(maxWidth: maxWidth),
+        constraints: BoxConstraints(maxWidth: width),
         child: child,
       ),
     );
@@ -481,8 +491,11 @@ class _MapPageState extends ConsumerState<MapPage>
             RadarScrubber(
               bottomInset: cardInset,
               fabClearance: _fabClearanceAnimation,
-              constrain: (child) =>
-                  _constrainMapChrome(child, alignment: Alignment.bottomCenter),
+              constrain: (child) => _constrainMapChrome(
+                child,
+                alignment: Alignment.bottomCenter,
+                maxWidth: _narrowChromeMaxWidth(context),
+              ),
             ),
             MapSearchBar(
               lat: lat,
@@ -490,7 +503,11 @@ class _MapPageState extends ConsumerState<MapPage>
               controller: _controllerSearch,
               focusNode: _focusNode,
               mapController: _animatedMapController,
-              constrain: _constrainMapChrome,
+              constrain: (child, {required alignment}) => _constrainMapChrome(
+                child,
+                alignment: alignment,
+                maxWidth: _narrowChromeMaxWidth(context),
+              ),
             ),
           ],
         ),
