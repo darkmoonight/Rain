@@ -54,6 +54,44 @@ void main() {
       );
       await tester.pump();
     });
+
+    testWidgets('uses the theme card color instead of the default card color', (
+      tester,
+    ) async {
+      final scheme = ColorScheme.fromSeed(
+        seedColor: const Color(0xFF006A6A),
+        brightness: Brightness.light,
+      );
+      final appTheme = lightTheme(
+        scheme.surface,
+        scheme,
+        false,
+        appFont: AppFont.system,
+      );
+
+      await tester.pumpWidget(
+        MaterialApp(
+          theme: appTheme,
+          home: Builder(
+            builder: (context) {
+              final cardColor = Theme.of(context).cardTheme.color!;
+              final (base, _) = MyShimmer.shimmerGradientColors(context);
+              final defaultCardColor = ThemeData.light().cardColor;
+              expect(Theme.of(context).cardColor, cardColor);
+              expect(cardColor, isNot(defaultCardColor));
+              double distance(Color a, Color b) =>
+                  (a.r - b.r).abs() + (a.g - b.g).abs() + (a.b - b.b).abs();
+              expect(
+                distance(base, cardColor),
+                lessThan(distance(base, defaultCardColor)),
+              );
+              return const Scaffold(body: MyShimmer(height: 80));
+            },
+          ),
+        ),
+      );
+      await tester.pump();
+    });
   });
 
   group('MainWeatherLoadingShimmer', () {

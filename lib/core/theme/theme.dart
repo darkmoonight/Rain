@@ -110,6 +110,7 @@ ThemeData _buildTheme({
     primaryColor: color,
     canvasColor: color,
     scaffoldBackgroundColor: color,
+    cardColor: color,
     chipTheme: _buildChipTheme(color, harmonizedColorScheme),
     cardTheme: _buildCardTheme(color, harmonizedColorScheme),
     bottomSheetTheme: _buildBottomSheetTheme(color, harmonizedColorScheme),
