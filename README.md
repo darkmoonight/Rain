@@ -31,7 +31,7 @@
 - **Cities** — unlimited watchlist, search, drag-to-reorder, pull-to-refresh
 - **Notifications** — scheduled forecasts; optional persistent status tile on Android
 - **Widgets (Android)** — three Material You sizes, customizable colors, background refresh
-- **Design** — Material You, AMOLED theme, light/dark/system, configurable font and units
+- **Design** — Material You, AMOLED theme, light/dark/system, configurable font and units, adaptive tablet and desktop layout
 - **Localization** — 39 languages, metric/imperial, 12h/24h time
 
 ---
@@ -68,7 +68,7 @@ Release APK scripts (`gms` / `floss`), reproducible FOSS builds, and flavor deta
 
 **Stack:** Flutter, Riverpod, Go Router, Isar, Open-Meteo, flutter_map, home_widget, Workmanager.
 
-**Tests:** 682 tests — run `flutter test` and `flutter analyze`. Details in [CONTRIBUTING.md](./CONTRIBUTING.md).
+**Tests:** 690 tests — run `flutter test` and `flutter analyze`. Details in [CONTRIBUTING.md](./CONTRIBUTING.md).
 
 ---
 

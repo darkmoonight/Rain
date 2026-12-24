@@ -52,7 +52,7 @@ dart run tool/validate_i18n.dart --fail-on-english
 flutter test
 ```
 
-682 tests in `test/`. If widget tests hang: `flutter test --concurrency=1`.
+690 tests in `test/`. If widget tests hang: `flutter test --concurrency=1`.
 
 **Test helpers:** Isar setup in `test/helpers/` · stubbed APIs via `createFakeWeatherRemoteDatasource()` in `test/helpers/fixtures.dart`
 

@@ -352,6 +352,32 @@ void main() {
       expect(find.byType(Shimmer), findsWidgets);
     });
 
+    testWidgets('place list shimmer stays within content width and centered', (
+      tester,
+    ) async {
+      tester.view.physicalSize = const Size(1400, 900);
+      tester.view.devicePixelRatio = 1.0;
+      addTearDown(tester.view.resetPhysicalSize);
+      addTearDown(tester.view.resetDevicePixelRatio);
+
+      await pumpRainWidget(
+        tester,
+        const Scaffold(body: PlaceList()),
+        bootstrap: ctx.bootstrap,
+        overrides: [
+          citiesNotifierProvider.overrideWith(LoadingCitiesNotifier.new),
+        ],
+      );
+      await tester.pump();
+
+      final shimmer = tester.getRect(find.byType(PlaceCardsLoadingView));
+      final maxWidth = ResponsiveUtils.getMaxContentWidth(
+        tester.element(find.byType(PlaceList)),
+      );
+      expect(shimmer.width, lessThanOrEqualTo(maxWidth));
+      expect(shimmer.center.dx, closeTo(1400 / 2, 1));
+    });
+
     testWidgets('keeps cached cards visible while loading', (tester) async {
       await pumpRainWidget(
         tester,

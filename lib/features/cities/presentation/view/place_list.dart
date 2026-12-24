@@ -63,7 +63,7 @@ class _PlaceListState extends ConsumerState<PlaceList> {
       isLoading: cities.isLoading,
       hasCachedContent: hasDisplayableCards,
     )) {
-      return const PlaceCardsLoadingView();
+      return const ResponsiveCenter(child: PlaceCardsLoadingView());
     }
     if (cities.loadError && cities.cards.isEmpty) {
       return ErrorRetryStateView(

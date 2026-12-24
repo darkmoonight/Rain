@@ -26,6 +26,11 @@ class AppLicensePage extends ConsumerWidget {
     );
   }
 
+  Widget _constrainedLicenseShimmer(BuildContext context) => ResponsiveCenter(
+    maxWidth: ResponsiveUtils.getFormMaxWidth(context),
+    child: const AppLicensePageShimmer(),
+  );
+
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final licensesAsync = ref.watch(packageLicensesProvider);
@@ -36,7 +41,7 @@ class AppLicensePage extends ConsumerWidget {
     return Scaffold(
       appBar: SettingsSecondaryAppBar(title: 'license'.tr),
       body: licensesAsync.when(
-        loading: () => const AppLicensePageShimmer(),
+        loading: () => _constrainedLicenseShimmer(context),
         error: (_, _) => Center(
           child: Column(
             mainAxisSize: MainAxisSize.min,
@@ -50,7 +55,7 @@ class AppLicensePage extends ConsumerWidget {
           ),
         ),
         data: (licenses) => DeferUntilRouteTransition(
-          placeholder: const AppLicensePageShimmer(),
+          placeholder: _constrainedLicenseShimmer(context),
           child: _LicensePackageList(
             licenses: licenses,
             appVersion: appVersion,

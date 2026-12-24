@@ -371,12 +371,8 @@ class _MapPageState extends ConsumerState<MapPage>
       ? _mapChromeMaxWidth
       : double.infinity;
 
-  Widget _constrainMapChrome(
-    Widget child, {
-    required Alignment alignment,
-    double? maxWidth,
-  }) {
-    final width = maxWidth ?? ResponsiveUtils.getFormMaxWidth(context);
+  Widget _constrainMapChrome(Widget child, {required Alignment alignment}) {
+    final width = _narrowChromeMaxWidth(context);
     if (width == double.infinity) return child;
     return Align(
       alignment: alignment,
@@ -491,11 +487,8 @@ class _MapPageState extends ConsumerState<MapPage>
             RadarScrubber(
               bottomInset: cardInset,
               fabClearance: _fabClearanceAnimation,
-              constrain: (child) => _constrainMapChrome(
-                child,
-                alignment: Alignment.bottomCenter,
-                maxWidth: _narrowChromeMaxWidth(context),
-              ),
+              constrain: (child) =>
+                  _constrainMapChrome(child, alignment: Alignment.bottomCenter),
             ),
             MapSearchBar(
               lat: lat,
@@ -503,11 +496,8 @@ class _MapPageState extends ConsumerState<MapPage>
               controller: _controllerSearch,
               focusNode: _focusNode,
               mapController: _animatedMapController,
-              constrain: (child, {required alignment}) => _constrainMapChrome(
-                child,
-                alignment: alignment,
-                maxWidth: _narrowChromeMaxWidth(context),
-              ),
+              constrain: (child, {required alignment}) =>
+                  _constrainMapChrome(child, alignment: alignment),
             ),
           ],
         ),

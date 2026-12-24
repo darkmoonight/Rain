@@ -14,7 +14,9 @@ import 'package:rain/domain/entities/entities.dart';
 import 'package:rain/domain/entities/radar.dart';
 import 'package:rain/features/map/application/radar_overlay_notifier.dart';
 import 'package:rain/features/map/application/radar_overlay_state.dart';
+import 'package:rain/features/cities/presentation/widgets/weather_card_tile.dart';
 import 'package:rain/features/map/presentation/map_screen.dart';
+import 'package:rain/features/map/presentation/widgets/map_markers.dart';
 import 'package:rain/features/map/presentation/widgets/radar_frame_scrubber.dart';
 
 List _mapOverrides({List<SavedPlace>? cards}) => [
@@ -164,4 +166,43 @@ void main() {
       expect(fab.bottom, closeTo(size.height - 16, 1));
     },
   );
+
+  testWidgets('landscape caps the selected place card at 520', (tester) async {
+    const size = Size(1280, 800);
+    tester.view.physicalSize = size;
+    tester.view.devicePixelRatio = 1.0;
+    addTearDown(tester.view.resetPhysicalSize);
+    addTearDown(tester.view.resetDevicePixelRatio);
+
+    await pumpRainWidget(
+      tester,
+      const SizedBox(width: 1280, height: 800, child: MapPage()),
+      bootstrap: ctx.bootstrap,
+      overrides: [
+        mainWeatherNotifierProvider.overrideWith(EmptyMainWeatherNotifier.new),
+        citiesNotifierProvider.overrideWith(
+          () => CitiesWithCardsNotifier([completeSavedPlace()]),
+        ),
+        weatherRemoteDatasourceProvider.overrideWithValue(
+          createFakeWeatherRemoteDatasource(),
+        ),
+      ],
+    );
+    await tester.pump();
+
+    final markerLabel = find.descendant(
+      of: find.byType(MapWeatherMarkers),
+      matching: find.text('20.0°C'),
+    );
+    expect(markerLabel, findsOneWidget);
+    await tester.tap(markerLabel);
+    await tester.pump();
+    await tester.pump(const Duration(milliseconds: 300));
+
+    expect(find.byType(WeatherCardTile), findsOneWidget);
+    expect(
+      tester.getSize(find.byType(WeatherCardTile)).width,
+      lessThanOrEqualTo(520),
+    );
+  });
 }

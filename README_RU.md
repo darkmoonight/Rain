@@ -31,7 +31,7 @@
 - **Города** — неограниченный список, поиск, сортировка перетаскиванием, pull-to-refresh
 - **Уведомления** — по расписанию; опциональная постоянная плитка в статус-баре (Android)
 - **Виджеты (Android)** — три размера Material You, свои цвета, фоновое обновление
-- **Оформление** — Material You, AMOLED, светлая/тёмная/системная тема, шрифт и единицы измерения
+- **Оформление** — Material You, AMOLED, светлая/тёмная/системная тема, шрифт и единицы измерения, адаптивная вёрстка для планшета и широкого экрана
 - **Локализация** — 39 языков, метрическая/имперская система, формат 12/24 ч
 
 ---
@@ -68,7 +68,7 @@ flutter run --flavor floss     # FOSS без Play Services
 
 **Стек:** Flutter, Riverpod, Go Router, Isar, Open-Meteo, flutter_map, home_widget, Workmanager.
 
-**Тесты:** 682 — `flutter test` и `flutter analyze`. Подробности в [CONTRIBUTING.md](./CONTRIBUTING.md).
+**Тесты:** 690 — `flutter test` и `flutter analyze`. Подробности в [CONTRIBUTING.md](./CONTRIBUTING.md).
 
 ---
 
