@@ -182,9 +182,12 @@ class _WidgetSettingsPageState extends ConsumerState<WidgetSettingsPage> {
     required Future<void> Function() onReset,
     bool allowTransparent = false,
   }) {
+    final color = Theme.of(context).colorScheme.onSurface;
     return SettingsTile(
       leading: Icon(leading),
       title: titleKey,
+      titleColor: color,
+      iconColor: color,
       trailing: Row(
         mainAxisSize: MainAxisSize.min,
         children: [
@@ -252,6 +255,7 @@ class _WidgetSettingsPageState extends ConsumerState<WidgetSettingsPage> {
     final padding = ref
         .watch(settingsProvider.select((s) => s.widgetPadding))
         .toDouble();
+    final appearanceColor = Theme.of(context).colorScheme.onSurface;
     return Scaffold(
       appBar: _buildAppBar(context),
       body: ResponsiveCenter(
@@ -324,6 +328,8 @@ class _WidgetSettingsPageState extends ConsumerState<WidgetSettingsPage> {
                     leading: const Icon(IconsaxPlusLinear.text),
                     title: 'widgetFont',
                     subtitleText: _widgetFontSubtitle(),
+                    titleColor: appearanceColor,
+                    iconColor: appearanceColor,
                     onTap: _pickWidgetFont,
                   ),
                   _WidgetSliderTile(
@@ -417,6 +423,9 @@ class _WidgetSliderTileState extends State<_WidgetSliderTile> {
   Widget build(BuildContext context) {
     final value = (_draft ?? widget.value).clamp(widget.min, widget.max);
     final label = widget.valueLabel(value);
+    final color = Theme.of(context).colorScheme.onSurface;
+    final labelStyle = DefaultTextStyle.of(context).style
+        .copyWith(color: color);
     return Padding(
       padding: const EdgeInsets.fromLTRB(
         AppConstants.spacingL,
@@ -429,10 +438,10 @@ class _WidgetSliderTileState extends State<_WidgetSliderTile> {
         children: [
           Row(
             children: [
-              Icon(widget.icon, size: AppConstants.iconSizeLarge),
+              Icon(widget.icon, size: AppConstants.iconSizeLarge, color: color),
               const SizedBox(width: AppConstants.spacingL),
-              Expanded(child: Text(widget.titleKey.tr)),
-              Text(label),
+              Expanded(child: Text(widget.titleKey.tr, style: labelStyle)),
+              Text(label, style: labelStyle),
             ],
           ),
           Slider(

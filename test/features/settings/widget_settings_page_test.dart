@@ -3,8 +3,11 @@ import '../../helpers/test_bootstrap.dart';
 import '../../helpers/widget_test_harness.dart';
 
 import 'package:flutter_test/flutter_test.dart';
+import 'package:iconsax_plus/iconsax_plus.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:rain/core/services/background_refresh_log.dart';
 import 'package:rain/features/settings/presentation/view/widget_settings_page.dart';
+import 'package:rain/features/settings/presentation/widgets/settings_tile.dart';
 import 'package:rain/i18n/tr.dart';
 
 void main() {
@@ -54,5 +57,35 @@ void main() {
     await tester.scrollUntilVisible(find.text('resetAllWidgetColors'.tr), 300);
     expect(find.text('resetColor'.tr), findsOneWidget);
     expect(find.text('resetAllWidgetColors'.tr), findsOneWidget);
+  });
+
+  testWidgets('appearance icons match their labels', (tester) async {
+    await pumpRainWidget(
+      tester,
+      const WidgetSettingsPage(),
+      bootstrap: ctx.bootstrap,
+    );
+    await tester.pumpAndSettle();
+
+    final fontTitle = tester.widget<Text>(find.text('widgetFont'.tr));
+    final fontIcon = find.descendant(
+      of: find.ancestor(
+        of: find.text('widgetFont'.tr),
+        matching: find.byType(SettingsTile),
+      ),
+      matching: find.byIcon(IconsaxPlusLinear.text),
+    );
+    expect(
+      IconTheme.of(tester.element(fontIcon)).color,
+      fontTitle.style?.color,
+    );
+
+    final opacityTitle = tester.widget<Text>(
+      find.text('widgetBackgroundOpacity'.tr),
+    );
+    final opacityIcon = tester.widget<Icon>(
+      find.byIcon(IconsaxPlusLinear.blend),
+    );
+    expect(opacityIcon.color, opacityTitle.style?.color);
   });
 }

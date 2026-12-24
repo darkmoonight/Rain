@@ -56,7 +56,7 @@ dependencies:
 
   # Android widgets & background work
   home_widget: ^0.11.0
-  workmanager: ^0.10.10
+  workmanager: ^0.10.11
 
   # Notifications
   flutter_local_notifications: ^23.2.0
